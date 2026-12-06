@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { OutboundLink } from "@/components/outbound-link";
 import { AnnualPartyTrend } from "@/components/annual-party-trend";
 import { PollArchive } from "@/components/poll-archive";
 import { PollChangeChart, PollCoverageChart } from "@/components/poll-insights";
@@ -198,10 +199,13 @@ export default async function PollsPage({ params }: Props) {
                 <ArrowDownToLine size={16} aria-hidden="true" />
                 {text.downloadPartyPolls}
               </a>
-              <a className="quiet-button" href={nationalPolling.sourceUrl}>
+              <OutboundLink
+                className="quiet-button"
+                href={nationalPolling.sourceUrl}
+              >
                 {text.partyPollArchive}
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </OutboundLink>
             </div>
           </div>
         </header>

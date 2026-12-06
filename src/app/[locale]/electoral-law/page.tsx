@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import {
   electoralLawArticleUrl,
@@ -49,10 +50,10 @@ export default async function ElectoralLawPage({ params }: Props) {
                 {guide.publication} ·{" "}
                 <time dateTime="2026-10-24">{guide.effective}</time>
               </p>
-              <a className="quiet-button" href={electoralLawUrl}>
+              <OutboundLink className="quiet-button" href={electoralLawUrl}>
                 {guide.officialText}
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </OutboundLink>
             </div>
           </header>
           <dl className="law-guide-stats">
@@ -88,13 +89,13 @@ export default async function ElectoralLawPage({ params }: Props) {
               <ul className="law-guide-references">
                 {section.articles.map((article) => (
                   <li key={article}>
-                    <a
+                    <OutboundLink
                       className="law-link"
                       href={electoralLawArticleUrl(article)}
                     >
                       {guide.article} {article}
                       <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
+                    </OutboundLink>
                   </li>
                 ))}
               </ul>

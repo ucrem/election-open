@@ -2,6 +2,7 @@
 
 import { ArrowDownToLine, ChevronRight, Search } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { OutboundLink } from "@/components/outbound-link";
 import {
   partyAlignmentLabel,
   PartyDrawer,
@@ -155,7 +156,7 @@ export function PartyDirectory({
             <h1 id="party-directory-title">{text.registeredParties}</h1>
           </div>
           <p className="party-directory-date">
-            <a href={source.url}>{text.partySource}</a>
+            <OutboundLink href={source.url}>{text.partySource}</OutboundLink>
             <a className="law-link" href={methodologyHref(locale, "sources")}>
               {text.methodology}
             </a>

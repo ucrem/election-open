@@ -2,6 +2,7 @@ import { ArrowDownToLine, ArrowUpRight, ScrollText } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { geographySource } from "@/lib/geography";
@@ -142,13 +143,13 @@ function SymbolCredits({
               <p className="mt-0.5 text-xs text-muted">{named.attribution}</p>
             )}
             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-              <a className="law-link" href={url}>
+              <OutboundLink className="law-link" href={url}>
                 {sourceLabel}
-              </a>
+              </OutboundLink>
               {named?.license && (
-                <a className="law-link" href={named.license}>
+                <OutboundLink className="law-link" href={named.license}>
                   CC BY-SA 4.0
-                </a>
+                </OutboundLink>
               )}
             </div>
           </div>
@@ -211,36 +212,36 @@ export default async function CreditsPage({ params }: Props) {
             <p>{text.orientationNote}</p>
             <ul className="grid gap-2 text-sm">
               <li>
-                <a
+                <OutboundLink
                   className="law-link"
                   href="https://www.chesdata.eu/ches-europe/"
                 >
                   CHES Europe 2024
-                </a>
+                </OutboundLink>
               </li>
               <li>
-                <a
+                <OutboundLink
                   className="law-link"
                   href="https://doi.org/10.1016/j.electstud.2025.102981"
                 >
                   {text.chesPaper}
-                </a>
+                </OutboundLink>
               </li>
               <li>
-                <a
+                <OutboundLink
                   className="law-link"
                   href="https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.codiceRedazionale=26A05996&atto.dataPubblicazioneGazzetta=2026-11-27"
                 >
                   {text.fnStatute}
-                </a>
+                </OutboundLink>
               </li>
               <li>
-                <a
+                <OutboundLink
                   className="law-link"
                   href="https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b"
                 >
                   Associated Press
-                </a>
+                </OutboundLink>
               </li>
             </ul>
           </Card>
@@ -253,22 +254,22 @@ export default async function CreditsPage({ params }: Props) {
             <p>{text.mapNote}</p>
             <ul className="grid gap-2 text-sm">
               <li>
-                <a className="law-link" href={geographySource}>
+                <OutboundLink className="law-link" href={geographySource}>
                   {text.mapSource}{" "}
                   <ArrowUpRight
                     size={14}
                     className="inline"
                     aria-hidden="true"
                   />
-                </a>
+                </OutboundLink>
               </li>
               <li>
-                <a
+                <OutboundLink
                   className="law-link"
                   href="https://creativecommons.org/licenses/by/4.0/"
                 >
                   CC BY 4.0
-                </a>
+                </OutboundLink>
               </li>
             </ul>
           </Card>

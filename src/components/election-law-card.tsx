@@ -1,4 +1,5 @@
 import { ArrowDown, Scale } from "lucide-react";
+import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
 import {
   ballotLeader,
@@ -206,7 +207,7 @@ export function ElectionLawCard({
             <p>{copy.rule}</p>
           </div>
           <footer className="law-footer">
-            <a className="law-link" href={ballot.publicationUrl}>
+            <OutboundLink className="law-link" href={ballot.publicationUrl}>
               {latestCoalitionPoll.pollster} {copy.pollSource}{" "}
               {latestCoalitionPoll.commissioner}
               {" · "}
@@ -217,7 +218,7 @@ export function ElectionLawCard({
                   { dateStyle: "long" },
                 )}
               </time>
-            </a>
+            </OutboundLink>
           </footer>
         </>
       ) : (

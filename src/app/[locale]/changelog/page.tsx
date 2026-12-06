@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, History } from "lucide-react";
 import { notFound } from "next/navigation";
+import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
@@ -85,10 +86,10 @@ export default async function ChangelogPage({ params }: Props) {
                 </time>
               </p>
             </div>
-            <a className="quiet-button" href={releaseUrl}>
+            <OutboundLink className="quiet-button" href={releaseUrl}>
               {copy.releaseLink}
               <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </OutboundLink>
           </div>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
             {copy.changes.map((change) => (

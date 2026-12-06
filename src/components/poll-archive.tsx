@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { OutboundLink } from "@/components/outbound-link";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import type { Messages } from "@/lib/messages";
@@ -153,13 +154,13 @@ export function PollArchive({
                   </>
                 )}
                 {poll.publicationUrl && (
-                  <a
+                  <OutboundLink
                     className="poll-publication law-link"
                     href={poll.publicationUrl}
                   >
                     {text.pollPublication}
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                  </OutboundLink>
                 )}
               </div>
             </details>

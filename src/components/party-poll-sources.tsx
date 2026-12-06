@@ -1,4 +1,5 @@
 import { ArrowDownToLine, ArrowRight } from "lucide-react";
+import { OutboundLink } from "@/components/outbound-link";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
@@ -55,9 +56,12 @@ export function PartyPollSources({
                   <th scope="row">{poll.pollster}</th>
                   <td>
                     {poll.publicationUrl ? (
-                      <a href={poll.publicationUrl} className="underline">
+                      <OutboundLink
+                        href={poll.publicationUrl}
+                        className="underline"
+                      >
                         {poll.commissioner}
-                      </a>
+                      </OutboundLink>
                     ) : (
                       poll.commissioner
                     )}
@@ -96,9 +100,9 @@ export function PartyPollSources({
           {text.openPolls}
           <ArrowRight size={14} aria-hidden="true" />
         </a>
-        <a className="underline" href={nationalPolling.sourceUrl}>
+        <OutboundLink className="underline" href={nationalPolling.sourceUrl}>
           {text.partyPollArchive}
-        </a>
+        </OutboundLink>
         <a className="law-link" href={methodologyHref(locale, "sources")}>
           {text.methodology}
         </a>

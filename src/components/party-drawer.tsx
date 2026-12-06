@@ -3,6 +3,7 @@
 import { Clipboard, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useState, type RefObject } from "react";
+import { OutboundLink } from "@/components/outbound-link";
 import { PartySparkline } from "@/components/party-sparkline";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
@@ -135,11 +136,11 @@ export function PartyDrawer({
                 <>
                   <strong>{office.city}</strong>
                   {office.address && <span>{office.address}</span>}
-                  <a className="law-link" href={office.sourceUrl}>
+                  <OutboundLink className="law-link" href={office.sourceUrl}>
                     {office.fromRegisteredStatute
                       ? text.partyOfficeStatute
                       : text.partyOfficeSource}
-                  </a>
+                  </OutboundLink>
                 </>
               ) : (
                 <span>{text.partyOfficeUnavailable}</span>
@@ -157,9 +158,12 @@ export function PartyDrawer({
                     )}
                   </strong>
                   <span>{text.partyLeadershipRoles[leadership.role]}</span>
-                  <a className="law-link" href={leadership.sourceUrl}>
+                  <OutboundLink
+                    className="law-link"
+                    href={leadership.sourceUrl}
+                  >
                     {text.partyLeadershipSource}
-                  </a>
+                  </OutboundLink>
                 </>
               ) : (
                 <span>{text.partyLeadershipUnavailable}</span>
@@ -234,9 +238,12 @@ export function PartyDrawer({
                         </time>
                         {" · "}
                         {item.publicationUrl ? (
-                          <a className="law-link" href={item.publicationUrl}>
+                          <OutboundLink
+                            className="law-link"
+                            href={item.publicationUrl}
+                          >
                             {text.partyPollDocument} {item.documentId}
-                          </a>
+                          </OutboundLink>
                         ) : (
                           <>
                             {text.partyPollDocument} {item.documentId}
@@ -248,9 +255,9 @@ export function PartyDrawer({
                   </li>
                 ))}
               </ul>
-              <a className="law-link" href={pollArchive}>
+              <OutboundLink className="law-link" href={pollArchive}>
                 {text.partyPollArchive}
-              </a>
+              </OutboundLink>
               {" · "}
               <a
                 className="law-link"
@@ -286,9 +293,9 @@ export function PartyDrawer({
               {alignment ? (
                 <>
                   <strong>{partyAlignmentLabel(alignment, text)}</strong>
-                  <a className="law-link" href={alignment.sourceUrl}>
+                  <OutboundLink className="law-link" href={alignment.sourceUrl}>
                     {text.partyAlignmentSource}
-                  </a>
+                  </OutboundLink>
                 </>
               ) : (
                 <span>{text.partyAlignmentUnknown}</span>
@@ -298,30 +305,30 @@ export function PartyDrawer({
         </dl>
         <ul className="party-drawer-links">
           <li>
-            <a className="quiet-button" href={party.statuteUrl}>
+            <OutboundLink className="quiet-button" href={party.statuteUrl}>
               {text.partyStatute}
               <ExternalLink size={15} aria-hidden="true" />
-            </a>
+            </OutboundLink>
           </li>
           <li>
-            <a className="quiet-button" href={source.url}>
+            <OutboundLink className="quiet-button" href={source.url}>
               {text.partySource}
               <ExternalLink size={15} aria-hidden="true" />
-            </a>
+            </OutboundLink>
           </li>
           {party.nameSourceUrl && (
             <li>
-              <a className="quiet-button" href={party.nameSourceUrl}>
+              <OutboundLink className="quiet-button" href={party.nameSourceUrl}>
                 {text.partyNameSource}
                 <ExternalLink size={15} aria-hidden="true" />
-              </a>
+              </OutboundLink>
             </li>
           )}
           {party.logoSource ? (
             <li>
-              <a className="law-link" href={party.logoSource}>
+              <OutboundLink className="law-link" href={party.logoSource}>
                 {text.partySymbolSource}
-              </a>
+              </OutboundLink>
             </li>
           ) : (
             party.logo && (

@@ -43,15 +43,25 @@ test("the public changelog links to the first GitHub release in both languages",
   const nav = page.getByRole("navigation", { name: "Navigazione principale" });
   const changelog = nav.getByRole("link", { name: "Changelog" });
   await expect(changelog).toBeInViewport();
+  await expect(changelog).not.toHaveAttribute("target", "_blank");
   await changelog.click();
   await expect(page).toHaveURL(/\/it\/changelog\/$/);
   await expect(
     page.getByRole("heading", { name: "Prima versione pubblica" }),
   ).toBeVisible();
   const release = "https://github.com/ucrem/election-open/releases/tag/v0.1.0";
-  await expect(
-    page.getByRole("link", { name: "Release su GitHub" }),
-  ).toHaveAttribute("href", release);
+  const releaseLink = page.getByRole("link", { name: "Release su GitHub" });
+  await expect(releaseLink).toHaveAttribute("href", release);
+  await expect(releaseLink).toHaveAttribute("rel", "noopener noreferrer");
+  await page
+    .context()
+    .route(release, (route) => route.fulfill({ status: 200 }));
+  const popupPromise = page.waitForEvent("popup");
+  await releaseLink.click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(release);
+  await expect(page).toHaveURL(/\/it\/changelog\/$/);
+  await popup.close();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/changelog\/$/);
   await expect(
@@ -60,6 +70,9 @@ test("the public changelog links to the first GitHub release in both languages",
   await expect(
     page.getByRole("link", { name: "GitHub release" }),
   ).toHaveAttribute("href", release);
+  await expect(
+    page.getByRole("link", { name: "GitHub release" }),
+  ).toHaveAttribute("target", "_blank");
 });
 
 test("the public credits link to sources, licenses and the plain-text download", async ({
@@ -80,9 +93,11 @@ test("the public credits link to sources, licenses and the plain-text download",
     "href",
     "https://creativecommons.org/licenses/by-sa/4.0/",
   );
-  await expect(
-    page.getByRole("link", { name: "Scarica i crediti in formato TXT" }),
-  ).toHaveAttribute("download", "");
+  const txt = page.getByRole("link", {
+    name: "Scarica i crediti in formato TXT",
+  });
+  await expect(txt).toHaveAttribute("download", "");
+  await expect(txt).not.toHaveAttribute("target", "_blank");
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/credits\/$/);
   await expect(

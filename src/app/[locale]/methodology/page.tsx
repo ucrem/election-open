@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { datasetPath } from "@/lib/dataset";
@@ -171,13 +172,13 @@ export default async function MethodologyPage({ params }: Props) {
                   ) as (keyof typeof officialSources)[]
                 ).map((key) => (
                   <li key={key}>
-                    <a href={officialSources[key]}>
+                    <OutboundLink href={officialSources[key]}>
                       <span>
                         <strong>{copy.officialSources[key].title}</strong>
                         <small>{copy.officialSources[key].detail}</small>
                       </span>
                       <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
+                    </OutboundLink>
                   </li>
                 ))}
               </ul>
@@ -245,12 +246,12 @@ export default async function MethodologyPage({ params }: Props) {
                           <tr key={poll.documentId}>
                             <th scope="row">
                               {poll.publicationUrl ? (
-                                <a
+                                <OutboundLink
                                   className="law-link"
                                   href={poll.publicationUrl}
                                 >
                                   {poll.pollster}
-                                </a>
+                                </OutboundLink>
                               ) : (
                                 poll.pollster
                               )}
@@ -343,12 +344,18 @@ export default async function MethodologyPage({ params }: Props) {
                 <h3>{text.mapHistorical}</h3>
                 <p>{copy.results}</p>
                 <p className="methodology-detail-links">
-                  <a className="law-link" href={officialSources.elections}>
+                  <OutboundLink
+                    className="law-link"
+                    href={officialSources.elections}
+                  >
                     {copy.officialSources.elections.title}
-                  </a>
-                  <a className="law-link" href={officialSources.boundaries}>
+                  </OutboundLink>
+                  <OutboundLink
+                    className="law-link"
+                    href={officialSources.boundaries}
+                  >
                     {copy.officialSources.boundaries.title}
-                  </a>
+                  </OutboundLink>
                 </p>
               </section>
             </Card>
@@ -366,12 +373,12 @@ export default async function MethodologyPage({ params }: Props) {
                 <h3>{text.simulatorTitle}</h3>
                 <p>{copy.seatModel}</p>
                 <p className="methodology-detail-links">
-                  <a
+                  <OutboundLink
                     className="law-link"
                     href="https://temi.camera.it/leg19DIL/temi/19_tl18_riforme_costituzionali_ed_elettorali.html"
                   >
                     {copy.parliamentSeats}
-                  </a>
+                  </OutboundLink>
                 </p>
               </section>
               <section id="coalition-scenario" className="methodology-detail">
@@ -382,9 +389,9 @@ export default async function MethodologyPage({ params }: Props) {
                   <a className="law-link" href={`/${locale}/electoral-law/`}>
                     {copy.lawGuide}
                   </a>
-                  <a className="law-link" href={electoralLawUrl}>
+                  <OutboundLink className="law-link" href={electoralLawUrl}>
                     {copy.officialLaw}
-                  </a>
+                  </OutboundLink>
                 </p>
               </section>
             </Card>

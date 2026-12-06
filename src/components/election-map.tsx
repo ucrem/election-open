@@ -2,6 +2,7 @@
 
 import { MapPin } from "lucide-react";
 import { useId, useMemo, useState, type CSSProperties } from "react";
+import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
 import { geography, geographySource, type MapLevel } from "@/lib/geography";
 import type { Locale, Messages } from "@/lib/messages";
@@ -292,14 +293,16 @@ export function ElectionMap({
             )}
             {!observed && (
               <>
-                <a href={municipalProjection.baselineCatalog}>
+                <OutboundLink href={municipalProjection.baselineCatalog}>
                   {text.mapResultsSource}
-                </a>{" "}
+                </OutboundLink>{" "}
                 ·{" "}
               </>
             )}
-            <a href={geographySource}>{text.boundaries}</a> ·{" "}
-            <a href={geography.license}>CC BY 4.0</a>
+            <OutboundLink href={geographySource}>
+              {text.boundaries}
+            </OutboundLink>{" "}
+            · <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
           </small>
         </div>
       </header>
@@ -489,15 +492,15 @@ export function ElectionMap({
                 {poll.sources.map(({ publisher, url }, index) => (
                   <span key={url}>
                     {index > 0 && " · "}
-                    <a href={url}>{publisher}</a>
+                    <OutboundLink href={url}>{publisher}</OutboundLink>
                   </span>
                 ))}
                 {poll.archive && (
                   <>
                     {" · "}
-                    <a href="https://www.sondaggipoliticoelettorali.it/">
+                    <OutboundLink href="https://www.sondaggipoliticoelettorali.it/">
                       {text.partyPollDocument} {poll.archive.documentId}
-                    </a>
+                    </OutboundLink>
                   </>
                 )}
               </p>
