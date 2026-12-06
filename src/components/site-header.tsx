@@ -10,6 +10,7 @@ export function SiteHeader({
   locale: Locale;
   page?:
     | "changelog/"
+    | "credits/"
     | "electoral-law/"
     | "methodology/"
     | "parties/"
@@ -85,6 +86,12 @@ export function SiteHeader({
               aria-current={page === "methodology/" ? "page" : undefined}
             >
               {text.methodology}
+            </a>
+            <a
+              href={`${home}changelog/`}
+              aria-current={page === "changelog/" ? "page" : undefined}
+            >
+              Changelog
             </a>
           </nav>
           <div className="header-preferences">

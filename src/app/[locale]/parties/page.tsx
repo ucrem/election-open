@@ -7,21 +7,14 @@ import { getPartyDetails } from "@/lib/party-details";
 import { nationalPolling, partyPolling } from "@/lib/party-polling";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const text = messages[locale];
-  return {
-    title: `${text.registeredParties} | ElectionOpen`,
-    description: text.partyDirectoryDescription,
-    alternates: {
-      canonical: `/${locale}/parties/`,
-      languages: { it: "/it/parties/", en: "/en/parties/" },
-    },
-  };
+  return pageMetadata(locale, "parties");
 }
 
 export default async function PartiesPage({ params }: Props) {

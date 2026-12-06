@@ -13,21 +13,14 @@ import {
 } from "@/lib/governability";
 import { isLocale, messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const guide = electoralLawGuide[locale];
-  return {
-    title: `${guide.title} | ElectionOpen`,
-    description: guide.description,
-    alternates: {
-      canonical: `/${locale}/electoral-law/`,
-      languages: { it: "/it/electoral-law/", en: "/en/electoral-law/" },
-    },
-  };
+  return pageMetadata(locale, "electoral-law");
 }
 
 export default async function ElectoralLawPage({ params }: Props) {

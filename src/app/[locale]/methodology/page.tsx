@@ -16,7 +16,7 @@ import { formatDate } from "@/lib/date-format";
 import { electoralLawUrl } from "@/lib/electoral-law-guide";
 import { geographySource } from "@/lib/geography";
 import { isLocale, messages } from "@/lib/messages";
-import { methodologyHref, methodologySections } from "@/lib/methodology";
+import { methodologySections } from "@/lib/methodology";
 import { methodologyContent } from "@/lib/methodology-content";
 import {
   municipalMapPath,
@@ -31,6 +31,7 @@ import {
 } from "@/lib/party-polling";
 import { partyProfiles } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -53,14 +54,7 @@ const downloads = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return {
-    title: `${messages[locale].methodology} | ElectionOpen`,
-    description: methodologyContent[locale].description,
-    alternates: {
-      canonical: methodologyHref(locale),
-      languages: { it: methodologyHref("it"), en: methodologyHref("en") },
-    },
-  };
+  return pageMetadata(locale, "methodology");
 }
 
 export default async function MethodologyPage({ params }: Props) {

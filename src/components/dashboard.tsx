@@ -8,13 +8,23 @@ import { PartyCards } from "@/components/party-cards";
 import { PartyPollSources } from "@/components/party-poll-sources";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate } from "@/lib/date-format";
-import { messages, type Locale } from "@/lib/messages";
+import { locales, messages, type Locale } from "@/lib/messages";
 import {
   municipalProjection,
   projectionLabel,
 } from "@/lib/municipal-projection";
 import { nationalPolling } from "@/lib/party-polling";
 import { partyRegister } from "@/lib/party-register";
+import { siteOrigin } from "@/lib/seo";
+
+const websiteSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": new URL("/#website", siteOrigin).href,
+  name: "ElectionOpen",
+  url: new URL("/", siteOrigin).href,
+  inLanguage: locales,
+}).replace(/</g, "\\u003c");
 
 const simulatorColors: Record<string, string> = {
   "it-ir-04": "#86b6ff",
@@ -42,6 +52,10 @@ export function Dashboard({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: websiteSchema }}
+      />
       <SiteHeader locale={locale} />
       <main id="content" className="page-shell">
         <section id="overview" aria-labelledby="page-title">
@@ -90,9 +104,14 @@ export function Dashboard({ locale }: { locale: Locale }) {
           <span className="footer-tagline">
             Open data. Transparent elections.
           </span>
-          <a className="law-link" href={`/${locale}/changelog/`}>
-            Changelog
-          </a>
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <a className="law-link" href={`/${locale}/changelog/`}>
+              Changelog
+            </a>
+            <a className="law-link" href={`/${locale}/credits/`}>
+              {text.credits}
+            </a>
+          </div>
           <span>{text.about}</span>
         </div>
       </footer>

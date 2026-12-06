@@ -326,7 +326,10 @@ export function PartyDrawer({
           ) : (
             party.logo && (
               <li>
-                <a className="law-link" href="/party-logos/credits.txt">
+                <a
+                  className="law-link"
+                  href={`/${locale}/credits/#${party.id}`}
+                >
                   {text.partyProfileCredits}
                 </a>
               </li>

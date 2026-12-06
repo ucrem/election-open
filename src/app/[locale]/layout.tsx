@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { Document, pageMetadata } from "@/components/document";
+import { Document } from "@/components/document";
 import { isLocale, locales } from "@/lib/messages";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

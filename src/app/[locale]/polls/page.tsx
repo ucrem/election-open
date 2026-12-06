@@ -33,6 +33,7 @@ import {
 } from "@/lib/party-polling";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister } from "@/lib/party-register";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -63,15 +64,7 @@ const pollAlignmentColors = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const text = messages[locale];
-  return {
-    title: `${text.nationalPollsTitle} | ElectionOpen`,
-    description: text.nationalPollsDescription,
-    alternates: {
-      canonical: `/${locale}/polls/`,
-      languages: { it: "/it/polls/", en: "/en/polls/" },
-    },
-  };
+  return pageMetadata(locale, "polls");
 }
 
 export default async function PollsPage({ params }: Props) {

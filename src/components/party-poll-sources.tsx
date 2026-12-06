@@ -102,7 +102,7 @@ export function PartyPollSources({
         <a className="law-link" href={methodologyHref(locale, "sources")}>
           {text.methodology}
         </a>
-        <a className="underline" href="/party-logos/credits.txt">
+        <a className="underline" href={`/${locale}/credits/`}>
           {text.partyProfileCredits}
         </a>
       </p>

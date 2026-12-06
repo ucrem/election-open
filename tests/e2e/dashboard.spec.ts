@@ -40,7 +40,10 @@ test("the public changelog links to the first GitHub release in both languages",
   page,
 }) => {
   await page.goto("/it/");
-  await page.getByRole("link", { name: "Changelog" }).click();
+  const nav = page.getByRole("navigation", { name: "Navigazione principale" });
+  const changelog = nav.getByRole("link", { name: "Changelog" });
+  await expect(changelog).toBeInViewport();
+  await changelog.click();
   await expect(page).toHaveURL(/\/it\/changelog\/$/);
   await expect(
     page.getByRole("heading", { name: "Prima versione pubblica" }),
@@ -57,6 +60,88 @@ test("the public changelog links to the first GitHub release in both languages",
   await expect(
     page.getByRole("link", { name: "GitHub release" }),
   ).toHaveAttribute("href", release);
+});
+
+test("the public credits link to sources, licenses and the plain-text download", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  await page.getByRole("link", { name: "Crediti", exact: true }).click();
+  await expect(page).toHaveURL(/\/it\/credits\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Crediti", exact: true }),
+  ).toBeVisible();
+  const pd = page.locator("#it-ir-29");
+  await expect(pd.getByRole("link", { name: "Fonte" })).toHaveAttribute(
+    "href",
+    /^https:\/\/commons\.wikimedia\.org\//,
+  );
+  await expect(pd.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+  );
+  await expect(
+    page.getByRole("link", { name: "Scarica i crediti in formato TXT" }),
+  ).toHaveAttribute("download", "");
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/credits\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Credits", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Political alignment" }),
+  ).toBeVisible();
+});
+
+test("the static site serves reciprocal SEO metadata, a sitemap and the social card", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/it/changelog/");
+  const canonical = await page
+    .locator('link[rel="canonical"]')
+    .getAttribute("href");
+  const origin = new URL(canonical!).origin;
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /ElectionOpen/,
+  );
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+    "href",
+    `${origin}/en/changelog/`,
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    `${origin}/it/changelog/`,
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page.locator('link[hreflang="it"]')).toHaveAttribute(
+    "href",
+    `${origin}/it/changelog/`,
+  );
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+    "content",
+    "en_GB",
+  );
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  const locations = (await sitemap.text()).match(/<loc>[^<]+<\/loc>/g);
+  expect(locations).toHaveLength(14);
+  expect(locations).toContain(`<loc>${origin}/it/credits/</loc>`);
+  expect(locations).toContain(`<loc>${origin}/en/credits/</loc>`);
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBe(true);
+  expect(await robots.text()).toMatch(/Allow: \//);
+  const image = await request.get("/social-card.png");
+  expect(image.ok()).toBe(true);
+  expect(image.headers()["content-type"]).toMatch(/^image\/png/);
+  const png = await image.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
 
 test("the light theme follows the user across pages, reloads and languages", async ({

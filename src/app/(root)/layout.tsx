@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Document, pageMetadata } from "@/components/document";
+import { Document } from "@/components/document";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("it");
 

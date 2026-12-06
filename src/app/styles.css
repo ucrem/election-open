@@ -1840,7 +1840,7 @@ tbody tr:last-child > * {
   @apply font-semibold text-accent;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .site-header-inner {
     @apply flex-wrap gap-y-0 pt-3;
   }
@@ -1850,6 +1850,9 @@ tbody tr:last-child > * {
   .main-nav a {
     @apply px-0.5 pt-4 pb-3;
   }
+}
+
+@media (max-width: 720px) {
   .election-page-head {
     @apply pt-5 pb-4;
   }

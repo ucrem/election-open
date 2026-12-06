@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
+import { pageMetadata } from "@/lib/seo";
 
 const releaseDate = "2026-12-06";
 const version = "v0.1.0";
@@ -42,14 +43,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return {
-    title: "Changelog | ElectionOpen",
-    description: content[locale].description,
-    alternates: {
-      canonical: `/${locale}/changelog/`,
-      languages: { it: "/it/changelog/", en: "/en/changelog/" },
-    },
-  };
+  return pageMetadata(locale, "changelog");
 }
 
 export default async function ChangelogPage({ params }: Props) {

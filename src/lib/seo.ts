@@ -1,0 +1,146 @@
+import type { Metadata } from "next";
+import { locales, type Locale } from "@/lib/messages";
+
+const liveOrigin = "https://election-open.vercel.app";
+export const siteOrigin = new URL(
+  process.env.ELECTIONOPEN_CANONICAL_ORIGIN || liveOrigin,
+);
+export const allowIndexing =
+  process.env.ELECTIONOPEN_INDEXABLE === "1" &&
+  process.env.VERCEL_ENV !== "preview";
+
+const pageCopy = {
+  "": {
+    it: {
+      title: "Sondaggi elettorali e proiezioni in Italia",
+      description:
+        "Consulta le medie dei sondaggi politici in Italia, la mappa delle proiezioni, il simulatore dei seggi e le fonti dei dati di ElectionOpen.",
+    },
+    en: {
+      title: "Italian Election Polls and Projections",
+      description:
+        "Explore Italian polling averages, an interactive projection map, a seat simulator and the open data behind ElectionOpen.",
+    },
+  },
+  polls: {
+    it: {
+      title: "Sondaggi politici in Italia e andamento dei partiti",
+      description:
+        "Confronta le intenzioni di voto dei partiti italiani negli ultimi 12 mesi, consulta le medie e scarica le singole rilevazioni con le loro fonti.",
+    },
+    en: {
+      title: "Italian Political Polls and Party Trends",
+      description:
+        "Compare 12 months of voting intentions by party, see national polling averages and download individual surveys with their sources.",
+    },
+  },
+  parties: {
+    it: {
+      title: "Partiti politici italiani e registro ufficiale",
+      description:
+        "Esplora i partiti iscritti al registro italiano. Consulta statuti, orientamento, sedi, rappresentanti e medie dei sondaggi quando disponibili.",
+    },
+    en: {
+      title: "Italian Political Parties and Official Register",
+      description:
+        "Browse Italy’s registered political parties, their statutes, political alignment, headquarters, leadership and available polling averages.",
+    },
+  },
+  methodology: {
+    it: {
+      title: "Metodologia dei sondaggi e delle proiezioni",
+      description:
+        "Scopri come ElectionOpen calcola la media dei sondaggi, costruisce le proiezioni per territorio e simula i seggi. Fonti, dati ed esempi di calcolo.",
+    },
+    en: {
+      title: "Polling and Election Projection Methodology",
+      description:
+        "See how ElectionOpen calculates polling averages, models local results and simulates seats, with source data, limitations and worked examples.",
+    },
+  },
+  "electoral-law": {
+    it: {
+      title: "Legge elettorale italiana 180/2026",
+      description:
+        "Come funzionano la soglia del 42%, il premio di governabilità e l’assegnazione dei seggi alla Camera e al Senato. Con il testo in Gazzetta Ufficiale.",
+    },
+    en: {
+      title: "Italian Electoral Law 180/2026 Explained",
+      description:
+        "Understand Italy’s 42% threshold, governability bonus and seat allocation for the Chamber and Senate, with the original Official Gazette text.",
+    },
+  },
+  changelog: {
+    it: {
+      title: "Changelog e versioni pubbliche",
+      description:
+        "Segui le nuove versioni di ElectionOpen e leggi le modifiche a sondaggi, mappe, simulazioni e interfaccia. Con i link alle release su GitHub.",
+    },
+    en: {
+      title: "Changelog and Public Releases",
+      description:
+        "Follow ElectionOpen releases and changes to polls, maps, simulations and the interface, with links to the published GitHub releases.",
+    },
+  },
+  credits: {
+    it: {
+      title: "Crediti, simboli dei partiti e fonti",
+      description:
+        "Consulta le attribuzioni dei simboli dei partiti italiani, le relative licenze e le fonti degli orientamenti politici e dei confini cartografici.",
+    },
+    en: {
+      title: "Credits, Party Symbols and Sources",
+      description:
+        "Find attribution and licenses for Italian party symbols and the sources behind political alignment and ElectionOpen’s map boundaries.",
+    },
+  },
+};
+
+type SitePage = keyof typeof pageCopy;
+export const sitePages = Object.keys(pageCopy) as SitePage[];
+
+export function pageUrl(locale: Locale, page: SitePage) {
+  return new URL(`/${locale}/${page ? `${page}/` : ""}`, siteOrigin).href;
+}
+
+export function alternateUrls(page: SitePage) {
+  const it = pageUrl("it", page);
+  return { it, en: pageUrl("en", page), "x-default": it };
+}
+
+export function pageMetadata(locale: Locale, page: SitePage = ""): Metadata {
+  const copy = pageCopy[page][locale];
+  const title = `${copy.title} | ElectionOpen`;
+  const canonical = pageUrl(locale, page);
+  const image = new URL("/social-card.png", siteOrigin).href;
+  const regional = { it: "it_IT", en: "en_GB" };
+
+  return {
+    metadataBase: siteOrigin,
+    title,
+    description: copy.description,
+    alternates: { canonical, languages: alternateUrls(page) },
+    icons: {
+      icon: { url: "/favicon-italy.svg", type: "image/svg+xml", sizes: "any" },
+    },
+    robots: { index: allowIndexing, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: "ElectionOpen",
+      url: canonical,
+      title,
+      description: copy.description,
+      locale: regional[locale],
+      alternateLocale: locales
+        .filter((value) => value !== locale)
+        .map((value) => regional[value]),
+      images: [{ url: image, width: 1200, height: 630, alt: "ElectionOpen" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: copy.description,
+      images: [{ url: image, alt: "ElectionOpen" }],
+    },
+  };
+}
