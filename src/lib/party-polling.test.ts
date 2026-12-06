@@ -1,0 +1,162 @@
+import { describe, expect, it } from "vitest";
+import {
+  annualPartyPolling,
+  nationalPolling,
+  partyAverageTrend,
+  partyPolling,
+  partyPollingTimeline,
+  pollDateRange,
+  pollInsights,
+  pollingWindowStart,
+} from "./party-polling";
+
+describe("Italian party cards polling", () => {
+  it("uses only the most recent fieldwork per pollster in the current window", () => {
+    const data = partyPolling.get("it-ir-04");
+    const date = nationalPolling.polls
+      .map((poll) => poll.publishedAt)
+      .sort()
+      .at(-1)!;
+    const newest = nationalPolling.polls
+      .filter((poll) => poll.fieldworkEnd >= pollingWindowStart(date))
+      .toSorted(
+        (a, b) =>
+          b.fieldworkEnd.localeCompare(a.fieldworkEnd) ||
+          b.publishedAt.localeCompare(a.publishedAt) ||
+          b.documentId - a.documentId,
+      )
+      .filter(
+        (poll, index, list) =>
+          list.findIndex(({ pollster }) => pollster === poll.pollster) ===
+          index,
+      );
+    const votes = newest.flatMap((poll) =>
+      poll.results
+        .filter((row) => row.partyId === "it-ir-04")
+        .map(({ share }) => ({
+          share,
+          sampleSize: poll.sampleSize,
+          documentId: poll.documentId,
+        })),
+    );
+    const expectedShare =
+      votes.reduce((sum, poll) => sum + poll.sampleSize * poll.share, 0) /
+      votes.reduce((sum, poll) => sum + poll.sampleSize, 0);
+    expect(data?.current.date).toBe(date);
+    expect(data?.current.share).toBeCloseTo(expectedShare);
+    expect(data?.current.documents).toEqual(
+      votes.map(({ documentId }) => documentId).sort((a, b) => a - b),
+    );
+    expect(data?.trend.length).toBeGreaterThan(1);
+  });
+
+  it("keeps joint lists out of individual shares and keeps single observations out of the trend line", () => {
+    expect(partyPolling.get("it-ir-13")).toBeUndefined();
+    expect(partyPolling.get("it-ir-44")).toBeUndefined();
+    const jointlyReported = nationalPolling.polls.flatMap((poll) =>
+      poll.results.filter((row) =>
+        /azione.*centro|centro.*azione/i.test(row.label),
+      ),
+    );
+    expect(jointlyReported.length).toBeGreaterThan(0);
+    expect(jointlyReported.every((row) => row.partyId === undefined)).toBe(
+      true,
+    );
+  });
+
+  it("uses the same averages at each publication date and keeps unmeasured parties absent", () => {
+    const dates = [
+      ...new Set(nationalPolling.polls.map((poll) => poll.publishedAt)),
+    ].sort();
+    expect(partyPollingTimeline.map(({ date }) => date)).toEqual(dates);
+    for (const [partyId, average] of partyPolling) {
+      expect(partyPollingTimeline.at(-1)?.shares[partyId]).toBe(
+        average.current.share,
+      );
+      for (const point of average.trend) {
+        expect(
+          partyPollingTimeline.find(({ date }) => date === point.date)?.shares[
+            partyId
+          ],
+        ).toBe(point.share);
+      }
+    }
+    expect(partyPollingTimeline[0].shares["it-ir-05"]).toBeUndefined();
+  });
+});
+
+describe("Italian annual party comparison", () => {
+  it("extends a single recent estimate with distinct historical observations", () => {
+    const historical =
+      annualPartyPolling.summaries.get("it-ir-05")?.trend ?? [];
+    const recent = historical.slice(-1);
+    const trend = partyAverageTrend("it-ir-05", recent);
+    expect(trend).toEqual(
+      historical.filter(({ date }) => date >= annualPartyPolling.range.start),
+    );
+    expect(trend.at(-1)).toBe(recent[0]);
+
+    const leadingTrend = partyPolling.get("it-ir-04")?.trend ?? [];
+    expect(partyAverageTrend("it-ir-04", leadingTrend)).toBe(leadingTrend);
+  });
+
+  it("uses real observations across all 12 months and retains the latest average", () => {
+    const end = partyPollingTimeline.at(-1)!.date;
+    expect(annualPartyPolling.range).toEqual(pollDateRange(end, 12));
+    const observations = annualPartyPolling.timeline;
+    const coveredMonths = new Set(
+      observations
+        .filter(({ shares }) => shares["it-ir-04"] !== undefined)
+        .map(({ date }) => date.slice(0, 7)),
+    );
+    expect(coveredMonths.size).toBeGreaterThan(0);
+    expect(
+      observations.every(
+        ({ date }) => date >= annualPartyPolling.range.start && date <= end,
+      ),
+    ).toBe(true);
+    expect(observations.at(-1)).toEqual(partyPollingTimeline.at(-1));
+  });
+
+  it("uses only publication dates during August", () => {
+    const augustDates = annualPartyPolling.timeline
+      .map(({ date }) => date)
+      .filter((date) => date.startsWith("2026-08-"));
+    expect(augustDates).toEqual(
+      ["2026-08-03", "2026-08-31"].filter(
+        (date) => date >= annualPartyPolling.range.start,
+      ),
+    );
+  });
+
+  it("clamps comparison periods to the last day of the starting month", () => {
+    expect(pollDateRange("2024-05-31", 3)).toEqual({
+      start: "2024-02-29",
+      end: "2024-05-31",
+    });
+    expect(pollDateRange("2026-12-02", 6).start).toBe("2026-06-02");
+  });
+
+  it("derives insights from eligible reports and distinct publication counts", () => {
+    expect(
+      Date.parse(annualPartyPolling.range.end) -
+        Date.parse(pollInsights.previousDate),
+    ).toBe(30 * 86_400_000);
+    expect(
+      pollInsights.latestByPollster
+        .filter((poll) =>
+          poll.results.some((row) => row.partyId === "it-ir-04"),
+        )
+        .map(({ documentId }) => documentId)
+        .sort((a, b) => a - b),
+    ).toEqual(partyPolling.get("it-ir-04")?.current.documents);
+    expect(pollInsights.monthlyPublications).toHaveLength(13);
+    const latestMonth = annualPartyPolling.range.end.slice(0, 7);
+    expect(pollInsights.monthlyPublications.at(-1)).toEqual({
+      date: `${latestMonth}-01`,
+      count: nationalPolling.polls.filter(({ publishedAt }) =>
+        publishedAt.startsWith(latestMonth),
+      ).length,
+    });
+  });
+});

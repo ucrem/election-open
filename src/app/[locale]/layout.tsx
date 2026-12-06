@@ -1,0 +1,30 @@
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import { Document, pageMetadata } from "@/components/document";
+import { isLocale, locales } from "@/lib/messages";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return pageMetadata(locale);
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return <Document locale={locale}>{children}</Document>;
+}

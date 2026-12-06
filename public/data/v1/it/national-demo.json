@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic",
+  "country": "IT",
+  "contest": "national-demo",
+  "lists": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "polls": [
+    {
+      "id": "p01",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-09-10",
+      "publishedAt": "2026-09-12",
+      "sampleSize": 1000,
+      "shares": [
+        27,
+        24,
+        21,
+        17,
+        11
+      ]
+    },
+    {
+      "id": "p02",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-09-24",
+      "publishedAt": "2026-09-26",
+      "sampleSize": 1200,
+      "shares": [
+        28,
+        23,
+        21,
+        17,
+        11
+      ]
+    },
+    {
+      "id": "p03",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-10-08",
+      "publishedAt": "2026-10-10",
+      "sampleSize": 900,
+      "shares": [
+        30,
+        22,
+        20,
+        18,
+        10
+      ]
+    },
+    {
+      "id": "p04",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-10-22",
+      "publishedAt": "2026-10-24",
+      "sampleSize": 1100,
+      "shares": [
+        29,
+        24,
+        19,
+        17,
+        11
+      ]
+    },
+    {
+      "id": "p05",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-11-05",
+      "publishedAt": "2026-11-07",
+      "sampleSize": 1000,
+      "shares": [
+        31,
+        24,
+        18,
+        16,
+        11
+      ]
+    },
+    {
+      "id": "p06",
+      "source": "studio-03",
+      "fieldworkEnd": "2026-11-12",
+      "publishedAt": "2026-11-14",
+      "sampleSize": 1200,
+      "shares": [
+        30,
+        25,
+        19,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "p07",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-11-19",
+      "publishedAt": "2026-11-21",
+      "sampleSize": 1050,
+      "shares": [
+        33,
+        24,
+        18,
+        15,
+        10
+      ]
+    },
+    {
+      "id": "p08",
+      "source": "studio-03",
+      "fieldworkEnd": "2026-11-27",
+      "publishedAt": "2026-11-29",
+      "sampleSize": 1300,
+      "shares": [
+        32,
+        24,
+        18,
+        16,
+        10
+      ]
+    }
+  ],
+  "inputSha256": "1ba69fd5031e297ff87867f53f45d00b399857ed0da878657f0893318dade0e7",
+  "method": {
+    "id": "sample-weighted-rolling",
+    "version": 1,
+    "windowDays": 21
+  },
+  "series": [
+    {
+      "date": "2026-09-12",
+      "pollCount": 1,
+      "shares": [
+        27.0,
+        24.0,
+        21.0,
+        17.0,
+        11.0
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "pollCount": 2,
+      "shares": [
+        27.5455,
+        23.4545,
+        21.0,
+        17.0,
+        11.0
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "pollCount": 2,
+      "shares": [
+        28.8571,
+        22.5714,
+        20.5714,
+        17.4286,
+        10.5714
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "pollCount": 2,
+      "shares": [
+        29.45,
+        23.1,
+        19.45,
+        17.45,
+        10.55
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "pollCount": 2,
+      "shares": [
+        29.9524,
+        24.0,
+        18.5238,
+        16.5238,
+        11.0
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "pollCount": 2,
+      "shares": [
+        30.4545,
+        24.5455,
+        18.5455,
+        16.0,
+        10.4545
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "pollCount": 3,
+      "shares": [
+        31.2769,
+        24.3692,
+        18.3692,
+        15.6769,
+        10.3077
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "pollCount": 3,
+      "shares": [
+        31.6197,
+        24.338,
+        18.338,
+        15.7042,
+        10.0
+      ]
+    }
+  ]
+}

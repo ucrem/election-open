@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "population": "national-adults",
+  "base": "expressed-vote-intentions",
+  "sourceUrl": "https://www.sondaggipoliticoelettorali.it/",
+  "retrievedOn": "2026-12-06",
+  "polls": [
+    {
+      "documentId": 14420,
+      "pdfSha256": "1e148346a908c1c9ed8ea49afab6a62d895349642a5b58141d9d167d7e28648e",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 810,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-07",
+      "fieldworkEnd": "2026-11-09",
+      "publishedAt": "2026-11-11",
+      "nonExpressedShare": 36.8,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 7.2,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.3
+        },
+        {
+          "label": "Lega",
+          "share": 5.5,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.6,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.9,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Ora",
+          "share": 1.0
+        },
+        {
+          "label": "Altri centrodestra",
+          "share": 1.6
+        },
+        {
+          "label": "Altri centrosinistra",
+          "share": 1.3
+        },
+        {
+          "label": "Altri",
+          "share": 3.0
+        }
+      ]
+    },
+    {
+      "documentId": 14438,
+      "pdfSha256": "8572a915f58398b3304f5304d30b6a702609ce0d343069ee4436c34e952c9774",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "CATI/CAMI/CAWI",
+      "sampleSize": 1200,
+      "questionType": "party-vote-in-coalition-scenario",
+      "fieldworkStart": "2026-11-11",
+      "fieldworkEnd": "2026-11-16",
+      "publishedAt": "2026-11-16",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "P. DEMOCRATICO",
+          "share": 20.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOV. 5 STELLE",
+          "share": 12.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "VERDI-SINISTRA",
+          "share": 6.2
+        },
+        {
+          "label": "ITALIA VIVA–C.RIF.",
+          "share": 2.4
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "ALTRI CSX",
+          "share": 1.8
+        },
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.6,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "SINDACI D'IT.-SCN",
+          "share": 1.1
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.8,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "IL CENTRO - AZIONE",
+          "share": 3.1
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.6
+        }
+      ]
+    },
+    {
+      "documentId": 14444,
+      "pdfSha256": "5ade42e242b20d14dd26a70fce357841fd07dd956b11630718fa6d929a8c5726",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 810,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-14",
+      "fieldworkEnd": "2026-11-16",
+      "publishedAt": "2026-11-18",
+      "nonExpressedShare": 33.2,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.4
+        },
+        {
+          "label": "Lega",
+          "share": 5.3,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.8,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Ora",
+          "share": 1.1
+        },
+        {
+          "label": "Altri centrodestra",
+          "share": 1.7
+        },
+        {
+          "label": "Altri centrosinistra",
+          "share": 1.5
+        },
+        {
+          "label": "Altri",
+          "share": 3.2
+        }
+      ]
+    },
+    {
+      "documentId": 14462,
+      "pdfSha256": "0924b6a90d8d66b5db22a31f5e3754afe6bb6cffe3845db86a52496375760880",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "CATI/CAMI/CAWI",
+      "sampleSize": 1200,
+      "questionType": "party-vote-in-coalition-scenario",
+      "fieldworkStart": "2026-11-18",
+      "fieldworkEnd": "2026-11-23",
+      "publishedAt": "2026-11-23",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "P. DEMOCRATICO",
+          "share": 20.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOV. 5 STELLE",
+          "share": 12.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "VERDI-SINISTRA",
+          "share": 6.3
+        },
+        {
+          "label": "ITALIA VIVA–C.RIF.",
+          "share": 2.2
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "ALTRI CSX",
+          "share": 1.9
+        },
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.0,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SINDACI D'IT.-SCN",
+          "share": 1.0
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "IL CENTRO - AZIONE",
+          "share": 3.3
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 14465,
+      "pdfSha256": "e3431cc7fd6f1223fc346766ef899366494b6c7cfb9b95d39a55d3fcb35fda03",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 806,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-20",
+      "fieldworkEnd": "2026-11-23",
+      "publishedAt": "2026-11-25",
+      "nonExpressedShare": 37.0,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.8,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.7,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.5
+        },
+        {
+          "label": "Lega",
+          "share": 5.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.9,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Ora",
+          "share": 1.1
+        },
+        {
+          "label": "Altri centrodestra",
+          "share": 1.8
+        },
+        {
+          "label": "Altri centrosinistra",
+          "share": 1.8
+        },
+        {
+          "label": "Altri",
+          "share": 2.5
+        }
+      ]
+    },
+    {
+      "documentId": 14479,
+      "pdfSha256": "00d6d51ece9a1a92a871b975adb1f55cad9a1b38830d8b5458e0b6857d22aa92",
+      "title": "Sul caso De Gennaro e intenzioni di voto",
+      "pollster": "Only Numbers",
+      "commissioner": "RTI · Realpolitik",
+      "mode": "CAWI",
+      "sampleSize": 800,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-25",
+      "fieldworkEnd": "2026-11-26",
+      "publishedAt": "2026-11-27",
+      "nonExpressedShare": 41.4,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA-GIORGIA MELONI",
+          "share": 27.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO-PSE-SOCIALISTI & DEMOCRATICI",
+          "share": 20.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE-2050-#PACE",
+          "share": 12.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA-BERLUSCONI PRESIDENTE-PPE",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE VANNACCI",
+          "share": 6.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ALLEANZA VERDI E SINISTRA-EUROPA VERDE-SINISTRA ITALIANA",
+          "share": 6.4
+        },
+        {
+          "label": "LEGA-ITALIA FEDERALE",
+          "share": 6.3,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE - IL CENTRO",
+          "share": 3.1
+        },
+        {
+          "label": "CASA RIFORMISTA-ITALIA VIVA-RENZI",
+          "share": 2.4
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "PROGETTO CIVICO",
+          "share": 1.0
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 0.8,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "PIU' UNO",
+          "share": 0.5
+        },
+        {
+          "label": "Altri",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 14477,
+      "pdfSha256": "d14e75b25e11ea739863a88ddba160456469f8dbebf9b2d2f5fd5947f045df5f",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "CATI/CAMI/CAWI",
+      "sampleSize": 1200,
+      "questionType": "party-vote-in-coalition-scenario",
+      "fieldworkStart": "2026-11-25",
+      "fieldworkEnd": "2026-11-30",
+      "publishedAt": "2026-11-30",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "P. DEMOCRATICO",
+          "share": 20.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOV. 5 STELLE",
+          "share": 13.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "VERDI-SINISTRA",
+          "share": 6.3
+        },
+        {
+          "label": "ITALIA VIVA–C.RIF.",
+          "share": 2.3
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "AVANTI-PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRI CSX",
+          "share": 1.0
+        },
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SINDACI D'IT.-SCN",
+          "share": 1.0
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 6.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "IL CENTRO - AZIONE",
+          "share": 3.2
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.3
+        }
+      ],
+      "publicationUrl": "https://tg.la7.it/sondaggi/sondaggio-politico-30-novembre-voto-30-11-2026-266694"
+    },
+    {
+      "documentId": 14480,
+      "pdfSha256": "7250f67c41515c85dfb7609ddf1c6aeeab20704dca55cc066ab7dd333561d983",
+      "title": "Su voto, carovita, priorità ed elezioni spagnole",
+      "pollster": "Only Numbers",
+      "commissioner": "Rai · Porta a Porta",
+      "mode": "CATI/CAMI/CAWI",
+      "sampleSize": 1000,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-30",
+      "fieldworkEnd": "2026-11-30",
+      "publishedAt": "2026-12-01",
+      "nonExpressedShare": 40.7,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA-GIORGIA MELONI",
+          "share": 27.6,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO-PSE-SOCIALISTI & DEMOCRATICI",
+          "share": 20.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE-2050-#PACE",
+          "share": 13.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA-BERLUSCONI PRESIDENTE-PPE",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE VANNACCI",
+          "share": 6.7,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ALLEANZA VERDI E SINISTRA-EUROPA VERDE-SINISTRA ITALIANA",
+          "share": 6.5
+        },
+        {
+          "label": "LEGA-ITALIA FEDERALE",
+          "share": 6.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE - IL CENTRO",
+          "share": 3.3
+        },
+        {
+          "label": "CASA RIFORMISTA-ITALIA VIVA-RENZI",
+          "share": 2.5
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "PROGETTO CIVICO",
+          "share": 1.2
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 0.8,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "PIU' UNO",
+          "share": 0.4
+        },
+        {
+          "label": "Altri",
+          "share": 2.6
+        }
+      ]
+    },
+    {
+      "documentId": 14482,
+      "pdfSha256": "9e47a94dd27f7f0664791edb303a840bfc967dd0458ac8f59c670674cdde3bde",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 1610,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-27",
+      "fieldworkEnd": "2026-11-30",
+      "publishedAt": "2026-12-02",
+      "nonExpressedShare": 35.7,
+      "coalitionBallot": {
+        "publicationUrl": "https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte",
+        "results": [
+          { "id": "centre-left", "label": "Centrosinistra", "share": 46.3 },
+          { "id": "centre-right", "label": "Centrodestra", "share": 42.9 },
+          { "id": "it-ir-78", "label": "Futuro Nazionale", "share": 5.4 },
+          { "id": "it-ir-51", "label": "Azione", "share": 3.9 },
+          { "id": "other", "label": "Altri", "share": 1.6 }
+        ]
+      },
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.3
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.2,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Lega",
+          "share": 4.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.6,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+Europa",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Ora",
+          "share": 1.2
+        },
+        {
+          "label": "Altri centrodestra",
+          "share": 1.5
+        },
+        {
+          "label": "Altri centrosinistra",
+          "share": 1.1
+        },
+        {
+          "label": "Altri",
+          "share": 3.1
+        }
+      ],
+      "publicationUrl": "https://tg24.sky.it/politica/video/2026/12/02/il-sondaggio-di-youtrend-per-sky-tg24-1144665"
+    }
+  ]
+}

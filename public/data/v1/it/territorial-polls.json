@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "contest": "general-election",
+  "polls": [
+    {
+      "level": "regions",
+      "territoryId": 7,
+      "pollster": "Tecnè",
+      "commissioner": "P.T.V. Programmazioni Televisive (Primocanale)",
+      "fieldworkStart": "2026-09-28",
+      "fieldworkEnd": "2026-10-03",
+      "sampleSize": 3015,
+      "scenario": "standard",
+      "leader": { "partyId": "it-ir-04", "name": "Fratelli d’Italia", "share": 27.1 },
+      "archive": {
+        "documentId": 14347,
+        "pdfSha256": "35de969dc9385c6b83c6d7fb1e53095c9cc7ab9be8361525f5e386977e03798c"
+      },
+      "sources": [
+        {
+          "publisher": "Primocanale",
+          "url": "https://www.primocanale.it/politica/72446.html"
+        }
+      ]
+    },
+    {
+      "level": "regions",
+      "territoryId": 9,
+      "pollster": "EMG",
+      "commissioner": "Toscana TV",
+      "fieldworkStart": "2026-04-23",
+      "fieldworkEnd": "2026-04-28",
+      "sampleSize": 1000,
+      "scenario": "standard",
+      "leader": { "partyId": "it-ir-29", "name": "Partito Democratico", "share": 35.5 },
+      "archive": {
+        "documentId": 14122,
+        "pdfSha256": "d9d45d43606a7e01caed810bd0e7aa9dbcf403ca2dcb645b1000c2bb6acbbbb9"
+      },
+      "sources": [
+        {
+          "publisher": "La Nazione",
+          "url": "https://www.lanazione.it/politica/sondaggio-politici-toscani-q5euskoa"
+        }
+      ]
+    },
+    {
+      "level": "regions",
+      "territoryId": 12,
+      "pollster": "EMG",
+      "commissioner": "EMG",
+      "fieldworkStart": "2026-03-04",
+      "fieldworkEnd": "2026-03-10",
+      "sampleSize": 1800,
+      "scenario": "standard",
+      "leader": { "partyId": "it-ir-04", "name": "Fratelli d’Italia", "share": 30 },
+      "archive": {
+        "documentId": 13987,
+        "pdfSha256": "2ffe9fe427c1a7d013c7777ae0df5f7f7ce38f4aa9d530d16d49a4bf139e6037"
+      },
+      "sources": [
+        {
+          "publisher": "AlessioPorcu.it",
+          "url": "https://www.alessioporcu.it/politica/chi-vincera-le-elezioni-regionali-ed-a-frosinone-il-sondaggio-emg/"
+        }
+      ]
+    },
+    {
+      "level": "regions",
+      "territoryId": 15,
+      "pollster": "Tecnè",
+      "commissioner": "TCI S.r.l.",
+      "fieldworkStart": "2026-11-16",
+      "fieldworkEnd": "2026-11-24",
+      "sampleSize": 3007,
+      "scenario": "standard",
+      "leader": { "partyId": "it-ir-63", "name": "Movimento 5 Stelle", "share": 24.5 },
+      "archive": {
+        "documentId": 14481,
+        "pdfSha256": "7ac53ffce9515a6cba9af4977f66bfc32689a734137e30c88a09d17e8848bae8"
+      },
+      "sources": [
+        {
+          "publisher": "Fanpage.it",
+          "url": "https://www.fanpage.it/napoli/sondaggi-politici-campania-il-m5s-torna-primo-al-245-e-il-pd-scivola-al-terzo-nel-centrodestra-crolla-la-lega/"
+        }
+      ]
+    },
+    {
+      "level": "regions",
+      "territoryId": 19,
+      "pollster": "EMG",
+      "commissioner": "Noi Moderati",
+      "fieldworkStart": "2026-11-16",
+      "fieldworkEnd": "2026-11-19",
+      "sampleSize": 1000,
+      "scenario": "unified-centrist-list",
+      "leader": { "partyId": "it-ir-63", "name": "Movimento 5 Stelle", "share": 20.5 },
+      "sources": [
+        {
+          "publisher": "BlogSicilia",
+          "url": "https://www.blogsicilia.it/palermo/tempo-sondaggi-roma-palermo-centrosinistra-sorpasso-nazionale-centrodestra-tiene-sicilia-coalizione-governo-resta-avanti/1332438/"
+        },
+        {
+          "publisher": "MondonuovoNews",
+          "url": "https://mondonuovonews.com/lupi-per-le-regionali-sicilia-la-lista-noi-moderati-dc-udc-vale-il-9/"
+        }
+      ]
+    }
+  ]
+}

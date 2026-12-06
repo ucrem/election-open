@@ -1,0 +1,507 @@
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #eff4f7;
+  --color-ink: #182b3b;
+  --color-muted: #4c6274;
+  --color-outline: #ccdbe4;
+  --color-accent: #086c62;
+  --light-surface: #fff;
+  --light-subtle: #f5f9fc;
+  --light-control: #eaf1f7;
+  --light-selected: #dcedef;
+  --light-border: #b6cbd8;
+  --light-positive: #1d644f;
+  --light-negative: #943854;
+
+  :is(
+    .site-header,
+    .mobile-law-summary,
+    .party-empty,
+    .party-drawer,
+    .party-drawer-header,
+    .map-panel,
+    .map-restore,
+    .seat-panel,
+    .law-guide-stats,
+    .card,
+    .polling-page .polling-panel,
+    .methodology-index,
+    .poll-average-list
+  ) {
+    background-color: var(--light-surface);
+  }
+
+  .brand-icon {
+    --brand-ballot: #217f73;
+    --brand-check: #fff;
+    --brand-tray: #d3eee7;
+    background: linear-gradient(145deg, #edf9f4, #d6ede7 72%);
+    border-color: #a7ccc2;
+    box-shadow: inset 0 1px 0 #ffffffcc;
+    color: #286d64;
+  }
+
+  :is(.seat-icon, .methodology-hero-icon, .poll-insight-icon) {
+    background-color: #e0f1ed;
+    border-color: #b2d8d0;
+  }
+
+  :is(.language-control a, .quiet-button, .methodology-index a):hover {
+    background-color: var(--light-control);
+  }
+
+  .language-control a[aria-current="page"] {
+    background-color: var(--light-selected);
+  }
+
+  .quiet-button {
+    border-color: var(--light-border);
+  }
+
+  .demo-chip {
+    background-color: #fff6e2;
+    border-color: #e6cd90;
+    color: #785014;
+  }
+
+  .demo-chip span {
+    background-color: #b37b24;
+  }
+
+  :is(.polling-page-heading, .methodology-hero) {
+    background:
+      radial-gradient(ellipse at 87% 14%, #d2ebe8, transparent 65%),
+      radial-gradient(circle, #597b8f26 0.6px, transparent 1px) 2px 2px / 8px
+        8px,
+      #f7fbfd;
+    border-color: var(--color-outline);
+  }
+
+  .polling-page-heading::before {
+    background:
+      linear-gradient(180deg, transparent 15%, #f7fbfd66 62%, #f7fbfd),
+      var(--italy-tricolor);
+    opacity: 0.32;
+  }
+
+  .polling-page-actions .quiet-button {
+    background-color: var(--light-surface);
+  }
+
+  .party-directory-head {
+    background:
+      radial-gradient(ellipse at 2% 36%, #f5e1e9, transparent 56%),
+      radial-gradient(ellipse at 96% 58%, #dbeaf8, transparent 60%),
+      radial-gradient(circle, #597b8f26 0.6px, transparent 1px) 2px 2px / 8px
+        8px,
+      #f7fbfd;
+  }
+
+  .party-directory-group {
+    border-top-color: color-mix(
+      in srgb,
+      var(--group-tone) 55%,
+      var(--light-border)
+    );
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--group-tone) 12%, white),
+      white 11rem
+    );
+  }
+
+  .party-group-count {
+    background-color: var(--light-subtle);
+    color: var(--color-ink);
+  }
+
+  :is(
+    .party-directory-overview,
+    .party-directory-toolbar,
+    .party-drawer-section,
+    .party-poll-trend,
+    .methodology-source-list a,
+    .methodology-example-table,
+    .methodology-equation > div,
+    .methodology-example,
+    .law-bonus,
+    .majority
+  ) {
+    background-color: var(--light-subtle);
+    border-color: var(--color-outline);
+  }
+
+  :is(
+    .party-poll-filter,
+    .party-drawer-close,
+    .party-drawer-share-link input,
+    .area-control :is(select, input),
+    .preference-actions select,
+    .vote-field input,
+    .poll-archive-filter select,
+    .pollster-chart-select select
+  ) {
+    background-color: var(--light-surface);
+    border-color: var(--light-border);
+  }
+
+  .party-poll-filter:has(input:checked) {
+    background-color: var(--light-selected);
+    border-color: #a4c6cf;
+  }
+
+  .party-drawer::backdrop {
+    background-color: #263d5373;
+  }
+
+  .list-tile {
+    --tile-ink: color-mix(in srgb, var(--tile-wash) 82%, #172938);
+    background:
+      radial-gradient(circle, #455d721e 0.45px, transparent 0.8px) 0 0 / 4px 4px,
+      linear-gradient(
+        108deg,
+        color-mix(in srgb, var(--tile-wash) 18%, white),
+        white 100%
+      );
+    box-shadow: inset 0 1px 0 #ffffff9e;
+  }
+
+  .party-directory .directory-party {
+    background: linear-gradient(
+      108deg,
+      color-mix(in srgb, var(--tile-wash) 13%, white),
+      white 85%
+    );
+    box-shadow: inset 0 1px 0 #ffffff9e;
+  }
+
+  .party-directory .directory-party:hover {
+    border-color: color-mix(in srgb, var(--tile-ink) 45%, var(--light-border));
+  }
+
+  .list-tile::before {
+    background-color: var(--tile-ink);
+  }
+
+  :is(
+    .tile-share strong,
+    .tile-identity .tile-alignment,
+    .directory-party-name > span,
+    .directory-party:hover .directory-party-arrow
+  ) {
+    color: var(--tile-ink);
+  }
+
+  .tile-position {
+    background-color: color-mix(in srgb, var(--tile-ink) 16%, white);
+    color: var(--tile-ink);
+  }
+
+  :is(
+    .directory-party .directory-party-mark,
+    .directory-party-mark,
+    .poll-average-logo
+  ) {
+    background-color: #e8f0f5;
+    border-color: var(--light-border);
+  }
+
+  .list-tile .sparkline polyline {
+    stroke: var(--tile-ink);
+  }
+
+  .sparkline-baseline {
+    stroke: #a7bbc9;
+  }
+
+  .tile-change[data-direction="up"] {
+    color: var(--light-positive);
+  }
+
+  .tile-change[data-direction="down"] {
+    color: var(--light-negative);
+  }
+
+  .map-panel {
+    --map-unavailable-base: #d7e2eb;
+    --map-unavailable-stripe: #8ca3b4;
+  }
+
+  .map-political-color:not([data-unavailable]) {
+    --map-fill: color-mix(in srgb, var(--tile-wash, #687986) 63%, #e8f1fa);
+  }
+
+  .map-stage {
+    background-color: #e9f1f7;
+    background-image:
+      linear-gradient(#58789323 1px, transparent 1px),
+      linear-gradient(90deg, #58789323 1px, transparent 1px),
+      radial-gradient(ellipse at 58% 47%, #f7fafc, #e1edf6 79%);
+  }
+
+  .italy-map {
+    filter: drop-shadow(0 13px 15px #32587738);
+  }
+
+  .map-areas path,
+  .region-borders path {
+    stroke: #23384c;
+    stroke-width: 1.2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .italy-map[data-level="provinces"] .map-areas path {
+    stroke-width: 0.9px;
+  }
+
+  .municipality-map .map-areas path {
+    stroke-width: 0.55px;
+  }
+
+  .map-areas path:hover,
+  .map-areas path[data-selected] {
+    filter: brightness(0.94);
+  }
+
+  .selected-border {
+    stroke: #19374e;
+  }
+
+  :is(
+    .seat-header .seat-model,
+    .law-bonus dl div,
+    .vote-editor,
+    .range-control,
+    .poll-range-switch,
+    .poll-party-picker > summary,
+    .poll-average-window
+  ) {
+    background-color: var(--light-control);
+    border-color: var(--light-border);
+    color: var(--color-ink);
+  }
+
+  :is(.range-control, .poll-range-switch) button[aria-pressed="true"],
+  .poll-party-picker[open] > summary,
+  .poll-party-picker > summary:hover {
+    background-color: var(--light-selected);
+    color: #154e59;
+  }
+
+  :is(.law-track, .poll-delta-track) {
+    background-color: #dce8f0;
+  }
+
+  .seat-total strong {
+    color: color-mix(in srgb, var(--seat-leader-color) 49%, #152b43);
+  }
+
+  :is(
+    .hemicycle,
+    .law-track span,
+    .chamber-table .list-dot,
+    .vote-fields .list-dot,
+    .trend-card .list-dot,
+    .poll-comparison-options .list-dot,
+    .poll-insight-party .list-dot,
+    .pollster-chart-select .list-dot,
+    .pollster-chart-track > span,
+    .poll-delta-track > span
+  ) {
+    filter: brightness(0.76);
+  }
+
+  thead th {
+    background-color: var(--light-control);
+  }
+
+  .methodology-source-list a:hover {
+    background-color: var(--light-control);
+    border-color: var(--light-border);
+  }
+
+  .methodology-example-result {
+    background-color: #e0f2ec;
+    border-color: #b2d9cf;
+  }
+
+  .methodology-example-result span {
+    color: #345a55;
+  }
+
+  .methodology-detail {
+    border-color: #b6cbd8;
+  }
+
+  .polling-page .poll-comparison {
+    background:
+      radial-gradient(ellipse at 12% 0%, #e8f2fa, transparent 55%), white;
+    border-color: var(--color-outline);
+  }
+
+  .poll-comparison-icon {
+    background-color: #e9f2fb;
+    border-color: #b8cfe1;
+    color: #28618b;
+  }
+
+  :is(
+    .poll-comparison-title p,
+    .poll-comparison-metric-name,
+    .poll-comparison-metric-change,
+    .poll-comparison-metrics time,
+    .poll-average-columns,
+    .annual-party-trend-period,
+    .poll-average-change
+  ) {
+    color: var(--color-muted);
+  }
+
+  .poll-party-picker > summary svg {
+    color: var(--color-accent);
+  }
+
+  .poll-party-picker > summary > span {
+    background-color: #d6e5f1;
+    color: #2f4d66;
+  }
+
+  .poll-comparison-selector {
+    background-color: var(--light-surface);
+    border-color: var(--light-border);
+  }
+
+  .poll-comparison-options label:is(:hover, :has(input:checked)) {
+    background-color: var(--light-control);
+  }
+
+  .poll-comparison-metrics {
+    scrollbar-color: #a5bdce #eaf1f7;
+  }
+
+  .poll-comparison-metrics li {
+    border-color: color-mix(
+      in srgb,
+      var(--series-color) 55%,
+      var(--light-border)
+    );
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--series-color) 17%, white),
+      white 92%
+    );
+  }
+
+  .poll-comparison-metric-name::before {
+    background-color: color-mix(in srgb, var(--series-color) 62%, #192d44);
+    box-shadow: none;
+  }
+
+  .poll-comparison-metric-numbers > strong {
+    color: color-mix(in srgb, var(--series-color) 49%, #152b43);
+  }
+
+  .poll-comparison-metric-change {
+    background-color: var(--light-control);
+  }
+
+  .poll-comparison-plot {
+    background: radial-gradient(ellipse at 48% 0%, #edf5fd, white 82%);
+    border-color: var(--color-outline);
+  }
+
+  .poll-comparison-footer {
+    border-color: var(--color-outline);
+  }
+
+  .poll-delta-track::before {
+    background-color: #607c90;
+  }
+
+  .pollster-chart-track,
+  .pollster-chart-track::before,
+  .pollster-chart-track::after {
+    background-color: #9ab1c1;
+  }
+
+  .poll-coverage-bar {
+    background: linear-gradient(180deg, #428879, #7dafaa);
+    border-color: #3a7f75;
+  }
+
+  .poll-average-list {
+    border-color: var(--color-outline);
+  }
+
+  .poll-average-list > :not(:last-child) {
+    border-color: var(--color-outline);
+  }
+
+  .poll-average-row:hover {
+    background-color: color-mix(in srgb, var(--poll-party-color) 12%, white);
+  }
+
+  .poll-average-track {
+    background: linear-gradient(180deg, #dce8f1, #edf5fa);
+    border-color: var(--light-border);
+  }
+
+  .poll-average-track > span {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--poll-party-color) 69%, #536780),
+      var(--poll-party-color)
+    );
+    box-shadow: inset 0 1px 0 #ffffff70;
+  }
+
+  .list-tile .annual-party-trend {
+    --annual-trend-color: var(--tile-ink);
+  }
+
+  .annual-party-trend-plot {
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--annual-trend-color) 14%, white),
+      white
+    );
+    border-color: var(--color-outline);
+  }
+
+  .annual-party-trend .sparkline-baseline {
+    stroke: #9db5c8;
+  }
+
+  .annual-party-trend polyline {
+    stroke: color-mix(in srgb, var(--annual-trend-color) 58%, #24394e);
+  }
+
+  .annual-party-trend .sparkline-last-point {
+    fill: color-mix(in srgb, var(--annual-trend-color) 58%, #24394e);
+    stroke: white;
+  }
+
+  .poll-average-change {
+    background-color: var(--light-control);
+  }
+
+  .poll-average-change[data-direction="up"] {
+    background-color: #dff3ea;
+    color: var(--light-positive);
+  }
+
+  .poll-average-change[data-direction="down"] {
+    background-color: #f9e6ed;
+    color: var(--light-negative);
+  }
+
+  .poll-archive-entry {
+    background-color: var(--light-subtle);
+  }
+
+  .poll-archive-entry summary:hover,
+  .poll-archive-entry[open] summary {
+    background-color: var(--light-control);
+  }
+}

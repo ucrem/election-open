@@ -1,0 +1,438 @@
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BookOpen,
+  Database,
+  LineChart,
+  Map,
+  Scale,
+} from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SiteHeader } from "@/components/site-header";
+import { Card } from "@/components/ui/card";
+import { datasetPath } from "@/lib/dataset";
+import { formatDate } from "@/lib/date-format";
+import { electoralLawUrl } from "@/lib/electoral-law-guide";
+import { geographySource } from "@/lib/geography";
+import { isLocale, messages } from "@/lib/messages";
+import { methodologyHref, methodologySections } from "@/lib/methodology";
+import { methodologyContent } from "@/lib/methodology-content";
+import {
+  municipalMapPath,
+  municipalProjection,
+} from "@/lib/municipal-projection";
+import {
+  nationalPolling,
+  nationalPollingHistoryPath,
+  nationalPollingPath,
+  partyPolling,
+  pollingWindowStart,
+} from "@/lib/party-polling";
+import { partyProfiles } from "@/lib/party-profiles";
+import { partyRegister, partyRegisterPath } from "@/lib/party-register";
+
+type Props = { params: Promise<{ locale: string }> };
+
+const officialSources = {
+  polls: nationalPolling.sourceUrl,
+  parties: partyRegister.source.url,
+  elections: municipalProjection.baselineCatalog,
+  boundaries: geographySource,
+};
+
+const downloads = {
+  national: nationalPollingPath,
+  history: nationalPollingHistoryPath,
+  territorial: "/data/v1/it/territorial-polls.json",
+  projection: municipalMapPath,
+  results: "/data/v1/it/camera-2022-territorial.json",
+  parties: partyRegisterPath,
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return {
+    title: `${messages[locale].methodology} | ElectionOpen`,
+    description: methodologyContent[locale].description,
+    alternates: {
+      canonical: methodologyHref(locale),
+      languages: { it: methodologyHref("it"), en: methodologyHref("en") },
+    },
+  };
+}
+
+export default async function MethodologyPage({ params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const text = messages[locale];
+  const copy = methodologyContent[locale];
+  const number = new Intl.NumberFormat(text.snapshotDateFormat, {
+    useGrouping: "always",
+    maximumFractionDigits: 2,
+  });
+  const precise = new Intl.NumberFormat(text.snapshotDateFormat, {
+    maximumFractionDigits: 4,
+  });
+  const percent = new Intl.NumberFormat(text.snapshotDateFormat, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const dates = new Intl.DateTimeFormat(text.snapshotDateFormat, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  });
+  const ranked = [...partyPolling].sort(
+    ([, a], [, b]) => b.current.share - a.current.share,
+  );
+  const example =
+    ranked.find(([, { current }]) => current.documents.length > 1) ?? ranked[0];
+  const examplePolls = example
+    ? nationalPolling.polls.flatMap((poll) => {
+        if (!example[1].current.documents.includes(poll.documentId)) return [];
+        const result = poll.results.find((row) => row.partyId === example[0]);
+        return result
+          ? [
+              {
+                poll,
+                share: result.share,
+                weighted: result.share * poll.sampleSize,
+              },
+            ]
+          : [];
+      })
+    : [];
+  const weightedTotal = examplePolls.reduce(
+    (sum, { weighted }) => sum + weighted,
+    0,
+  );
+  const sampleTotal = examplePolls.reduce(
+    (sum, { poll }) => sum + poll.sampleSize,
+    0,
+  );
+  const exampleName =
+    example &&
+    (partyProfiles[example[0]]?.name ??
+      partyRegister.parties.find(({ id }) => id === example[0])?.name);
+
+  return (
+    <>
+      <SiteHeader locale={locale} page="methodology/" />
+      <main id="content" className="page-shell methodology-page">
+        <header className="methodology-hero">
+          <div>
+            <BookOpen
+              size={23}
+              className="methodology-hero-icon"
+              aria-hidden="true"
+            />
+            <h1>{text.methodology}</h1>
+            <p>{copy.description}</p>
+          </div>
+          <div className="methodology-hero-dates">
+            <span>{copy.dataAcquired}</span>
+            <time dateTime={nationalPolling.retrievedOn}>
+              {formatDate(
+                text.snapshotDateFormat,
+                nationalPolling.retrievedOn,
+                { dateStyle: "long" },
+              )}
+            </time>
+            <a className="quiet-button" href="#downloads">
+              <Database size={16} aria-hidden="true" />
+              {copy.sections.downloads}
+            </a>
+          </div>
+        </header>
+
+        <div className="methodology-layout">
+          <nav className="methodology-index" aria-label={copy.index}>
+            <h2>{copy.index}</h2>
+            <ul>
+              {methodologySections.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{copy.sections[id]}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="methodology-sections">
+            <Card
+              id="sources"
+              className="methodology-section"
+              aria-labelledby="methodology-sources-title"
+            >
+              <h2 id="methodology-sources-title">
+                <Database size={19} aria-hidden="true" />
+                {copy.sections.sources}
+              </h2>
+              <p>{copy.sourcesIntro}</p>
+              <ul className="methodology-source-list">
+                {(
+                  Object.keys(
+                    officialSources,
+                  ) as (keyof typeof officialSources)[]
+                ).map((key) => (
+                  <li key={key}>
+                    <a href={officialSources[key]}>
+                      <span>
+                        <strong>{copy.officialSources[key].title}</strong>
+                        <small>{copy.officialSources[key].detail}</small>
+                      </span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+
+            <Card
+              id="polling-average"
+              className="methodology-section"
+              aria-labelledby="methodology-average-title"
+            >
+              <h2 id="methodology-average-title">
+                <LineChart size={19} aria-hidden="true" />
+                {copy.sections["polling-average"]}
+              </h2>
+              <p>{copy.averageIntro}</p>
+              <ol className="methodology-steps">
+                {copy.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+
+              {example && exampleName && sampleTotal > 0 && (
+                <div
+                  className="methodology-example"
+                  aria-labelledby="methodology-example-title"
+                >
+                  <div className="methodology-example-heading">
+                    <div>
+                      <h3 id="methodology-example-title">
+                        {copy.exampleTitle} · {exampleName}
+                      </h3>
+                      <p>
+                        {dates.formatRange(
+                          new Date(pollingWindowStart(example[1].current.date)),
+                          new Date(example[1].current.date),
+                        )}
+                      </p>
+                    </div>
+                    <div className="methodology-example-result">
+                      <span>{copy.exampleResult}</span>
+                      <strong>
+                        {percent.format(example[1].current.share / 100)}
+                      </strong>
+                    </div>
+                  </div>
+                  <div
+                    className="methodology-example-table table-scroll"
+                    tabIndex={0}
+                    role="region"
+                    aria-labelledby="methodology-example-title"
+                  >
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{text.pollingSource}</th>
+                          <th scope="col">{text.voteShare}</th>
+                          <th scope="col">{text.sample}</th>
+                          <th scope="col">{copy.exampleContribution}</th>
+                          <th scope="col">{text.partyPollDocument}</th>
+                          <th scope="col">{text.fieldworkEnd}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {examplePolls.map(({ poll, share, weighted }) => (
+                          <tr key={poll.documentId}>
+                            <th scope="row">
+                              {poll.publicationUrl ? (
+                                <a
+                                  className="law-link"
+                                  href={poll.publicationUrl}
+                                >
+                                  {poll.pollster}
+                                </a>
+                              ) : (
+                                poll.pollster
+                              )}
+                              <small>
+                                {poll.commissioner} ·{" "}
+                                <time dateTime={poll.publishedAt}>
+                                  {dates.format(new Date(poll.publishedAt))}
+                                </time>
+                              </small>
+                            </th>
+                            <td>{number.format(share)}%</td>
+                            <td>{number.format(poll.sampleSize)}</td>
+                            <td>{number.format(weighted)}</td>
+                            <td>{poll.documentId}</td>
+                            <td>
+                              <time dateTime={poll.fieldworkEnd}>
+                                {dates.format(new Date(poll.fieldworkEnd))}
+                              </time>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <dl className="methodology-equation">
+                    <div>
+                      <dt>{copy.exampleNumerator}</dt>
+                      <dd>{number.format(weightedTotal)}</dd>
+                    </div>
+                    <div>
+                      <dt>{copy.exampleDenominator}</dt>
+                      <dd>
+                        <span aria-hidden="true">÷</span>
+                        {number.format(sampleTotal)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{text.partyPollAverage}</dt>
+                      <dd>
+                        <span aria-hidden="true">≈</span>
+                        {precise.format(weightedTotal / sampleTotal)}%
+                      </dd>
+                    </div>
+                  </dl>
+                  <p>{copy.examplePrecision}</p>
+                  <p>{copy.exampleExplanation}</p>
+                  <a
+                    className="law-link justify-self-start text-xs"
+                    href={nationalPollingPath}
+                    download
+                  >
+                    {copy.downloads.national}
+                  </a>
+                </div>
+              )}
+              <p>{copy.averageLimits}</p>
+            </Card>
+
+            <Card
+              id="polling-trends"
+              className="methodology-section"
+              aria-labelledby="methodology-trends-title"
+            >
+              <h2 id="methodology-trends-title">
+                {copy.sections["polling-trends"]}
+              </h2>
+              <p>{copy.trendsIntro}</p>
+              <p>{copy.trendsChanges}</p>
+              <p>{copy.trendsCoverage}</p>
+            </Card>
+
+            <Card
+              id="maps"
+              className="methodology-section"
+              aria-labelledby="methodology-maps-title"
+            >
+              <h2 id="methodology-maps-title">
+                <Map size={19} aria-hidden="true" />
+                {copy.sections.maps}
+              </h2>
+              <section id="map-projection" className="methodology-detail">
+                <h3>{text.mapProjection}</h3>
+                <p>{copy.projection}</p>
+              </section>
+              <section id="map-polls" className="methodology-detail">
+                <h3>{text.mapObserved}</h3>
+                <p>{copy.territorial}</p>
+              </section>
+              <section id="map-results" className="methodology-detail">
+                <h3>{text.mapHistorical}</h3>
+                <p>{copy.results}</p>
+                <p className="methodology-detail-links">
+                  <a className="law-link" href={officialSources.elections}>
+                    {copy.officialSources.elections.title}
+                  </a>
+                  <a className="law-link" href={officialSources.boundaries}>
+                    {copy.officialSources.boundaries.title}
+                  </a>
+                </p>
+              </section>
+            </Card>
+
+            <Card
+              id="seats"
+              className="methodology-section"
+              aria-labelledby="methodology-seats-title"
+            >
+              <h2 id="methodology-seats-title">
+                <Scale size={19} aria-hidden="true" />
+                {copy.sections.seats}
+              </h2>
+              <section id="seat-simulator" className="methodology-detail">
+                <h3>{text.simulatorTitle}</h3>
+                <p>{copy.seatModel}</p>
+                <p className="methodology-detail-links">
+                  <a
+                    className="law-link"
+                    href="https://temi.camera.it/leg19DIL/temi/19_tl18_riforme_costituzionali_ed_elettorali.html"
+                  >
+                    {copy.parliamentSeats}
+                  </a>
+                </p>
+              </section>
+              <section id="coalition-scenario" className="methodology-detail">
+                <h3>{text.electionLaw.bonus}</h3>
+                <p>{copy.coalition}</p>
+                <p>{copy.coalitionRounding}</p>
+                <p className="methodology-detail-links">
+                  <a className="law-link" href={`/${locale}/electoral-law/`}>
+                    {copy.lawGuide}
+                  </a>
+                  <a className="law-link" href={electoralLawUrl}>
+                    {copy.officialLaw}
+                  </a>
+                </p>
+              </section>
+            </Card>
+
+            <Card
+              id="downloads"
+              className="methodology-section"
+              aria-labelledby="methodology-downloads-title"
+            >
+              <h2 id="methodology-downloads-title">
+                <ArrowDownToLine size={19} aria-hidden="true" />
+                {copy.sections.downloads}
+              </h2>
+              <p>{copy.downloadsIntro}</p>
+              <ul className="methodology-source-list">
+                {(Object.keys(downloads) as (keyof typeof downloads)[]).map(
+                  (key) => (
+                    <li key={key}>
+                      <a href={downloads[key]} download>
+                        <span>
+                          <strong>{copy.downloads[key]}</strong>
+                          <small>{copy.json}</small>
+                        </span>
+                        <ArrowDownToLine size={16} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+              <section id="demo" className="methodology-detail">
+                <h3>{copy.demoTitle}</h3>
+                <p>{copy.demoDescription}</p>
+                <p className="methodology-detail-links">
+                  <a className="law-link" href={datasetPath} download>
+                    {text.downloadLabel}
+                  </a>
+                </p>
+              </section>
+            </Card>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}

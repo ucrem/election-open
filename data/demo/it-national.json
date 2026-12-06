@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic",
+  "country": "IT",
+  "contest": "national-demo",
+  "lists": ["a", "b", "c", "d", "e"],
+  "polls": [
+    {
+      "id": "p01",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-09-10",
+      "publishedAt": "2026-09-12",
+      "sampleSize": 1000,
+      "shares": [27, 24, 21, 17, 11]
+    },
+    {
+      "id": "p02",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-09-24",
+      "publishedAt": "2026-09-26",
+      "sampleSize": 1200,
+      "shares": [28, 23, 21, 17, 11]
+    },
+    {
+      "id": "p03",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-10-08",
+      "publishedAt": "2026-10-10",
+      "sampleSize": 900,
+      "shares": [30, 22, 20, 18, 10]
+    },
+    {
+      "id": "p04",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-10-22",
+      "publishedAt": "2026-10-24",
+      "sampleSize": 1100,
+      "shares": [29, 24, 19, 17, 11]
+    },
+    {
+      "id": "p05",
+      "source": "studio-01",
+      "fieldworkEnd": "2026-11-05",
+      "publishedAt": "2026-11-07",
+      "sampleSize": 1000,
+      "shares": [31, 24, 18, 16, 11]
+    },
+    {
+      "id": "p06",
+      "source": "studio-03",
+      "fieldworkEnd": "2026-11-12",
+      "publishedAt": "2026-11-14",
+      "sampleSize": 1200,
+      "shares": [30, 25, 19, 16, 10]
+    },
+    {
+      "id": "p07",
+      "source": "studio-02",
+      "fieldworkEnd": "2026-11-19",
+      "publishedAt": "2026-11-21",
+      "sampleSize": 1050,
+      "shares": [33, 24, 18, 15, 10]
+    },
+    {
+      "id": "p08",
+      "source": "studio-03",
+      "fieldworkEnd": "2026-11-27",
+      "publishedAt": "2026-11-29",
+      "sampleSize": 1300,
+      "shares": [32, 24, 18, 16, 10]
+    }
+  ]
+}

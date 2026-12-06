@@ -1,0 +1,3454 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "population": "national-adults",
+  "base": "expressed-vote-intentions",
+  "sourceUrl": "https://www.sondaggipoliticoelettorali.it/",
+  "retrievedOn": "2026-12-06",
+  "polls": [
+    {
+      "documentId": 13730,
+      "pdfSha256": "7a39261253f4e273a408f63657850154417f3e0c90fd6537619e33b3baea670a",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2025-12-03",
+      "fieldworkEnd": "2025-12-03",
+      "publishedAt": "2025-12-08",
+      "nonExpressedShare": 33.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 31.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "LEGA",
+          "share": 8.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.9
+        }
+      ]
+    },
+    {
+      "documentId": 13733,
+      "pdfSha256": "e80010f2c10e951e71bb9a1f73480ebdd3f90ac78485581c619f5d6f423ac338",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 805,
+      "questionType": "party-vote",
+      "fieldworkStart": "2025-12-04",
+      "fieldworkEnd": "2025-12-04",
+      "publishedAt": "2025-12-10",
+      "nonExpressedShare": 39.6,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 27.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 22.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Lega",
+          "share": 7.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 7.7
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Azione",
+          "share": 3.9,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Più Europa",
+          "share": 2.8,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 1.9,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.8,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 4.2
+        }
+      ]
+    },
+    {
+      "documentId": 13746,
+      "pdfSha256": "da9c10fcc08b821da1db9a51f1c67c1d637fe089c7acfc475e1c73dedd438550",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2025-12-10",
+      "fieldworkEnd": "2025-12-10",
+      "publishedAt": "2025-12-15",
+      "nonExpressedShare": 35.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 31.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "LEGA",
+          "share": 8.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.8
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.0,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.8
+        }
+      ]
+    },
+    {
+      "documentId": 13763,
+      "pdfSha256": "a55dbedc4897b9965baf5cf11d75aa0a91fe701d7a68e705ce6f0d9a0292d90c",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2025-12-17",
+      "fieldworkEnd": "2025-12-17",
+      "publishedAt": "2025-12-22",
+      "nonExpressedShare": 33.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 31.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "LEGA",
+          "share": 8.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.8
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.1,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.1
+        }
+      ]
+    },
+    {
+      "documentId": 13764,
+      "pdfSha256": "0ddb49990631f396e5e10ae40fca2609b45e449c0318fc72411b57ade36060f5",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 1201,
+      "questionType": "party-vote",
+      "fieldworkStart": "2025-12-18",
+      "fieldworkEnd": "2025-12-18",
+      "publishedAt": "2025-12-23",
+      "nonExpressedShare": 37.3,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 22.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 8.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Lega",
+          "share": 8.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 7.4
+        },
+        {
+          "label": "Azione",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Più Europa",
+          "share": 2.0,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 1.7,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 4.5
+        }
+      ]
+    },
+    {
+      "documentId": 13782,
+      "pdfSha256": "df68995aa112f51900cf9826c92491b58d4364015d12a7287319a918af273b99",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-01-07",
+      "fieldworkEnd": "2026-01-07",
+      "publishedAt": "2026-01-12",
+      "nonExpressedShare": 32.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 30.9,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "LEGA",
+          "share": 8.3,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "AZIONE",
+          "share": 2.9,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.6
+        }
+      ]
+    },
+    {
+      "documentId": 13813,
+      "pdfSha256": "e56fe020e4c32f0ad5a820080490931fbe51bce1238d0756d833441bf50e9240",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 804,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-01-19",
+      "fieldworkEnd": "2026-01-19",
+      "publishedAt": "2026-01-22",
+      "nonExpressedShare": 34.5,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 29.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.4,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Lega",
+          "share": 8.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.7
+        },
+        {
+          "label": "Azione",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Più Europa",
+          "share": 2.0,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 1.9,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 4.7
+        }
+      ]
+    },
+    {
+      "documentId": 13825,
+      "pdfSha256": "7aff67f57043bc588b4dcb5fbdcbeab595df20f177ea26e42b68e8115c974042",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-01-21",
+      "fieldworkEnd": "2026-01-21",
+      "publishedAt": "2026-01-26",
+      "nonExpressedShare": 32.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 31.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 8.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.0,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.0,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.9
+        }
+      ]
+    },
+    {
+      "documentId": 13857,
+      "pdfSha256": "a337a18fe045b325b839b83c2f5ff3ced5dce4780f4a3161f64563ec2cda84ac",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-02-04",
+      "fieldworkEnd": "2026-02-04",
+      "publishedAt": "2026-02-09",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 30.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.2,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 11.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 6.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.4
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.1,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.3
+        }
+      ]
+    },
+    {
+      "documentId": 13859,
+      "pdfSha256": "7bd828b35002b6583671ebe2bd5215e4cb1813af71284974b23b96e73ae5778d",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 815,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-02-06",
+      "fieldworkEnd": "2026-02-06",
+      "publishedAt": "2026-02-11",
+      "nonExpressedShare": 35.3,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.9,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.2,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 11.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 9.5,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 7.0
+        },
+        {
+          "label": "Lega",
+          "share": 6.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 4.0,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 3.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.9,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 13874,
+      "pdfSha256": "88d702b5a37776cce3c65f6b430a4c07c710ece1d8856b0c67a3d68ea3e8fa64",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-02-11",
+      "fieldworkEnd": "2026-02-11",
+      "publishedAt": "2026-02-16",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 11.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 6.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.3
+        }
+      ]
+    },
+    {
+      "documentId": 13891,
+      "pdfSha256": "6c2ae5929746558cc289d723757d907f935617abe690a016afe13b8bbd49b9b7",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-02-18",
+      "fieldworkEnd": "2026-02-18",
+      "publishedAt": "2026-02-23",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 11.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 6.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.4,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.6
+        }
+      ]
+    },
+    {
+      "documentId": 13906,
+      "pdfSha256": "baefa95e5b356e647909c27a2825f228a4a09c5e20edd41956f71c66ee3721d6",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 809,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-02-24",
+      "fieldworkEnd": "2026-02-24",
+      "publishedAt": "2026-02-27",
+      "nonExpressedShare": 33.9,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.7,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 8.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.6
+        },
+        {
+          "label": "Lega",
+          "share": 6.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 4.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 4.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 1.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 3.5
+        }
+      ]
+    },
+    {
+      "documentId": 13935,
+      "pdfSha256": "c2eee928c90333e8c447a46b190818b280faa209ce3eecfe0b41bc1a46a46a81",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-03-04",
+      "fieldworkEnd": "2026-03-04",
+      "publishedAt": "2026-03-09",
+      "nonExpressedShare": 30.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.8
+        },
+        {
+          "label": "LEGA",
+          "share": 6.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.4,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.4
+        }
+      ]
+    },
+    {
+      "documentId": 13942,
+      "pdfSha256": "8f474065535a3444437fd08702964807181ceefe19f04a76f8b3a3a50210e85c",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-03-11",
+      "fieldworkEnd": "2026-03-11",
+      "publishedAt": "2026-03-16",
+      "nonExpressedShare": 30.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 8.0,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 6.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.5,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.5
+        }
+      ]
+    },
+    {
+      "documentId": 13946,
+      "pdfSha256": "49b9b8af35edd40ac809cf6aa0259fbb2c2f34b027e67fcd7a5a00da0c242649",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-03-18",
+      "fieldworkEnd": "2026-03-18",
+      "publishedAt": "2026-03-23",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.5,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.8,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 6.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.8
+        }
+      ]
+    },
+    {
+      "documentId": 13958,
+      "pdfSha256": "a9a50075bb8d429b644877b536eae8c0a14eda6553878bd0ad0eca1aec22dd91",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-03-25",
+      "fieldworkEnd": "2026-03-25",
+      "publishedAt": "2026-03-30",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.5,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 6.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.6
+        }
+      ]
+    },
+    {
+      "documentId": 13988,
+      "pdfSha256": "c94d0c5cc255f742ca3b5abf5fe0c65b529a140f1dce475af18decb3def2bdfe",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-04-08",
+      "fieldworkEnd": "2026-04-08",
+      "publishedAt": "2026-04-13",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 6.3,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.5,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.6,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.8
+        }
+      ]
+    },
+    {
+      "documentId": 14003,
+      "pdfSha256": "7496f3e486cc79dab7b2eaa2513196e5c1ec9fe4d0f4ec5bb29ad1778c43c049",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-04-15",
+      "fieldworkEnd": "2026-04-15",
+      "publishedAt": "2026-04-20",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.8,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 6.5,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.4,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 4.0
+        }
+      ]
+    },
+    {
+      "documentId": 14022,
+      "pdfSha256": "37cdec5393ec343289225dc8c6fa55231701847b69cee2d29192138e68047349",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-04-22",
+      "fieldworkEnd": "2026-04-22",
+      "publishedAt": "2026-04-27",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 6.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 4.3
+        }
+      ]
+    },
+    {
+      "documentId": 14026,
+      "pdfSha256": "bf34ad25f74a800b34c58e7656b5403ea388ed5f377e70cc65e38fed7e74b4fc",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 813,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-04-27",
+      "fieldworkEnd": "2026-04-27",
+      "publishedAt": "2026-04-30",
+      "nonExpressedShare": 34.3,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 26.6,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 22.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 8.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Lega",
+          "share": 6.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.3
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 3.5,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Azione",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.3,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.3,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 2.9
+        }
+      ]
+    },
+    {
+      "documentId": 14056,
+      "pdfSha256": "b27f8b16d3be88206f16e6da257ab39216d8968c0f689683a67fb238779711ba",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-05-06",
+      "fieldworkEnd": "2026-05-06",
+      "publishedAt": "2026-05-11",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.5,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.8
+        },
+        {
+          "label": "LEGA",
+          "share": 6.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 3.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.6,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 4.0
+        }
+      ]
+    },
+    {
+      "documentId": 14071,
+      "pdfSha256": "854e56382ee260d162dd4e7595f9995a1f1d3f8b730222408b6f88638fcfe634",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-05-13",
+      "fieldworkEnd": "2026-05-13",
+      "publishedAt": "2026-05-18",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.5,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.2,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 6.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 4.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.3,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.8
+        }
+      ]
+    },
+    {
+      "documentId": 14081,
+      "pdfSha256": "324f7394f1b481c46a21b4340ccc515b8290858268c880fe22c7abcc7809d2af",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-05-20",
+      "fieldworkEnd": "2026-05-20",
+      "publishedAt": "2026-05-25",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 6.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 4.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.3,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.7
+        }
+      ]
+    },
+    {
+      "documentId": 14091,
+      "pdfSha256": "415039a184f6a16323108f41853dcf43f0df3c107bda96753ec3c6c7a834c6fc",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 815,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-05-26",
+      "fieldworkEnd": "2026-05-26",
+      "publishedAt": "2026-05-29",
+      "nonExpressedShare": 33.0,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 27.7,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.8,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.4
+        },
+        {
+          "label": "Lega",
+          "share": 5.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 4.4,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Azione",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.2,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Ora!",
+          "share": 1.1
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Un altro partito",
+          "share": 2.7
+        }
+      ]
+    },
+    {
+      "documentId": 14120,
+      "pdfSha256": "f36a578e7115cc8c371ccdd185e5a1c6a63ce656e846694aec74bbf5efe394ec",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-06-03",
+      "fieldworkEnd": "2026-06-03",
+      "publishedAt": "2026-06-08",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 28.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.0,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "LEGA",
+          "share": 5.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 4.8,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.6,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.0
+        }
+      ]
+    },
+    {
+      "documentId": 14142,
+      "pdfSha256": "23f4424b3142d473706f7f61d7621555e103d7055a6c335948fd407ba20cb511",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-06-10",
+      "fieldworkEnd": "2026-06-10",
+      "publishedAt": "2026-06-15",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.9,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 22.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "LEGA",
+          "share": 5.3,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.6,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.8
+        }
+      ]
+    },
+    {
+      "documentId": 14151,
+      "pdfSha256": "488e46d4e017f89f40a9b7913ec802826156c3e4d3f29264def4fdd9ef250638",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 825,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-06-16",
+      "fieldworkEnd": "2026-06-16",
+      "publishedAt": "2026-06-18",
+      "nonExpressedShare": 32.3,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 27.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 22.2,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 8.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.8
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 5.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Lega",
+          "share": 5.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.1,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.1,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Ora!",
+          "share": 1.1
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.0,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Altri",
+          "share": 1.8
+        }
+      ]
+    },
+    {
+      "documentId": 14162,
+      "pdfSha256": "597bd8cf6be1e6260878be361a90c9ea398da8e1b8689eac105d4dbd01513428",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-06-17",
+      "fieldworkEnd": "2026-06-17",
+      "publishedAt": "2026-06-22",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.7,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 5.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.7,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.6,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.8
+        }
+      ]
+    },
+    {
+      "documentId": 14174,
+      "pdfSha256": "94a913e34084a6aa1412f5b94f0e578eb3e5dba620d602f6a1f14a1c3afbfa00",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-06-24",
+      "fieldworkEnd": "2026-06-24",
+      "publishedAt": "2026-06-29",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.3,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.4
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "AVANTI PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 14194,
+      "pdfSha256": "3e26fca6e4576f4996a40d2478c5c98ae6d659994f0c024c130ce571350a143c",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-01",
+      "fieldworkEnd": "2026-07-01",
+      "publishedAt": "2026-07-06",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 6.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "AVANTI PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 14202,
+      "pdfSha256": "5d55fd3f3a813b2fc62cf4010468cdb2d4f0423b8efa8c80eae17464c8903ebb",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-08",
+      "fieldworkEnd": "2026-07-08",
+      "publishedAt": "2026-07-13",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.9,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.4
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 6.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.5,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "AVANTI PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.4
+        }
+      ]
+    },
+    {
+      "documentId": 14213,
+      "pdfSha256": "4623422c83f1afb62561a3723c99f8ae63179f609ab419ae726590b9e5330df2",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-15",
+      "fieldworkEnd": "2026-07-15",
+      "publishedAt": "2026-07-20",
+      "nonExpressedShare": 26.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 26.9,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 21.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.7,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 6.7,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.4
+        },
+        {
+          "label": "LEGA",
+          "share": 5.5,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.5
+        }
+      ]
+    },
+    {
+      "documentId": 14218,
+      "pdfSha256": "4809a45f767e25e5e30b4cfa2864765b50f35fa745dedbc06725c3d75e93c70c",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 810,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-21",
+      "fieldworkEnd": "2026-07-21",
+      "publishedAt": "2026-07-24",
+      "nonExpressedShare": 38.0,
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 26.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 11.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 7.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 6.8
+        },
+        {
+          "label": "Lega",
+          "share": 4.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.7,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.1,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.9,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.0,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Ora!",
+          "share": 0.9
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.8,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Altri",
+          "share": 2.6
+        }
+      ]
+    },
+    {
+      "documentId": 14225,
+      "pdfSha256": "a2ce9d9a115e0452d92ee8e6b3fee044b14d9e12718c0384751e798ab79d7cff",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-22",
+      "fieldworkEnd": "2026-07-22",
+      "publishedAt": "2026-07-27",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.9,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 6.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "LEGA",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.6
+        }
+      ]
+    },
+    {
+      "documentId": 14243,
+      "pdfSha256": "30bef8a00d91bd5ed290b3314cc2927b0ba3d7b8efbf7be5723feddfa4ed6b2f",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-07-29",
+      "fieldworkEnd": "2026-07-29",
+      "publishedAt": "2026-08-03",
+      "nonExpressedShare": 30.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 13.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 7.2,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.5
+        },
+        {
+          "label": "LEGA",
+          "share": 5.5,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.9
+        }
+      ]
+    },
+    {
+      "documentId": 14260,
+      "pdfSha256": "76ab205faf88f0f18b2eb3959f79b9d83adcbc99c77c7f612df3d9660123ca05",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-08-26",
+      "fieldworkEnd": "2026-08-26",
+      "publishedAt": "2026-08-31",
+      "nonExpressedShare": 27.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 26.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 7.5,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "ORA!",
+          "share": 1.0
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.8
+        }
+      ]
+    },
+    {
+      "documentId": 14274,
+      "pdfSha256": "b2e136e052d4f6896528716fb3ec629073c9f01a2d661a85c75b082556dfbee9",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-09-02",
+      "fieldworkEnd": "2026-09-02",
+      "publishedAt": "2026-09-07",
+      "nonExpressedShare": 29.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 26.8,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 7.7,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 6.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.8
+        },
+        {
+          "label": "LEGA",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.9
+        }
+      ]
+    },
+    {
+      "documentId": 14290,
+      "pdfSha256": "e6ff3f9e8f7d47a612ecc9f4e7ba1b564b1191f5b5df857f596b1d75233752bb",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-09-09",
+      "fieldworkEnd": "2026-09-09",
+      "publishedAt": "2026-09-14",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.6,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 7.9,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 6.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.7
+        },
+        {
+          "label": "LEGA",
+          "share": 5.5,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.1,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.6
+        }
+      ]
+    },
+    {
+      "documentId": 14307,
+      "pdfSha256": "63d7c0203d006cee31c0e260d3963fc46de2973a150449346831851e0f4652f2",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 810,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-09-18",
+      "fieldworkEnd": "2026-09-18",
+      "publishedAt": "2026-09-24",
+      "nonExpressedShare": 34.1,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 26.5,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 21.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 8.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 5.9
+        },
+        {
+          "label": "Lega",
+          "share": 5.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.2,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+Europa",
+          "share": 1.6,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Ora!",
+          "share": 1.1
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Altri",
+          "share": 2.4
+        }
+      ]
+    },
+    {
+      "documentId": 14314,
+      "pdfSha256": "6eed7e3b629d6adb6cc379c8ba8614ff9e802e7b8886400c1e12a1274b4740bb",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-09-23",
+      "fieldworkEnd": "2026-09-23",
+      "publishedAt": "2026-09-28",
+      "nonExpressedShare": 26.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 8.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 6.9,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 5.1,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.7,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "AVANTI PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.3
+        }
+      ]
+    },
+    {
+      "documentId": 14335,
+      "pdfSha256": "16ac8f6d5cfdfafb4a424cb6010aa63786eaa444debeee29fadc92fab5c4b549",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 805,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-10-05",
+      "fieldworkEnd": "2026-10-05",
+      "publishedAt": "2026-10-08",
+      "nonExpressedShare": 35.1,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.4,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 7.8,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra",
+          "share": 5.8
+        },
+        {
+          "label": "Lega",
+          "share": 4.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.3,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+Europa",
+          "share": 1.5,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Ora!",
+          "share": 1.2
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Altri",
+          "share": 2.7
+        }
+      ]
+    },
+    {
+      "documentId": 14346,
+      "pdfSha256": "c4e33ab8a58567688420e68668cddf9b8fd7eded19e1795e23b8c3ef81b0b2b2",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-10-07",
+      "fieldworkEnd": "2026-10-07",
+      "publishedAt": "2026-10-12",
+      "nonExpressedShare": 28.0,
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 27.7,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 20.4,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.7,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 7.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "VERDI E SINISTRA",
+          "share": 6.6
+        },
+        {
+          "label": "LEGA",
+          "share": 5.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE",
+          "share": 3.2,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.3,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.7,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 3.1
+        }
+      ]
+    },
+    {
+      "documentId": 14379,
+      "pdfSha256": "e8847873a769851063c73a0f29f75cd4d7beae157c5922943321e5e27e4d74ac",
+      "title": "intenzioni di voto",
+      "pollster": "SWG",
+      "commissioner": "La7",
+      "mode": "sondaggio realizzato con tecnica di rilevazione online CAWI, telefonica CATI e CAMI",
+      "sampleSize": 1200,
+      "questionType": "party-vote-in-coalition-scenario",
+      "fieldworkStart": "2026-10-21",
+      "fieldworkEnd": "2026-10-21",
+      "publishedAt": "2026-10-26",
+      "nonExpressedShare": 30.0,
+      "results": [
+        {
+          "label": "P. DEMOCRATICO",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 12.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "VERDI-SINISTRA",
+          "share": 6.3
+        },
+        {
+          "label": "ITALIA VIVA–CASA R.",
+          "share": 2.3
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "AVANTI PSI",
+          "share": 1.0,
+          "partyId": "it-ir-05"
+        },
+        {
+          "label": "ALTRI CSX",
+          "share": 0.9
+        },
+        {
+          "label": "FRATELLI D'ITALIA",
+          "share": 29.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 7.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "LEGA",
+          "share": 5.4,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 5.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "AZIONE con SPAZIO PUBBLICO",
+          "share": 3.1
+        },
+        {
+          "label": "ALTRE LISTE",
+          "share": 2.3
+        }
+      ]
+    },
+    {
+      "documentId": 14388,
+      "pdfSha256": "2699facab54d98dac85bbca712c5db050421d5797bcc38f594fd397dbfa2bea9",
+      "title": "Osservatorio Italia",
+      "pollster": "YouTrend",
+      "commissioner": "Sky TG24",
+      "mode": "CAWI",
+      "sampleSize": 810,
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-10-27",
+      "fieldworkEnd": "2026-10-27",
+      "publishedAt": "2026-10-30",
+      "nonExpressedShare": 33.9,
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 19.9,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.5,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.0,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 7.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.4
+        },
+        {
+          "label": "Lega",
+          "share": 5.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Azione",
+          "share": 3.4,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.7,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Ora",
+          "share": 1.2
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Sud Chiama Nord",
+          "share": 0.8,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "Altri Centrosinistra",
+          "share": 1.5
+        },
+        {
+          "label": "Altri",
+          "share": 2.5
+        }
+      ]
+    }
+  ]
+}

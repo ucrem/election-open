@@ -1,0 +1,529 @@
+"use client";
+
+import { MapPin } from "lucide-react";
+import { useId, useMemo, useState, type CSSProperties } from "react";
+import { formatDate } from "@/lib/date-format";
+import { geography, geographySource, type MapLevel } from "@/lib/geography";
+import type { Locale, Messages } from "@/lib/messages";
+import { methodologyHref } from "@/lib/methodology";
+import {
+  municipalProjection,
+  projectionLabel,
+  readMunicipalMap,
+  type MunicipalArea,
+  type MunicipalMapData,
+} from "@/lib/municipal-projection";
+import { partyProfiles } from "@/lib/party-profiles";
+import { territorialPolling } from "@/lib/territorial-polling";
+
+type Level = MapLevel | "municipalities";
+type View = "mapProjection" | "mapObserved" | "mapHistorical";
+const views: View[] = ["mapProjection", "mapObserved", "mapHistorical"];
+const levels: Level[] = ["regions", "provinces", "municipalities"];
+const legendOrder = [
+  "left",
+  "centre-left",
+  "centre",
+  "centre-right",
+  "right",
+  "other",
+  "unavailable",
+] as const;
+const provinces = new Map(
+  geography.provinces.map((area) => [area.id, area.name]),
+);
+
+function searchKey(name: string) {
+  return name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+export function ElectionMap({
+  locale,
+  text,
+}: {
+  locale: Locale;
+  text: Messages;
+}) {
+  const unavailablePattern = useId();
+  const [view, setView] = useState<View>("mapProjection");
+  const [level, setLevel] = useState<Level>("regions");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
+  const [municipalData, setMunicipalData] = useState<MunicipalMapData>();
+  const [loadState, setLoadState] = useState<"idle" | "loading" | "error">(
+    "idle",
+  );
+  const observed = view === "mapObserved";
+  const projected = view === "mapProjection";
+  const format = new Intl.NumberFormat(text.snapshotDateFormat, {
+    style: "percent",
+    maximumFractionDigits: 1,
+  });
+  const sizeFormat = new Intl.NumberFormat(text.snapshotDateFormat);
+  const fieldworkFormat = new Intl.DateTimeFormat(text.snapshotDateFormat, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  });
+  const noData = observed ? text.mapNoPoll : text.mapProjectionUnavailable;
+
+  function chooseArea(id: number | null) {
+    setSelectedId(id);
+    setQuery("");
+  }
+
+  async function changeLevel(next: Level) {
+    if (level !== next) {
+      setLevel(next);
+      chooseArea(null);
+    }
+    if (next !== "municipalities" || municipalData || loadState === "loading") {
+      return;
+    }
+    setLoadState("loading");
+    try {
+      const data = await readMunicipalMap();
+      if (
+        data.municipalities?.length !== municipalProjection.municipalityCount
+      ) {
+        throw new Error("Incomplete municipal projection");
+      }
+      setMunicipalData(data);
+      setLoadState("idle");
+    } catch {
+      setLoadState("error");
+    }
+  }
+
+  const areas = useMemo(() => {
+    const boundaries =
+      level === "municipalities"
+        ? (municipalData?.municipalities ?? [])
+        : geography[level];
+    return boundaries.map((area) => {
+      const poll =
+        observed && level !== "municipalities"
+          ? territorialPolling[level].get(area.id)
+          : undefined;
+      const results =
+        level === "municipalities"
+          ? (area as MunicipalArea)
+          : municipalProjection[level][area.id];
+      const result = projected ? results?.projected : results?.historical;
+      const leader = observed ? poll?.leader : result;
+      const id = observed ? poll?.leader.partyId : result?.id;
+      const name = observed
+        ? poll?.leader.name
+        : projected && id
+          ? projectionLabel(id, text)
+          : results?.historical?.name;
+      return {
+        ...area,
+        poll,
+        leader: leader && name ? { name, share: leader.share } : undefined,
+        shares: projected ? results?.projected?.shares : undefined,
+        alignment: id ? partyProfiles[id]?.alignment : undefined,
+      };
+    });
+  }, [level, municipalData, observed, projected, text]);
+
+  const selected = areas.find((area) => area.id === selectedId);
+  const poll = selected?.poll;
+  const municipal = level === "municipalities";
+  const ready = !municipal || !!municipalData;
+  const width = municipal
+    ? (municipalData?.width ?? geography.width)
+    : geography.width;
+  const height = municipal
+    ? (municipalData?.height ?? geography.height)
+    : geography.height;
+  const center = selected && "center" in selected ? selected.center : undefined;
+  const focusWidth = 340;
+  const viewBox = center
+    ? `${center[0] - focusWidth / 2} ${center[1] - focusWidth / 2} ${focusWidth} ${focusWidth}`
+    : `0 0 ${width} ${height}`;
+  const coverage = ready ? areas.filter((area) => area.leader).length : 0;
+  const legend = new Set(
+    areas.map((area) =>
+      area.leader ? (area.alignment ?? "other") : "unavailable",
+    ),
+  );
+  const search = searchKey(query.trim());
+  const matches =
+    municipal && search
+      ? areas
+          .map((area) => ({ area, key: searchKey(area.name) }))
+          .filter(({ key }) => key.includes(search))
+          .sort(
+            (a, b) =>
+              Number(b.key === search) - Number(a.key === search) ||
+              Number(b.key.startsWith(search)) -
+                Number(a.key.startsWith(search)) ||
+              a.key.localeCompare(b.key, "it"),
+          )
+          .slice(0, 8)
+          .map(({ area }) => area)
+      : [];
+  const municipalCoverage = ready
+    ? `${sizeFormat.format(coverage)}/${sizeFormat.format(areas.length)} ${text.mapAreasCovered}`
+    : "";
+  const projectedShares = selected?.shares
+    ?.map((share, index) => ({
+      share,
+      group: municipalProjection.groups[index],
+    }))
+    .sort((a, b) => b.share - a.share);
+
+  return (
+    <section className="map-panel" aria-labelledby="map-title">
+      <header className="map-header">
+        <div>
+          <h2 id="map-title">{text.mapTitle}</h2>
+          <p>
+            {observed
+              ? coverage
+                ? text.mapDescription
+                : text.mapNoCoverage
+              : projected
+                ? text.mapProjectionDescription
+                : text.mapHistoricalDescription}
+            {!observed && (
+              <>
+                {" · "}
+                <time
+                  dateTime={
+                    projected
+                      ? municipalProjection.asOf
+                      : municipalProjection.baselineDate
+                  }
+                >
+                  {formatDate(
+                    text.snapshotDateFormat,
+                    projected
+                      ? municipalProjection.asOf
+                      : municipalProjection.baselineDate,
+                    { dateStyle: "long" },
+                  )}
+                </time>
+              </>
+            )}
+            {ready && (!observed || coverage > 0) && ` · ${municipalCoverage}`}
+            {" · "}
+            <a
+              className="law-link"
+              href={methodologyHref(
+                locale,
+                observed
+                  ? "map-polls"
+                  : projected
+                    ? "map-projection"
+                    : "map-results",
+              )}
+            >
+              {text.methodology}
+            </a>
+          </p>
+        </div>
+        <div className="map-controls">
+          <div className="range-control" role="group" aria-label={text.mapView}>
+            {views.map((option) => (
+              <button
+                type="button"
+                key={option}
+                aria-pressed={option === view}
+                onClick={() => {
+                  if (option === view) return;
+                  setView(option);
+                  if (option === "mapObserved" && municipal) {
+                    chooseArea(null);
+                    setLevel("regions");
+                  }
+                }}
+              >
+                {text[option]}
+              </button>
+            ))}
+          </div>
+          <div
+            className="range-control"
+            role="group"
+            aria-label={text.mapLevel}
+          >
+            {levels
+              .filter((option) => !observed || option !== "municipalities")
+              .map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  aria-pressed={option === level}
+                  onClick={() => void changeLevel(option)}
+                >
+                  {text[option]}
+                </button>
+              ))}
+          </div>
+        </div>
+        <div className="map-key">
+          {legend.size > 0 && (
+            <ul className="legend map-legend">
+              {legendOrder
+                .filter((key) => legend.has(key))
+                .map((key) => (
+                  <li key={key}>
+                    <span
+                      className="list-dot map-political-color"
+                      data-unavailable={key === "unavailable" || undefined}
+                      data-alignment={key}
+                      aria-hidden="true"
+                    />
+                    {key === "unavailable"
+                      ? noData
+                      : key === "other"
+                        ? text.mapOtherList
+                        : text.partyAlignment[key]}
+                  </li>
+                ))}
+            </ul>
+          )}
+          <small className="map-credit">
+            {projected && (
+              <>
+                <a href="#party-polls">{text.partyPollSources}</a> ·{" "}
+              </>
+            )}
+            {!observed && (
+              <>
+                <a href={municipalProjection.baselineCatalog}>
+                  {text.mapResultsSource}
+                </a>{" "}
+                ·{" "}
+              </>
+            )}
+            <a href={geographySource}>{text.boundaries}</a> ·{" "}
+            <a href={geography.license}>CC BY 4.0</a>
+          </small>
+        </div>
+      </header>
+      <div className="map-stage">
+        {ready ? (
+          <svg
+            viewBox={viewBox}
+            className={municipal ? "italy-map municipality-map" : "italy-map"}
+            data-level={level}
+            style={
+              {
+                "--map-unavailable-fill": `url(#${unavailablePattern})`,
+              } as CSSProperties
+            }
+            role="img"
+            aria-label={`${text.country} · ${text[level]}`}
+            onClick={(event) => {
+              const target = event.target;
+              if (target instanceof SVGPathElement && target.dataset.area) {
+                chooseArea(Number(target.dataset.area));
+              }
+            }}
+          >
+            <defs>
+              <pattern
+                id={unavailablePattern}
+                patternUnits="userSpaceOnUse"
+                width="7"
+                height="7"
+                patternTransform="rotate(45)"
+              >
+                <rect width="7" height="7" fill="var(--map-unavailable-base)" />
+                <line
+                  x1="1"
+                  x2="1"
+                  y2="7"
+                  stroke="var(--map-unavailable-stripe)"
+                  strokeWidth="2"
+                />
+              </pattern>
+            </defs>
+            <g className="map-areas" fillRule="evenodd">
+              {areas.map((area) => (
+                <path
+                  key={area.id}
+                  d={area.path}
+                  data-area={area.id}
+                  data-selected={area.id === selectedId || undefined}
+                  className="map-political-color"
+                  data-alignment={area.alignment}
+                  data-unavailable={!area.leader || undefined}
+                >
+                  <title>
+                    {area.leader
+                      ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
+                      : `${area.name} · ${noData}`}
+                  </title>
+                </path>
+              ))}
+            </g>
+            {level === "provinces" && (
+              <g className="region-borders" aria-hidden="true">
+                {geography.regions.map(({ id, path }) => (
+                  <path key={id} d={path} />
+                ))}
+              </g>
+            )}
+            {selected && (
+              <path className="selected-border" fill="none" d={selected.path} />
+            )}
+          </svg>
+        ) : (
+          <div className="map-loading" role="status">
+            {loadState === "error" ? text.mapLoadError : text.mapLoading}
+            {loadState === "error" && (
+              <button
+                type="button"
+                className="quiet-button"
+                onClick={() => void changeLevel(level)}
+              >
+                {text.mapRetry}
+              </button>
+            )}
+          </div>
+        )}
+        {center && (
+          <button
+            type="button"
+            className="quiet-button map-restore"
+            onClick={() => chooseArea(null)}
+          >
+            {text.mapRestore}
+          </button>
+        )}
+      </div>
+      <div className="map-footer">
+        {ready && (
+          <div className="area-control">
+            <MapPin size={16} aria-hidden="true" />
+            {municipal ? (
+              <input
+                type="search"
+                aria-label={text.mapSearchMunicipality}
+                placeholder={text.mapSearchMunicipality}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && matches.length === 1)
+                    chooseArea(matches[0].id);
+                }}
+              />
+            ) : (
+              <select
+                aria-label={text.territory}
+                value={selectedId ?? ""}
+                onChange={(event) =>
+                  chooseArea(
+                    event.target.value ? Number(event.target.value) : null,
+                  )
+                }
+              >
+                <option value="">{text.wholeCountry}</option>
+                {areas
+                  .toSorted((a, b) => a.name.localeCompare(b.name, "it"))
+                  .map((area) => (
+                    <option key={area.id} value={area.id}>
+                      {area.name}
+                    </option>
+                  ))}
+              </select>
+            )}
+          </div>
+        )}
+        {search && (
+          <div className="map-search-results">
+            {matches.length ? (
+              <ul>
+                {matches.map((area) => (
+                  <li key={area.id}>
+                    <button
+                      className="quiet-button"
+                      type="button"
+                      onClick={() => chooseArea(area.id)}
+                    >
+                      {area.name}
+                      {"provinceId" in area &&
+                        ` · ${provinces.get(area.provinceId)}`}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>{text.mapNoMunicipality}</p>
+            )}
+          </div>
+        )}
+        <div aria-live="polite">
+          {selected && (
+            <p className="area-result">
+              {selected.leader && (
+                <span
+                  className="list-dot map-political-color"
+                  data-alignment={selected.alignment}
+                />
+              )}
+              {municipal && `${selected.name} · `}
+              {selected.leader
+                ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)}`
+                : noData}
+            </p>
+          )}
+          {poll && (
+            <>
+              <p className="map-poll-details">
+                {poll.pollster} · {text.partyPollCommissioner}{" "}
+                {poll.commissioner} ·{" "}
+                {fieldworkFormat.formatRange(
+                  new Date(poll.fieldworkStart),
+                  new Date(poll.fieldworkEnd),
+                )}{" "}
+                · {sizeFormat.format(poll.sampleSize)} {text.mapInterviews}
+                {poll.scenario === "unified-centrist-list" &&
+                  ` · ${text.mapCentristScenario}`}
+              </p>
+              <p className="map-credit">
+                {text.mapPollSources}{" "}
+                {poll.sources.map(({ publisher, url }, index) => (
+                  <span key={url}>
+                    {index > 0 && " · "}
+                    <a href={url}>{publisher}</a>
+                  </span>
+                ))}
+                {poll.archive && (
+                  <>
+                    {" · "}
+                    <a href="https://www.sondaggipoliticoelettorali.it/">
+                      {text.partyPollDocument} {poll.archive.documentId}
+                    </a>
+                  </>
+                )}
+              </p>
+            </>
+          )}
+        </div>
+        {projectedShares && (
+          <details className="map-detail">
+            <summary>{text.mapLocalProjection}</summary>
+            <dl>
+              {projectedShares.map(({ group, share }) => (
+                <div key={group}>
+                  <dt>{projectionLabel(group, text)}</dt>
+                  <dd>{format.format(share / 100)}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
+        {projected && (
+          <details className="map-detail">
+            <summary>{text.mapProjectionMethod}</summary>
+            <p>{text.mapProjectionNote}</p>
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}

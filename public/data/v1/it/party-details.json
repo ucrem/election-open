@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-06",
+  "parties": {
+    "it-ir-01": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Maurizio Acerbo"
+        ],
+        "sourceUrl": "https://web.rifondazione.it/home/index.php/segretario"
+      },
+      "alignment": {
+        "position": "left",
+        "sourceUrl": "https://www.rifondazione.it/"
+      }
+    },
+    "it-ir-02": {
+      "office": {
+        "city": "Vizzolo Predabissi",
+        "address": "Via Giacomo Matteotti 3",
+        "sourceUrl": "https://www.solidarieta-italia.eu/public/pdf/Assemblea%20ordinaria%20soci%202026.pdf#page=1"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Giulio Pirovano"
+        ],
+        "sourceUrl": "https://www.solidarieta-italia.eu/public/pdf/Assemblea%20ordinaria%20soci%202026.pdf#page=1"
+      }
+    },
+    "it-ir-03": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 9,
+        "address": "Via del Governo Vecchio 3"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Paolo Alli"
+        ],
+        "sourceUrl": "https://www.alternativapopolare.it/intervista-paolo-alli-il-riformista-centristi-con-meloni-bilanciare-vannacci/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.alternativapopolare.it/alternativa-popolare-centrodestra-avanti-insieme/"
+      }
+    },
+    "it-ir-04": {
+      "office": {
+        "city": "Roma",
+        "address": "Via della Scrofa 39",
+        "sourceUrl": "https://www.fratelli-italia.it/la-nostra-sede/"
+      },
+      "leadership": {
+        "role": "national-president",
+        "names": [
+          "Giorgia Meloni"
+        ],
+        "sourceUrl": "https://www.fratelli-italia.it/esecutivo-nazionale-2/"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-05": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 10
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Enzo Maraio"
+        ],
+        "sourceUrl": "https://www.partitosocialista.it/enzo-maraio-rieletto-segretario-nazionale-del-psi/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.partitosocialista.it/idee-prima-delle-formule-il-contributo-socialista-al-centrosinistra/"
+      }
+    },
+    "it-ir-07": {
+      "office": {
+        "city": "Bolzano",
+        "statutePage": 10
+      },
+      "leadership": {
+        "role": "co-spokespeople",
+        "names": [
+          "Kathrin Werth",
+          "Zeno Oberkofler"
+        ],
+        "sourceUrl": "https://www.verdi.bz.it/it/partei/"
+      },
+      "alignment": {
+        "position": "left",
+        "sourceUrl": "https://www.verdi.bz.it/it/la-storia-dei-verdi-sudtirolesi/"
+      }
+    },
+    "it-ir-08": {
+      "office": {
+        "city": "Bolzano",
+        "address": "Via Cassa di Risparmio 6",
+        "sourceUrl": "https://suedtiroler-freiheit.com/kontakt/"
+      },
+      "leadership": {
+        "role": "legal-representative",
+        "names": [
+          "Werner Thaler"
+        ],
+        "sourceUrl": "https://suedtiroler-freiheit.com/bewegung/landesleitung/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
+      }
+    },
+    "it-ir-09": {
+      "office": {
+        "city": "Trento",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "political-secretary",
+        "names": [
+          "Simone Marchiori"
+        ],
+        "sourceUrl": "https://www.rainews.it/tgr/trento/video/2025/02/simoni-confermato-alla-segreteria-del-patt-152473e1-0856-4f75-9159-6db864665797.html"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
+      }
+    },
+    "it-ir-11": {
+      "office": {
+        "city": "Milano",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "federal-commissioner",
+        "names": [
+          "Igor Giancarlo Iezzi"
+        ],
+        "sourceUrl": "https://leganord.org/organi-federali-del-movimento/"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://doi.org/10.1080/13597566.2018.1512977"
+      }
+    },
+    "it-ir-13": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 29
+      },
+      "leadership": {
+        "role": "national-spokespeople",
+        "names": [
+          "Fiorella Zabatta",
+          "Angelo Bonelli"
+        ],
+        "sourceUrl": "https://europaverde.it/consiglio-federale-nazionale-del-29-marzo-2026/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-14": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Ricardo Merlo"
+        ],
+        "sourceUrl": "https://www.maiemondiale.com/index.php/2026/08/06/congresso-maie-la-pampa-merlo-insieme-agli-italiani-allestero-ovunque-e-sempre/"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.maiemondiale.com/index.php/0202/11/04/congresso-maie-patagonia-merlo-ribadisce-la-sua-terza-posizione-ne-destra-ne-sinistra/"
+      }
+    },
+    "it-ir-15": {
+      "office": {
+        "city": "Torino",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Massimiliano Panero"
+        ],
+        "sourceUrl": "https://docs.publicnow.com/viewDoc?filename=36222%5CEXT%5C6288D463964FC27976042646A5509797FE1E35B3_1AD456113A838999FA99E6EF7F4FCD893B30753A.PDF#page=41"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://www.gazzettaufficiale.it/eli/gu/2015/05/29/123/sg/pdf#page=28"
+      }
+    },
+    "it-ir-17": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "national-president",
+        "names": [
+          "Bruno Tabacci"
+        ],
+        "sourceUrl": "https://www.ilcentrodemocratico.it/ufficio-di-presidenza/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.ilcentrodemocratico.it/2022/10/23/cd-tabacci-ricostruire-centrosinistra-unica-alternativa-a-destra/"
+      }
+    },
+    "it-ir-18": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 9
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Ignazio Messina"
+        ],
+        "sourceUrl": "https://www.italiadeivalori.it/esecutivonazionale"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.noimoderati.it/il-partito"
+      }
+    },
+    "it-ir-19": {
+      "office": {
+        "city": "Bolzano",
+        "address": "Via Brennero 7/A",
+        "sourceUrl": "https://www.svp.eu/de/kontakt/mitarbeiterinnen-953.html"
+      },
+      "leadership": {
+        "role": "chair",
+        "names": [
+          "Dieter Steger"
+        ],
+        "sourceUrl": "https://www.svp.eu/de/menschen/dieter-steger--2-97.html"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-20": {
+      "office": {
+        "city": "Roma",
+        "address": "Via in Lucina 17",
+        "sourceUrl": "https://forzaitalia.it/organi-e-funzioni-nazionali/"
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Antonio Tajani"
+        ],
+        "sourceUrl": "https://forzaitalia.it/organi-e-funzioni-nazionali/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-22": {
+      "office": {
+        "city": "Belvedere Marittimo",
+        "statutePage": 14
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Eugenio Sangregorio"
+        ],
+        "sourceUrl": "https://www.tribunaribeirao.com.br/usei-2-0-sangregorio-fragali-e-lorenzato/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.tribunaribeirao.com.br/usei-2-0-sangregorio-fragali-e-lorenzato/"
+      }
+    },
+    "it-ir-25": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 9
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Antonio De Poli"
+        ],
+        "sourceUrl": "https://www.udc-italia.it/consiglio-nazionale-udc-piu-partecipazione-un-centro-forte-e-una-nuova-stagione-di-rilancio/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.udc-italia.it/consiglio-nazionale-udc-identita-territori-ed-europa-al-centro-della-nuova-stagione/"
+      }
+    },
+    "it-ir-26": {
+      "office": {
+        "city": "Aosta",
+        "statutePage": 10
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Joël Farcoz"
+        ],
+        "sourceUrl": "https://www.unionvaldotaine.org/mouvement/president/"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.ansa.it/valledaosta/notizie/2026/05/18/farcoz-union-valdotaine-non-si-riconosce-in-contrapposizioni-destra-sinistra_f9364a5d-95d7-4d47-bf84-ff3ff8198420.html"
+      }
+    },
+    "it-ir-27": {
+      "office": {
+        "city": "Lecce",
+        "statutePage": 9
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.pugliain.net/la-puglia-piu-rinnova-patto-centrosinistra/",
+        "historical": true
+      }
+    },
+    "it-ir-28": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 10
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Stefano De Luca"
+        ],
+        "sourceUrl": "https://www.partitoliberaleitaliano.org/squadra/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.partitoliberaleitaliano.org/nuove-adesioni-al-pli-mentre-trufolo-prepara-il-congresso-nazionale-e-il-patto-federativo-con-il-centrodestra/"
+      }
+    },
+    "it-ir-29": {
+      "office": {
+        "city": "Roma",
+        "address": "Via di Sant’Andrea delle Fratte 16",
+        "sourceUrl": "https://partitodemocratico.it/statuto/"
+      },
+      "leadership": {
+        "role": "national-secretary-f",
+        "names": [
+          "Elly Schlein"
+        ],
+        "sourceUrl": "https://partitodemocratico.it/pd-domani-al-nazareno-limpatto-dellia-sulle-strategie-delle-politiche-pubbliche-con-schlein/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-31": {
+      "office": {
+        "city": "Terlano",
+        "statutePage": 9
+      },
+      "leadership": {
+        "role": "chair",
+        "names": [
+          "Roland Stauder"
+        ],
+        "sourceUrl": "https://die-freiheitlichen.com/landesparteivorstand/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
+      }
+    },
+    "it-ir-32": {
+      "office": {
+        "city": "Torino",
+        "statutePage": 9
+      },
+      "leadership": {
+        "role": "national-secretary-f",
+        "names": [
+          "Francesca Druetti"
+        ],
+        "sourceUrl": "https://www.possibile.com/segretaria/"
+      },
+      "alignment": {
+        "position": "left",
+        "sourceUrl": "https://pagellapolitica.it/articoli/possibile-elezioni-2022"
+      }
+    },
+    "it-ir-34": {
+      "office": {
+        "city": "Aosta",
+        "statutePage": 9
+      },
+      "leadership": {
+        "role": "political-secretary",
+        "names": [
+          "Ronny Borbey"
+        ],
+        "sourceUrl": "https://www.stella-alpina.org/segreteria-regionale/"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://www.stella-alpina.org/"
+      }
+    },
+    "it-ir-37": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 9
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.ilcittadinoonline.it/economia-e-politica/la-mia-idea-centrodestra/",
+        "historical": true
+      }
+    },
+    "it-ir-39": {
+      "office": {
+        "city": "Aosta",
+        "statutePage": 9
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://cise.luiss.it/2013/05/29/elezioni-in-valle-daosta-benvenuto-bipolarismo/",
+        "historical": true
+      }
+    },
+    "it-ir-41": {
+      "office": {
+        "city": "Milano",
+        "address": "Via Carlo Bellerio 41",
+        "sourceUrl": "https://legaonline.it/contatti/"
+      },
+      "leadership": {
+        "role": "federal-secretary",
+        "names": [
+          "Matteo Salvini"
+        ],
+        "sourceUrl": "https://legaonline.it/consiglio-federale/"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-43": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Paolo Ciani"
+        ],
+        "sourceUrl": "https://www.democraziasolidale.it/campaign/la-sanita-futura-un-nuovo-patto-per-la-salute-degli-italiani/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.democraziasolidale.it/costruire-comunita/"
+      }
+    },
+    "it-ir-44": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Nicola Fratoianni"
+        ],
+        "sourceUrl": "https://www.ansa.it/sito/notizie/politica/2026/11/17/fratoianni-a-huffpost-caro-conte-se-non-ce-patrimoniale-non-ce-coalizione_95100f14-a927-4366-a8e3-b32b75c4dbf7.html"
+      },
+      "alignment": {
+        "position": "left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-45": {
+      "office": {
+        "city": "Torino",
+        "statutePage": 5
+      }
+    },
+    "it-ir-47": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "secretary",
+        "names": [
+          "Riccardo Magi"
+        ],
+        "sourceUrl": "https://www.piueuropa.eu/cariche"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-49": {
+      "office": {
+        "city": "Milano",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "federal-secretary",
+        "names": [
+          "Paolo Grimoldi"
+        ],
+        "sourceUrl": "https://www.vogheranews.it/wp/2026/11/strade-26-11-2026-degrado-infrastrutturale-che-affligge-il-nostro-territorio-tour-denuncia-di-patto-il-nord-sui-ponti-della-provincia-di-pavia/"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.lanazione.it/massa-carrara/cronaca/la-scossa-di-patto-per-6b872b88"
+      }
+    },
+    "it-ir-50": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 4
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.pensalibero.it/10-volte-meglio-partito-start-non-politica-solo-cultura-ormai-destra-sinistra-concetti-obsoleti-parla-francesca-cortese-candidata-capolist/",
+        "historical": true
+      }
+    },
+    "it-ir-51": {
+      "office": {
+        "city": "Roma",
+        "address": "Corso Vittorio Emanuele II 21",
+        "sourceUrl": "https://www.azione.it/statuto/"
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Carlo Calenda"
+        ],
+        "sourceUrl": "https://www.azione.it/congresso-2024-2025/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-52": {
+      "office": {
+        "city": "Roma",
+        "address": "Via della Colonna Antonina 52",
+        "sourceUrl": "https://www.italiaviva.it/statuto_italiaviva"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Matteo Renzi"
+        ],
+        "sourceUrl": "https://www.italiaviva.it/la_nostra_squadra"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://www.italiaviva.it/campobasso_italia_viva_entra_in_comune_borghi_costruire_centro_che_guarda_a_sinistra"
+      }
+    },
+    "it-ir-53": {
+      "office": {
+        "city": "Roma",
+        "address": "Via Angelo Bargoni 32–36",
+        "sourceUrl": "https://radicali.it/contatti/"
+      },
+      "leadership": {
+        "role": "acting-secretary",
+        "names": [
+          "Matteo Hallissey"
+        ],
+        "sourceUrl": "https://congresso.radicali.it/programma/"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://pagellapolitica.it/articoli/mille-modi-partiti-centro"
+      }
+    },
+    "it-ir-54": {
+      "office": {
+        "city": "Bolzano",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Paul Köllensperger"
+        ],
+        "sourceUrl": "https://www.rainews.it/amp/tgr/bolzano/articoli/2024/02/kollensperger-confermato-presidente-del-team-k-svp-con-i-postfascisti-noi-necessari-3aeb88cf-eb69-49f7-b61c-506d7ec8997c.html"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://www.cogitatiopress.com/politicsandgovernance/article/view/7453"
+      }
+    },
+    "it-ir-55": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 5
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.gazzettadalba.it/2021/02/nasce-ad-alba-la-nuova-sezione-di-cuneo-di-cambiamo-con-toti/"
+      }
+    },
+    "it-ir-56": {
+      "office": {
+        "city": "Roma",
+        "address": "Largo Fontanella di Borghese 84",
+        "sourceUrl": "https://www.noimoderati.it/il-partito"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Maurizio Lupi"
+        ],
+        "sourceUrl": "https://www.noimoderati.it/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.noimoderati.it/il-partito"
+      }
+    },
+    "it-ir-57": {
+      "office": {
+        "city": "Palermo",
+        "statutePage": 6
+      },
+      "leadership": {
+        "role": "national-secretary-f",
+        "names": [
+          "Eliana Esposito"
+        ],
+        "sourceUrl": "https://www.sicilianiliberi.org/segreteria/"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.sicilianiliberi.org/2019/05/29/a-proposito-dellastensionismo/"
+      }
+    },
+    "it-ir-58": {
+      "office": {
+        "city": "Aosta",
+        "statutePage": 6
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Marco Carrel"
+        ],
+        "sourceUrl": "https://www.ansa.it/amp/valledaosta/notizie/2026/05/25/rinnovati-i-vertici-di-pour-lautonomie-marco-carrel-presidente_c6980337-8ca6-40a8-99b3-3937bc6cbf7d.html"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://autonomistidicentro.it/"
+      }
+    },
+    "it-ir-59": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "national-secretariat",
+        "names": [
+          "Antonino Iracà",
+          "Andrea Perillo",
+          "Roberto Robilotta"
+        ],
+        "sourceUrl": "https://italexitperlitalia.it/sito/segreteria_nazionale"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F13608746.2024.2429199&file=fses_a_2429199_sm2880.pdf#page=8",
+        "historical": true
+      }
+    },
+    "it-ir-60": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 6
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Luigi Brugnaro"
+        ],
+        "sourceUrl": "https://www.coraggioitalia.it/presidente/"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://cdn.pagellapolitica.it/wp-content/uploads/2022/08/PER_L_ITALIA_Accordo_quadro_di_programma_per_un_Governo_di_centrodestra.pdf#page=1"
+      }
+    },
+    "it-ir-61": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "legal-representative",
+        "names": [
+          "Raffaele Fantetti"
+        ],
+        "sourceUrl": "https://europeisti.org/2026/07/17/diffida-a-europeisti-eu-seconda-diffida-rafforzata-16-luglio-2026/"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://europeisti.org/presentazione/"
+      }
+    },
+    "it-ir-63": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3,
+        "address": "Via di Campo Marzio 46"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Giuseppe Conte"
+        ],
+        "sourceUrl": "https://www.movimento5stelle.eu/organigramma/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
+      }
+    },
+    "it-ir-64": {
+      "office": {
+        "city": "Messina",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "leader",
+        "names": [
+          "Cateno De Luca"
+        ],
+        "sourceUrl": "https://www.lasicilia.it/news/politica/1255421/cateno-de-luca-presenta-liste-e-candidati-con-una-new-entry.html"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://ilsicilia.it/il-cammino-di-cateno-anche-per-le-politiche-con-pino-aprile-premier-puntiamo-al-4-01/",
+        "historical": true
+      }
+    },
+    "it-ir-65": {
+      "office": {
+        "city": "Torino",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "secretary",
+        "names": [
+          "Giacomo Portas"
+        ],
+        "sourceUrl": "https://moderati.eu/wp-content/uploads/2026/10/2025-MODERATI-verbale-Assemblea-approv.-bilancio-22.05.2026.pdf#page=2"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://torino.corriere.it/notizie/politica/26_giugno_06/verso-le-comunali-e-sfida-al-centro-portas-chiavarino-il-moderato-pronto-per-il-listone-se-lo-russo-lo-chiede-ci-uniamo-9e5c70d4-5156-44c5-8acb-40d5a1edbxlk_amp.shtml"
+      }
+    },
+    "it-ir-66": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "national-coordinator",
+        "names": [
+          "Gaetano Quagliariello"
+        ],
+        "sourceUrl": "https://www.lasicilia.it/news/adnkronos/1252305/italia-al-centro-quagliariello-recuperare-ruolo-partiti-e-valore-competenza.html"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.laverita.info/interviste-e-personaggi/favorire-le-nascite-e-urgente-come-lemergenza-del-clima-gaetano-quagliariello-lintervista"
+      }
+    },
+    "it-ir-67": {
+      "office": {
+        "city": "Fiumedinisi",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "leader",
+        "names": [
+          "Cateno De Luca"
+        ],
+        "sourceUrl": "https://sud-chiamanord.it/blog/de-luca-sud-chiama-nord-cresce-il-centrodestra-arretra-siamo-l-unica-vera-alternativa-per-governare-la-sicilia"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.ansa.it/sito/notizie/politica/2026/10/29/ansacateno-de-luca-vuol-contare-nel-centrodestra-voto-a-maggio_1d932b47-d181-4679-82c8-62b8f04bf021.html"
+      }
+    },
+    "it-ir-68": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://www.saronnonews.it/2025/03/21/gilli-e-litalia-ce-rispondono-a-cassani-sulla-candidatura-di-rienzo-azzi-a-sindaco-di-saronno/"
+      }
+    },
+    "it-ir-69": {
+      "office": {
+        "city": "Trento",
+        "address": "Via Madonnina 3",
+        "sourceUrl": "https://www.campobasetrentino.it/organi/"
+      },
+      "leadership": {
+        "role": "political-secretary-f",
+        "names": [
+          "Chiara Maule"
+        ],
+        "sourceUrl": "https://www.campobasetrentino.it/organi/"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.rainews.it/amp/tgr/trento/video/2025/04/campobase-siamo-il-perno-territoriale-del-centrosinistra-a-trento-2884c5e2-94af-4860-bdd2-c8541ff9ad21.html"
+      }
+    },
+    "it-ir-70": {
+      "office": {
+        "city": "Aosta",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "political-secretary",
+        "names": [
+          "Davide Bionaz"
+        ],
+        "sourceUrl": "https://rassemblementvaldotain.it/vertici-e-linea-politica-confermata/"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://autonomistidicentro.it/"
+      }
+    },
+    "it-ir-71": {
+      "office": {
+        "city": "Milano",
+        "statutePage": 3
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://volteuropa.org/news/volt-italia-selects-francesca-romana-dantuono-as-lead-candidate-for-2027-general-election-positioning-itself-as-a-pillar-of-italy-s-progressive-coalition"
+      }
+    },
+    "it-ir-72": {
+      "office": {
+        "city": "Cividale del Friuli",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "secretary",
+        "names": [
+          "Massimo Moretuzzo"
+        ],
+        "sourceUrl": "https://www.pattoperlautonomia.eu/tutte-le-notizie/1745-a-palmanova-l-assemblea-generale-del-patto-per-l-autonomia-eletto-il-nuovo-consiglio-direttivo-riconfermato-segretario-moretuzzo-lavoreremo-per-rafforzare-la-collaborazione-con-le-realta-civiche-e-municipaliste-3"
+      },
+      "alignment": {
+        "position": "centre-left",
+        "sourceUrl": "https://www.ansa.it/friuliveneziagiulia/notizie/2023/01/13/regionali-fvg-c.sinistra-verso-la-candidatura-di-moretuzzo_d2eefd41-0578-4f9f-b6d4-d9a53dd9c031.html"
+      }
+    },
+    "it-ir-73": {
+      "office": {
+        "city": "Avellino",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Gianfranco Rotondi"
+        ],
+        "sourceUrl": "https://dcconrotondi.it/wp-content/uploads/2025/11/A-DcR-Rendiconto-e-nota-integrativa-al-bilancio-al-31.12.2024.pdf#page=9"
+      },
+      "alignment": {
+        "position": "centre-right",
+        "sourceUrl": "https://dcconrotondi.it/3230/news/iscrivetevi-alla-dc/"
+      }
+    },
+    "it-ir-74": {
+      "office": {
+        "city": "Roma",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "national-secretary",
+        "names": [
+          "Luigi Marattin"
+        ],
+        "sourceUrl": "https://partitoliberaldemocratico.com/segreteria-nazionale-del-partito-liberaldemocratico/"
+      },
+      "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://partitoliberaldemocratico.com/"
+      }
+    },
+    "it-ir-75": {
+      "office": {
+        "city": "Ravanusa",
+        "statutePage": 5
+      },
+      "leadership": {
+        "role": "general-secretary",
+        "names": [
+          "Lillo Massimiliano Musso"
+        ],
+        "sourceUrl": "https://www.forzadelpopolo.org/relazione-del-segretario-generale-allassemblea-generale-di-forza-del-popolo/"
+      },
+      "alignment": {
+        "position": "cross-spectrum",
+        "sourceUrl": "https://www.forzadelpopolo.org/domande-frequenti/"
+      }
+    },
+    "it-ir-76": {
+      "office": {
+        "city": "Lecco",
+        "statutePage": 4
+      },
+      "leadership": {
+        "role": "federal-secretary",
+        "names": [
+          "Roberto Castelli"
+        ],
+        "sourceUrl": "https://partitopopolarenord.org/contatti/"
+      }
+    },
+    "it-ir-77": {
+      "office": {
+        "city": "Ragusa",
+        "statutePage": 3
+      },
+      "leadership": {
+        "role": "national-coordinator",
+        "names": [
+          "Roberto Ongaro"
+        ],
+        "sourceUrl": "https://www.lasicilia.it/news/politica/3049351/sinistra-futura-il-ragusano-gianni-battaglia-responsabile-nazionale-dell-organizzazione.html"
+      },
+      "alignment": {
+        "position": "left",
+        "sourceUrl": "https://www.sinistrafutura.it/documentazione/"
+      }
+    },
+    "it-ir-78": {
+      "office": {
+        "city": "Viareggio",
+        "statutePage": 7,
+        "address": "Via San Martino 232"
+      },
+      "leadership": {
+        "role": "president",
+        "names": [
+          "Roberto Vannacci"
+        ],
+        "sourceUrl": "https://futuronazionale.it/il-presidente-roberto-vannacci/"
+      },
+      "alignment": {
+        "position": "right",
+        "sourceUrl": "https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b"
+      }
+    }
+  }
+}

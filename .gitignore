@@ -1,0 +1,13 @@
+/node_modules/
+/.next/
+/out/
+/.vercel/
+/.env*
+/.venv/
+/.pytest_cache/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+/next-env.d.ts
+/playwright-report/
+/test-results/

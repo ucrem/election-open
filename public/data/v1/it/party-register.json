@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "source": {
+    "url": "https://www.parlamento.it/1063",
+    "section": "I",
+    "retrievedOn": "2026-12-06",
+    "sha256": "0fdebcd655b5db985ad2732ce87798806ae5c8c07598830b949e9f2431f7bfd7",
+    "excludedRemovals": 17
+  },
+  "parties": [
+    {
+      "id": "it-ir-39",
+      "name": "ALPE Autonomie - Liberté - Participation - Écologie",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/043/06_Alpe_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf"
+    },
+    {
+      "id": "it-ir-03",
+      "name": "Alternativa Popolare",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/003/G.U._n._9_del_12-01-2024_-_Alternativa_popolare_.pdf"
+    },
+    {
+      "id": "it-ir-51",
+      "name": "AZIONE",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/201/GU_n._70_AZIONE_Pubbl_Statuto_del_24_03_2022.pdf"
+    },
+    {
+      "id": "it-ir-55",
+      "name": "Cambiamo!",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/901/Cambiamo_-_Pubbl._Statuto_GU_n._187_del_27_07_2020.pdf"
+    },
+    {
+      "id": "it-ir-69",
+      "name": "Campobase",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/337/Campobase_-_Pubbl._Statuto_GU_n._69_del_24_03_2025.pdf"
+    },
+    {
+      "id": "it-ir-17",
+      "name": "Centro Democratico",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/020/Centro_Democratico_-_Pubbl._Statuto_GU_n._60_del_13_03_2025.pdf"
+    },
+    {
+      "id": "it-ir-60",
+      "name": "Coraggio Italia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/307/Coraggio_Italia_Pubbl_Statuto_GU_44_del_22_02_2022.pdf"
+    },
+    {
+      "id": "it-ir-73",
+      "name": "Democrazia Cristiana con Rotondi",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/351/Democrazia_Cristiana_con_Rotondi_GU_n._6_del_09_01_2025.pdf"
+    },
+    {
+      "id": "it-ir-43",
+      "name": "Democrazia Solidale - Demo.S",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/047/Democrazia_solidale-Demo.S__Pubbl_Statuto_GU_n._124_del_29_05_2019.pdf"
+    },
+    {
+      "id": "it-ir-31",
+      "name": "Die Freiheitlichen",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/035/01_DIE_FREIHEITLICHEN_Pubbl_Statuto_GU_98_del_28_04_2016_SO_14.pdf"
+    },
+    {
+      "id": "it-ir-50",
+      "name": "Dieci volte meglio",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/101/Dieci_Volte_Meglio_Pubbl_Statuto_GU_n._296_del_18_12_2019.pdf"
+    },
+    {
+      "id": "it-ir-47",
+      "name": "+ Europa",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/052/_Europa_GU_n._151_del_02_07_2025.pdf"
+    },
+    {
+      "id": "it-ir-13",
+      "name": "Europa Verde-Verdi",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/054/G.U._20-10-2025_n_244_Completa.pdf"
+    },
+    {
+      "id": "it-ir-61",
+      "name": "EUROPEISTI",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/309/GU_n._50_Europeisti_Pubbl_Statuto_del_01_03_2022.pdf"
+    },
+    {
+      "id": "it-ir-75",
+      "name": "Forza del Popolo",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/361/GU_n._104__Forza_del_Popolo_Pubb_Statuto__del_7_05_2025.pdf"
+    },
+    {
+      "id": "it-ir-04",
+      "name": "Fratelli d'Italia - Alleanza Nazionale",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/004/Fratelli_d_Italia__Pubbl_Statuto_GU_n._281_del_30_11_2019.pdf"
+    },
+    {
+      "id": "it-ir-78",
+      "name": "Futuro Nazionale con Roberto Vannacci",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/367/G.U._del_27_novembre_2026_n._277.pdf"
+    },
+    {
+      "id": "it-ir-37",
+      "name": "IDEA - Identità e Azione - popolo e libertà",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/041/04_Idea_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf"
+    },
+    {
+      "id": "it-ir-59",
+      "name": "Italexit per l'Italia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/303/Gazzetta_Ufficiale_-_11_marzo_2026_n._58.pdf"
+    },
+    {
+      "id": "it-ir-66",
+      "name": "Italia al Centro",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/323/Italia_al_Centro_Pubbl_Statuto_GU_n._287_del_09_12_2022.pdf"
+    },
+    {
+      "id": "it-ir-18",
+      "name": "Italia dei Valori",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/021/2015_10_20_GU_244_SO_56_Statuto_18_Italia_dei_Valori.pdf"
+    },
+    {
+      "id": "it-ir-52",
+      "name": "Italia Viva",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/321/Italia_Viva_GU_n._237_del_09_10_2024.pdf"
+    },
+    {
+      "id": "it-ir-68",
+      "name": "L'Italia C'è",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/331/L_Italia_C_è_-_Pubbl._Statuto-GU_n._255_del_31-10-23.pdf"
+    },
+    {
+      "id": "it-ir-11",
+      "name": "Lega Nord per l'Indipendenza della Padania",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/011/2021_07_29_-_GU_180_Lega_Nord.pdf"
+    },
+    {
+      "id": "it-ir-41",
+      "name": "Lega per Salvini Premier",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/045/Gazzetta_Ufficiale_del_22_luglio_2025_n._168.pdf"
+    },
+    {
+      "id": "it-ir-65",
+      "name": "Moderati",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/319/GU_n._141_Moderati_Pubbl_Statuto_del_18_06_2022pdf.pdf"
+    },
+    {
+      "id": "it-ir-63",
+      "name": "MoVimento 5 Stelle",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/315/M5S_GU_n._270_del_20_11_2025.pdf"
+    },
+    {
+      "id": "it-ir-14",
+      "name": "Movimento Associativo Italiani all'Estero - MAIE",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/017/2015_05_29_GU_123_Statuto_Movimento_Associativo_Italiani_Estero_MAIE.pdf"
+    },
+    {
+      "id": "it-ir-27",
+      "name": "Movimento La Puglia in Più",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/031/06_La_Puglia_in_Più_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf"
+    },
+    {
+      "id": "it-ir-15",
+      "name": "Movimento per le Destre Unite",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/018/2015_05_29_GU_123_Statuto_Movimento_per_le_Destre_Unite.pdf"
+    },
+    {
+      "id": "it-ir-20",
+      "name": "Movimento politico Forza Italia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/024/Forza_Italia_GU_n._167_del_9_01_2026.pdf"
+    },
+    {
+      "id": "it-ir-45",
+      "name": "Movimento politico Pensiero e Azione",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/050/Pensiero_e_Azione__Pubbl_Statuto_GU_n._23_del_29_01_2018.pdf"
+    },
+    {
+      "id": "it-ir-56",
+      "name": "Noi Moderati",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/001/GU_n._111_Noi_Moderati_Pubbl_Statuto_del_15_05_2025.pdf"
+    },
+    {
+      "id": "it-ir-09",
+      "name": "Partito Autonomista Trentino Tirolese",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/009/G.U._n._269____del_19_novembre_2025.pdf"
+    },
+    {
+      "id": "it-ir-01",
+      "name": "Partito della Rifondazione Comunista - Sinistra Europea",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/001/GU_n._280_PRC-SE_Pubbl_Statuto_del_02_12_2025.pdf"
+    },
+    {
+      "id": "it-ir-29",
+      "name": "Partito Democratico",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/033/P.D.__Pubbl_Statuto_GU_n.44_del_22_02_2024.pdf"
+    },
+    {
+      "id": "it-ir-74",
+      "name": "Partito Liberaldemocratico",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/355/Liberali_Democratici_Europei_Libdem_GU__n._128_del_5_06__2025.pdf"
+    },
+    {
+      "id": "it-ir-28",
+      "name": "Partito Liberale Italiano",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/032/09_Partito_Liberale_Italiano_Pubbl_Nuovo_Statuto_GU_301_del_27_12_2016_SO_60.pdf"
+    },
+    {
+      "id": "it-ir-76",
+      "name": "Partito Popolare del Nord - Autonomia e Libertà",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/363/Gazzetta_Ufficiale_del_23_luglio_2025_n._169.pdf",
+      "nameSourceUrl": "https://www.gazzettaufficiale.it/eli/id/2025/07/23/25A03938/SG"
+    },
+    {
+      "id": "it-ir-05",
+      "name": "Partito Socialista Italiano",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/013/07_Partito_Socialista_Italiano_Pubbl_Nuovo_Statuto_GU_301_del_27_12_2016_SO_60.pdf"
+    },
+    {
+      "id": "it-ir-49",
+      "name": "Patto per il Nord",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/055/Gazzetta_Ufficiale_n._297_del_23-12-2025_.pdf"
+    },
+    {
+      "id": "it-ir-72",
+      "name": "Patto per l'Autonomia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/349/GU_n._268_Patto_per_l_Autonomia_Pubbl_Statuto_del_15_11_2024.pdf"
+    },
+    {
+      "id": "it-ir-32",
+      "name": "Possibile",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/036/02_POSSIBILE_Pubbl_Statuto_GU_98_del_28_04_2016_SO_14.pdf"
+    },
+    {
+      "id": "it-ir-58",
+      "name": "Pour l'Autonomie - Per l'Autonomia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/301/Pour_L_Autonomie_Pubbl_Statuto_GU_n._113_del_16_05_2023.pdf"
+    },
+    {
+      "id": "it-ir-53",
+      "name": "Radicali Italiani",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/501/Radicali_Italiani__Pubbl_Statuto_GU_n._286_del_10_12_2025.pdf"
+    },
+    {
+      "id": "it-ir-70",
+      "name": "Rassemblement Valdôtain",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/343/Gazzetta_Ufficiale_10-03-26_n._57.pdf"
+    },
+    {
+      "id": "it-ir-64",
+      "name": "Sicilia Vera",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/317/GU_n._114_Sicilia_Vera_Pubbl_Statuto_del_17_05_2022.pdf"
+    },
+    {
+      "id": "it-ir-57",
+      "name": "Siciliani Liberi",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/101/Siciliani_Liberi_Pubbl_Statuto_GU_n.118_del_19_05_2021.pdf"
+    },
+    {
+      "id": "it-ir-77",
+      "name": "Sinistra Futura - Costituente per la Nuova Sinistra",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/365/Gazzetta_Ufficiale_n._30_del_6_febbraio_2026.pdf"
+    },
+    {
+      "id": "it-ir-44",
+      "name": "Sinistra Italiana",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/049/Sinistra_Italiana_Pubbl_Statuto_GU_n._274_del_17_11_2021.pdf"
+    },
+    {
+      "id": "it-ir-02",
+      "name": "Solidarietà - Libertà, Giustizia e Pace",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/002/2014_10_28_GU_251_SO_81_02_Statuto_Solidarieta_Liberta_Giustizia_e_Pace.pdf"
+    },
+    {
+      "id": "it-ir-34",
+      "name": "Stella Alpina",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/038/01_Stella_Alpina_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf"
+    },
+    {
+      "id": "it-ir-67",
+      "name": "Sud chiama Nord",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/325/Sud_chiama_Nord_Pubbl_Statuto_GU_n._297_del_21_12_2022.pdf"
+    },
+    {
+      "id": "it-ir-08",
+      "name": "Süd-Tiroler Freiheit -Freies Bündnis für Tirol",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/008/2014_10_28_GU_251_SO_81_08_Statuto_Sud_Tiroler_Freiheit.pdf"
+    },
+    {
+      "id": "it-ir-19",
+      "name": "Südtiroler Volkspartei",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/023/Sudtiroler_Wolkspartei__Pubbl_Statuto_GU_n._23_del_29_01_2018.pdf"
+    },
+    {
+      "id": "it-ir-54",
+      "name": "TEAM K",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/801/Team_K__Pubbl_Statuto_GU_n._149_del_13_06_2020.pdf"
+    },
+    {
+      "id": "it-ir-25",
+      "name": "UDC-Unione di Centro",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/029/04_UDC_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf"
+    },
+    {
+      "id": "it-ir-26",
+      "name": "Union Valdôtaine",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/030/Gazzetta_Ufficiale_n._240_del_15_ottobre_2026.pdf"
+    },
+    {
+      "id": "it-ir-22",
+      "name": "Unione Sudamericana Emigrati Italiani",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/026/01_USEI_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf"
+    },
+    {
+      "id": "it-ir-07",
+      "name": "Verdi del Sudtirolo/Alto Adige - Grüne Südtirols - Verdi-Grüne-Vërc",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/007/2014_10_28_GU_251_SO_81_07_Statuto_Verdi_del_Sudtirolo.pdf"
+    },
+    {
+      "id": "it-ir-71",
+      "name": "Volt Italia",
+      "statuteUrl": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/341/Volt_Italia-Pubbl_Statuto_GU_n._149_del_27_06_2024.pdf"
+    }
+  ]
+}

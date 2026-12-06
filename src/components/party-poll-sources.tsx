@@ -1,0 +1,111 @@
+import { ArrowDownToLine, ArrowRight } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { formatDate } from "@/lib/date-format";
+import type { Locale, Messages } from "@/lib/messages";
+import { methodologyHref } from "@/lib/methodology";
+import { nationalPolling, nationalPollingPath } from "@/lib/party-polling";
+
+export function PartyPollSources({
+  locale,
+  text,
+}: {
+  locale: Locale;
+  text: Messages;
+}) {
+  const regionalLocale = text.snapshotDateFormat;
+  const date = (value: string) =>
+    formatDate(regionalLocale, value, { dateStyle: "short" });
+  const count = new Intl.NumberFormat(regionalLocale);
+
+  return (
+    <Card id="party-polls" aria-labelledby="party-poll-sources-title">
+      <div className="card-heading method-heading">
+        <div>
+          <h2 id="party-poll-sources-title">{text.partyPollSources}</h2>
+          <p>{text.partyPollMethod}</p>
+        </div>
+        <a className="quiet-button" href={nationalPollingPath} download>
+          <ArrowDownToLine size={16} aria-hidden="true" />{" "}
+          {text.downloadPartyPolls}
+        </a>
+      </div>
+      <div
+        className="table-scroll polls-table"
+        tabIndex={0}
+        role="region"
+        aria-label={text.partyPollSources}
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{text.pollingSource}</th>
+              <th scope="col">{text.partyPollCommissioner}</th>
+              <th scope="col">{text.partyPollFieldwork}</th>
+              <th scope="col">{text.publishedAt}</th>
+              <th scope="col">{text.sample}</th>
+              <th scope="col">{text.partyPollDocument}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {nationalPolling.polls
+              .slice(-10)
+              .toReversed()
+              .map((poll) => (
+                <tr key={poll.documentId} title={poll.title}>
+                  <th scope="row">{poll.pollster}</th>
+                  <td>
+                    {poll.publicationUrl ? (
+                      <a href={poll.publicationUrl} className="underline">
+                        {poll.commissioner}
+                      </a>
+                    ) : (
+                      poll.commissioner
+                    )}
+                  </td>
+                  <td>
+                    <time dateTime={poll.fieldworkStart}>
+                      {date(poll.fieldworkStart)}
+                    </time>
+                    {poll.fieldworkEnd !== poll.fieldworkStart && (
+                      <>
+                        {" "}
+                        –{" "}
+                        <time dateTime={poll.fieldworkEnd}>
+                          {date(poll.fieldworkEnd)}
+                        </time>
+                      </>
+                    )}
+                  </td>
+                  <td>
+                    <time dateTime={poll.publishedAt}>
+                      {date(poll.publishedAt)}
+                    </time>
+                  </td>
+                  <td>{count.format(poll.sampleSize)}</td>
+                  <td>{poll.documentId}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="section-note flex flex-wrap gap-x-4 gap-y-1">
+        <a
+          className="inline-flex items-center gap-1.5 font-semibold text-accent underline"
+          href={`/${locale}/polls/`}
+        >
+          {text.openPolls}
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+        <a className="underline" href={nationalPolling.sourceUrl}>
+          {text.partyPollArchive}
+        </a>
+        <a className="law-link" href={methodologyHref(locale, "sources")}>
+          {text.methodology}
+        </a>
+        <a className="underline" href="/party-logos/credits.txt">
+          {text.partyProfileCredits}
+        </a>
+      </p>
+    </Card>
+  );
+}

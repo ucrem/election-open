@@ -1,0 +1,80 @@
+ElectionOpen | Party symbols and political orientation
+
+Each symbol identifies a party. The party marks retain their own rights and
+are outside the application's MIT license. The bundled images have been
+scaled proportionally and encoded as WebP.
+
+Files named register-XX.webp reproduce symbols from the relevant party's
+registered statute, official party website or public electoral notice. The
+party detail panel links directly to the source for each of these files.
+Some statutes reproduce symbols in grayscale. Where a public electoral notice
+is used, the image represents the emblem filed for the election cited.
+
+fdi.webp — Fratelli d'Italia, from the party's logo download.
+https://www.fratelli-italia.it/fratelli-ditalia-cambia-simbolo/
+
+pd.webp — Partito Democratico, attributed to Nicola Storto / Partito Democratico
+on Wikimedia Commons. The scaled copy is CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:PartitoDemocratico_logo.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+m5s.webp — MoVimento 5 Stelle, from the party website.
+https://www.movimento5stelle.eu/
+
+fi.webp — Forza Italia, from Forza Italia via Wikimedia Commons.
+The scaled copy is CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Forza_Italia_Berlusconi_PPE.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+fn.webp — Futuro Nazionale, from the party's logo download.
+https://futuronazionale.it/il-logo/
+
+lega.webp — Lega Italia Federale, from the party website.
+https://legaonline.it/la-settimana-leghista-39/
+
+azione.webp — Azione, from the party website.
+https://www.azione.it/
+
+italia-viva.webp — Italia Viva, from the party's official symbol download.
+https://www.italiaviva.it/logoufficiale
+
+piu-europa.webp — Più Europa, from the party website.
+https://www.piueuropa.eu/
+
+svp.webp — Südtiroler Volkspartei, from the party website.
+https://www.svp.eu/
+
+noi-moderati.webp — Noi Moderati, from the party website.
+https://www.noimoderati.it/
+
+volt.webp — Volt Italia, from the party website.
+https://www.voltitalia.it/
+
+alternativa-popolare.webp — Alternativa Popolare, from the party website.
+https://www.alternativapopolare.it/
+
+psi.webp — Partito Socialista Italiano, from the party website.
+https://www.partitosocialista.it/
+
+udc.webp — UDC-Unione di Centro, from the party website.
+https://www.udc-italia.it/
+
+possibile.webp — Possibile, from the party website.
+https://www.possibile.com/
+
+radicali-italiani.webp — Radicali Italiani, from the party website.
+https://radicali.it/
+
+The colours summarize general political orientation. The reference for the
+five covered parties is the CHES Europe 2024 general left–right axis (lrgen,
+0 = extreme left, 10 = extreme right). Approximate categories for these cards:
+centre-left (2 to <4.5), centre (4.5 to <5.5), centre-right (5.5 to <7.5),
+and right (7.5 to 10). PD (2.93) and M5S (3.33) are centre-left, Forza Italia
+(6.73) is centre-right, and FdI (8.47) and Lega (8.67) are right.
+https://www.chesdata.eu/ches-europe/
+https://doi.org/10.1016/j.electstud.2025.102981
+
+Futuro Nazionale was founded after the CHES survey. Its right category follows
+the current statute and independent coverage.
+https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.codiceRedazionale=26A05996&atto.dataPubblicazioneGazzetta=2026-11-27
+https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b

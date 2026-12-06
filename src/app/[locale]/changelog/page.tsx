@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import { ArrowUpRight, History } from "lucide-react";
+import { notFound } from "next/navigation";
+import { SiteHeader } from "@/components/site-header";
+import { Card } from "@/components/ui/card";
+import { formatDate } from "@/lib/date-format";
+import { isLocale, messages } from "@/lib/messages";
+
+const releaseDate = "2026-12-06";
+const version = "v0.1.0";
+const releaseUrl = `https://github.com/ucrem/election-open/releases/tag/${version}`;
+
+const content = {
+  it: {
+    description: "Le versioni pubbliche e le novità di ElectionOpen.",
+    heading: "Prima versione pubblica",
+    changes: [
+      "Panoramica italiana con medie dei sondaggi, andamento dei partiti e fonti consultabili.",
+      "Confronto a 12 mesi, archivio delle rilevazioni e download dei dati nazionali.",
+      "Mappa con proiezioni comunali, sondaggi locali dove disponibili e risultati della Camera del 2022.",
+      "Registro dei partiti, guida alla legge elettorale e simulatore proporzionale dei seggi.",
+      "Interfaccia in italiano e inglese, temi chiaro e scuro e metodologia con esempi di calcolo.",
+    ],
+    releaseLink: "Release su GitHub",
+  },
+  en: {
+    description: "Public releases and changes to ElectionOpen.",
+    heading: "First public release",
+    changes: [
+      "Italian dashboard with national polling averages, party trends and source references.",
+      "A 12-month comparison chart, a survey archive and downloadable national polling data.",
+      "Map with municipal projections, local polls where available and 2022 Chamber results.",
+      "Party directory, electoral law guide and proportional seat simulator.",
+      "Italian and English interfaces, light and dark themes, and worked methodology examples.",
+    ],
+    releaseLink: "GitHub release",
+  },
+};
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return {
+    title: "Changelog | ElectionOpen",
+    description: content[locale].description,
+    alternates: {
+      canonical: `/${locale}/changelog/`,
+      languages: { it: "/it/changelog/", en: "/en/changelog/" },
+    },
+  };
+}
+
+export default async function ChangelogPage({ params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const copy = content[locale];
+
+  return (
+    <>
+      <SiteHeader locale={locale} page="changelog/" />
+      <main id="content" className="page-shell methodology-page">
+        <header className="methodology-hero">
+          <div>
+            <History
+              size={23}
+              className="methodology-hero-icon"
+              aria-hidden="true"
+            />
+            <h1>Changelog</h1>
+            <p>{copy.description}</p>
+          </div>
+        </header>
+        <Card
+          id={version}
+          className="mt-5 max-w-3xl"
+          aria-labelledby="release-title"
+        >
+          <div className="card-heading">
+            <div>
+              <h2 id="release-title">{copy.heading}</h2>
+              <p>
+                <strong className="text-accent">{version}</strong> ·{" "}
+                <time dateTime={releaseDate}>
+                  {formatDate(
+                    messages[locale].snapshotDateFormat,
+                    releaseDate,
+                    { dateStyle: "long" },
+                  )}
+                </time>
+              </p>
+            </div>
+            <a className="quiet-button" href={releaseUrl}>
+              {copy.releaseLink}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+            {copy.changes.map((change) => (
+              <li key={change}>{change}</li>
+            ))}
+          </ul>
+        </Card>
+      </main>
+    </>
+  );
+}

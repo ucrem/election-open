@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "chamber": "camera",
+  "electionDate": "2022-09-25",
+  "boundariesAsOf": "2026-01-01",
+  "publisher": "Ministero dell'Interno – DAIT / Eligendo",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://dait.interno.gov.it/documenti/opendata/catalogoagid/camera-2022-Italia-livcomune.csv",
+  "catalog": "https://www.dati.gov.it/node/view-dataset/dataset?id=caca3eec-122a-4668-a75b-3a2426ce3ae6",
+  "sourceSha256": "9f4f49dd0dfde3d1ea32ccda9665d6d230959f97ce074418ef2553242aa675b3",
+  "istatArchive": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+  "istatArchiveSha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+  "istatChanges": "https://www.istat.it/wp-content/uploads/2024/09/Novita-2026-2017.pdf",
+  "regions": {
+    "1": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 548601,
+      "totalListVotes": 2016655
+    },
+    "3": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 1399195,
+      "totalListVotes": 4875021
+    },
+    "4": {
+      "leadingLists": [
+        "SUDTIROLER VOLKSPARTEI (SVP) - PATT"
+      ],
+      "leadingVotes": 106092,
+      "totalListVotes": 469636
+    },
+    "5": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 796219,
+      "totalListVotes": 2422514
+    },
+    "6": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 177873,
+      "totalListVotes": 562810
+    },
+    "7": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 171331,
+      "totalListVotes": 701702
+    },
+    "8": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 625539,
+      "totalListVotes": 2230740
+    },
+    "9": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 478165,
+      "totalListVotes": 1809965
+    },
+    "10": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 130842,
+      "totalListVotes": 420671
+    },
+    "11": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 216474,
+      "totalListVotes": 735449
+    },
+    "12": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 822545,
+      "totalListVotes": 2605047
+    },
+    "13": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 167639,
+      "totalListVotes": 600116
+    },
+    "14": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 30549,
+      "totalListVotes": 123575
+    },
+    "15": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 777053,
+      "totalListVotes": 2233842
+    },
+    "16": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 466818,
+      "totalListVotes": 1669261
+    },
+    "17": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 58748,
+      "totalListVotes": 237653
+    },
+    "18": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 205323,
+      "totalListVotes": 697195
+    },
+    "19": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 564019,
+      "totalListVotes": 1999801
+    },
+    "20": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 158268,
+      "totalListVotes": 658002
+    }
+  },
+  "provinces": {
+    "2": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 25616,
+      "totalListVotes": 78564
+    },
+    "3": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 51420,
+      "totalListVotes": 171197
+    },
+    "4": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 84848,
+      "totalListVotes": 273352
+    },
+    "5": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 28228,
+      "totalListVotes": 95056
+    },
+    "6": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 56569,
+      "totalListVotes": 192227
+    },
+    "8": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 26591,
+      "totalListVotes": 88250
+    },
+    "9": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 35093,
+      "totalListVotes": 128283
+    },
+    "11": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 27075,
+      "totalListVotes": 103171
+    },
+    "12": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 127757,
+      "totalListVotes": 425913
+    },
+    "13": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 90756,
+      "totalListVotes": 293309
+    },
+    "14": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 28409,
+      "totalListVotes": 86304
+    },
+    "16": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 177358,
+      "totalListVotes": 565656
+    },
+    "17": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 206683,
+      "totalListVotes": 638501
+    },
+    "18": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 78440,
+      "totalListVotes": 254960
+    },
+    "19": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 56363,
+      "totalListVotes": 176656
+    },
+    "20": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 59131,
+      "totalListVotes": 192527
+    },
+    "21": {
+      "leadingLists": [
+        "SUDTIROLER VOLKSPARTEI (SVP) - PATT"
+      ],
+      "leadingVotes": 91008,
+      "totalListVotes": 207272
+    },
+    "22": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 66671,
+      "totalListVotes": 262364
+    },
+    "23": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 161096,
+      "totalListVotes": 457627
+    },
+    "24": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 141913,
+      "totalListVotes": 435216
+    },
+    "25": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 32013,
+      "totalListVotes": 93465
+    },
+    "26": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 145995,
+      "totalListVotes": 436957
+    },
+    "28": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 151988,
+      "totalListVotes": 478496
+    },
+    "29": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 39368,
+      "totalListVotes": 114857
+    },
+    "30": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 81095,
+      "totalListVotes": 249909
+    },
+    "31": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 16595,
+      "totalListVotes": 63724
+    },
+    "32": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 29417,
+      "totalListVotes": 101265
+    },
+    "33": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 46000,
+      "totalListVotes": 135258
+    },
+    "34": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 59834,
+      "totalListVotes": 215091
+    },
+    "35": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 79275,
+      "totalListVotes": 264176
+    },
+    "36": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 104979,
+      "totalListVotes": 355021
+    },
+    "38": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 53119,
+      "totalListVotes": 173968
+    },
+    "39": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 58846,
+      "totalListVotes": 196448
+    },
+    "40": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 53225,
+      "totalListVotes": 197993
+    },
+    "41": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 47915,
+      "totalListVotes": 175410
+    },
+    "42": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 60590,
+      "totalListVotes": 225816
+    },
+    "43": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 49105,
+      "totalListVotes": 149445
+    },
+    "44": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 31538,
+      "totalListVotes": 102605
+    },
+    "45": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 24221,
+      "totalListVotes": 90971
+    },
+    "46": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 58435,
+      "totalListVotes": 187237
+    },
+    "47": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 42302,
+      "totalListVotes": 142938
+    },
+    "49": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 42298,
+      "totalListVotes": 161260
+    },
+    "50": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 56177,
+      "totalListVotes": 211265
+    },
+    "51": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 48431,
+      "totalListVotes": 166005
+    },
+    "52": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 40438,
+      "totalListVotes": 130789
+    },
+    "53": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 33624,
+      "totalListVotes": 101865
+    },
+    "54": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 97024,
+      "totalListVotes": 313711
+    },
+    "55": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 33818,
+      "totalListVotes": 106960
+    },
+    "56": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 59914,
+      "totalListVotes": 153339
+    },
+    "57": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 26715,
+      "totalListVotes": 73714
+    },
+    "59": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 79446,
+      "totalListVotes": 249042
+    },
+    "60": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 71450,
+      "totalListVotes": 223125
+    },
+    "61": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 121758,
+      "totalListVotes": 353411
+    },
+    "62": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 25861,
+      "totalListVotes": 119578
+    },
+    "64": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 45604,
+      "totalListVotes": 174196
+    },
+    "65": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 110143,
+      "totalListVotes": 445830
+    },
+    "66": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 43519,
+      "totalListVotes": 135064
+    },
+    "67": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 37995,
+      "totalListVotes": 140417
+    },
+    "68": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 39528,
+      "totalListVotes": 150404
+    },
+    "69": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 46597,
+      "totalListVotes": 174231
+    },
+    "70": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 23621,
+      "totalListVotes": 89561
+    },
+    "71": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 91689,
+      "totalListVotes": 235469
+    },
+    "73": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 67322,
+      "totalListVotes": 241041
+    },
+    "74": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 45203,
+      "totalListVotes": 158944
+    },
+    "75": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 95701,
+      "totalListVotes": 340706
+    },
+    "76": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 37878,
+      "totalListVotes": 159494
+    },
+    "77": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 20870,
+      "totalListVotes": 78159
+    },
+    "78": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 95061,
+      "totalListVotes": 267976
+    },
+    "79": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 37615,
+      "totalListVotes": 130714
+    },
+    "81": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 43812,
+      "totalListVotes": 157685
+    },
+    "84": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 48723,
+      "totalListVotes": 167499
+    },
+    "85": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 27847,
+      "totalListVotes": 99310
+    },
+    "86": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 18761,
+      "totalListVotes": 71065
+    },
+    "88": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 31988,
+      "totalListVotes": 112906
+    },
+    "89": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 51882,
+      "totalListVotes": 154052
+    },
+    "93": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 50766,
+      "totalListVotes": 147912
+    },
+    "94": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 8351,
+      "totalListVotes": 34014
+    },
+    "96": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 27080,
+      "totalListVotes": 83211
+    },
+    "97": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 48564,
+      "totalListVotes": 170610
+    },
+    "98": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 33362,
+      "totalListVotes": 109694
+    },
+    "99": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 46983,
+      "totalListVotes": 162294
+    },
+    "100": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 32794,
+      "totalListVotes": 115674
+    },
+    "101": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 21352,
+      "totalListVotes": 55486
+    },
+    "102": {
+      "leadingLists": [
+        "FORZA ITALIA"
+      ],
+      "leadingVotes": 14392,
+      "totalListVotes": 57683
+    },
+    "103": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 22159,
+      "totalListVotes": 73504
+    },
+    "108": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 121582,
+      "totalListVotes": 443019
+    },
+    "109": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 27326,
+      "totalListVotes": 82173
+    },
+    "110": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 43393,
+      "totalListVotes": 157209
+    },
+    "113": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 15938,
+      "totalListVotes": 61401
+    },
+    "114": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 13953,
+      "totalListVotes": 57550
+    },
+    "115": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 17866,
+      "totalListVotes": 61661
+    },
+    "116": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 4730,
+      "totalListVotes": 21238
+    },
+    "117": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 9897,
+      "totalListVotes": 38903
+    },
+    "119": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 12391,
+      "totalListVotes": 51686
+    },
+    "201": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 252681,
+      "totalListVotes": 1049544
+    },
+    "210": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 94300,
+      "totalListVotes": 381998
+    },
+    "215": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 370790,
+      "totalListVotes": 1517872
+    },
+    "227": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 123846,
+      "totalListVotes": 405896
+    },
+    "237": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 169222,
+      "totalListVotes": 530491
+    },
+    "248": {
+      "leadingLists": [
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "leadingVotes": 154413,
+      "totalListVotes": 501961
+    },
+    "258": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 585020,
+      "totalListVotes": 1905827
+    },
+    "263": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 474816,
+      "totalListVotes": 1140827
+    },
+    "272": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 144962,
+      "totalListVotes": 535892
+    },
+    "280": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 40372,
+      "totalListVotes": 185336
+    },
+    "282": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 163281,
+      "totalListVotes": 498574
+    },
+    "283": {
+      "leadingLists": [
+        "SUD CHIAMA NORD"
+      ],
+      "leadingVotes": 81377,
+      "totalListVotes": 274543
+    },
+    "287": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 133104,
+      "totalListVotes": 464167
+    },
+    "312": {
+      "leadingLists": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "leadingVotes": 32403,
+      "totalListVotes": 131671
+    },
+    "318": {
+      "leadingLists": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "leadingVotes": 58371,
+      "totalListVotes": 233892
+    }
+  }
+}

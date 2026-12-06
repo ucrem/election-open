@@ -1,0 +1,87 @@
+import { z } from "zod";
+import snapshot from "../../public/data/v1/it/party-details.json";
+
+const sourceUrl = z.url({ protocol: /^https$/ });
+const officeFields = {
+  city: z.string().min(1),
+  address: z.string().min(1).optional(),
+};
+
+const partyDetailsSchema = z.strictObject({
+  office: z
+    .union([
+      z.strictObject({ ...officeFields, sourceUrl }),
+      z.strictObject({
+        ...officeFields,
+        statutePage: z.number().int().positive(),
+      }),
+    ])
+    .optional(),
+  leadership: z
+    .strictObject({
+      names: z.array(z.string().min(1)).min(1),
+      role: z.enum([
+        "president",
+        "national-president",
+        "national-coordinator",
+        "secretary",
+        "acting-secretary",
+        "national-secretary",
+        "national-secretary-f",
+        "federal-secretary",
+        "federal-commissioner",
+        "legal-representative",
+        "general-secretary",
+        "political-secretary",
+        "political-secretary-f",
+        "national-secretariat",
+        "national-spokespeople",
+        "co-spokespeople",
+        "chair",
+        "leader",
+      ]),
+      sourceUrl,
+    })
+    .optional(),
+  alignment: z
+    .strictObject({
+      position: z.enum([
+        "left",
+        "centre-left",
+        "centre",
+        "centre-right",
+        "right",
+        "cross-spectrum",
+      ]),
+      sourceUrl,
+      historical: z.literal(true).optional(),
+    })
+    .optional(),
+});
+
+const { parties } = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    checkedOn: z.iso.date(),
+    parties: z.record(z.string().regex(/^it-ir-\d{2,4}$/), partyDetailsSchema),
+  })
+  .parse(snapshot);
+
+export function getPartyDetails(id: string, statuteUrl: string) {
+  const { office, leadership, alignment } = parties[id] ?? {};
+  return {
+    office: office && {
+      city: office.city,
+      address: office.address,
+      fromRegisteredStatute: "statutePage" in office,
+      sourceUrl:
+        "statutePage" in office
+          ? `${statuteUrl}#page=${office.statutePage}`
+          : office.sourceUrl,
+    },
+    leadership,
+    alignment,
+  };
+}
+
+export type PartyDetails = ReturnType<typeof getPartyDetails>;

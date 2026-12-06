@@ -1,0 +1,1891 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/400.css";
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #09121b;
+  --color-ink: #e8f0f7;
+  --color-muted: #a4b7c8;
+  --color-outline: #253747;
+  --color-accent: #65ddd0;
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+}
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+button,
+a,
+summary,
+select {
+  @apply touch-manipulation;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+:focus-visible {
+  @apply outline-2 outline-offset-4 outline-accent;
+}
+main,
+section[id] {
+  scroll-margin-block-start: 1.5rem;
+}
+.page-shell {
+  width: 100%;
+  padding-inline: clamp(0.75rem, 1.3vw, 1.5rem);
+}
+.skip-link {
+  @apply fixed top-3 left-4 z-50 -translate-y-[150%] rounded-lg bg-paper px-4 py-2 font-semibold focus:translate-y-0;
+}
+
+.site-header {
+  @apply border-b border-outline bg-[#0b1621];
+}
+.site-header-inner {
+  @apply flex min-h-16 items-center justify-between gap-5;
+}
+.brand {
+  @apply inline-flex shrink-0 items-center gap-2.5 text-xl font-semibold tracking-tight;
+}
+.brand-icon {
+  @apply grid size-8.5 shrink-0 place-items-center rounded-[0.65rem] border;
+  --brand-ballot: #8af0dd;
+  --brand-check: #123b39;
+  --brand-tray: #143941;
+  background: linear-gradient(145deg, #224949, #112b34 72%);
+  border-color: #3c655f;
+  box-shadow: inset 0 1px 0 #ffffff17;
+  color: #82c9c4;
+}
+.brand-accent {
+  @apply text-accent;
+}
+.main-nav {
+  @apply flex items-center gap-7 text-sm font-medium text-muted;
+}
+.main-nav a {
+  @apply whitespace-nowrap py-3 hover:text-accent hover:underline;
+  text-underline-offset: 0.3em;
+}
+.main-nav a[aria-current="page"] {
+  @apply text-accent underline;
+}
+.header-preferences {
+  @apply flex shrink-0 items-center gap-1.5 sm:gap-3;
+}
+.theme-toggle {
+  @apply inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg border border-outline bg-paper px-2 text-xs font-medium text-ink hover:border-accent hover:text-accent;
+}
+.theme-toggle span {
+  @apply hidden sm:inline;
+}
+.language-control {
+  @apply flex shrink-0 items-center gap-1 text-xs font-semibold text-muted;
+}
+.language-control > svg {
+  @apply mr-1;
+}
+.language-control a {
+  @apply rounded-md px-2 py-1.5 hover:bg-[#203444];
+}
+.language-control a[aria-current] {
+  @apply bg-[#153735] text-accent;
+}
+
+.election-page-head {
+  @apply flex flex-wrap items-end justify-between gap-4 pt-6 pb-5;
+}
+.election-title {
+  @apply flex items-center gap-3;
+}
+.election-title h1 {
+  @apply font-display text-[clamp(2.5rem,4vw,4rem)] leading-none font-normal tracking-tight;
+}
+.italy-flag,
+.polling-page-heading {
+  --italy-tricolor: linear-gradient(
+    90deg,
+    #32b887 33.333%,
+    #f8fafc 33.333% 66.667%,
+    #e5727f 66.667%
+  );
+}
+.italy-flag {
+  @apply block h-3 w-4.5 shrink-0 rounded-[2px];
+  background: var(--italy-tricolor);
+}
+.page-context {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2 pb-1 text-xs text-muted;
+}
+.page-context time {
+  @apply ml-1.5 font-semibold text-ink;
+}
+.mobile-law-summary {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-outline bg-[#101d2a] px-4 py-2.5;
+}
+.mobile-law-summary > div {
+  @apply grid gap-0.5;
+}
+.mobile-law-summary p {
+  @apply text-xs text-muted;
+}
+.mobile-law-summary strong {
+  @apply text-sm font-semibold tabular-nums;
+}
+.mobile-law-summary a {
+  @apply inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-accent;
+}
+.demo-chip {
+  @apply mb-2 inline-flex items-center gap-2 rounded-md border border-[#665338] bg-[#362c21] px-2.5 py-1 text-xs font-semibold text-[#f4d396];
+}
+.demo-chip span {
+  @apply size-1.5 rounded-full bg-[#edbc68];
+}
+
+.election-explorer {
+  @apply grid min-w-0 items-start gap-4;
+  grid-template-areas: "map" "lists" "seats";
+}
+.party-card-panel {
+  grid-area: lists;
+}
+.map-panel {
+  grid-area: map;
+}
+.seat-rail {
+  @apply grid min-w-0 content-start gap-3;
+  grid-area: seats;
+}
+@media (min-width: 46rem) {
+  .election-explorer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "map map" "lists seats";
+  }
+}
+@media (min-width: 70rem) {
+  .mobile-law-summary {
+    @apply hidden;
+  }
+  .election-explorer {
+    grid-template-columns: minmax(13rem, 0.82fr) minmax(0, 2.45fr) minmax(
+        17rem,
+        1fr
+      );
+    grid-template-areas: "lists map seats";
+  }
+}
+
+.rail-header {
+  @apply flex items-center justify-between gap-2;
+}
+.rail-header h2,
+.map-header h2 {
+  @apply text-[1rem] font-semibold tracking-tight;
+}
+.rail-header > span:not(.seat-icon) {
+  @apply shrink-0 text-xs text-muted;
+}
+.party-directory {
+  @apply min-w-0 pt-3 pb-8 sm:pt-5;
+}
+.party-directory-head {
+  @apply grid min-w-0 items-center gap-6 rounded-[1.25rem] border border-outline px-4 py-6 sm:px-7 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-9 lg:px-9 lg:py-8;
+  background:
+    radial-gradient(ellipse at 2% 36%, #87445136, transparent 56%),
+    radial-gradient(ellipse at 96% 58%, #2565a93b, transparent 60%),
+    radial-gradient(circle, #c0d9fa19 0.6px, transparent 1px) 2px 2px / 8px 8px,
+    #101b28;
+}
+.party-directory-intro {
+  @apply grid min-w-0 gap-3;
+}
+.party-register-scope {
+  @apply flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.11em] text-muted uppercase;
+}
+.party-directory-head .election-title h1 {
+  @apply text-[clamp(2.85rem,5.1vw,5.15rem)] leading-[0.95];
+}
+.party-directory-date {
+  @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted;
+}
+.party-directory-date a {
+  @apply text-ink underline decoration-muted/70 underline-offset-3 hover:text-accent;
+}
+.party-directory-date time {
+  @apply whitespace-nowrap;
+}
+.party-directory-overview {
+  @apply min-w-0 rounded-xl border border-[#34495f] bg-[#0b1522]/85 p-3.5 sm:p-4;
+}
+.party-directory-overview h2 {
+  @apply text-sm font-medium text-ink;
+}
+.party-overview-bar {
+  @apply mt-3 flex h-2.5 gap-1 overflow-hidden rounded-full;
+}
+.party-overview-bar span {
+  flex-basis: 0;
+  min-width: 4px;
+  background: var(--group-tone);
+}
+.party-overview-links {
+  @apply mt-3 flex flex-wrap gap-1.5;
+}
+.party-overview-links a {
+  @apply inline-flex min-h-8 items-center gap-1.5 rounded-md border border-outline bg-paper px-2 text-xs font-medium text-muted hover:border-muted hover:text-ink;
+}
+.party-overview-links strong {
+  @apply text-ink tabular-nums;
+}
+.party-group-dot {
+  @apply size-2 shrink-0 rounded-full;
+  background: var(--group-tone);
+}
+.party-directory [data-group="left"] {
+  --group-tone: #f18699;
+}
+.party-directory [data-group="right"] {
+  --group-tone: #80b7ff;
+}
+.party-directory [data-group="centre"] {
+  --group-tone: #edcc96;
+}
+.party-directory [data-group="cross-spectrum"] {
+  --group-tone: #8bcac4;
+}
+.party-directory [data-group="unknown"] {
+  --group-tone: #9babbe;
+}
+.party-directory-toolbar {
+  @apply my-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-outline bg-[#0d1925] p-2.5 sm:flex sm:flex-wrap;
+}
+.party-poll-filter {
+  @apply flex min-h-10 cursor-pointer items-center gap-2 justify-self-start rounded-lg border border-outline bg-[#132231] px-2.5 text-xs font-medium text-ink hover:border-muted sm:px-3;
+}
+.party-poll-filter input {
+  @apply size-4 shrink-0 accent-accent;
+}
+.party-poll-filter:has(input:checked) {
+  @apply border-[#527485] bg-[#183340];
+}
+.directory-count {
+  @apply col-start-2 row-start-1 justify-self-end text-xs whitespace-nowrap text-muted tabular-nums;
+}
+.directory-count strong {
+  @apply text-ink;
+}
+.party-directory-actions {
+  @apply contents sm:ml-auto sm:flex sm:flex-wrap sm:items-center sm:gap-3;
+}
+.party-register-download {
+  @apply min-h-10;
+}
+.party-search {
+  @apply flex min-h-10 min-w-0 flex-[1_1_16rem] items-center gap-2 rounded-lg border border-outline bg-paper px-3 text-muted;
+}
+.party-search:focus-within {
+  @apply border-accent;
+}
+.party-search svg {
+  @apply shrink-0;
+}
+.party-search input {
+  @apply min-w-0 flex-1 py-2 text-sm text-ink outline-none placeholder:text-muted focus-visible:outline-none;
+}
+.party-directory-groups {
+  @apply grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)_minmax(0,1fr)] lg:gap-5;
+}
+.party-directory-group {
+  @apply min-w-0 rounded-2xl border border-outline p-2.5 sm:p-3 lg:p-3.5;
+  border-top-color: color-mix(in srgb, var(--group-tone) 55%, #253747);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--group-tone) 9%, #0c1824),
+    #0c1824 11rem
+  );
+}
+.party-group-heading {
+  @apply flex min-h-10 items-center gap-2.5 px-1 pb-2 sm:px-1.5;
+}
+.party-group-heading h2 {
+  @apply scroll-mt-6 text-base leading-tight font-semibold tracking-tight text-ink lg:text-lg;
+}
+.party-group-count {
+  @apply ml-auto min-w-7 shrink-0 rounded-md border border-outline px-1.5 py-0.5 text-center text-xs font-semibold tabular-nums;
+  color: var(--group-tone);
+  background: #0b1522;
+}
+.party-directory-group[data-group="left"] {
+  @apply lg:col-start-1 lg:row-start-1;
+}
+.party-directory-group[data-group="centre"] {
+  @apply lg:col-start-2 lg:row-start-1;
+}
+.party-directory-group[data-group="right"] {
+  @apply lg:col-start-3 lg:row-start-1;
+}
+.party-directory-group[data-group="cross-spectrum"],
+.party-directory-group[data-group="unknown"] {
+  @apply lg:col-span-3;
+}
+.party-directory-list {
+  @apply grid content-start gap-2 sm:gap-2.5;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.party-directory-group:is([data-group="left"], [data-group="right"])
+  .party-directory-list {
+  @apply lg:grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))];
+}
+.party-directory .directory-party {
+  @apply grid h-full min-h-21 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 p-2.5 pl-3 text-left;
+  background:
+    radial-gradient(
+      ellipse at 0% 50%,
+      color-mix(in srgb, var(--tile-wash) 56%, transparent),
+      transparent 82%
+    ),
+    linear-gradient(108deg, #172435, #0d1724 80%);
+  box-shadow: inset 0 1px 0 #ffffff0b;
+}
+.party-directory .directory-party::before {
+  inset-block: 0;
+  opacity: 0.8;
+}
+.party-directory .directory-party:hover {
+  border-color: color-mix(in srgb, var(--list-color) 65%, #253747);
+}
+.directory-party-name {
+  @apply grid min-w-0 gap-1 text-sm leading-snug wrap-anywhere;
+}
+.directory-party-name strong {
+  @apply font-semibold;
+}
+.directory-party-name > span {
+  @apply text-xs font-medium;
+  color: var(--list-color);
+}
+.directory-party-arrow {
+  @apply shrink-0 text-muted;
+}
+.directory-party:hover .directory-party-arrow {
+  color: var(--list-color);
+}
+.directory-party-mark {
+  @apply grid size-12 shrink-0 place-items-center rounded-lg border border-outline bg-[#172a39] p-1;
+}
+.directory-party-mark img {
+  @apply size-full rounded object-contain;
+}
+.directory-party-mark img[src$="/azione.webp"],
+.tile-logo[src$="/azione.webp"] {
+  @apply rounded bg-[#e1e9f1] p-0.5;
+}
+.directory-party .directory-party-mark {
+  @apply size-12 rounded-lg border-[#51657a]/65 bg-[#142132] shadow-sm;
+}
+.party-initials {
+  @apply text-sm font-semibold text-muted;
+}
+.party-empty {
+  @apply rounded-xl border border-outline bg-[#101d2a] px-4 py-5 text-sm text-muted;
+}
+.party-drawer {
+  @apply fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-[33rem] overflow-y-auto border-l border-outline bg-[#101d2a] text-ink;
+}
+.party-drawer::backdrop {
+  background-color: #050c14b8;
+}
+body:has(.party-drawer[open]) {
+  @apply overflow-hidden;
+}
+.party-drawer-content {
+  @apply min-h-full px-4 pt-4 pb-8 sm:px-6;
+}
+.party-drawer-header {
+  @apply sticky top-0 z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b border-outline bg-[#101d2a] py-3;
+}
+.party-drawer-header h2 {
+  @apply self-center text-xl leading-snug font-semibold wrap-anywhere sm:text-2xl;
+}
+.party-drawer-close {
+  @apply grid size-10 shrink-0 place-items-center self-center rounded-lg border border-outline bg-[#172a39] text-ink hover:border-accent;
+}
+.party-drawer-facts {
+  @apply grid gap-x-4 gap-y-3 py-4 text-sm sm:grid-cols-2;
+}
+.party-drawer-facts dt {
+  @apply mb-1 text-xs font-medium text-muted;
+}
+.party-drawer-facts dd {
+  @apply font-semibold tabular-nums;
+}
+.party-drawer-section {
+  @apply mt-4 rounded-xl border border-outline bg-[#152634] p-3.5 text-sm;
+}
+.party-drawer-section h3 {
+  @apply font-semibold;
+}
+.party-drawer-section p {
+  @apply mt-1.5 leading-relaxed text-muted;
+}
+.party-drawer-section .party-drawer-facts {
+  @apply pt-3 pb-1;
+}
+.party-drawer-information dd {
+  @apply wrap-anywhere;
+}
+.party-drawer-information dd span {
+  @apply block font-normal text-muted;
+}
+.party-drawer-information .law-link {
+  @apply mt-1 inline-block text-xs font-medium;
+}
+.party-drawer-facts .party-drawer-share {
+  @apply text-2xl tracking-tight text-accent;
+}
+.party-drawer-poll-date,
+.party-trend-dates {
+  @apply text-xs text-muted;
+}
+.party-poll-trend {
+  @apply mt-3 rounded-lg border border-outline bg-[#101d2a] p-2.5;
+}
+.party-poll-trend figcaption {
+  @apply text-xs font-semibold;
+}
+.party-poll-trend .sparkline {
+  @apply mt-1 block h-16 w-full;
+}
+.party-poll-trend .sparkline polyline {
+  stroke: var(--color-accent);
+  vector-effect: non-scaling-stroke;
+}
+.party-trend-dates {
+  @apply flex justify-between;
+}
+.party-poll-sources {
+  @apply mt-3 border-t border-outline pt-2.5 text-xs text-muted;
+}
+.party-poll-sources summary {
+  @apply w-fit font-semibold text-accent hover:underline;
+}
+.party-poll-sources ul {
+  @apply mt-2 divide-y divide-outline;
+}
+.party-poll-sources li {
+  @apply flex items-center justify-between gap-2 py-2;
+}
+.party-poll-sources li div {
+  @apply grid gap-1;
+}
+.party-poll-sources li strong {
+  @apply text-ink;
+}
+.party-drawer-section .law-link {
+  @apply mt-2 inline-block text-xs text-accent;
+}
+.party-poll-sources li .law-link {
+  @apply mt-0;
+}
+.party-drawer-links {
+  @apply mt-2 flex flex-wrap items-center gap-2 text-xs;
+}
+.party-drawer-share-link {
+  @apply mt-4 flex flex-wrap items-center gap-2 text-xs text-muted;
+}
+.party-drawer-share-link input {
+  @apply w-full rounded-md border border-outline bg-[#152634] px-2 py-1.5;
+}
+.all-parties-link {
+  @apply inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-accent;
+}
+.party-card-panel > .rail-header {
+  @apply mb-2 min-h-7;
+}
+.party-cards {
+  @apply grid content-start gap-2;
+}
+.list-tile {
+  @apply relative min-w-0 overflow-hidden rounded-xl border border-outline px-3.5 pt-2.5 pb-2;
+  --list-color: #b4c6d6;
+  --tile-wash: #253748;
+  --tile-end: #181a20;
+  --tile-dot-light: #ffffff2b;
+  --tile-dot-dark: #00000040;
+  background:
+    radial-gradient(ellipse at 48% 55%, transparent 18%, #13151a66 100%),
+    radial-gradient(circle, var(--tile-dot-light) 0.45px, transparent 0.8px) 0
+      0 / 4px 4px,
+    radial-gradient(circle, var(--tile-dot-dark) 0.45px, transparent 0.8px) 2px
+      2px / 4px 4px,
+    linear-gradient(
+      108deg,
+      color-mix(in srgb, var(--tile-wash) 82%, #191a1d),
+      var(--tile-end) 105%
+    );
+  box-shadow: inset 0 1px 1px #ffffff12;
+}
+:is(.list-tile, .map-political-color)[data-alignment="right"] {
+  --list-color: #b4d7ff;
+  --tile-wash: #184272;
+}
+.list-tile[data-alignment="right"] {
+  --tile-wash: #225dac;
+  --tile-end: #102b53;
+}
+:is(.list-tile, .map-political-color)[data-alignment="centre-right"] {
+  --list-color: #afe0ff;
+  --tile-wash: #28536c;
+}
+:is(.list-tile, .map-political-color)[data-alignment="centre"] {
+  --list-color: #ecddc2;
+  --tile-wash: #51463b;
+}
+:is(.list-tile, .map-political-color)[data-alignment="centre-left"] {
+  --list-color: #ffd0d0;
+  --tile-wash: #742d40;
+}
+:is(.list-tile, .map-political-color)[data-alignment="left"] {
+  --list-color: #ffc4cb;
+  --tile-wash: #8a283d;
+}
+.list-tile::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--list-color);
+}
+.tile-name {
+  @apply flex items-center gap-2;
+}
+.tile-name h3 {
+  @apply truncate text-sm font-semibold;
+}
+.tile-position {
+  @apply grid size-5 place-items-center rounded text-[0.66rem] font-semibold;
+  background: color-mix(in srgb, var(--list-color) 18%, #142330);
+  color: var(--list-color);
+}
+.tile-values {
+  @apply mt-1.5 flex items-end justify-between gap-3;
+}
+.tile-values p {
+  @apply grid;
+}
+.tile-values span {
+  @apply text-[0.685rem] leading-tight text-muted;
+}
+.tile-values strong {
+  @apply text-2xl leading-none font-semibold tracking-tight tabular-nums;
+  min-block-size: 1em;
+}
+.tile-values .tile-share {
+  @apply shrink-0 text-right;
+}
+.tile-share strong {
+  @apply text-lg;
+  color: var(--list-color);
+}
+.tile-identity {
+  @apply flex min-w-0 items-center gap-2;
+}
+.tile-logo {
+  @apply size-9 shrink-0 object-contain;
+}
+.tile-identity .tile-alignment {
+  @apply font-semibold;
+  color: var(--list-color);
+}
+.tile-trend {
+  @apply mt-1.5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1.5;
+}
+.sparkline {
+  @apply h-full min-w-0 flex-1;
+}
+.tile-change {
+  @apply mt-0.5 rounded-md border border-outline bg-paper/50 px-1.5 py-0.5 text-[0.6875rem] font-semibold whitespace-nowrap text-muted tabular-nums;
+}
+.tile-change[data-direction="up"] {
+  color: #a7f3d0;
+}
+.tile-change[data-direction="down"] {
+  color: #fda4af;
+}
+.sparkline polyline {
+  fill: none;
+  stroke: var(--list-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sparkline-baseline {
+  stroke: #395161;
+  stroke-width: 0.8;
+}
+
+.map-panel,
+.seat-panel {
+  @apply min-w-0 overflow-hidden rounded-2xl border border-outline bg-[#101d2a];
+}
+.map-panel {
+  --map-unavailable-base: #2a3540;
+  --map-unavailable-stripe: #718494;
+}
+.map-header {
+  @apply flex flex-wrap items-start justify-between gap-3 border-b border-outline px-4 py-3.5 sm:px-5;
+}
+.map-header p,
+.seat-header p {
+  @apply mt-1 text-xs leading-relaxed text-muted;
+}
+.map-controls {
+  @apply flex min-w-0 flex-wrap gap-2;
+}
+.map-controls .range-control {
+  @apply max-w-full flex-wrap;
+}
+.map-controls button {
+  @apply px-1.5 sm:px-2.5;
+}
+.map-political-color {
+  --map-fill: color-mix(
+    in srgb,
+    var(--tile-wash, #53616c) 62%,
+    var(--list-color, #acbac4) 38%
+  );
+}
+.map-political-color[data-unavailable] {
+  --map-fill: var(--map-unavailable-base);
+}
+.map-areas .map-political-color {
+  fill: var(--map-fill);
+}
+.map-areas .map-political-color[data-unavailable] {
+  fill: var(--map-unavailable-fill, var(--map-fill));
+}
+.list-dot.map-political-color {
+  background-color: var(--map-fill);
+}
+.list-dot.map-political-color[data-unavailable] {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 2px,
+    var(--map-unavailable-stripe) 2px 3px
+  );
+}
+.map-stage {
+  @apply relative grid place-items-center overflow-hidden px-3 py-5;
+  height: clamp(24rem, 60vh, 52rem);
+  background-color: #0c1926;
+  background-image:
+    linear-gradient(#5773871f 1px, transparent 1px),
+    linear-gradient(90deg, #5773871f 1px, transparent 1px),
+    radial-gradient(ellipse at 60% 48%, #25465b 0%, #142b3c 42%, #0c1926 78%);
+  background-size:
+    34px 34px,
+    34px 34px,
+    100% 100%;
+  background-position: center;
+}
+.italy-map {
+  @apply h-full max-h-full w-full;
+  filter: drop-shadow(0 13px 15px #030d1980);
+}
+.map-areas path {
+  stroke: #1b3444;
+  stroke-width: 0.65;
+  cursor: pointer;
+}
+.map-areas path:hover,
+.map-areas path[data-selected] {
+  filter: brightness(1.23);
+}
+.municipality-map .map-areas path {
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+.municipality-map .selected-border {
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.map-loading {
+  @apply flex flex-col items-center gap-3 text-center text-sm text-muted;
+}
+.map-restore {
+  @apply absolute top-3 right-3 bg-[#101d2a];
+}
+.region-borders {
+  stroke: #102837;
+  stroke-width: 1.35;
+  fill: none;
+  pointer-events: none;
+}
+.selected-border {
+  stroke: #f6fdff;
+  stroke-width: 2.6;
+  pointer-events: none;
+}
+.map-footer {
+  @apply flex flex-wrap items-center gap-2.5 border-t border-outline px-4 py-3 sm:px-5;
+}
+.area-control {
+  @apply flex min-w-0 items-center gap-2 text-accent;
+}
+.area-control :is(select, input),
+.preference-actions select {
+  @apply max-w-full rounded-lg border border-outline bg-[#101d2a] px-2.5 py-1.5 text-xs font-medium text-ink;
+}
+.map-search-results {
+  @apply w-full text-xs text-muted;
+}
+.map-search-results ul {
+  @apply flex flex-wrap gap-1.5;
+}
+.map-search-results button {
+  @apply whitespace-normal text-left;
+}
+.map-detail {
+  @apply w-full text-xs text-muted;
+}
+.map-detail summary {
+  @apply cursor-pointer font-semibold text-ink;
+}
+.map-detail dl {
+  @apply mt-2 grid max-w-sm gap-1;
+}
+.map-detail dl div {
+  @apply flex items-baseline justify-between gap-2;
+}
+.map-detail dd {
+  @apply tabular-nums;
+}
+.map-detail p {
+  @apply mt-2 leading-relaxed;
+}
+.area-result {
+  @apply inline-flex items-center gap-1.5 text-xs font-semibold;
+}
+.map-poll-details {
+  @apply mt-0.5 text-xs text-muted;
+}
+.map-key {
+  @apply grid w-full gap-1.5 border-t border-outline pt-2.5;
+}
+.map-legend {
+  @apply pl-0;
+}
+.map-credit {
+  @apply text-[0.7rem] leading-relaxed text-muted;
+}
+.map-credit a {
+  @apply underline decoration-[#61808c] underline-offset-2 hover:text-accent;
+}
+
+.seat-panel {
+  @apply p-4;
+}
+.seat-header {
+  @apply justify-start gap-3;
+}
+.seat-header .seat-model {
+  @apply inline-block rounded-md border border-outline bg-[#183340] px-1.5 py-0.5 font-semibold text-ink;
+}
+.seat-source {
+  @apply text-accent underline underline-offset-2;
+}
+.seat-icon {
+  @apply grid size-9 shrink-0 place-items-center rounded-lg border border-[#2c5360] bg-[#183340] text-accent;
+}
+.law-link {
+  @apply underline decoration-[#61808c] underline-offset-2 hover:text-accent;
+}
+.law-leader {
+  @apply mt-4 flex flex-wrap items-end justify-between gap-x-2 gap-y-1;
+}
+.law-leader > div p {
+  @apply text-xs text-muted;
+}
+.law-leader strong {
+  @apply block text-lg font-semibold leading-tight;
+}
+.law-leader-share {
+  @apply text-right tabular-nums;
+}
+.law-leader-share strong {
+  @apply text-3xl tracking-tight;
+}
+.law-lead {
+  @apply w-full text-right text-xs font-medium text-accent tabular-nums;
+}
+.law-comparison {
+  @apply mt-3;
+}
+.law-comparison > p {
+  @apply text-xs text-muted;
+}
+.law-threshold {
+  @apply relative;
+}
+.law-threshold strong {
+  @apply absolute -translate-x-1/2 whitespace-nowrap text-ink;
+}
+.law-threshold span {
+  @apply ml-5 block;
+}
+.law-comparison ul {
+  @apply mt-1.5 grid gap-2;
+}
+.law-vote {
+  @apply flex items-baseline justify-between gap-2 text-xs tabular-nums;
+}
+.law-total {
+  @apply border-t border-outline pt-2 font-semibold;
+}
+.law-normalisation {
+  @apply mt-1;
+}
+.law-track {
+  @apply relative mt-1 h-1.5 rounded-full bg-[#2c4050];
+}
+.law-track span {
+  @apply block h-full rounded-full bg-[#a7adb9];
+}
+[data-side="centre-left"] .law-track span {
+  @apply bg-[#f38c9a];
+}
+[data-side="centre-right"] .law-track span {
+  @apply bg-[#86b6ff];
+}
+.law-track i {
+  @apply absolute -inset-y-0.5 w-px bg-ink;
+}
+.law-bonus {
+  @apply mt-4 space-y-1.5 rounded-lg border border-outline bg-[#152634] px-2.5 py-2 text-xs;
+}
+.law-bonus h3 {
+  @apply font-semibold;
+}
+.law-bonus-heading {
+  @apply flex flex-wrap items-baseline gap-x-2 gap-y-0.5;
+}
+.law-bonus-heading span {
+  @apply text-muted;
+}
+.law-bonus-status {
+  @apply font-semibold text-muted;
+}
+.law-bonus-status[data-eligible="true"] {
+  @apply text-accent;
+}
+.law-bonus dl {
+  @apply grid grid-cols-2 gap-2 tabular-nums;
+}
+.law-bonus dl div {
+  @apply flex flex-wrap items-baseline justify-between gap-x-1 rounded bg-[#101d2a] px-2 py-1;
+}
+.law-bonus dd {
+  @apply text-sm font-semibold;
+}
+.law-bonus p:not(.law-bonus-status),
+.law-footer {
+  @apply text-xs leading-relaxed text-muted;
+}
+.law-footer {
+  @apply mt-2.5 space-y-1;
+}
+.law-guide {
+  @apply mx-auto max-w-[53rem] pt-6 pb-12 sm:pt-9;
+}
+.law-guide-back {
+  @apply inline-flex items-center gap-2 text-sm text-muted;
+}
+.law-guide-header {
+  @apply mt-5 border-b border-outline pb-6;
+}
+.law-guide-header h1 {
+  @apply mb-3 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-none font-normal tracking-tight;
+}
+.law-guide-header > p {
+  @apply max-w-[64ch] text-base leading-relaxed text-muted;
+}
+.law-guide-source {
+  @apply mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs leading-relaxed text-muted;
+}
+.law-guide-source time {
+  @apply whitespace-nowrap;
+}
+.law-guide-stats {
+  @apply mt-5 grid grid-cols-3 divide-x divide-outline rounded-xl border border-outline bg-[#101d2a] text-center;
+}
+.law-guide-stats div {
+  @apply flex flex-col-reverse items-center justify-end gap-1 px-2 py-3;
+}
+.law-guide-stats dt {
+  @apply text-xs leading-tight text-muted;
+}
+.law-guide-stats dd {
+  @apply text-2xl font-semibold tracking-tight text-accent tabular-nums sm:text-3xl;
+}
+.law-guide-section {
+  @apply space-y-2.5 border-b border-outline py-5 sm:py-6;
+}
+.law-guide-section h2 {
+  @apply text-xl font-semibold tracking-tight;
+}
+.law-guide-section p {
+  @apply max-w-[74ch] text-sm leading-relaxed text-muted sm:text-base;
+}
+.law-guide-references {
+  @apply flex flex-wrap gap-3 text-xs font-medium text-accent;
+}
+.law-guide-references a {
+  @apply inline-flex items-center gap-1;
+}
+.chamber-control {
+  @apply mt-4 w-full;
+}
+.chamber-control button {
+  @apply flex-1;
+}
+.seat-hero {
+  @apply mt-4 flex flex-wrap items-end justify-between gap-2;
+}
+.seat-hero > div p {
+  @apply text-xs text-muted;
+}
+.seat-hero > div strong {
+  @apply mt-0.5 block text-base;
+}
+.seat-total {
+  @apply whitespace-nowrap leading-none text-muted tabular-nums;
+}
+.seat-total strong {
+  @apply text-4xl font-semibold tracking-tight;
+  color: var(--seat-leader-color);
+}
+.seat-total span {
+  @apply text-xs;
+}
+.hemicycle {
+  @apply mx-auto mt-3 block h-[7.7rem] w-full max-w-[17rem];
+}
+.majority {
+  @apply flex items-center justify-between gap-2 rounded-lg border border-[#324a5b] bg-[#152634] px-2.5 py-2 text-xs text-muted;
+}
+.majority strong {
+  @apply text-sm font-semibold text-ink;
+}
+.chamber-table {
+  @apply mt-3 text-xs;
+}
+.chamber-table td,
+.chamber-table th {
+  @apply px-1.5 py-1.5;
+}
+.chamber-table th:not(:first-child),
+.chamber-table td {
+  @apply text-right;
+}
+.chamber-table tbody th {
+  @apply whitespace-normal;
+}
+.chamber-table tbody th .list-dot {
+  @apply mr-1.5;
+}
+.seat-note {
+  @apply mt-3 text-[0.73rem] leading-relaxed text-muted;
+}
+.vote-editor {
+  @apply mt-3 rounded-lg border border-[#345463] bg-[#172f39];
+}
+.vote-editor summary {
+  @apply flex cursor-pointer list-none items-center gap-2 px-2.5 py-2.5 text-xs font-semibold text-accent;
+}
+.vote-editor summary::-webkit-details-marker {
+  display: none;
+}
+.vote-editor summary svg:last-child {
+  @apply ml-auto;
+}
+.vote-editor[open] summary svg:last-child {
+  @apply rotate-180;
+}
+.vote-fields {
+  @apply grid gap-2 px-2.5 pb-2.5;
+}
+.vote-field {
+  @apply flex items-center justify-between gap-1 text-xs;
+}
+.vote-field label {
+  @apply inline-flex min-w-0 items-center gap-1.5;
+}
+.vote-field input {
+  @apply w-[5.5rem] shrink-0 rounded-md border border-[#426273] bg-[#101d2a] px-2 py-1 text-sm tabular-nums;
+}
+
+.card {
+  @apply min-w-0 rounded-2xl border border-outline bg-[#101d2a] p-5 sm:p-6;
+}
+.card-heading {
+  @apply flex flex-wrap items-start justify-between gap-3;
+}
+.card-heading h2 {
+  @apply text-xl leading-tight font-semibold tracking-tight;
+}
+.card-heading p {
+  @apply mt-1.5 text-sm leading-relaxed text-muted;
+}
+.range-control {
+  @apply flex shrink-0 gap-0.5 rounded-lg border border-outline bg-[#101b29] p-0.5;
+}
+.range-control button {
+  @apply rounded-md px-2.5 py-1.5 text-xs font-semibold text-muted hover:text-ink;
+}
+.range-control button[aria-pressed="true"] {
+  @apply bg-[#22414c] text-[#c8faf1];
+}
+.trend-chart {
+  @apply mt-4 h-[15.5rem] w-full sm:h-[17rem];
+}
+.legend {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2 pl-1 text-xs text-muted;
+}
+.legend li {
+  @apply inline-flex items-center gap-2;
+}
+.list-dot {
+  @apply inline-block size-2.5 shrink-0 rounded-full;
+}
+.chart-data {
+  @apply mt-4 border-t border-outline pt-3 text-xs;
+}
+.chart-data summary {
+  @apply w-fit font-semibold text-accent hover:underline;
+}
+.chart-data .table-scroll {
+  @apply mt-3;
+}
+.workspace {
+  @apply mt-5 grid gap-5;
+}
+.quiet-button {
+  @apply inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-[#345463] px-3 py-2 text-xs font-semibold text-accent hover:bg-[#203444];
+}
+.vote-preference {
+  @apply my-5 grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+.vote-preference form {
+  @apply min-w-0;
+}
+.vote-preference h2 {
+  @apply font-semibold;
+}
+.vote-preference :is(p, label) {
+  @apply text-sm text-muted;
+}
+.preference-actions {
+  @apply mt-1 flex flex-wrap items-center gap-2;
+}
+.preference-actions select {
+  @apply min-w-0;
+}
+.preference-actions button:disabled {
+  @apply opacity-50;
+}
+.vote-preference [role="status"]:not(:empty) {
+  @apply mt-2 font-semibold text-ink;
+}
+.table-scroll {
+  @apply overflow-x-auto;
+}
+.polls-table {
+  @apply mt-4;
+}
+.polling-page {
+  @apply grid gap-4 pt-3 pb-8 sm:pt-5 lg:gap-5;
+}
+.polling-page-heading {
+  @apply relative isolate flex flex-wrap items-end justify-between gap-5 overflow-hidden rounded-[1.25rem] border border-outline px-4 py-6 sm:px-7 lg:px-9 lg:py-8;
+  background:
+    radial-gradient(ellipse at 92% 20%, #24575056, transparent 62%),
+    radial-gradient(circle, #c0e8ef18 0.6px, transparent 1px) 2px 2px / 8px 8px,
+    #101b28;
+}
+.polling-page-heading::before {
+  content: "";
+  @apply pointer-events-none absolute inset-y-0 end-0 -z-10 opacity-20 sm:opacity-30;
+  width: clamp(14rem, 40%, 46rem);
+  background:
+    radial-gradient(circle, #101b2850 0.6px, transparent 1px) 2px 2px / 8px 8px,
+    linear-gradient(180deg, transparent, #101b284d 44%, #101b28),
+    var(--italy-tricolor);
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+.polling-country {
+  @apply mb-2 flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.11em] text-muted uppercase;
+}
+.polling-page-heading h1 {
+  @apply font-display text-[clamp(2.85rem,5vw,5rem)] leading-[0.95] tracking-tight;
+}
+.polling-intro {
+  @apply mt-3 max-w-[55ch] text-sm leading-relaxed text-muted;
+}
+.polling-page-actions {
+  @apply grid gap-2.5;
+}
+.polling-page-actions p {
+  @apply text-xs text-muted;
+}
+.polling-page-actions time {
+  @apply ml-1 font-semibold text-ink;
+}
+.polling-page-actions > div {
+  @apply flex flex-wrap gap-2;
+}
+.polling-page-actions .quiet-button {
+  @apply min-h-9 bg-[#0b1522];
+}
+.polling-layout {
+  @apply grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-5;
+}
+.methodology-page {
+  @apply grid max-w-[88rem] gap-4 pt-3 pb-10 sm:pt-5 lg:gap-5;
+}
+.methodology-hero {
+  @apply flex flex-wrap items-end justify-between gap-5 rounded-[1.25rem] border border-[#304859] px-4 py-6 sm:px-7 lg:px-9 lg:py-8;
+  background:
+    radial-gradient(ellipse at 87% 14%, #25645b5c, transparent 65%),
+    radial-gradient(circle, #c0e8ef18 0.6px, transparent 1px) 2px 2px / 8px 8px,
+    #101b28;
+}
+.methodology-hero-icon {
+  @apply mb-2 size-9 rounded-lg border border-[#355866] bg-[#14323b] p-1.5 text-accent;
+}
+.methodology-hero h1 {
+  @apply font-display text-[clamp(2.85rem,5vw,4.5rem)] leading-none tracking-tight;
+}
+.methodology-hero p {
+  @apply mt-2.5 max-w-[52ch] text-sm leading-relaxed text-muted sm:text-base;
+}
+.methodology-hero-dates {
+  @apply grid justify-items-start gap-1 text-xs text-muted;
+}
+.methodology-hero-dates time {
+  @apply text-sm font-semibold text-ink;
+}
+.methodology-hero-dates .quiet-button {
+  @apply mt-1 min-h-9 bg-paper/75;
+}
+.methodology-layout {
+  @apply grid min-w-0 items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6;
+}
+.methodology-index {
+  @apply rounded-xl border border-outline bg-[#0d1926] p-2.5 lg:sticky lg:top-4 lg:p-3;
+}
+.methodology-index h2 {
+  @apply px-2 pt-1 pb-1.5 text-xs font-semibold text-muted;
+}
+.methodology-index ul {
+  @apply grid grid-cols-2 gap-0.5 sm:grid-cols-3 lg:grid-cols-1;
+}
+.methodology-index a {
+  @apply flex min-h-8 items-center rounded-md px-2 py-1 text-xs font-medium text-ink hover:bg-[#1a3142] hover:text-accent lg:text-sm;
+}
+.methodology-sections {
+  @apply grid min-w-0 gap-4 lg:gap-5;
+}
+.methodology-page .methodology-section {
+  @apply grid min-w-0 gap-3 bg-[#0d1926] p-3.5 sm:gap-3.5 sm:p-5 lg:p-6;
+}
+.methodology-section h2 {
+  @apply flex items-center gap-2 text-xl leading-tight font-semibold tracking-tight sm:text-2xl;
+}
+.methodology-section h2 svg {
+  @apply shrink-0 text-accent;
+}
+.methodology-section > p,
+.methodology-detail > p {
+  @apply text-sm leading-relaxed text-muted;
+}
+.methodology-source-list {
+  @apply grid gap-2 sm:grid-cols-2;
+}
+.methodology-source-list a {
+  @apply flex h-full items-center justify-between gap-2 rounded-lg border border-[#2b4257] bg-[#111f30] px-3 py-2.5 hover:border-[#396168] hover:bg-[#162b3b];
+}
+.methodology-source-list span {
+  @apply grid min-w-0 gap-0.5 leading-snug;
+}
+.methodology-source-list strong {
+  @apply text-sm font-semibold;
+}
+.methodology-source-list small {
+  @apply text-xs text-muted;
+}
+.methodology-source-list svg {
+  @apply shrink-0 text-accent;
+}
+.methodology-steps {
+  @apply grid gap-2 pl-5 text-sm leading-relaxed text-muted;
+  list-style: decimal;
+}
+.methodology-steps li::marker {
+  @apply font-semibold text-accent;
+}
+.methodology-example {
+  @apply grid min-w-0 gap-3 rounded-xl border border-[#315762] bg-[#10202d] p-3 sm:p-4;
+}
+.methodology-example-heading {
+  @apply flex flex-wrap items-center justify-between gap-2.5;
+}
+.methodology-example-heading h3 {
+  @apply text-base font-semibold sm:text-lg;
+}
+.methodology-example-heading p,
+.methodology-example > p {
+  @apply text-xs leading-relaxed text-muted;
+}
+.methodology-example-result {
+  @apply grid gap-0.5 rounded-lg border border-[#2c5b62] bg-[#14312f] px-3 py-1.5;
+}
+.methodology-example-result span {
+  @apply text-[0.6875rem] text-[#c2dedc];
+}
+.methodology-example-result strong {
+  @apply text-2xl leading-none font-semibold text-accent tabular-nums;
+}
+.methodology-example-table {
+  @apply rounded-lg border border-outline bg-paper/70 text-sm;
+}
+.methodology-example-table :is(td, th) {
+  @apply px-2.5 py-2.5 tabular-nums sm:px-3;
+}
+.methodology-example-table th[scope="row"] small {
+  @apply mt-0.5 block min-w-24 text-[0.6875rem] leading-snug font-normal whitespace-normal text-muted;
+}
+.methodology-equation {
+  @apply grid grid-cols-3 gap-1.5 sm:gap-2.5;
+}
+.methodology-equation > div {
+  @apply grid min-w-0 content-start gap-1 rounded-lg border border-[#2a4357] bg-[#112132] p-1.5 sm:px-3 sm:py-2;
+}
+.methodology-equation dt {
+  @apply text-[0.625rem] leading-snug text-muted sm:text-xs;
+}
+.methodology-equation dd {
+  @apply flex min-w-0 items-baseline gap-1 text-xs font-semibold tabular-nums sm:gap-1.5 sm:text-base;
+}
+.methodology-equation dd span {
+  @apply text-muted;
+}
+.methodology-equation > :last-child dd {
+  @apply text-accent;
+}
+.methodology-detail {
+  @apply grid gap-1.5 border-s-2 border-[#2d4d61] ps-3;
+  scroll-margin-block-start: 1.5rem;
+}
+.methodology-detail h3 {
+  @apply text-base font-semibold;
+}
+.methodology-detail-links {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1;
+}
+.methodology-card-link {
+  @apply justify-self-end text-xs;
+}
+.party-card-panel > .methodology-card-link {
+  @apply mt-2 inline-flex;
+}
+.polling-page .polling-panel {
+  @apply bg-[#0d1926] p-3 sm:p-4;
+}
+.polling-panel-heading {
+  @apply flex flex-wrap items-center justify-between gap-3 px-1 pb-3.5;
+}
+.polling-panel-heading h2,
+.polling-method h2 {
+  @apply text-lg leading-tight font-semibold tracking-tight;
+}
+.polling-panel-heading p {
+  @apply mt-1 text-xs leading-relaxed text-muted sm:text-sm;
+}
+.polling-panel-heading > .law-link {
+  @apply text-xs font-medium;
+}
+.polling-page .poll-comparison {
+  @apply relative min-w-0 rounded-[1.4rem] border-[#30455b] p-3.5 sm:p-5 lg:p-6;
+  background:
+    radial-gradient(ellipse at 12% 0%, #192e45c4, transparent 53%), #101b2a;
+}
+.poll-comparison-heading {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-3.5 sm:mb-5;
+}
+.poll-comparison-title {
+  @apply flex min-w-0 items-center gap-2.5 sm:gap-3.5;
+}
+.poll-comparison-icon {
+  @apply grid size-10 shrink-0 place-items-center rounded-xl border border-[#375671] bg-[#192f45] text-[#a2caff] sm:size-12;
+}
+.poll-comparison-title h2 {
+  @apply text-xl leading-[1.12] font-semibold tracking-tight sm:text-2xl lg:text-[1.75rem];
+}
+.poll-comparison-title p {
+  @apply mt-1 text-[0.6875rem] leading-relaxed text-[#b3c5d8] sm:text-sm;
+}
+.poll-comparison-controls {
+  @apply relative flex w-full flex-wrap items-center justify-between gap-2 text-[0.6875rem] sm:w-auto sm:justify-end sm:text-xs;
+}
+.poll-range-switch {
+  @apply inline-flex items-center gap-0.5 rounded-[0.65rem] border border-[#2c4056] bg-[#0b1524] p-0.5;
+}
+.poll-range-switch button {
+  @apply min-h-8 rounded-[0.45rem] px-2 font-medium whitespace-nowrap text-muted hover:text-ink sm:px-2.5;
+}
+.poll-range-switch button[aria-pressed="true"] {
+  @apply bg-[#233a53] text-[#e2f0ff] shadow-sm;
+}
+.poll-party-picker > summary {
+  @apply flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-[0.65rem] border border-[#334a62] bg-[#14263a] px-2 font-medium text-ink hover:bg-[#20384f] sm:gap-2 sm:px-2.5;
+}
+.poll-party-picker > summary::-webkit-details-marker {
+  display: none;
+}
+.poll-party-picker > summary svg {
+  @apply text-[#a2caff];
+}
+.poll-party-picker > summary > span {
+  @apply rounded-sm bg-[#263e58] px-1.5 tabular-nums text-[#d3e8ff];
+}
+.poll-party-picker[open] > summary {
+  @apply border-[#55769a] bg-[#233d55];
+}
+.poll-comparison-layout {
+  @apply grid min-w-0 gap-3;
+}
+.poll-comparison-selector {
+  @apply absolute end-0 top-[calc(100%+0.5rem)] z-20 min-w-0 rounded-xl border border-[#3b5571] bg-[#142437] p-2.5 shadow-2xl;
+  width: min(19rem, calc(100vw - 3.25rem));
+}
+.poll-comparison-options {
+  @apply grid max-h-[min(48vh,19rem)] gap-1 overflow-y-auto p-0.5;
+}
+.poll-comparison-options label {
+  @apply grid min-h-8 cursor-pointer grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 rounded-md border border-transparent px-1.5 py-1 text-xs leading-snug text-muted wrap-anywhere hover:bg-[#172739];
+}
+.poll-comparison-options label:has(input:checked) {
+  @apply border-outline bg-[#152436] font-medium text-ink;
+}
+.poll-comparison-options input {
+  @apply size-3.5 accent-accent;
+}
+.poll-comparison-reset {
+  @apply mt-2 ml-1 text-xs font-medium;
+}
+.poll-comparison-metrics {
+  @apply grid min-w-0 auto-cols-fr grid-flow-col gap-1.5 overflow-x-auto sm:gap-3;
+  grid-auto-columns: minmax(max(5.7rem, calc((100% - 3rem) / 5)), 1fr);
+  scrollbar-width: thin;
+  scrollbar-color: #37516c #101b2a;
+}
+.poll-comparison-metrics li {
+  @apply grid min-w-0 content-start items-center gap-0.5 rounded-lg border px-2 py-2 sm:gap-1 sm:rounded-xl sm:px-3.5 sm:py-3;
+  border-color: color-mix(in srgb, var(--series-color) 38%, #17273b);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--series-color) 14%, #111d2b),
+    #0c1826 86%
+  );
+}
+.poll-comparison-metric-name {
+  @apply flex min-h-6 min-w-0 items-start gap-1.5 text-[0.625rem] leading-tight font-medium text-[#d0deec] wrap-anywhere sm:min-h-0 sm:items-center sm:gap-2 sm:text-xs;
+}
+.poll-comparison-metric-name::before {
+  content: "";
+  @apply mt-0.5 size-1.5 shrink-0 rounded-full sm:mt-0 sm:size-2;
+  background: var(--series-color);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--series-color) 44%, transparent);
+}
+.poll-comparison-metric-numbers {
+  @apply flex flex-wrap items-baseline gap-x-2 gap-y-0.5;
+}
+.poll-comparison-metric-numbers > strong {
+  @apply text-lg leading-tight font-semibold tracking-tight tabular-nums sm:text-[1.8rem];
+  color: var(--series-color);
+}
+.poll-comparison-metric-change,
+.poll-comparison-metrics time {
+  @apply text-[0.625rem] leading-relaxed whitespace-nowrap text-[#bac9d9] tabular-nums sm:text-[0.6875rem];
+}
+.poll-comparison-metric-change {
+  @apply rounded bg-[#0a1524] px-1.5 sm:py-px;
+}
+.poll-comparison-plot {
+  @apply min-w-0 rounded-xl border border-[#293e53] px-px sm:px-1;
+  background:
+    radial-gradient(ellipse at 48% 0%, #152944, transparent 75%), #0b1524;
+}
+.poll-comparison-plot .trend-chart {
+  @apply m-0 h-[17rem] sm:h-[22rem] lg:h-[26rem];
+}
+.poll-comparison-empty {
+  @apply grid place-items-center px-3 text-center text-sm text-muted;
+}
+.poll-comparison-footer {
+  @apply mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-t border-[#2a3c51] pt-3 text-xs;
+}
+.poll-comparison-footer .chart-data {
+  @apply m-0 min-w-0 border-0 p-0;
+}
+.poll-comparison-method {
+  @apply col-start-2 row-start-1;
+}
+.poll-insight-grid {
+  @apply grid min-w-0 gap-4 md:grid-cols-2 lg:gap-5;
+}
+.poll-insight {
+  @apply grid min-w-0 content-start gap-3;
+}
+.poll-insight-heading {
+  @apply flex flex-wrap items-center gap-2.5 px-1;
+}
+.poll-insight-heading > div {
+  @apply min-w-0 flex-1;
+}
+.poll-insight-heading h2 {
+  @apply text-lg leading-tight font-semibold tracking-tight;
+}
+.poll-insight-heading p,
+.poll-insight-note {
+  @apply mt-0.5 text-xs leading-relaxed text-muted sm:text-sm;
+}
+.poll-insight-note {
+  @apply px-1;
+}
+.poll-insight-note strong {
+  @apply font-semibold text-ink;
+}
+.poll-insight-icon {
+  @apply grid size-9 shrink-0 place-items-center rounded-lg border border-[#29505b] bg-[#132d35] text-accent;
+}
+.poll-mini-plot {
+  @apply rounded-xl border border-outline bg-paper/60 px-2.5 py-1.5 sm:px-3;
+  --poll-mini-columns: minmax(0, 1fr) minmax(3rem, 0.9fr) 4.25rem;
+}
+.poll-insight-row {
+  grid-template-columns: var(--poll-mini-columns);
+  @apply grid min-w-0 items-center gap-x-2 py-2 text-xs sm:gap-x-3 sm:text-sm;
+}
+.poll-insight-row > strong {
+  @apply text-right font-semibold whitespace-nowrap tabular-nums;
+}
+.poll-delta-list,
+.pollster-chart-list {
+  @apply divide-y divide-outline/75;
+}
+.poll-insight-party {
+  @apply flex min-w-0 items-center gap-1.5 leading-snug wrap-anywhere sm:gap-2;
+}
+.poll-insight-party .list-dot {
+  @apply shrink-0;
+}
+.poll-delta-track {
+  @apply relative h-4 rounded-sm bg-[#142332];
+}
+.poll-delta-track::before {
+  content: "";
+  @apply absolute inset-y-0 left-1/2 z-10 w-px bg-[#79929f]/75;
+}
+.poll-delta-track > span {
+  @apply absolute inset-y-1 block rounded-sm;
+}
+.poll-mini-axis {
+  @apply pt-1.5 pb-0.5 text-[0.6875rem] text-muted tabular-nums;
+}
+.poll-mini-axis > div {
+  @apply flex justify-between;
+}
+.pollster-chart-select {
+  @apply relative flex min-w-0 items-center;
+}
+.pollster-chart-select .list-dot {
+  @apply pointer-events-none absolute start-3;
+}
+.pollster-chart-select select {
+  @apply min-h-9 w-full rounded-lg border border-outline bg-paper pe-2 ps-7 text-sm font-medium text-ink;
+}
+.pollster-chart-source {
+  @apply grid gap-0.5 leading-snug;
+}
+.pollster-chart-source time {
+  @apply text-[0.6875rem] text-muted;
+}
+.pollster-chart-track {
+  @apply relative h-px bg-[#456174];
+}
+.pollster-chart-track::before,
+.pollster-chart-track::after {
+  content: "";
+  @apply absolute -top-1 h-2 w-px bg-[#456174];
+}
+.pollster-chart-track::before {
+  @apply start-0;
+}
+.pollster-chart-track::after {
+  @apply end-0;
+}
+.pollster-chart-track > span {
+  @apply absolute top-1/2 z-10 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper;
+}
+.poll-coverage-total {
+  @apply ml-auto flex items-baseline gap-1.5 whitespace-nowrap text-xs text-muted;
+}
+.poll-coverage-total strong {
+  @apply text-xl leading-none font-semibold text-ink tabular-nums;
+}
+.poll-coverage-bars {
+  grid-template-columns: repeat(var(--poll-coverage-columns), minmax(0, 1fr));
+  @apply grid gap-0.5 rounded-xl border border-outline bg-paper/60 px-1.5 pt-4 pb-2.5 sm:gap-2 sm:px-3;
+}
+.poll-coverage-bars li {
+  @apply grid min-w-0 grid-rows-[auto_1.25rem] gap-1 text-center;
+}
+.poll-coverage-bar-space {
+  @apply flex h-24 items-end justify-center border-b border-outline sm:h-32;
+}
+.poll-coverage-bar {
+  @apply relative min-h-px w-[65%] max-w-12 rounded-t-sm border-x border-t border-[#458c88]/80 bg-linear-to-t from-[#194249] to-[#3f8885];
+}
+.poll-coverage-bar strong {
+  @apply absolute inset-x-0 -top-4 text-[0.6875rem] leading-none font-semibold text-ink tabular-nums sm:text-xs;
+}
+.poll-coverage-bars time {
+  @apply text-[0.625rem] whitespace-nowrap text-muted sm:text-xs;
+}
+@media (max-width: 39.99rem) {
+  .poll-coverage-total {
+    @apply basis-full justify-end;
+  }
+  .poll-coverage-bars {
+    @apply grid-cols-7 gap-y-5;
+  }
+  .poll-coverage-bar-space {
+    @apply h-20;
+  }
+}
+.poll-average-board {
+  --poll-average-columns: minmax(7.5rem, 1fr) minmax(4rem, 0.96fr)
+    minmax(4.25rem, 0.55fr) 4.75rem;
+}
+.polling-panel-heading .poll-average-window {
+  @apply mt-2.5 flex w-fit flex-wrap items-center gap-x-1.5 gap-y-1 rounded-lg border border-[#2e485f] bg-[#12273a] px-2 py-1 text-[0.6875rem] text-[#c0d0e0] sm:text-xs;
+}
+.poll-average-window svg {
+  @apply shrink-0 text-accent;
+}
+.poll-average-window strong {
+  @apply font-semibold whitespace-nowrap text-ink;
+}
+.poll-average-columns {
+  grid-template-columns: var(--poll-average-columns);
+  @apply hidden items-center gap-2.5 px-3 pt-1 pb-2.5 text-[0.6875rem] font-semibold text-[#aebfd2] sm:grid;
+}
+.poll-average-columns > :last-child {
+  @apply text-right;
+}
+.poll-average-scale {
+  @apply relative h-4 text-[0.625rem] font-medium tabular-nums;
+}
+.poll-average-scale span {
+  @apply absolute -translate-x-1/2 whitespace-nowrap;
+}
+.poll-average-scale span:first-child {
+  @apply translate-x-0;
+}
+.poll-average-scale span:last-child {
+  @apply -translate-x-full;
+}
+.poll-average-list {
+  @apply divide-y divide-[#273a4e] overflow-hidden rounded-xl border border-[#2b4056] bg-[#0b1623];
+}
+.poll-average-row {
+  @apply grid grid-cols-[minmax(0,1fr)_minmax(3.75rem,0.56fr)_4rem] items-center gap-x-2.5 gap-y-1.5 px-2.5 py-2.5 sm:px-3;
+}
+@media (min-width: 40rem) {
+  .poll-average-row {
+    grid-template-columns: var(--poll-average-columns);
+  }
+}
+.poll-average-row:hover {
+  background-color: color-mix(in srgb, var(--poll-party-color) 7%, #0b1623);
+}
+.poll-average-party {
+  @apply col-span-2 flex min-w-0 items-center gap-2 text-sm leading-snug font-semibold wrap-anywhere hover:text-accent sm:col-span-1;
+}
+.poll-average-logo {
+  @apply grid size-9 shrink-0 place-items-center overflow-hidden rounded-md border border-outline bg-[#172739] text-muted;
+}
+.poll-average-logo img {
+  @apply size-full object-contain p-0.5;
+}
+.poll-average-logo img[src$="/azione.webp"] {
+  @apply bg-[#e1e9f1];
+}
+.poll-average-track {
+  @apply relative col-start-1 row-start-2 h-3.5 overflow-hidden rounded-md border border-[#2e455d] sm:col-start-auto sm:row-start-auto sm:h-[1.125rem];
+  background: linear-gradient(180deg, #0d1b2a, #172b3e);
+}
+.poll-average-track::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--poll-bar-step) - 1px),
+    #adc9e044 calc(var(--poll-bar-step) - 1px) var(--poll-bar-step)
+  );
+}
+.poll-average-track > span {
+  @apply relative block h-full rounded-[0.25rem];
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--poll-party-color) 45%, #233750),
+    var(--poll-party-color)
+  );
+  box-shadow:
+    inset 0 1px 0 #f1f7ff42,
+    0 0 10px color-mix(in srgb, var(--poll-party-color) 32%, transparent);
+}
+.poll-average-track > span::after {
+  content: "";
+  @apply absolute inset-y-0.5 end-px w-px rounded-full bg-[#e7f2ff]/70;
+}
+.poll-average-trend {
+  @apply col-start-2 row-start-2 min-w-0 sm:col-start-auto sm:row-start-auto;
+}
+.annual-party-trend {
+  @apply grid min-w-0 gap-0.5;
+  --annual-trend-color: var(
+    --poll-party-color,
+    var(--list-color, var(--color-accent))
+  );
+}
+.annual-party-trend-plot {
+  @apply h-6.5 min-w-0 rounded-md border border-[#293f55] px-1.5 py-0.5 sm:h-8;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--annual-trend-color) 9%, #102032),
+    #0c1928 88%
+  );
+}
+.annual-party-trend-period {
+  @apply flex flex-wrap items-baseline gap-x-0.5 text-[0.625rem] leading-tight text-[#afc1d3] whitespace-nowrap sm:gap-x-1 sm:text-[0.6875rem];
+}
+.annual-party-trend .sparkline {
+  @apply block w-full overflow-visible;
+}
+.annual-party-trend .sparkline-baseline {
+  stroke: #36506b;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+.annual-party-trend stop {
+  stop-color: var(--annual-trend-color);
+}
+.annual-party-trend polyline {
+  stroke: var(--annual-trend-color);
+  vector-effect: non-scaling-stroke;
+}
+.annual-party-trend .sparkline-last-point {
+  fill: var(--annual-trend-color);
+  stroke: #0c1726;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.poll-average-value {
+  @apply col-start-3 row-span-2 row-start-1 grid justify-items-end gap-1 text-right whitespace-nowrap tabular-nums sm:col-start-auto sm:row-span-1 sm:row-start-auto;
+}
+.poll-average-value strong {
+  @apply text-base leading-none font-semibold tracking-tight sm:text-[1.0625rem];
+}
+.poll-average-change {
+  @apply inline-flex items-center gap-0.5 rounded-md bg-[#172739] px-1 py-0.5 text-[0.625rem] leading-none font-medium text-[#aebfd2] sm:px-1.5;
+}
+.poll-average-change[data-direction="up"] {
+  @apply bg-[#142e30] text-[#a1e2d0];
+}
+.poll-average-change[data-direction="down"] {
+  @apply bg-[#302534] text-[#f4b4c5];
+}
+.poll-average-note {
+  @apply mt-3 px-1 text-xs leading-relaxed text-muted;
+}
+.poll-archive-filter select {
+  @apply min-h-9 max-w-full rounded-lg border border-[#345463] bg-paper px-2 text-xs text-ink;
+}
+.poll-archive-list {
+  @apply grid gap-2;
+}
+.poll-archive-entry {
+  @apply rounded-xl border border-outline bg-[#112132];
+}
+.poll-archive-entry summary {
+  @apply grid min-w-0 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 rounded-xl px-2.5 py-2.5 sm:gap-3 sm:px-3;
+  list-style: none;
+}
+.poll-archive-entry summary::-webkit-details-marker {
+  display: none;
+}
+.poll-archive-entry summary:hover,
+.poll-archive-entry[open] summary {
+  @apply bg-[#192f42];
+}
+.poll-archive-entry[open] summary {
+  @apply rounded-b-none;
+}
+.poll-archive-entry summary > svg {
+  @apply text-accent;
+}
+.poll-archive-entry[open] summary > svg {
+  transform: rotate(180deg);
+}
+.poll-archive-name {
+  @apply grid min-w-0 gap-0.5 wrap-anywhere;
+}
+.poll-archive-name strong {
+  @apply text-sm font-semibold;
+}
+.poll-archive-name span,
+.poll-archive-entry summary time {
+  @apply text-xs text-muted;
+}
+.poll-archive-entry summary time {
+  @apply whitespace-nowrap tabular-nums;
+}
+.poll-archive-body {
+  @apply border-t border-outline px-2.5 py-3.5 sm:px-3;
+}
+.poll-archive-report {
+  @apply text-sm leading-snug font-medium wrap-anywhere;
+}
+.poll-archive-facts {
+  @apply mt-3 grid grid-cols-2 gap-2.5 rounded-lg border border-outline bg-paper/75 p-2.5 text-xs;
+}
+.poll-archive-facts dt {
+  @apply mb-0.5 text-muted;
+}
+.poll-archive-facts dd {
+  @apply wrap-anywhere tabular-nums;
+}
+.poll-archive-body h3 {
+  @apply mt-4 text-sm font-semibold;
+}
+.poll-result-base {
+  @apply mt-0.5 text-xs leading-relaxed text-muted;
+}
+.poll-result-list {
+  @apply mt-2 divide-y divide-outline rounded-lg border border-outline bg-paper/75 text-xs;
+}
+.poll-result-list div {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2 px-2.5 py-2;
+}
+.poll-result-list dt {
+  @apply wrap-anywhere;
+}
+.poll-result-list dd {
+  @apply font-semibold whitespace-nowrap tabular-nums;
+}
+.poll-publication {
+  @apply mt-3 inline-flex items-center gap-1 text-xs font-semibold;
+}
+.polling-method p {
+  @apply mt-2 max-w-[75ch] text-sm leading-relaxed text-muted;
+}
+table {
+  @apply w-full border-collapse text-sm;
+}
+td,
+th {
+  @apply border-b border-outline px-3 py-2.5 text-left whitespace-nowrap tabular-nums;
+}
+thead th {
+  @apply bg-[#152634] font-semibold text-muted;
+}
+tbody th {
+  @apply font-medium;
+}
+tbody tr:last-child > * {
+  @apply border-b-0;
+}
+.section-note {
+  @apply my-3 max-w-[72ch] text-sm leading-relaxed text-muted;
+}
+.method-heading p {
+  @apply max-w-[72ch];
+}
+.site-footer {
+  @apply mt-8 border-t border-outline py-6 text-xs text-muted;
+}
+.site-footer .page-shell {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+.footer-tagline {
+  @apply font-semibold text-accent;
+}
+
+@media (max-width: 720px) {
+  .site-header-inner {
+    @apply flex-wrap gap-y-0 pt-3;
+  }
+  .main-nav {
+    @apply order-3 w-full justify-between gap-1.5 text-xs;
+  }
+  .main-nav a {
+    @apply px-0.5 pt-4 pb-3;
+  }
+  .election-page-head {
+    @apply pt-5 pb-4;
+  }
+  .map-stage {
+    height: clamp(22rem, 45svh, 29rem);
+  }
+  .map-controls {
+    @apply w-full;
+  }
+  .map-controls .range-control {
+    @apply w-full flex-nowrap;
+  }
+  .map-controls button {
+    @apply min-w-0 flex-1 px-1 text-[0.6875rem];
+  }
+}
+@media (min-width: 24rem) and (max-width: 45.99rem) {
+  .party-cards {
+    @apply grid-cols-2;
+  }
+  .tile-values {
+    @apply gap-2;
+  }
+  .tile-identity {
+    @apply grid justify-items-start gap-0;
+  }
+  .tile-logo {
+    @apply size-6;
+  }
+}
+
+@media (max-width: 24rem) {
+  .main-nav {
+    @apply flex-wrap gap-y-0 text-[0.6875rem];
+  }
+  .main-nav a {
+    @apply px-0;
+  }
+}

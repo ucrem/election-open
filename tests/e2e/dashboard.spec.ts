@@ -1,0 +1,974 @@
+import { expect, test } from "@playwright/test";
+import municipalMap from "../../public/data/v1/it/municipal-projection.json";
+import { formatDate } from "../../src/lib/date-format";
+import { ballotLeader, governabilityWinner } from "../../src/lib/governability";
+import { messages } from "../../src/lib/messages";
+import {
+  municipalProjection,
+  projectionLabel,
+} from "../../src/lib/municipal-projection";
+import {
+  annualPartyPolling,
+  latestCoalitionPoll,
+  nationalPolling,
+  partyPolling,
+  pollDateRange,
+  pollInsights,
+  pollingWindowStart,
+} from "../../src/lib/party-polling";
+import { partyProfiles } from "../../src/lib/party-profiles";
+import { partyRegister } from "../../src/lib/party-register";
+import { allocateSeats } from "../../src/lib/seats";
+
+const { start: annualStart, end: annualEnd } = annualPartyPolling.range;
+const englishDate = (date: string) =>
+  formatDate("en-GB", date, { dateStyle: "medium" });
+const percent = (share: number, locale = "en-GB", digits = 1) =>
+  new Intl.NumberFormat(locale, {
+    style: "percent",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(share / 100);
+const nameOf = (id: string) =>
+  partyProfiles[id]?.name ??
+  partyRegister.parties.find((party) => party.id === id)?.name;
+const ranked = [...partyPolling].sort(
+  ([, a], [, b]) => b.current.share - a.current.share,
+);
+
+test("the public changelog links to the first GitHub release in both languages", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  await page.getByRole("link", { name: "Changelog" }).click();
+  await expect(page).toHaveURL(/\/it\/changelog\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Prima versione pubblica" }),
+  ).toBeVisible();
+  const release = "https://github.com/ucrem/election-open/releases/tag/v0.1.0";
+  await expect(
+    page.getByRole("link", { name: "Release su GitHub" }),
+  ).toHaveAttribute("href", release);
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/changelog\/$/);
+  await expect(
+    page.getByRole("heading", { name: "First public release" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "GitHub release" }),
+  ).toHaveAttribute("href", release);
+});
+
+test("the light theme follows the user across pages, reloads and languages", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/it/");
+  const root = page.locator("html");
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.getByRole("button", { name: "Attiva tema chiaro" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(page.locator(".map-panel")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+
+  await page
+    .getByRole("navigation", { name: "Navigazione principale" })
+    .getByRole("link", { name: "Sondaggi", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/it\/polls\/$/);
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.locator(".poll-comparison-plot canvas").first(),
+  ).toBeVisible();
+
+  await page.reload();
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/polls\/$/);
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await expect(
+    page.locator(".poll-comparison-plot canvas").first(),
+  ).toBeVisible();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.reload();
+  await expect(root).not.toHaveAttribute("data-theme", "light");
+});
+
+test("the methodology documents the published polling average and anchors the dashboard cards", async ({
+  page,
+}) => {
+  await page.goto("/it/polls/");
+  const nav = page.getByRole("navigation", { name: "Navigazione principale" });
+  await expect(nav.getByRole("link", { name: "Metodologia" })).toHaveAttribute(
+    "href",
+    "/it/methodology/",
+  );
+
+  const average = page.getByRole("region", {
+    name: "Media dei sondaggi",
+    exact: true,
+  });
+  await expect(
+    page
+      .getByRole("region", { name: "Confronta l’andamento dei partiti" })
+      .getByRole("link", { name: "Metodologia" }),
+  ).toHaveAttribute("href", "/it/methodology/#polling-trends");
+  await expect(
+    page
+      .getByRole("region", { name: "Archivio delle rilevazioni" })
+      .getByRole("link", { name: "Metodologia" }),
+  ).toHaveAttribute("href", "/it/methodology/#sources");
+  await average.getByRole("link", { name: "Metodologia" }).click();
+  await expect(page).toHaveURL(/\/it\/methodology\/#polling-average$/);
+  await expect(
+    page.getByRole("heading", { name: "Metodologia", exact: true }),
+  ).toBeVisible();
+  const example = page.locator(".methodology-example");
+  const [exampleId, { current }] =
+    ranked.find(([, { current }]) => current.documents.length > 1) ?? ranked[0];
+  const surveys = nationalPolling.polls.filter(({ documentId }) =>
+    current.documents.includes(documentId),
+  );
+  const number = new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
+    maximumFractionDigits: 2,
+  });
+  const weighted = surveys.reduce(
+    (sum, survey) =>
+      sum +
+      survey.sampleSize *
+        survey.results.find(({ partyId }) => partyId === exampleId)!.share,
+    0,
+  );
+  await expect(example.getByRole("table").getByRole("row")).toHaveCount(
+    surveys.length + 1,
+  );
+  for (const id of current.documents) {
+    await expect(
+      example.getByRole("cell", { name: String(id), exact: true }),
+    ).toBeVisible();
+  }
+  await expect(
+    example.getByText(number.format(weighted), { exact: true }),
+  ).toBeVisible();
+  await expect(example.locator(".methodology-equation")).toContainText(
+    number.format(surveys.reduce((sum, survey) => sum + survey.sampleSize, 0)),
+  );
+  await expect(
+    example.getByText(percent(current.share, "it-IT"), { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator("#sources")
+      .getByRole("link", { name: /Archivio ufficiale dei sondaggi/ }),
+  ).toHaveAttribute("href", "https://www.sondaggipoliticoelettorali.it/");
+  await expect(
+    page
+      .locator("#downloads")
+      .getByRole("link", { name: /Storico dei sondaggi nazionali/ }),
+  ).toHaveAttribute("href", "/data/v1/it/national-polls-history.json");
+
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/methodology\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Methodology", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Worked example/ }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator(".methodology-example")
+      .getByText(percent(current.share), { exact: true }),
+  ).toBeVisible();
+
+  await page.goto("/en/");
+  const map = page.getByRole("region", { name: "Voting intention by area" });
+  const mapMethod = map.getByRole("link", { name: "Methodology" });
+  await expect(mapMethod).toHaveAttribute(
+    "href",
+    "/en/methodology/#map-projection",
+  );
+  await map.getByRole("button", { name: "Local polls" }).click();
+  await expect(mapMethod).toHaveAttribute("href", "/en/methodology/#map-polls");
+  await map.getByRole("button", { name: "Chamber 2022" }).click();
+  await expect(mapMethod).toHaveAttribute(
+    "href",
+    "/en/methodology/#map-results",
+  );
+  await expect(
+    page
+      .getByRole("region", { name: "Seat simulator" })
+      .getByRole("link", { name: "Methodology" }),
+  ).toHaveAttribute("href", "/en/methodology/#seat-simulator");
+  await expect(
+    page
+      .getByRole("region", { name: "Electoral law 180/2026" })
+      .getByRole("link", { name: "Methodology" }),
+  ).toHaveAttribute("href", "/en/methodology/#coalition-scenario");
+});
+
+test("the exported pages support localization, map layers, chart ranges and JSON downloads", async ({
+  page,
+}) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "it");
+  await expect(
+    page.getByRole("heading", { name: "Elezioni in Italia" }),
+  ).toBeVisible();
+  const earliest = annualPartyPolling.timeline[0].date;
+  const recent = annualPartyPolling.timeline.find(
+    ({ date }) => date >= pollDateRange(annualEnd, 3).start,
+  )!.date;
+  const [leadingId, leading] = ranked[0];
+  const leadingName = nameOf(leadingId)!;
+  const overviewCards = page.getByRole("region", { name: "Primi partiti" });
+  for (const date of [annualStart, annualEnd]) {
+    await expect(overviewCards.locator(`time[datetime="${date}"]`)).toHaveCount(
+      8,
+    );
+  }
+  await expect(overviewCards.locator(".sparkline-last-point")).toHaveCount(8);
+  const overviewTrace = await overviewCards
+    .locator(".sparkline polyline")
+    .first()
+    .getAttribute("points");
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Polls", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/en\/polls\/$/);
+  await expect(
+    page.getByRole("heading", { name: "National polls" }),
+  ).toBeVisible();
+  const comparison = page.getByRole("region", { name: "Compare party trends" });
+  await expect(comparison).toContainText("Last 12 months");
+  await expect(
+    comparison.getByRole("list", {
+      name: "Latest estimates for selected parties",
+    }),
+  ).toContainText(percent(partyPolling.get("it-ir-04")!.current.share));
+  const partyPicker = comparison.locator(".poll-party-picker > summary");
+  await partyPicker.click();
+  const fdiSelection = comparison.getByRole("checkbox", {
+    name: "Fratelli d'Italia",
+  });
+  const pdSelection = comparison.getByRole("checkbox", {
+    name: "Partito Democratico",
+  });
+  const m5sSelection = comparison.getByRole("checkbox", {
+    name: /Movimento 5 Stelle/i,
+  });
+  const azioneSelection = comparison.getByRole("checkbox", { name: "AZIONE" });
+  await expect(fdiSelection).toBeChecked();
+  await expect(pdSelection).toBeChecked();
+  await expect(m5sSelection).toBeChecked();
+  await expect(comparison.locator("canvas").first()).toBeVisible();
+  await comparison.getByText("View chart data", { exact: true }).click();
+  const comparisonTable = comparison.getByRole("table");
+  await expect(comparisonTable.getByRole("columnheader")).toHaveCount(4);
+  await expect(
+    comparisonTable.locator(`time[datetime="${earliest}"]`),
+  ).toBeAttached();
+  await expect(
+    comparisonTable.locator(`time[datetime="${annualEnd}"]`),
+  ).toBeAttached();
+  await azioneSelection.check();
+  const dateSwitch = comparison.getByRole("group", {
+    name: "Chart time range",
+  });
+  await dateSwitch
+    .getByRole("button", { name: "3 months", exact: true })
+    .click();
+  await expect(comparison).toContainText("Last 3 months");
+  await expect(
+    dateSwitch.getByRole("button", { name: "3 months", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  if (earliest < recent) {
+    await expect(
+      comparisonTable.locator(`time[datetime="${earliest}"]`),
+    ).toHaveCount(0);
+  }
+  await expect(
+    comparisonTable.locator(`time[datetime="${recent}"]`),
+  ).toBeAttached();
+  await expect(azioneSelection).toBeChecked();
+  await dateSwitch
+    .getByRole("button", { name: "12 months", exact: true })
+    .click();
+  await expect(
+    comparisonTable.getByRole("columnheader", { name: "AZIONE" }),
+  ).toBeVisible();
+  await pdSelection.uncheck();
+  await expect(
+    comparisonTable.getByRole("columnheader", { name: "Partito Democratico" }),
+  ).toHaveCount(0);
+  await fdiSelection.uncheck();
+  await m5sSelection.uncheck();
+  await azioneSelection.uncheck();
+  await expect(comparison.getByRole("status")).toHaveText(
+    "Select a party to display its polling trend.",
+  );
+  await comparison.getByRole("button", { name: "Reset selection" }).click();
+  await expect(pdSelection).toBeChecked();
+  await pdSelection.press("Escape");
+  await expect(partyPicker).toBeFocused();
+  await expect(pdSelection).toBeHidden();
+  const firms = page.getByRole("region", { name: "Compare polling firms" });
+  const comparable = pollInsights.latestByPollster.find(
+    (survey) =>
+      survey.results.some((row) => row.partyId === "it-ir-63") &&
+      survey.results.some((row) => row.partyId === leadingId),
+  )!;
+  const firm = firms
+    .getByRole("listitem")
+    .filter({ hasText: comparable.pollster });
+  await expect(firm).toContainText(
+    percent(comparable.results.find((row) => row.partyId === leadingId)!.share),
+  );
+  await firms.getByRole("combobox").selectOption("it-ir-63");
+  await expect(firm).toContainText(
+    percent(
+      comparable.results.find((row) => row.partyId === "it-ir-63")!.share,
+    ),
+  );
+  await expect(
+    page.getByRole("region", { name: "Surveys by month" }),
+  ).toContainText(
+    `${pollInsights.monthlyPublications.reduce((sum, { count }) => sum + count, 0)} surveys in the chart`,
+  );
+  const averages = page.getByRole("region", { name: "Polling average" });
+  await expect(
+    averages.getByText("Poll fieldwork ended", { exact: true }),
+  ).toBeVisible();
+  await expect(averages.locator(".poll-average-window strong")).toHaveText(
+    new Intl.DateTimeFormat("en-GB", {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    }).formatRange(
+      new Date(pollingWindowStart(annualEnd)),
+      new Date(annualEnd),
+    ),
+  );
+  const averageRows = averages.getByRole("listitem");
+  const averageRowCount = await averageRows.count();
+  for (const date of [annualStart, annualEnd]) {
+    await expect(averageRows.locator(`time[datetime="${date}"]`)).toHaveCount(
+      averageRowCount,
+    );
+  }
+  const leadingAverage = averageRows.filter({ hasText: leadingName });
+  await expect(leadingAverage.getByRole("link")).toHaveAttribute(
+    "href",
+    `/en/parties/#party=${leadingId}`,
+  );
+  await expect(
+    leadingAverage.getByText(percent(leading.current.share)),
+  ).toBeVisible();
+  expect(
+    await leadingAverage.locator(".sparkline polyline").getAttribute("points"),
+  ).toBe(overviewTrace);
+  const leadingStart = annualPartyPolling.timeline.find(
+    ({ shares }) => shares[leadingId] != null,
+  )!.date;
+  const leadingTrend = leadingAverage.locator(".annual-party-trend [role=img]");
+  await expect(leadingTrend).toHaveAccessibleName(
+    new RegExp(`Polling trend.*${englishDate(leadingStart)}`),
+  );
+  const trace = await leadingTrend.locator("polyline").getAttribute("points");
+  const elapsed = Date.parse(leadingStart) - Date.parse(annualStart);
+  const annualDuration = Date.parse(annualEnd) - Date.parse(annualStart);
+  expect(Number(trace?.split(",")[0])).toBeCloseTo(
+    2 + (elapsed / annualDuration) * 116,
+    2,
+  );
+  const archive = page.getByRole("region", { name: "Survey archive" });
+  const count = nationalPolling.polls.length;
+  const firmSurveys = nationalPolling.polls.filter(
+    ({ pollster }) => pollster === "YouTrend",
+  );
+  await expect(archive.getByRole("status")).toHaveText(
+    `Surveys shown ${count} / ${count}`,
+  );
+  await archive
+    .getByRole("combobox", { name: "Filter by pollster" })
+    .selectOption("YouTrend");
+  await expect(archive.getByRole("status")).toHaveText(
+    `Surveys shown ${firmSurveys.length} / ${count}`,
+  );
+  const latestSurvey = archive.getByRole("listitem").first();
+  const sourceSurvey = firmSurveys.toSorted(
+    (a, b) =>
+      b.publishedAt.localeCompare(a.publishedAt) || b.documentId - a.documentId,
+  )[0];
+  await latestSurvey.locator("summary").click();
+  await expect(
+    latestSurvey.getByText(String(sourceSurvey.documentId)),
+  ).toBeVisible();
+  await expect(
+    latestSurvey
+      .getByText(
+        percent(
+          sourceSurvey.results.find((row) => row.partyId === "it-ir-04")!.share,
+        ),
+      )
+      .first(),
+  ).toBeVisible();
+  if (sourceSurvey.coalitionBallot) {
+    await expect(
+      latestSurvey.getByRole("heading", {
+        name: "Separate coalition question",
+      }),
+    ).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Italiano", exact: true }).click();
+  await expect(page).toHaveURL(/\/it\/polls\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Sondaggi nazionali" }),
+  ).toBeVisible();
+  await page.goto("/en/#party-polls");
+  const sources = page.locator("#party-polls");
+  await expect(
+    sources.getByRole("rowheader", { name: "YouTrend" }).first(),
+  ).toBeVisible();
+  await expect(
+    sources.getByText("Demo polling charts", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Demo polls", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".page-context time")).toHaveAttribute(
+    "datetime",
+    annualEnd,
+  );
+  const cards = page.getByRole("region", {
+    name: "Leading parties",
+    exact: true,
+  });
+  await expect(cards.getByRole("listitem")).toHaveCount(8);
+  await expect(cards.getByRole("heading", { level: 3 })).toHaveText(
+    ranked.slice(0, 8).map(([id]) => nameOf(id)!),
+  );
+  await expect(cards.getByRole("heading", { name: "List A" })).toHaveCount(0);
+  const fdi = cards
+    .getByRole("listitem")
+    .filter({ hasText: "Fratelli d'Italia" });
+  await expect(
+    fdi.getByRole("link", {
+      name: percent(partyPolling.get("it-ir-04")!.current.share),
+    }),
+  ).toHaveAttribute("href", "#party-polls");
+  await expect(fdi.locator(".sparkline polyline")).toHaveCount(1);
+  await expect(fdi).toHaveAttribute("data-alignment", "right");
+  await expect(cards.getByText("seats", { exact: true })).toHaveCount(0);
+  const logos = await cards.locator(".tile-logo").all();
+  expect(logos).toHaveLength(8);
+  for (const logo of logos) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        logo.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+  await expect(
+    cards.getByRole("link", { name: "All parties" }),
+  ).toHaveAttribute("href", "/en/parties/");
+  const map = page.getByRole("region", { name: "Voting intention by area" });
+  await map.getByRole("button", { name: "Local polls" }).click();
+  await expect(map.getByRole("img", { name: "Italy · Regions" })).toBeVisible();
+  await expect(map.locator(".map-areas path")).toHaveCount(20);
+  await expect(map.locator(".map-areas path[data-unavailable]")).toHaveCount(
+    15,
+  );
+  const legendKey = map.locator(".map-key .map-legend");
+  await expect(legendKey).toContainText("No local poll");
+  const unavailable = map.locator(".map-areas path[data-unavailable]").first();
+  expect(
+    await unavailable.evaluate((area) => {
+      const pattern = area.closest("svg")?.querySelector("pattern");
+      return (
+        !!pattern && getComputedStyle(area).fill.includes(`#${pattern.id}`)
+      );
+    }),
+  ).toBe(true);
+  await expect(map.getByText("5/20 areas covered")).toBeVisible();
+  await expect(map.locator('.map-areas path[data-area="19"]')).toHaveAttribute(
+    "data-alignment",
+    "centre-left",
+  );
+  const area = map.getByRole("combobox", { name: "Select an area" });
+  for (const [region, result, documentId] of [
+    ["Liguria", "Fratelli d’Italia · 27.1%", 14347],
+    ["Toscana", "Partito Democratico · 35.5%", 14122],
+    ["Lazio", "Fratelli d’Italia · 30%", 13987],
+    ["Campania", "Movimento 5 Stelle · 24.5%", 14481],
+  ] as const) {
+    await area.selectOption({ label: region });
+    await expect(map.locator(".area-result")).toHaveText(result);
+    await expect(
+      map.getByRole("link", { name: `Deposit no. ${documentId}` }),
+    ).toBeVisible();
+  }
+  await area.selectOption({ label: "Sicilia" });
+  await expect(map.locator(".area-result")).toHaveText(
+    "Movimento 5 Stelle · 20.5%",
+  );
+  await expect(
+    map.getByText("Scenario with a joint centrist list"),
+  ).toBeVisible();
+  await expect(map.getByRole("link", { name: "BlogSicilia" })).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.blogsicilia\.it\//,
+  );
+  await area.selectOption({ label: "Piemonte" });
+  await expect(map.locator(".area-result")).toHaveText("No local poll");
+  await map.getByRole("button", { name: "Provinces" }).click();
+  await expect(map.locator(".map-areas path[data-unavailable]")).toHaveCount(
+    110,
+  );
+  await expect(
+    map.getByText("No poll available at this geographic level."),
+  ).toBeVisible();
+  const download = page.waitForEvent("download");
+  await sources.getByRole("link", { name: "Download polling data" }).click();
+  expect((await download).suggestedFilename()).toBe("national-polls.json");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  expect(pageErrors).toEqual([]);
+});
+
+test("the municipal projection can be compared with the same area's historical result", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  const map = page.getByRole("region", {
+    name: "Intenzioni di voto per territorio",
+  });
+  await expect(map.getByRole("button", { name: "Proiezione" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const transfer = page.waitForResponse("**/municipal-projection.json.gz");
+  await map.getByRole("button", { name: "Comuni" }).click();
+  expect((await transfer).ok()).toBe(true);
+  await expect(map.locator(".map-areas path")).toHaveCount(7896, {
+    timeout: 15000,
+  });
+  await expect(map.locator(".map-areas path[data-unavailable]")).toHaveCount(
+    74,
+  );
+  const search = map.getByRole("searchbox", { name: "Cerca un comune" });
+  await search.fill("Roma");
+  await map.getByRole("button", { name: "Roma · Roma", exact: true }).click();
+  const roma = municipalMap.municipalities.find(
+    ({ id }) => id === 58091,
+  )!.projected!;
+  const projectedShare = new Intl.NumberFormat("it-IT", {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(roma.share / 100);
+  await expect(map.locator(".area-result")).toHaveText(
+    `Roma · ${projectionLabel(roma.id, messages.it)} · ${projectedShare}`,
+  );
+  await map.getByRole("button", { name: "Camera 2022" }).click();
+  await expect(map.locator(".area-result")).toHaveText(
+    /Roma · FRATELLI D'ITALIA CON GIORGIA MELONI · 28,6%/,
+  );
+  await map.getByRole("button", { name: "Sondaggi locali" }).click();
+  await expect(
+    map.getByRole("img", { name: "Italia · Regioni" }),
+  ).toBeVisible();
+  await expect(map.getByText("5/20 territori coperti")).toBeVisible();
+});
+
+test("the dashboard only displays published data and keeps the preference draft hidden", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  await expect(page.locator("#preference")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Sondaggi dimostrativi" }),
+  ).toHaveCount(0);
+  await expect(page.locator('a[href$="national-demo.json"]')).toHaveCount(0);
+  await page.goto("/en/");
+  await expect(page.locator("#preference")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Demo polls" })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('a[href$="national-demo.json"]')).toHaveCount(0);
+});
+
+test("the party directory displays and filters the official register", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  await page
+    .getByRole("navigation", { name: "Navigazione principale" })
+    .getByRole("link", { name: "Partiti", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/it\/parties\/$/);
+  const directory = page.getByRole("region", { name: "Partiti iscritti" });
+  const cards = directory.locator(".party-directory-groups");
+  await expect(cards.getByRole("listitem")).toHaveCount(61);
+  await expect(directory.locator(".directory-party-mark img")).toHaveCount(61);
+  const left = directory.getByRole("region", {
+    name: "Sinistra e centrosinistra",
+  });
+  const centre = directory.getByRole("region", { name: "Centro", exact: true });
+  const right = directory.getByRole("region", {
+    name: "Destra e centrodestra",
+  });
+  await expect(left.getByRole("button").first()).toHaveAccessibleName(
+    /Partito Democratico/,
+  );
+  await expect(right.getByRole("button").first()).toHaveAccessibleName(
+    /Fratelli d'Italia/,
+  );
+  await expect(centre.getByRole("button").first()).toHaveAccessibleName(
+    /Italia Viva/,
+  );
+  await expect(
+    centre.getByRole("button", { name: /Südtiroler Volkspartei/ }),
+  ).toBeVisible();
+  await expect(
+    directory
+      .getByRole("region", { name: "Partiti trasversali" })
+      .getByRole("button", { name: /Forza del Popolo/ }),
+  ).toBeVisible();
+  const leftBox = await left.boundingBox();
+  const centreBox = await centre.boundingBox();
+  const rightBox = await right.boundingBox();
+  if (await page.evaluate(() => matchMedia("(min-width: 64rem)").matches)) {
+    expect(leftBox?.x).toBeLessThan(centreBox?.x ?? 0);
+    expect(centreBox?.x).toBeLessThan(rightBox?.x ?? 0);
+    expect(leftBox?.y).toBe(centreBox?.y);
+    expect(centreBox?.y).toBe(rightBox?.y);
+  } else {
+    expect(leftBox?.x).toBe(centreBox?.x);
+    expect(centreBox?.x).toBe(rightBox?.x);
+    expect(leftBox?.y).toBeLessThan(centreBox?.y ?? 0);
+    expect(centreBox?.y).toBeLessThan(rightBox?.y ?? 0);
+  }
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  const search = directory.getByRole("searchbox", { name: "Cerca un partito" });
+  const pollFilter = directory.getByRole("checkbox", {
+    name: "Con dati nei sondaggi",
+  });
+  await pollFilter.check();
+  await expect(
+    directory.getByRole("button", { name: "Südtiroler Volkspartei" }),
+  ).toHaveCount(0);
+  await expect(
+    directory.getByRole("button", { name: /Partito Democratico/ }),
+  ).toBeVisible();
+  await pollFilter.uncheck();
+  await search.fill("sudtiroler volkspartei");
+  const svp = directory.getByRole("button", { name: "Südtiroler Volkspartei" });
+  await expect(
+    centre.getByRole("button", { name: /Südtiroler Volkspartei/ }),
+  ).toBeVisible();
+  expect((await centre.boundingBox())?.x).toBe(centreBox?.x);
+  await expect(svp).toHaveAttribute("data-alignment", "centre");
+  await expect(svp.getByText("Centro", { exact: true })).toBeVisible();
+  await expect(svp.locator("img")).toHaveAttribute(
+    "src",
+    "/party-logos/svp.webp",
+  );
+  await svp.click();
+  const drawer = page.getByRole("dialog", { name: "Südtiroler Volkspartei" });
+  await expect(drawer.getByText("19/IR")).toBeVisible();
+  await expect(drawer.getByText("Dieter Steger")).toBeVisible();
+  await expect(drawer.getByText("Via Brennero 7/A")).toBeVisible();
+  await expect(drawer.getByText("Centro", { exact: true })).toBeVisible();
+  await expect(
+    drawer.getByRole("link", { name: "Fonte dell’orientamento" }),
+  ).toHaveAttribute("href", "https://www.chesdata.eu/ches-europe/");
+  await expect(
+    drawer.getByRole("link", { name: "Statuto ufficiale (PDF)" }),
+  ).toHaveAttribute("href", /^https:\/\/www\.parlamento\.it\//);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(svp).toBeFocused();
+  await expect(cards.getByRole("listitem")).toHaveCount(1);
+  await search.fill("zzzz");
+  await expect(
+    directory.getByText("Nessun partito corrisponde alla ricerca."),
+  ).toBeVisible();
+  await search.clear();
+  await directory.getByRole("button", { name: /Partito Democratico/ }).click();
+  const pd = page.getByRole("dialog", { name: "Partito Democratico" });
+  await expect(page).toHaveURL(/#party=it-ir-29$/);
+  const information = pd.getByRole("region", {
+    name: "Informazioni sul partito",
+  });
+  await expect(information.getByText("Roma", { exact: true })).toBeVisible();
+  await expect(
+    information.getByText("Via di Sant’Andrea delle Fratte 16"),
+  ).toBeVisible();
+  await expect(information.getByText("Elly Schlein")).toBeVisible();
+  await expect(information.getByText("Segretaria nazionale")).toBeVisible();
+  await expect(
+    information.getByRole("link", { name: "Fonte della sede" }),
+  ).toHaveAttribute("href", "https://partitodemocratico.it/statuto/");
+  await expect(
+    information.getByRole("link", { name: "Fonte della carica" }),
+  ).toHaveAttribute("href", /^https:\/\/partitodemocratico\.it\//);
+  const pdPoll = partyPolling.get("it-ir-29")!.current;
+  await expect(pd.getByText(percent(pdPoll.share, "it-IT"))).toBeVisible();
+  await expect(
+    pd.getByRole("img", { name: /Andamento nei sondaggi/ }),
+  ).toBeVisible();
+  await expect(
+    pd.getByText(`Rilevazioni usate ${pdPoll.documents.length}`),
+  ).toBeVisible();
+  await pd
+    .getByText("Rilevazioni incluse nella media", { exact: true })
+    .click();
+  const usedPolls = pd.locator(".party-poll-sources li");
+  await expect(usedPolls).toHaveCount(pdPoll.documents.length);
+  await expect(usedPolls).toContainText(pdPoll.documents.map(String));
+  const partyUrl = page.url();
+  await pd.getByRole("button", { name: "Chiudi scheda del partito" }).click();
+  await expect(pd).toBeHidden();
+  await expect(page).toHaveURL(/\/it\/parties\/$/);
+  await page.goto(partyUrl);
+  await expect(pd).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/it\/parties\/$/);
+  await expect(pd).toBeHidden();
+  const download = page.waitForEvent("download");
+  await directory
+    .getByRole("link", { name: "Scarica il registro dei partiti in JSON" })
+    .click();
+  expect((await download).suggestedFilename()).toBe("party-register.json");
+  await directory
+    .getByRole("navigation", { name: "Distribuzione per orientamento" })
+    .getByRole("link", { name: /^Centro \d+$/ })
+    .click();
+  await expect(page).toHaveURL(/#party-group-centre$/);
+  await expect(
+    directory.getByRole("heading", { name: "Centro", exact: true }),
+  ).toBeInViewport();
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/parties\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Registered parties" }),
+  ).toBeVisible();
+  await page.goto("/en/parties/#party=it-ir-02");
+  const solidarity = page.getByRole("dialog");
+  await expect(
+    solidarity.getByRole("heading", { name: "About the party" }),
+  ).toBeVisible();
+  await expect(solidarity.getByText("Vizzolo Predabissi")).toBeVisible();
+  await expect(solidarity.getByText("Giulio Pirovano")).toBeVisible();
+  await expect(
+    solidarity.getByRole("link", { name: "Leadership source" }),
+  ).toHaveAttribute("href", /^https:\/\/www\.solidarieta-italia\.eu\//);
+  await page.goto("/en/parties/#party=it-ir-45");
+  const unresolved = page.getByRole("dialog");
+  await expect(
+    unresolved.getByText("Leadership pending verification"),
+  ).toBeVisible();
+  await expect(unresolved.getByText("Orientation unavailable")).toBeVisible();
+  await expect(
+    unresolved.getByRole("link", {
+      name: "Headquarters in the registered statute",
+    }),
+  ).toHaveAttribute("href", /#page=5$/);
+});
+
+test("the dashboard links to the bilingual electoral law guide", async ({
+  page,
+}) => {
+  await page.goto("/it/");
+  await expect(
+    page
+      .getByRole("navigation", { name: "Navigazione principale" })
+      .getByRole("link", { name: "Simulatore" }),
+  ).toHaveCount(0);
+  const lawCard = page.getByRole("region", {
+    name: "Legge elettorale 180/2026",
+  });
+  await lawCard
+    .getByRole("link", { name: "Legge elettorale 180/2026" })
+    .click();
+  await expect(page).toHaveURL(/\/it\/electoral-law\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Come funziona la legge elettorale" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Leggi il testo in Gazzetta Ufficiale" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.gazzettaufficiale.it/eli/id/2026/10/09/26G00201/sg",
+  );
+  await expect(page.getByRole("link", { name: "Articolo 6" })).toHaveAttribute(
+    "href",
+    /art\.idArticolo=6&/,
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/electoral-law\/$/);
+  await expect(
+    page.getByRole("heading", { name: "How Italy’s electoral law works" }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Back to the election dashboard" })
+    .click();
+  await expect(page).toHaveURL(/\/en\/#election-law$/);
+  await expect(
+    page.getByRole("region", { name: "Seat simulator" }),
+  ).toBeVisible();
+});
+
+test("the exported simulator starts from the national polls and can reset", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/en/#simulator");
+  const summary = page.getByRole("complementary", {
+    name: "National coalition ballot",
+  });
+  const survey = latestCoalitionPoll!;
+  const ballot = survey.coalitionBallot!;
+  const leader = ballotLeader(ballot.results);
+  const rankings = ballot.results.toSorted((a, b) => b.share - a.share);
+  const shares = allocateSeats(
+    rankings.map(({ share }) => share),
+    10000,
+  );
+  const names: Record<string, string> = {
+    "centre-left": "Centre-left",
+    "centre-right": "Centre-right",
+    other: "Other",
+  };
+  const source = `${survey.pollster} for ${survey.commissioner}`;
+  if (leader) {
+    await expect(summary).toContainText(
+      `${names[leader.id] ?? leader.label} · ${percent(shares[0] / 100, "en-GB", 2)}`,
+    );
+    await expect(summary).toContainText(source);
+    await summary
+      .getByRole("link", { name: "View electoral scenario" })
+      .click();
+    await expect(page).toHaveURL(/#election-law$/);
+  }
+  const law = page.getByRole("region", { name: "Electoral law 180/2026" });
+  const simulator = page.getByRole("region", { name: "Seat simulator" });
+  await expect(
+    simulator.getByText("Simplified proportional scenario"),
+  ).toBeVisible();
+  const comparison = law.locator(".law-comparison");
+  await expect(comparison.locator(".law-threshold")).toContainText("42%");
+  for (const [index, result] of rankings.entries()) {
+    const row = comparison.locator(`li[data-side="${result.id}"]`);
+    await expect(row).toContainText(names[result.id] ?? result.label);
+    await expect(row).toContainText(percent(shares[index] / 100, "en-GB", 2));
+  }
+  await expect(comparison.locator(".law-total")).toHaveText(/Total\s*100\.00%/);
+  await expect(
+    law.getByText("Normalised shares", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    law.getByText("In this scenario", { exact: true }),
+  ).toBeVisible();
+  if (governabilityWinner(ballot.results, ballot.results)) {
+    await expect(law.getByText("Vote requirements met")).toBeVisible();
+    await expect(law.locator(".law-bonus dd")).toHaveText(["+70", "+35"]);
+  } else {
+    await expect(law.locator(".law-bonus dd")).toHaveCount(0);
+  }
+  await expect(
+    law.getByRole("link", { name: new RegExp(source) }),
+  ).toHaveAttribute("href", ballot.publicationUrl);
+  await expect(page.locator(".seat-rail > section").first()).toHaveAttribute(
+    "id",
+    "election-law",
+  );
+  expect(
+    await law.evaluate((panel) => panel.scrollWidth <= panel.clientWidth),
+  ).toBe(true);
+  const leadingParty = simulator.getByRole("row").filter({
+    has: page.getByRole("rowheader", { name: "Fratelli d'Italia" }),
+  });
+  const partyIndex = municipalProjection.groups.indexOf("it-ir-04");
+  const totals = municipalProjection.targets;
+  const displayedShare = percent(
+    (100 * totals[partyIndex]) / totals.reduce((sum, share) => sum + share, 0),
+  );
+  await expect(simulator.getByRole("table").locator("tbody tr")).toHaveCount(
+    10,
+  );
+  await expect(
+    leadingParty.getByRole("cell", { name: displayedShare }),
+  ).toBeVisible();
+  await expect(
+    leadingParty.getByRole("cell", {
+      name: String(allocateSeats(totals, 400)[partyIndex]),
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    simulator.getByRole("link", { name: /Polling average as of/ }),
+  ).toHaveAttribute("href", "#party-polls");
+  await expect(simulator.locator(".hemicycle circle")).toHaveCount(400);
+  await simulator.getByText("Adjust vote weights").click();
+  await expect
+    .poll(() =>
+      simulator.evaluate((panel) => panel.scrollWidth <= panel.clientWidth),
+    )
+    .toBe(true);
+  const inputs = await simulator.getByRole("spinbutton").all();
+  for (const input of inputs) await input.fill("0");
+  await expect(
+    simulator.getByText("Enter a positive vote weight for at least one list."),
+  ).toBeVisible();
+  await expect(simulator.getByText("Custom vote weights")).toBeVisible();
+  await inputs[0].fill("30");
+  await expect(
+    simulator.getByRole("cell", { name: "400", exact: true }),
+  ).toBeVisible();
+  await expect(comparison.locator(".law-total")).toHaveText(/Total\s*100\.00%/);
+  await simulator.getByRole("button", { name: "Senate" }).click();
+  await expect(simulator.locator(".hemicycle circle")).toHaveCount(200);
+  await expect(
+    simulator.getByRole("cell", { name: "200", exact: true }),
+  ).toBeVisible();
+  await simulator.getByRole("button", { name: "Reset votes" }).click();
+  await expect(
+    leadingParty.getByRole("cell", {
+      name: String(allocateSeats(totals, 200)[partyIndex]),
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    leadingParty.getByRole("cell", { name: displayedShare }),
+  ).toBeVisible();
+  await expect(
+    simulator.getByRole("link", { name: /Polling average as of/ }),
+  ).toBeVisible();
+});
