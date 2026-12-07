@@ -68,3 +68,4 @@ jobs:
         if: steps.publication.outputs.status == 'active'
       - run: pnpm test:e2e
         if: steps.publication.outputs.status == 'active'
+      - run: pnpm build:runtime
