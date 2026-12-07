@@ -922,7 +922,9 @@ test("the party directory displays and filters the official register", async ({
     information.getByRole("link", { name: "Fonte della carica" }),
   ).toHaveAttribute("href", /^https:\/\/partitodemocratico\.it\//);
   const pdPoll = partyPolling.get("it-ir-29")!.current;
-  await expect(pd.getByText(percent(pdPoll.share, "it-IT"))).toBeVisible();
+  await expect(pd.locator(".party-drawer-share")).toHaveText(
+    percent(pdPoll.share, "it-IT"),
+  );
   await expect(
     pd.getByRole("img", { name: /Andamento nei sondaggi/ }),
   ).toBeVisible();
