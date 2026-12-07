@@ -108,7 +108,7 @@ section[id] {
   @apply font-display text-[clamp(2.5rem,4vw,4rem)] leading-none font-normal tracking-tight;
 }
 .italy-flag,
-.polling-page-heading {
+.italy-banner {
   --italy-tricolor: linear-gradient(
     90deg,
     #32b887 33.333%,
@@ -1171,12 +1171,14 @@ body:has(.party-drawer[open]) {
 }
 .polling-page-heading {
   @apply relative isolate flex flex-wrap items-end justify-between gap-5 overflow-hidden rounded-[1.25rem] border border-outline px-4 py-6 sm:px-7 lg:px-9 lg:py-8;
+}
+.italy-banner {
   background:
     radial-gradient(ellipse at 92% 20%, #24575056, transparent 62%),
     radial-gradient(circle, #c0e8ef18 0.6px, transparent 1px) 2px 2px / 8px 8px,
     #101b28;
 }
-.polling-page-heading::before {
+.italy-banner::before {
   content: "";
   @apply pointer-events-none absolute inset-y-0 end-0 -z-10 opacity-20 sm:opacity-30;
   width: clamp(14rem, 40%, 46rem);

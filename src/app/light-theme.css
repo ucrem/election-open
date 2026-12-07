@@ -68,7 +68,7 @@ html[data-theme="light"] {
     background-color: #b37b24;
   }
 
-  :is(.polling-page-heading, .methodology-hero) {
+  :is(.italy-banner, .methodology-hero) {
     background:
       radial-gradient(ellipse at 87% 14%, #d2ebe8, transparent 65%),
       radial-gradient(circle, #597b8f26 0.6px, transparent 1px) 2px 2px / 8px
@@ -77,7 +77,7 @@ html[data-theme="light"] {
     border-color: var(--color-outline);
   }
 
-  .polling-page-heading::before {
+  .italy-banner::before {
     background:
       linear-gradient(180deg, transparent 15%, #f7fbfd66 62%, #f7fbfd),
       var(--italy-tricolor);

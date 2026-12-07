@@ -26,7 +26,7 @@ export default async function ProgramsPage({ params }: Props) {
     <>
       <SiteHeader locale={locale} page="programs/" />
       <main id="content" className="page-shell programs-page">
-        <header className="program-hero">
+        <header className="program-hero italy-banner">
           <div>
             <p className="program-kicker">
               <span className="program-flag" aria-hidden="true" />
