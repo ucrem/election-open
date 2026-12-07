@@ -2,6 +2,7 @@
 
 import { Clipboard, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type RefObject } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import { PartySparkline } from "@/components/party-sparkline";
@@ -305,6 +306,14 @@ export function PartyDrawer({
         </dl>
         <ul className="party-drawer-links">
           <li>
+            <Link
+              className="quiet-button"
+              href={`/${locale}/programs/?party=${party.id}`}
+            >
+              {locale === "it"
+                ? "Programmi e proposte"
+                : "Programs and proposals"}
+            </Link>
             <OutboundLink className="quiet-button" href={party.statuteUrl}>
               {text.partyStatute}
               <ExternalLink size={15} aria-hidden="true" />

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="276" viewBox="0 0 510 276">
+  <defs>
+    <linearGradient id="folds" x2="1" y2=".22" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#132833" stop-opacity=".37"/>
+      <stop offset=".22" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".41" stop-color="#132833" stop-opacity=".32"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset=".82" stop-color="#122434" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".17"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-11 255 138)">
+    <path d="M22 64C70 25 139 33 177 54L177 218C141 199 71 189 22 230Z" fill="#009b62"/>
+    <path d="M177 54C227 84 272 91 333 70L333 234C274 258 227 247 177 218Z" fill="#f3f6f7"/>
+    <path d="M333 70C379 55 426 15 488 36L488 200C426 182 381 217 333 234Z" fill="#d93448"/>
+    <path d="M22 64C70 25 139 33 177 54C227 84 272 91 333 70C379 55 426 15 488 36V200C426 182 381 217 333 234C274 258 227 247 177 218C141 199 71 189 22 230Z" fill="url(#folds)"/>
+  </g>
+</svg>

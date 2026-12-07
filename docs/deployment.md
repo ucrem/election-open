@@ -29,6 +29,14 @@ Enable **Analytics** for the Vercel project and enable access to system environm
 
 After deploying the release, visit the production site in both languages and navigate between pages. In the browser's Network tab, check that the Analytics script and page-view request succeed. Then check **Analytics → Production** in the Vercel dashboard. Wait for the first events to appear and use a browser session without a content blocker to verify a missing request. [Troubleshooting](https://vercel.com/docs/analytics/troubleshooting)
 
+### Program catalog
+
+Apply the program catalog migration before deploying v0.3.0. With the production Supabase server credentials in the process environment and `ELECTIONOPEN_ALLOW_CLOUD_DATABASE=1`, run `python -m pipeline.program_catalog --seed`. That command checks the versioned snapshot and inserts the initial records once. Rerunning the seed preserves existing editorial revisions. The production build checks that the catalog is available.
+
+Set `ELECTIONOPEN_PRODUCTION_PROGRAMS=1` for the **Check Italian program sources** workflow. It uses the existing GitHub `production` environment credentials and checks public source content on Tuesdays and Fridays at 07:43 UTC. The first run establishes the baseline. Subsequent changes or inaccessible sources appear under **Programmi** in the admin area. Review the original and create a draft from a signal when useful.
+
+The Italian and English catalog and its JSON download read published revisions from Supabase in production. Static export and Vercel Preview use the versioned catalog snapshot. During local development apply the migrations, seed the same local Supabase stack and open `/admin/?sezione=programmi` to verify the workflow.
+
 ## GitHub Actions
 
 Public repositories receive free standard GitHub-hosted runner usage. CI uses a standard Ubuntu runner and read-only repository permissions. It checks generated data, runs tests, and verifies the exported site without deployment credentials. [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage)

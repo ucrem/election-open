@@ -26,6 +26,10 @@ export default function config(phase: string): NextConfig {
               source: "/data/v1/it/national-polls-history.json",
               destination: "/sondaggi/storico/",
             },
+            {
+              source: "/data/v1/it/programs.json",
+              destination: "/program-data/",
+            },
           ],
         };
       },

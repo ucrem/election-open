@@ -110,3 +110,11 @@ The interactive map uses Istat's generalized statistical boundaries as of Januar
 Download the [generalized 2026 archive](https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip) from the [Istat source page](https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/). Run `python -m pipeline.build_boundaries path/to/Limiti01012026_g.zip` to regenerate the asset. Add `--check` to compare with the committed output. The dataset includes the source URL and SHA-256 digest.
 
 Before adding live inputs, define a source registry covering provenance, retrieval dates, reuse conditions, and how to handle corrections. Keep raw source material only where redistribution terms permit it. Use aggregate data and distinguish published polls, model estimates, simulations, and official results in both languages.
+
+## Election program catalog
+
+Program records describe an edition or legislature, a party or coalition, the kind of evidence, dates, bilingual summaries and original sources. Government records can include a chronology connecting an agreement, legislation, implementation documents and outcome indicators. Status belongs to each record and scope. A proposal from a party consultation or a legislative amendment is distinct from a filed election program. Government entries distinguish legislation from administrative or statistical outcomes.
+
+The v0.3 editorial input is `data/it/program-editorial.json`. The 2022 index is derived from the Interior Ministry's official program file records. Run `python -m pipeline.program_catalog` to regenerate the downloadable snapshot and `python -m pipeline.program_catalog --check` to verify reproducibility. Updating the official historical index is an explicit `--refresh-archive YYYY-MM-DD` operation. The snapshot links to original documents and carries ElectionOpen summaries rather than republishing the original PDFs.
+
+The admin workflow stores successive drafts as revisions. Verification and publishing are separate transitions. The public catalog keeps serving the latest published revision while its successor is under review. Original documents and page references remain linked in the revision history.

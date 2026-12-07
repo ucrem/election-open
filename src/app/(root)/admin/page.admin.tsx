@@ -55,19 +55,19 @@ function AdminAccessPanel({
           <ShieldCheck size={17} aria-hidden="true" /> Area riservata
         </p>
         <p className="admin-intro-title">
-          Gestione <br />
-          sondaggi<span>.</span>
+          Area <br />
+          riservata<span>.</span>
         </p>
         <p>
-          Lo spazio per consultare le rilevazioni pubblicate e controllare da
-          dove arrivano i dati di ElectionOpen.
+          Consulta le rilevazioni, verifica i programmi e gestisci le fonti di
+          ElectionOpen.
         </p>
         <ul>
           <li>
             <Check size={17} aria-hidden="true" /> Archivio delle rilevazioni
           </li>
           <li>
-            <Check size={17} aria-hidden="true" /> Fonti e aggiornamenti
+            <Check size={17} aria-hidden="true" /> Programmi, atti e fonti
           </li>
         </ul>
       </section>
@@ -112,7 +112,12 @@ function AdminAccessPanel({
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sezione?: string | string[] }>;
+  searchParams: Promise<{
+    sezione?: string | string[];
+    programma?: string | string[];
+    stato?: string | string[];
+    fonte?: string | string[];
+  }>;
 }) {
   const client = await adminClient();
   const session = await client?.auth.getClaims();
@@ -122,7 +127,8 @@ export default async function AdminPage({
   const connection = adminConnection();
 
   if (client && access === "allowed") {
-    const section = adminSection((await searchParams).sezione);
+    const query = await searchParams;
+    const section = adminSection(query.sezione);
     const [account, factors] =
       section === "account"
         ? await Promise.all([
@@ -137,6 +143,15 @@ export default async function AdminPage({
     return (
       <AdminWorkspace
         section={section}
+        programSelection={
+          typeof query.programma === "string" ? query.programma : undefined
+        }
+        programFilter={
+          typeof query.stato === "string" ? query.stato : undefined
+        }
+        programSource={
+          typeof query.fonte === "string" ? query.fonte : undefined
+        }
         profile={{
           email: account?.data.user?.email ?? identity,
           lastSignedIn: account?.data.user?.last_sign_in_at,

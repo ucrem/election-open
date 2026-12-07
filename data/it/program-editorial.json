@@ -1,0 +1,1391 @@
+{
+  "checkedOn": "2026-12-07",
+  "sources": {
+    "fn": {
+      "kind": "party",
+      "label": "Futuro Nazionale · B.I.P.",
+      "url": "https://futuronazionale.it/wp-content/uploads/2026/09/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026.pdf",
+      "date": "2026-08-24"
+    },
+    "pd": {
+      "kind": "party",
+      "label": "Partito Democratico · intervista alla segretaria",
+      "url": "https://partitodemocratico.it/elly-schlein-programma-primarie-governo-sanita-salari/",
+      "date": "2026-08-07"
+    },
+    "pdEconomy": {
+      "kind": "party",
+      "label": "Partito Democratico · piano per la crescita",
+      "url": "https://partitodemocratico.it/schlein-piano-pd-crescita-energia-salari-investimenti/",
+      "date": "2026-08-22"
+    },
+    "pdHousing": {
+      "kind": "party",
+      "label": "Partito Democratico · discorso conclusivo alla Festa dell’Unità",
+      "url": "https://partitodemocratico.it/il-discorso-di-chiusura-di-elly-schlein-alla-festa-nazionale-dellunita-versione-integrale/"
+    },
+    "m5s": {
+      "kind": "party",
+      "label": "Movimento 5 Stelle · risultati NOVA",
+      "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf",
+      "date": "2026-09-20"
+    },
+    "avs": {
+      "kind": "party",
+      "label": "Alleanza Verdi e Sinistra · risultati Decidiamo",
+      "url": "https://verdisinistra.it/avs-decidiamo-insieme-110mila-voti-sulla-piattaforma-ambiente-lavoro-diritti-e-giustizia-sociale-al-centro-delle-proposte-piu-votate-bonelli-e-fratoianni-decidiamo-e-orm/",
+      "date": "2026-10-19"
+    },
+    "lega": {
+      "kind": "party",
+      "label": "Lega · proposte per il bilancio 2027",
+      "url": "https://lasettimanaleghista.legaonline.it/edizione/n-45-2026-11-22",
+      "date": "2026-11-22"
+    },
+    "legaSept": {
+      "kind": "party",
+      "label": "Lega · priorità per la manovra",
+      "url": "https://legaonline.it/la-settimana-leghista-37/",
+      "date": "2026-09-13"
+    },
+    "az": {
+      "kind": "party",
+      "label": "Azione · annuncio Il Centro",
+      "url": "https://www.azione.it/diversi-da-loro/",
+      "date": "2026-12-02"
+    },
+    "fi": {
+      "kind": "party",
+      "label": "Forza Italia · iniziative programmatiche",
+      "url": "https://forzaitalia.it/forza-italia-forza-di-governo/"
+    },
+    "tavoli": {
+      "kind": "party",
+      "label": "+Europa · comunicato sul tavolo",
+      "url": "https://www.piueuropa.eu/centrosinistra_avviato_il_tavolo_per_il_programma_comune_obiettivo_concludere_entro_novembre",
+      "date": "2026-11-07"
+    },
+    "amend": {
+      "kind": "parliament",
+      "label": "Camera · Commissione Bilancio, emendamento 47.023",
+      "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/12/03/leg.19.bol0775.data20261203.com05.pdf#page=179",
+      "date": "2026-12-03",
+      "locator": "47.023 · A.C. 3174-bis"
+    },
+    "amendHouse": {
+      "kind": "parliament",
+      "label": "Camera · Commissione Bilancio, emendamento 5.9",
+      "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/12/03/leg.19.bol0775.data20261203.com05.pdf",
+      "date": "2026-12-03",
+      "locator": "5.9 · A.C. 3174-bis"
+    },
+    "programLaw": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 180/2026",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2026/10/09/26G00201/sg",
+      "date": "2026-10-09",
+      "locator": "Art. 1, comma 6"
+    },
+    "fdiElectoralLaw": {
+      "kind": "party",
+      "label": "Fratelli d’Italia · dichiarazione sulla legge elettorale",
+      "url": "https://www.fratelli-italia.it/elezioni-con-approvazione-legge-popolo-torna-sovrano/",
+      "date": "2026-10-08"
+    },
+    "govAccord": {
+      "kind": "party",
+      "label": "Accordo quadro di programma del centrodestra",
+      "url": "https://www.fratelli-italia.it/programmacentrodestra/"
+    },
+    "govNavigate": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · programma di Governo",
+      "url": "https://www.programmagoverno.gov.it/it/programma-di-governo-navigabile-accessibile/"
+    },
+    "govSpeech": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · dichiarazioni programmatiche",
+      "url": "https://www.governo.it/it/articolo/le-dichiarazioni-programmatiche-del-governo-meloni/20770",
+      "date": "2022-10-25"
+    },
+    "healthLaw": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 107/2024",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2024/07/31/24G00125/SG",
+      "date": "2024-07-29"
+    },
+    "healthGuidelines": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · linee guida PNLA",
+      "url": "https://www.programmagoverno.gov.it/it/notizie/sanita-linee-guida-concernenti-la-piattaforma-nazionale-delle-liste-di-attesa/",
+      "date": "2025-02-17"
+    },
+    "healthPlan": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · piano liste d’attesa",
+      "url": "https://www.programmagoverno.gov.it/it/notizie/sanita-piano-nazionale-di-governo-delle-liste-dattesa-2026-2028/",
+      "date": "2026-06-26"
+    },
+    "agenas": {
+      "kind": "statistics",
+      "label": "AGENAS · bollettino al 30 settembre 2026",
+      "url": "https://www.agenas.gov.it/component/content/article/2816-online-il-bollettino-trimestrale-agenas-sul-monitoraggio-delle-liste-di-attesa?Itemid=&catid=86",
+      "date": "2026-10-22"
+    },
+    "inps": {
+      "kind": "statistics",
+      "label": "INPS · Osservatorio ADI e SFL",
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.08.osservatorio-adi-e-sfl-i-dati-aggiornati-a-giugno-2026.html",
+      "date": "2026-08-03"
+    },
+    "adi": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 85/2023",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2023/07/03/23G00095/sg",
+      "date": "2023-07-03",
+      "locator": "Conversione del D.L. 48/2023"
+    },
+    "adiDecree": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · decreto attuativo ADI",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=23A06910&atto.dataPubblicazioneGazzetta=2023-12-16&atto.tipoProvvedimento=DECRETO"
+    },
+    "budget2026": {
+      "kind": "parliament",
+      "label": "Camera · dossier legge di bilancio 2026",
+      "url": "https://documenti.camera.it/leg19/dossier/testi/ID0014evol1.htm"
+    },
+    "budget2026law": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 199/2025",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.codiceRedazionale=26A00149&atto.dataPubblicazioneGazzetta=2026-01-21&elenco30giorni=false",
+      "date": "2025-12-30"
+    },
+    "budget2027text": {
+      "kind": "parliament",
+      "label": "Camera · dossier A.C. 3174-bis",
+      "url": "https://documenti.camera.it/leg19/dossier/testi/ID0016vol1.htm",
+      "date": "2026-11-09"
+    },
+    "budget2027iter": {
+      "kind": "parliament",
+      "label": "Camera · iter della manovra 2027",
+      "url": "https://www.camera.it/leg19/126?idDocumento=3174-bis&leg=19&tab=1"
+    },
+    "upb2027": {
+      "kind": "statistics",
+      "label": "UPB · audizione sul bilancio 2027",
+      "url": "https://www.upbilancio.it/it/audizione-dellupb-sul-ddl-bilancio-2027/",
+      "date": "2026-11-12"
+    },
+    "nuclear": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 169/2026",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2026/09/30/26G00189/SG",
+      "date": "2026-09-29"
+    },
+    "nuclearFocus": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · energia nucleare sostenibile",
+      "url": "https://www.programmagoverno.gov.it/it/notizie/energia-nucleare-sostenibile-legge-delega-al-governo/",
+      "date": "2026-10-12"
+    },
+    "housingLaw": {
+      "kind": "official_gazette",
+      "label": "Normattiva · legge 116/2026",
+      "url": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=26G00137&atto.dataPubblicazioneGazzetta=2026-07-03&generaTabId=true",
+      "date": "2026-07-02"
+    },
+    "housingFocus": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · focus Piano Casa",
+      "url": "https://www.programmagoverno.gov.it/it/approfondimenti/focus-e-dossier-a-cura-del-dipartimento/introduzione-sezione-focus/focus-provvedimenti-normativi/focus-dei-provvedimenti-analizzati-nel-2026/focus-sul-piano-casa/"
+    },
+    "wageLaw": {
+      "kind": "parliament",
+      "label": "Camera · conversione del D.L. 62/2026",
+      "url": "https://temi.camera.it/leg19/provvedimento/a-c-2700-salario-giusto-incentivi-all-occupazione-e-contrasto-al-caporalato-digitale.html"
+    },
+    "wageAct": {
+      "kind": "official_gazette",
+      "label": "Normattiva · D.L. 62/2026, testo coordinato",
+      "url": "https://www.normattiva.it/eli/id/2026/06/27/26A03291/CONSOLIDATED/",
+      "date": "2026-06-27"
+    },
+    "wageMinistry": {
+      "kind": "government",
+      "label": "Ministero del Lavoro · salario giusto",
+      "url": "https://lavoro.gov.it/notizie/pagine/il-salario-giusto-e-legge"
+    },
+    "energyLaw": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 49/2026",
+      "url": "https://www.gazzettaufficiale.it/showNewsDetail?anno=2026&backTo=archivio&id=8235&provenienza=archivio",
+      "date": "2026-04-18"
+    },
+    "securityLaw": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · conversione del D.L. 48/2025",
+      "url": "https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250609&edizione=0&estensione=pdf&home=&numPagina=5&numeroGazzetta=131&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU#page=1",
+      "date": "2025-06-09"
+    },
+    "familyPlan": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · focus famiglia e natalità",
+      "url": "https://www.programmagoverno.gov.it/it/notizie/focus-sulle-politiche-per-la-famiglia-e-la-natalita/"
+    },
+    "monitor": {
+      "kind": "government",
+      "label": "Presidenza del Consiglio · sedicesima relazione",
+      "url": "https://www.programmagoverno.gov.it/it/approfondimenti/monitoraggio-dello-stato-di-attuazione/relazioni-sul-monitoraggio-del-governo-meloni/sedicesima-relazione-sul-monitoraggio-dei-provvedimenti-legislativi-e-attuativi-del-governo-meloni-con-aggiornamento-al-30-settembre-2026/"
+    },
+    "school": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · D.L. 170/2026",
+      "url": "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio?dataPubblicazioneGazzetta=2026-09-30&numeroGazzetta=227",
+      "date": "2026-09-30"
+    }
+  },
+  "groups": [
+    {
+      "id": "futuro-nazionale",
+      "name": "Futuro Nazionale",
+      "scope": "party",
+      "partyIds": ["it-ir-78"],
+      "records": [
+        {
+          "id": "fn-base-programmatica",
+          "status": "partial",
+          "topics": ["tax", "work", "energy", "foreign"],
+          "title": {
+            "it": "Base ideologica e programmatica",
+            "en": "Ideological and policy platform"
+          },
+          "summary": {
+            "it": "Il PDF nazionale 2027–2037 contiene le prime due parti su tre e indica obiettivi su due legislature.",
+            "en": "The national 2027–2037 PDF contains the first two of three parts and sets goals over two parliamentary terms."
+          },
+          "sources": [
+            {
+              "source": "fn",
+              "locator": "PDF p. 1",
+              "url": "https://futuronazionale.it/wp-content/uploads/2026/09/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026.pdf#page=1"
+            }
+          ],
+          "date": "2026-08-24"
+        },
+        {
+          "id": "fn-fiscalita",
+          "status": "partial",
+          "topics": ["tax"],
+          "title": {
+            "it": "Fiscalità ed economia",
+            "en": "Tax and economic policy"
+          },
+          "summary": {
+            "it": "Il documento presenta un capitolo dedicato alla fiscalità, con proposte e un approfondimento sulla moneta fiscale.",
+            "en": "The document includes a tax chapter with policy proposals and a section on fiscal money."
+          },
+          "sources": [
+            {
+              "source": "fn",
+              "locator": "PDF p. 2",
+              "url": "https://futuronazionale.it/wp-content/uploads/2026/09/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026.pdf#page=2"
+            }
+          ],
+          "date": "2026-08-24"
+        },
+        {
+          "id": "fn-energia",
+          "status": "partial",
+          "topics": ["energy"],
+          "title": {
+            "it": "Energia",
+            "en": "Energy"
+          },
+          "summary": {
+            "it": "La base programmatica comprende un capitolo dedicato alle politiche energetiche.",
+            "en": "The policy platform contains a chapter on energy policy."
+          },
+          "sources": [
+            {
+              "source": "fn",
+              "locator": "PDF p. 2",
+              "url": "https://futuronazionale.it/wp-content/uploads/2026/09/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026.pdf#page=2"
+            }
+          ],
+          "date": "2026-08-24"
+        }
+      ]
+    },
+    {
+      "id": "pd",
+      "name": "Partito Democratico",
+      "scope": "party",
+      "partyIds": ["it-ir-29"],
+      "records": [
+        {
+          "id": "pd-salario-minimo",
+          "status": "position",
+          "topics": ["work"],
+          "title": {
+            "it": "Salario minimo",
+            "en": "Minimum wage"
+          },
+          "summary": {
+            "it": "La segretaria indica il salario minimo legale tra le priorità del prossimo governo.",
+            "en": "The party leader identifies a statutory minimum wage as a priority for the next government."
+          },
+          "sources": ["pd"],
+          "date": "2026-08-07"
+        },
+        {
+          "id": "pd-sanita-pubblica",
+          "status": "position",
+          "topics": ["health"],
+          "title": {
+            "it": "Rafforzare la sanità pubblica",
+            "en": "Strengthen public healthcare"
+          },
+          "summary": {
+            "it": "Tra le priorità dichiarate figurano la sanità pubblica e la riduzione delle liste d’attesa.",
+            "en": "Stated priorities include strengthening public healthcare and reducing waiting lists."
+          },
+          "sources": ["pd", "pdEconomy"],
+          "date": "2026-08-22"
+        },
+        {
+          "id": "pd-autorizzazioni-investimenti",
+          "status": "proposal",
+          "topics": ["energy", "industry"],
+          "title": {
+            "it": "Sportello unico per gli investimenti",
+            "en": "One-stop approval for investment"
+          },
+          "summary": {
+            "it": "La proposta illustrata prevede uno sportello unico e una risposta entro 90 giorni per gli investimenti nella transizione ecologica e digitale.",
+            "en": "The proposal calls for a one-stop approval process and a response within 90 days for ecological and digital transition projects."
+          },
+          "sources": ["pdEconomy"],
+          "date": "2026-08-22"
+        },
+        {
+          "id": "pd-fondo-affitto",
+          "status": "proposal",
+          "topics": ["housing"],
+          "title": {
+            "it": "Fondo per l’affitto",
+            "en": "Rental assistance fund"
+          },
+          "summary": {
+            "it": "Nel discorso di chiusura della Festa dell’Unità la segretaria propone di reintrodurre e aumentare il fondo per l’affitto.",
+            "en": "In her closing speech at the party festival, the party leader proposes reinstating and increasing the rental assistance fund."
+          },
+          "sources": ["pdHousing"]
+        }
+      ]
+    },
+    {
+      "id": "m5s",
+      "name": "MoVimento 5 Stelle",
+      "scope": "party",
+      "partyIds": ["it-ir-63"],
+      "records": [
+        {
+          "id": "m5s-salario-minimo",
+          "status": "party_vote",
+          "topics": ["work"],
+          "title": {
+            "it": "Salario minimo legale",
+            "en": "Statutory minimum wage"
+          },
+          "summary": {
+            "it": "La misura è tra le proposte votate dagli iscritti nel percorso NOVA.",
+            "en": "The measure was among the proposals voted on by members in the NOVA process."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 15",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=15"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-attese-sanita",
+          "status": "party_vote",
+          "topics": ["health"],
+          "title": {
+            "it": "Tempi certi per visite ed esami",
+            "en": "Guaranteed time frames for appointments"
+          },
+          "summary": {
+            "it": "NOVA include una proposta sui tempi per visite, esami e interventi.",
+            "en": "NOVA includes a proposal on time frames for visits, tests and procedures."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 14",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=14"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-comunita-energetiche",
+          "status": "party_vote",
+          "topics": ["energy"],
+          "title": {
+            "it": "Comunità energetiche",
+            "en": "Energy communities"
+          },
+          "summary": {
+            "it": "Tra le proposte figurano la riduzione degli ostacoli alle comunità energetiche e il ricorso alle rinnovabili.",
+            "en": "Proposals include removing barriers to energy communities and expanding the use of renewables."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 2",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=2"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-piano-abitare",
+          "status": "party_vote",
+          "topics": ["housing"],
+          "title": {
+            "it": "Piano nazionale dell’abitare",
+            "en": "National housing plan"
+          },
+          "summary": {
+            "it": "Le proposte votate comprendono un piano nazionale, il riuso delle case sfitte e misure di prevenzione degli sfratti.",
+            "en": "Proposals voted on include a national plan, bringing vacant homes back into use and measures to prevent evictions."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 3",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=3"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-asili",
+          "status": "party_vote",
+          "topics": ["school", "welfare"],
+          "title": {
+            "it": "Asili nido gratuiti",
+            "en": "Free nursery places"
+          },
+          "summary": {
+            "it": "La proposta votata prevede asili nido gratuiti in tutta Italia.",
+            "en": "Members voted on a proposal for free nursery places across Italy."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 4",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=4"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-caregiver",
+          "status": "party_vote",
+          "topics": ["welfare"],
+          "title": {
+            "it": "Sostegno a chi presta assistenza",
+            "en": "Support for carers"
+          },
+          "summary": {
+            "it": "Il documento riporta proposte di reddito e contributi per caregiver, insieme a protezioni sul lavoro e sulla salute.",
+            "en": "The document includes income and contribution support for carers, as well as work and health protections."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 17",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=17"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-giovani-eta-voto",
+          "status": "party_vote",
+          "topics": ["institutions"],
+          "title": {
+            "it": "Voto a 16 anni e per i fuori sede",
+            "en": "Voting at 16 and away from home"
+          },
+          "summary": {
+            "it": "Le proposte NOVA includono l’estensione del diritto di voto a partire dai sedici anni e misure per chi vive lontano da casa.",
+            "en": "NOVA proposals include extending voting rights to people aged 16 and measures for voters living away from home."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 12",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=12"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-cuneo-finanza",
+          "status": "party_vote",
+          "topics": ["tax"],
+          "title": {
+            "it": "Ridurre il prelievo sul lavoro",
+            "en": "Reduce taxes on work"
+          },
+          "summary": {
+            "it": "Il documento include la riduzione delle imposte sul lavoro e sull’impresa insieme a una maggiore imposizione su attività speculative.",
+            "en": "The document pairs lower taxes on work and business with higher taxation of speculative activities."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 18",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=18"
+            }
+          ],
+          "date": "2026-09-20"
+        },
+        {
+          "id": "m5s-contrasto-mafie",
+          "status": "party_vote",
+          "topics": ["security"],
+          "title": {
+            "it": "Rafforzare gli strumenti antimafia",
+            "en": "Strengthen anti-mafia enforcement"
+          },
+          "summary": {
+            "it": "Il percorso NOVA include il potenziamento degli strumenti di indagine e più trasparenza negli appalti.",
+            "en": "The NOVA process includes stronger investigative tools and more transparency in procurement."
+          },
+          "sources": [
+            {
+              "source": "m5s",
+              "locator": "PDF p. 8",
+              "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf#page=8"
+            }
+          ],
+          "date": "2026-09-20"
+        }
+      ]
+    },
+    {
+      "id": "avs",
+      "name": "Alleanza Verdi e Sinistra",
+      "scope": "party",
+      "partyIds": ["it-ir-13", "it-ir-44"],
+      "records": [
+        {
+          "id": "avs-salari-orario",
+          "status": "party_vote",
+          "topics": ["work"],
+          "title": {
+            "it": "Salari e orario di lavoro",
+            "en": "Wages and working hours"
+          },
+          "summary": {
+            "it": "Tra le proposte più votate nel percorso partecipativo figurano indicizzazione dei salari, settimana più corta a parità di retribuzione e salario minimo.",
+            "en": "The most supported proposals in the consultation include wage indexation, a shorter working week at the same pay and a minimum wage."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-fotovoltaico",
+          "status": "party_vote",
+          "topics": ["energy"],
+          "title": {
+            "it": "Fotovoltaico e tutela del suolo agricolo",
+            "en": "Solar power and protection of farmland"
+          },
+          "summary": {
+            "it": "Il percorso partecipativo registra una proposta per sviluppare il fotovoltaico senza consumare suolo agricolo.",
+            "en": "The consultation records a proposal to expand solar power without using up farmland."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-affitti",
+          "status": "party_vote",
+          "topics": ["housing"],
+          "title": {
+            "it": "Diritto alla casa e canoni concordati",
+            "en": "Housing rights and agreed rents"
+          },
+          "summary": {
+            "it": "Una proposta mira a favorire affitti a canone concordato e contrastare la speculazione immobiliare.",
+            "en": "One proposal promotes agreed rents and seeks to curb property speculation."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-liste-attesa",
+          "status": "party_vote",
+          "topics": ["health"],
+          "title": {
+            "it": "Contrasto alle liste d’attesa",
+            "en": "Reduce healthcare waiting lists"
+          },
+          "summary": {
+            "it": "Il contrasto alle liste d’attesa compare tra le prime dieci proposte votate nel percorso.",
+            "en": "Tackling healthcare waiting lists was among the ten most supported proposals in the consultation."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-congedo-paritario",
+          "status": "party_vote",
+          "topics": ["work", "welfare"],
+          "title": {
+            "it": "Congedo parentale paritario",
+            "en": "Equal parental leave"
+          },
+          "summary": {
+            "it": "Il resoconto include il congedo parentale paritario fra le principali proposte votate.",
+            "en": "The report lists equal parental leave among the leading proposals voted on."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-tariffe-energia",
+          "status": "party_vote",
+          "topics": ["energy"],
+          "title": {
+            "it": "Separare il prezzo elettrico dal gas",
+            "en": "Reduce electricity’s dependence on gas prices"
+          },
+          "summary": {
+            "it": "Tra le proposte votate c’è la riduzione del costo dell’elettricità intervenendo sulla dipendenza dal prezzo del gas.",
+            "en": "One proposal seeks to lower electricity bills by reducing their dependence on gas prices."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        },
+        {
+          "id": "avs-difesa-comune",
+          "status": "party_vote",
+          "topics": ["foreign"],
+          "title": {
+            "it": "Difesa comune europea",
+            "en": "Common European defence"
+          },
+          "summary": {
+            "it": "Il resoconto include una proposta sulla difesa comune europea insieme all’opposizione al riarmo.",
+            "en": "The report includes a proposal on common European defence alongside opposition to rearmament."
+          },
+          "sources": ["avs"],
+          "date": "2026-10-19"
+        }
+      ]
+    },
+    {
+      "id": "lega",
+      "name": "Lega",
+      "scope": "party",
+      "partyIds": ["it-ir-41"],
+      "records": [
+        {
+          "id": "lega-quota-64",
+          "status": "proposal",
+          "topics": ["work"],
+          "title": {
+            "it": "Pensione a 64 anni",
+            "en": "Retirement at 64"
+          },
+          "summary": {
+            "it": "La Lega ha illustrato Quota 64 tra le proposte per la manovra 2027.",
+            "en": "The League put forward a retirement-at-64 measure in its proposals for the 2027 budget."
+          },
+          "sources": ["lega", "legaSept"],
+          "date": "2026-11-22"
+        },
+        {
+          "id": "lega-cartelle",
+          "status": "proposal",
+          "topics": ["tax"],
+          "title": {
+            "it": "Rottamazione delle cartelle",
+            "en": "Tax debt settlement"
+          },
+          "summary": {
+            "it": "Il partito ha indicato una misura di rottamazione delle cartelle tra le priorità presentate per la manovra 2027.",
+            "en": "The party included a tax debt settlement measure among the priorities it presented for the 2027 budget."
+          },
+          "sources": ["lega"],
+          "date": "2026-11-22"
+        },
+        {
+          "id": "lega-forfetario",
+          "status": "proposal",
+          "topics": ["tax", "industry"],
+          "title": {
+            "it": "Soglia del regime forfetario",
+            "en": "Flat-rate scheme threshold"
+          },
+          "summary": {
+            "it": "Il partito ha proposto di aumentare la soglia del regime forfetario per le partite IVA oltre gli 85.000 euro allora applicati.",
+            "en": "The party proposed raising the flat-rate scheme threshold above the €85,000 then in force."
+          },
+          "sources": ["legaSept"],
+          "date": "2026-09-13"
+        },
+        {
+          "id": "lega-strade-sicure",
+          "status": "proposal",
+          "topics": ["security"],
+          "title": {
+            "it": "Personale per Strade Sicure",
+            "en": "Personnel for Operation Safe Streets"
+          },
+          "summary": {
+            "it": "Il partito ha indicato l’obiettivo di arrivare a 10.000 militari nell’operazione Strade Sicure.",
+            "en": "The party stated a target of 10,000 military personnel for Operation Safe Streets."
+          },
+          "sources": ["lega"],
+          "date": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "azione",
+      "name": "Azione",
+      "scope": "party",
+      "partyIds": ["it-ir-51"],
+      "records": [
+        {
+          "id": "azione-il-centro",
+          "status": "announced",
+          "topics": ["health", "foreign"],
+          "title": {
+            "it": "Progetto Il Centro",
+            "en": "Il Centro project"
+          },
+          "summary": {
+            "it": "Azione ha annunciato il progetto Il Centro e indicato sanità, giovani, Europa e sostegno all’Ucraina fra le proprie priorità.",
+            "en": "Azione announced the Il Centro project and identified healthcare, young people, Europe and support for Ukraine as priorities."
+          },
+          "sources": ["az"],
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "forza-italia",
+      "name": "Forza Italia",
+      "scope": "party",
+      "partyIds": ["it-ir-20"],
+      "records": [
+        {
+          "id": "fi-piano-sanitario",
+          "status": "position",
+          "topics": ["health"],
+          "title": {
+            "it": "Piano strategico per la sanità pubblica",
+            "en": "Strategic plan for public healthcare"
+          },
+          "summary": {
+            "it": "La raccolta delle iniziative di Forza Italia presenta un piano strategico per il servizio sanitario pubblico.",
+            "en": "Forza Italia’s catalogue of initiatives presents a strategic plan for the public health service."
+          },
+          "sources": ["fi"]
+        }
+      ]
+    },
+    {
+      "id": "centrosinistra",
+      "name": "Centrosinistra",
+      "scope": "coalition",
+      "partyIds": [],
+      "records": [
+        {
+          "id": "centrosinistra-tavoli",
+          "status": "developing",
+          "topics": ["work", "health", "energy", "institutions"],
+          "title": {
+            "it": "Tavoli per il programma comune",
+            "en": "Working groups for a common program"
+          },
+          "electoralLinks": [
+            {
+              "actorName": "Partito Democratico",
+              "label": {
+                "it": "Presente al tavolo del 7 novembre",
+                "en": "Present at the 7 November talks"
+              }
+            },
+            {
+              "actorName": "MoVimento 5 Stelle",
+              "label": {
+                "it": "Presente al tavolo del 7 novembre",
+                "en": "Present at the 7 November talks"
+              }
+            },
+            {
+              "actorName": "Alleanza Verdi e Sinistra",
+              "label": {
+                "it": "Presente al tavolo del 7 novembre",
+                "en": "Present at the 7 November talks"
+              }
+            },
+            {
+              "actorName": "Italia Viva",
+              "label": {
+                "it": "Presente al tavolo del 7 novembre",
+                "en": "Present at the 7 November talks"
+              }
+            }
+          ],
+          "summary": {
+            "it": "Il comunicato del 7 novembre annuncia dieci tavoli tematici con rappresentanti delle forze partecipanti.",
+            "en": "The 7 November statement announces ten thematic working groups with representatives of the participating parties."
+          },
+          "sources": ["tavoli"],
+          "date": "2026-11-07"
+        },
+        {
+          "id": "centrosinistra-emendamento-salario",
+          "partyIds": [
+            "it-ir-63",
+            "it-ir-29",
+            "it-ir-13",
+            "it-ir-44",
+            "it-ir-52",
+            "it-ir-47"
+          ],
+          "status": "bill",
+          "topics": ["work"],
+          "title": {
+            "it": "Salario minimo a 10 euro lordi l’ora",
+            "en": "€10 gross hourly minimum wage"
+          },
+          "summary": {
+            "it": "L’emendamento 47.023 alla manovra 2027 reca le firme di Conte, Schlein, Bonelli, Fratoianni, Boschi e Magi. Propone un fondo per sostenere l’adeguamento retributivo.",
+            "en": "Amendment 47.023 to the 2027 budget was signed by Conte, Schlein, Bonelli, Fratoianni, Boschi and Magi. It proposes a fund to help employers adjust wages."
+          },
+          "sources": ["amend"],
+          "date": "2026-12-03"
+        },
+        {
+          "id": "centrosinistra-cedolare",
+          "partyIds": [
+            "it-ir-63",
+            "it-ir-29",
+            "it-ir-13",
+            "it-ir-44",
+            "it-ir-52",
+            "it-ir-47"
+          ],
+          "status": "bill",
+          "topics": ["housing", "tax"],
+          "title": {
+            "it": "Cedolare secca sulle locazioni",
+            "en": "Flat tax on rental income"
+          },
+          "summary": {
+            "it": "L’emendamento 5.9 propone di sostituire l’articolo 5 della manovra 2027, relativo alla cedolare secca sulle locazioni. I firmatari sono elencati nel bollettino della Camera.",
+            "en": "Amendment 5.9 proposes replacing Article 5 of the 2027 budget, on the flat tax on rental income. The Chamber bulletin lists the signatories."
+          },
+          "sources": ["amendHouse"],
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "centrodestra",
+      "name": "Centrodestra",
+      "scope": "coalition",
+      "records": [
+        {
+          "id": "centrodestra-programma-prossime-politiche",
+          "status": "unverified",
+          "topics": ["institutions"],
+          "title": {
+            "it": "Programma comune da verificare",
+            "en": "Common program to be verified"
+          },
+          "summary": {
+            "it": "L’accordo comune disponibile riguarda le elezioni del 2022. Per la prossima consultazione, il riferimento per programma e collegamenti è il deposito elettorale.",
+            "en": "The available common agreement is from the 2022 election. The upcoming election filings are the reference for the program and electoral affiliations."
+          },
+          "sources": ["programLaw", "govAccord"]
+        }
+      ]
+    },
+    {
+      "id": "fratelli-italia",
+      "name": "Fratelli d’Italia",
+      "scope": "party",
+      "partyIds": ["it-ir-04"],
+      "records": [
+        {
+          "id": "fdi-preferenze-elettorali",
+          "status": "position",
+          "topics": ["institutions"],
+          "title": {
+            "it": "Preferenze per i candidati",
+            "en": "Candidate preference votes"
+          },
+          "summary": {
+            "it": "Fratelli d’Italia sostiene il ritorno del voto di preferenza per i candidati nella nuova legge elettorale.",
+            "en": "Fratelli d’Italia supports returning candidate preference votes under the new electoral law."
+          },
+          "sources": ["fdiElectoralLaw", "programLaw"],
+          "date": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "id": "centrodestra-2022",
+      "name": "Centrodestra",
+      "scope": "archive",
+      "partyIds": ["it-ir-04", "it-ir-20", "it-ir-41", "it-ir-56"],
+      "records": [
+        {
+          "id": "accordo-centrodestra-2022",
+          "status": "historical",
+          "topics": [
+            "institutions",
+            "health",
+            "work",
+            "tax",
+            "energy",
+            "school",
+            "housing",
+            "foreign",
+            "industry",
+            "transport",
+            "security",
+            "welfare"
+          ],
+          "title": {
+            "it": "Accordo di programma del centrodestra",
+            "en": "Centre-right coalition agreement"
+          },
+          "summary": {
+            "it": "Accordo quadro in 15 punti per le elezioni politiche del 25 settembre 2022.",
+            "en": "The 15-point coalition agreement for the 25 September 2022 general election."
+          },
+          "sources": ["govAccord", "govNavigate"]
+        }
+      ]
+    },
+    {
+      "id": "governo-meloni",
+      "name": "Governo Meloni",
+      "scope": "government",
+      "records": [
+        {
+          "id": "gov-00-programma",
+          "status": "historical",
+          "topics": ["institutions"],
+          "title": {
+            "it": "Accordo quadro e dichiarazioni programmatiche",
+            "en": "Coalition agreement and government policy statement"
+          },
+          "summary": {
+            "it": "Le fonti di partenza della XIX legislatura comprendono l’accordo quadro del 2022, articolato in 15 punti, e le dichiarazioni programmatiche del Governo.",
+            "en": "The starting documents of the 19th Parliament are the 2022 coalition agreement, structured in 15 points, and the government policy statement."
+          },
+          "sources": ["govAccord", "govSpeech", "govNavigate"],
+          "date": "2022-10-25"
+        },
+        {
+          "id": "gov-liste-attesa",
+          "status": "observed",
+          "topics": ["health"],
+          "title": {
+            "it": "Liste d’attesa",
+            "en": "Healthcare waiting lists"
+          },
+          "summary": {
+            "it": "La legge del 2024 ha dato origine alla piattaforma nazionale. Il bollettino AGENAS documenta volumi e rispetto dei tempi di garanzia nei primi nove mesi del 2026.",
+            "en": "The 2024 law established the national platform. The AGENAS bulletin tracks bookings and compliance with waiting-time standards in the first nine months of 2026."
+          },
+          "sources": [
+            {
+              "source": "healthLaw",
+              "detail": {
+                "it": "Il decreto sulle liste d’attesa è stato convertito in legge.",
+                "en": "The decree on waiting lists was enacted."
+              }
+            },
+            {
+              "source": "healthGuidelines",
+              "detail": {
+                "it": "Sono definiti i requisiti della piattaforma e dell’interoperabilità con le regioni.",
+                "en": "The requirements for the platform and regional interoperability were set."
+              }
+            },
+            {
+              "source": "healthPlan",
+              "detail": {
+                "it": "È stato adottato il piano 2026–2028.",
+                "en": "The 2026–2028 plan was adopted."
+              }
+            },
+            {
+              "source": "agenas",
+              "detail": {
+                "it": "Il monitoraggio riguarda 14 tipi di prime visite e 22 accertamenti diagnostici.",
+                "en": "Monitoring covers 14 types of first specialist appointments and 22 diagnostic tests."
+              }
+            }
+          ],
+          "date": "2026-10-22"
+        },
+        {
+          "id": "gov-piano-liste-attesa",
+          "status": "implementation",
+          "topics": ["health"],
+          "title": {
+            "it": "Piano nazionale delle liste d’attesa",
+            "en": "National waiting-list plan"
+          },
+          "summary": {
+            "it": "Il decreto ministeriale del 26 giugno 2026 adotta il Piano per il triennio 2026–2028.",
+            "en": "The ministerial decree of 26 June 2026 adopts the waiting-list plan for 2026–2028."
+          },
+          "sources": ["healthLaw", "healthPlan"],
+          "date": "2026-06-26"
+        },
+        {
+          "id": "gov-adi",
+          "status": "observed",
+          "topics": ["work", "welfare"],
+          "title": {
+            "it": "Assegno di inclusione",
+            "en": "Inclusion allowance"
+          },
+          "summary": {
+            "it": "A giugno 2026 l’INPS rileva circa 690.000 nuclei beneficiari dell’ADI e un importo medio erogato di 672 euro per il mese.",
+            "en": "In June 2026 INPS recorded about 690,000 recipient households and an average monthly payment of €672."
+          },
+          "sources": [
+            {
+              "source": "govAccord",
+              "detail": {
+                "it": "Il programma prevede di sostituire il Reddito di cittadinanza.",
+                "en": "The program commits to replacing the citizenship income."
+              }
+            },
+            {
+              "source": "adi",
+              "detail": {
+                "it": "È convertito il provvedimento che istituisce la nuova misura.",
+                "en": "Legislation establishing the new benefit was enacted."
+              }
+            },
+            {
+              "source": "adiDecree",
+              "detail": {
+                "it": "Il decreto attuativo disciplina l’accesso alla misura.",
+                "en": "The implementing decree sets out access to the benefit."
+              }
+            },
+            {
+              "source": "inps",
+              "detail": {
+                "it": "L’osservatorio riporta famiglie beneficiarie e importi effettivamente erogati.",
+                "en": "The observatory reports recipient households and actual payments."
+              }
+            }
+          ],
+          "date": "2026-08-03"
+        },
+        {
+          "id": "gov-sfl",
+          "status": "observed",
+          "topics": ["work", "welfare"],
+          "title": {
+            "it": "Supporto per la formazione e il lavoro",
+            "en": "Training and employment support"
+          },
+          "summary": {
+            "it": "L’INPS pubblica statistiche per il Supporto per la formazione e il lavoro dall’avvio della misura, a settembre 2023.",
+            "en": "INPS publishes statistics for the training and employment program from its launch in September 2023."
+          },
+          "sources": ["adi", "inps"],
+          "date": "2026-08-03"
+        },
+        {
+          "id": "gov-aliquota-irpef",
+          "status": "in_force",
+          "topics": ["tax"],
+          "title": {
+            "it": "Seconda aliquota IRPEF al 33%",
+            "en": "Second income-tax rate reduced to 33%"
+          },
+          "summary": {
+            "it": "Il bilancio 2026 ha ridotto dal 35% al 33% l’aliquota del secondo scaglione, da oltre 28.000 a 50.000 euro.",
+            "en": "The 2026 budget reduced the rate on the second income bracket, above €28,000 up to €50,000, from 35% to 33%."
+          },
+          "sources": [
+            "govAccord",
+            "budget2026law",
+            {
+              "source": "budget2026",
+              "locator": "Articolo 1, commi 3–4"
+            }
+          ],
+          "date": "2025-12-30"
+        },
+        {
+          "id": "gov-irpef-soglia-2027",
+          "status": "bill",
+          "topics": ["tax"],
+          "title": {
+            "it": "Estensione del secondo scaglione IRPEF",
+            "en": "Expansion of the second income bracket"
+          },
+          "summary": {
+            "it": "Il testo del DDL di bilancio 2027 prevede per l’anno 2027 l’aumento da 50.000 a 55.000 euro della soglia. Alla verifica il disegno di legge è in esame in Commissione.",
+            "en": "The 2027 budget bill proposes a temporary increase in the threshold from €50,000 to €55,000. The bill was under committee review at the time of verification."
+          },
+          "sources": [
+            {
+              "source": "budget2027text",
+              "locator": "Articolo 9, comma 1"
+            },
+            "budget2027iter"
+          ],
+          "date": "2026-11-09"
+        },
+        {
+          "id": "gov-forfetario-2027",
+          "status": "bill",
+          "topics": ["tax", "industry"],
+          "title": {
+            "it": "Soglia del forfetario nel DDL 2027",
+            "en": "Flat-rate scheme threshold in the 2027 bill"
+          },
+          "summary": {
+            "it": "Il testo in esame prevede il passaggio da 85.000 a 100.000 euro per determinate imposte sui redditi e il regime contributivo agevolato. Il dossier distingue la soglia IVA.",
+            "en": "The bill would raise the threshold from €85,000 to €100,000 for certain income taxes and contributions. The parliamentary briefing separately identifies the VAT threshold."
+          },
+          "sources": [
+            {
+              "source": "budget2027text",
+              "locator": "Articolo 9, commi 2–3"
+            },
+            "budget2027iter"
+          ],
+          "date": "2026-11-09"
+        },
+        {
+          "id": "gov-premi-produttivita",
+          "status": "in_force",
+          "topics": ["tax", "work"],
+          "title": {
+            "it": "Premi di produttività",
+            "en": "Productivity bonuses"
+          },
+          "summary": {
+            "it": "Il bilancio 2026 prevede un’imposta sostitutiva dell’1% sui premi di produttività per il biennio 2026–2027, entro 5.000 euro e con i requisiti previsti.",
+            "en": "The 2026 budget provides a 1% substitute tax for qualifying productivity bonuses up to €5,000 in 2026–2027."
+          },
+          "sources": [
+            "budget2026law",
+            {
+              "source": "budget2026",
+              "locator": "Articolo 1, commi 8–9"
+            }
+          ],
+          "date": "2025-12-30"
+        },
+        {
+          "id": "gov-rinnovi-contratti",
+          "status": "in_force",
+          "topics": ["tax", "work"],
+          "title": {
+            "it": "Tassazione degli aumenti contrattuali",
+            "en": "Tax on increases under collective agreements"
+          },
+          "summary": {
+            "it": "Il bilancio 2026 prevede un’imposta sostitutiva del 5% su determinati aumenti contrattuali dei dipendenti privati che rispettano i requisiti di reddito.",
+            "en": "The 2026 budget sets a 5% substitute tax for eligible increases under private-sector collective agreements, subject to income requirements."
+          },
+          "sources": [
+            "budget2026law",
+            {
+              "source": "budget2026",
+              "locator": "Articolo 1, comma 7"
+            }
+          ],
+          "date": "2025-12-30"
+        },
+        {
+          "id": "gov-turni",
+          "status": "in_force",
+          "topics": ["tax", "work"],
+          "title": {
+            "it": "Indennità per lavoro notturno, festivo e a turni",
+            "en": "Night, holiday and shift work allowances"
+          },
+          "summary": {
+            "it": "Il bilancio 2026 prevede una tassazione sostitutiva del 15% su determinate indennità di lavoro, entro i limiti e secondo i requisiti indicati.",
+            "en": "The 2026 budget sets a 15% substitute tax on eligible work allowances, within the statutory limits and conditions."
+          },
+          "sources": [
+            "budget2026law",
+            {
+              "source": "budget2026",
+              "locator": "Articolo 1, commi 10–11"
+            }
+          ],
+          "date": "2025-12-30"
+        },
+        {
+          "id": "gov-nucleare",
+          "status": "in_force",
+          "topics": ["energy"],
+          "title": {
+            "it": "Delega per il nucleare sostenibile",
+            "en": "Delegation on sustainable nuclear energy"
+          },
+          "summary": {
+            "it": "La legge 169/2026 delega il Governo a disciplinare il nucleare sostenibile. Il Dipartimento per il programma di Governo indica 67,5 milioni di euro stanziati per il 2026–2029.",
+            "en": "Law 169/2026 delegates regulatory powers on sustainable nuclear energy. The Department for the Government Program reports €67.5 million allocated for 2026–2029."
+          },
+          "sources": ["govAccord", "nuclear", "nuclearFocus"],
+          "date": "2026-10-12"
+        },
+        {
+          "id": "gov-bollette",
+          "status": "in_force",
+          "topics": ["energy", "industry"],
+          "title": {
+            "it": "Misure sui costi di elettricità e gas",
+            "en": "Electricity and gas cost measures"
+          },
+          "summary": {
+            "it": "La legge di conversione del decreto 21/2026 contiene interventi per i costi energetici di famiglie e imprese e per la competitività e decarbonizzazione dell’industria.",
+            "en": "The law converting Decree 21/2026 includes measures on energy costs for households and businesses and on industrial competitiveness and decarbonisation."
+          },
+          "sources": ["energyLaw"],
+          "date": "2026-04-18"
+        },
+        {
+          "id": "gov-piano-casa",
+          "status": "in_force",
+          "topics": ["housing"],
+          "title": {
+            "it": "Piano Casa",
+            "en": "Housing Plan"
+          },
+          "summary": {
+            "it": "Il decreto 66/2026, convertito nella legge 116/2026, prevede misure per incrementare l’offerta di alloggi, anche recuperando immobili pubblici inutilizzati.",
+            "en": "Decree 66/2026, converted into Law 116/2026, includes measures to increase housing supply by reusing unused public property and supporting additional interventions."
+          },
+          "sources": ["housingLaw", "housingFocus"],
+          "date": "2026-07-02"
+        },
+        {
+          "id": "gov-piano-famiglia",
+          "status": "implementation",
+          "topics": ["welfare", "school"],
+          "title": {
+            "it": "Piano nazionale per la famiglia",
+            "en": "National family plan"
+          },
+          "summary": {
+            "it": "Il piano 2025–2027 individua priorità su natalità, conciliazione lavoro-famiglia e servizi di cura.",
+            "en": "The 2025–2027 plan sets out priorities for birth rates, work–family balance and care services."
+          },
+          "sources": ["familyPlan"]
+        },
+        {
+          "id": "gov-salario-giusto",
+          "status": "in_force",
+          "topics": ["work"],
+          "title": {
+            "it": "Salario giusto e contrattazione collettiva",
+            "en": "Fair pay and collective agreements"
+          },
+          "summary": {
+            "it": "Il decreto 62/2026, convertito, collega il criterio del salario giusto al trattamento economico complessivo dei contratti collettivi qualificati dalla norma.",
+            "en": "Decree 62/2026, as enacted, links its fair-pay principle to the overall financial terms in collective agreements meeting statutory conditions."
+          },
+          "sources": ["wageLaw", "wageAct", "wageMinistry"],
+          "date": "2026-06-27"
+        },
+        {
+          "id": "gov-contrasto-caporalato",
+          "status": "in_force",
+          "topics": ["work", "security"],
+          "title": {
+            "it": "Contrasto al caporalato digitale",
+            "en": "Tackling digital labour exploitation"
+          },
+          "summary": {
+            "it": "Il decreto 62/2026 introduce strumenti contro lo sfruttamento del lavoro legato alle piattaforme digitali.",
+            "en": "Decree 62/2026 introduces measures against labour exploitation connected with digital platforms."
+          },
+          "sources": ["wageLaw", "wageAct"],
+          "date": "2026-06-27"
+        },
+        {
+          "id": "gov-incentivi-occupazione",
+          "status": "in_force",
+          "topics": ["work", "industry"],
+          "title": {
+            "it": "Incentivi all’occupazione stabile",
+            "en": "Incentives for permanent employment"
+          },
+          "summary": {
+            "it": "Il provvedimento del 2026 sul salario giusto introduce anche incentivi a determinate assunzioni a tempo indeterminato.",
+            "en": "The 2026 fair-pay law also introduces incentives for certain permanent hires."
+          },
+          "sources": ["wageAct", "wageMinistry"],
+          "date": "2026-06-27"
+        },
+        {
+          "id": "gov-sicurezza-2025",
+          "status": "in_force",
+          "topics": ["security"],
+          "title": {
+            "it": "Decreto sicurezza 2025",
+            "en": "2025 public security decree"
+          },
+          "summary": {
+            "it": "Il decreto 48/2025 è stato convertito. Le materie comprendono sicurezza pubblica, tutela del personale, contrasto all’usura e ordinamento penitenziario.",
+            "en": "Decree 48/2025 was enacted. It covers public safety, personnel protection, measures against usury and prison rules."
+          },
+          "sources": ["securityLaw"],
+          "date": "2025-06-09"
+        },
+        {
+          "id": "gov-attuativi-monitoraggio",
+          "status": "observed",
+          "topics": ["institutions"],
+          "title": {
+            "it": "Tasso di adozione dei decreti attuativi",
+            "en": "Adoption rate of implementing measures"
+          },
+          "summary": {
+            "it": "Il Dipartimento rileva al 30 settembre 2026 il 70,2% di atti attuativi adottati sul totale monitorato, compresi quelli ereditati. La relazione indica 548 atti ancora da adottare.",
+            "en": "As at 30 September 2026 the department recorded adoption of 70.2% of monitored implementing measures, including inherited measures. The report lists 548 measures still to be adopted."
+          },
+          "sources": ["monitor"],
+          "date": "2026-09-30"
+        }
+      ]
+    }
+  ]
+}

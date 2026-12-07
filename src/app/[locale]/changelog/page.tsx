@@ -9,6 +9,7 @@ import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
 const releases = [
+  { version: "v0.3.0", date: null },
   { version: "v0.2.1", date: "2026-12-07" },
   { version: "v0.2.0", date: "2026-12-07" },
   { version: "v0.1.0", date: "2026-12-06" },
@@ -16,6 +17,13 @@ const releases = [
 
 const content = {
   it: {
+    programsHeading: "Programmi elettorali e impegni del Governo",
+    programsChanges: [
+      "Catalogo con proposte di partiti e coalizioni, archivio 2022 e confronto per tema.",
+      "Cronologia delle misure del Governo con atti, fonti e risultati osservabili.",
+      "Revisione e pubblicazione delle schede dall’area riservata.",
+    ],
+    pending: "Prossima release",
     description: "Le versioni pubbliche e le novità di ElectionOpen.",
     adminHeading: "Area riservata e sondaggi da Supabase",
     adminChanges: [
@@ -41,6 +49,13 @@ const content = {
     releaseLink: "Release su GitHub",
   },
   en: {
+    programsHeading: "Election programs and government commitments",
+    programsChanges: [
+      "Catalog of party and coalition proposals, 2022 archive and topic comparison.",
+      "Timeline of government measures with legislation, sources and observed results.",
+      "Review and publishing workflow in the admin area.",
+    ],
+    pending: "Upcoming release",
     description: "Public releases and changes to ElectionOpen.",
     adminHeading: "Admin area and Supabase-backed polling",
     adminChanges: [
@@ -80,6 +95,7 @@ export default async function ChangelogPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const copy = content[locale];
   const entries = {
+    "v0.3.0": { heading: copy.programsHeading, changes: copy.programsChanges },
     "v0.2.1": { heading: copy.adminHeading, changes: copy.adminChanges },
     "v0.2.0": { heading: copy.latestHeading, changes: copy.latestChanges },
     "v0.1.0": { heading: copy.heading, changes: copy.changes },
@@ -114,20 +130,26 @@ export default async function ChangelogPage({ params }: Props) {
                 </h2>
                 <p>
                   <strong className="text-accent">{version}</strong> ·{" "}
-                  <time dateTime={date}>
-                    {formatDate(messages[locale].snapshotDateFormat, date, {
-                      dateStyle: "long",
-                    })}
-                  </time>
+                  {date ? (
+                    <time dateTime={date}>
+                      {formatDate(messages[locale].snapshotDateFormat, date, {
+                        dateStyle: "long",
+                      })}
+                    </time>
+                  ) : (
+                    copy.pending
+                  )}
                 </p>
               </div>
-              <OutboundLink
-                className="quiet-button"
-                href={`https://github.com/ucrem/election-open/releases/tag/${version}`}
-              >
-                {copy.releaseLink}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </OutboundLink>
+              {date && (
+                <OutboundLink
+                  className="quiet-button"
+                  href={`https://github.com/ucrem/election-open/releases/tag/${version}`}
+                >
+                  {copy.releaseLink}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </OutboundLink>
+              )}
             </div>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
               {entries[version].changes.map((change) => (
