@@ -17,24 +17,21 @@ import { PollTrendComparison } from "@/components/poll-trend-comparison";
 import { PollsterComparison } from "@/components/pollster-comparison";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
-import { localPollingData } from "@/lib/admin-poll-review";
 import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
-  nationalPollDetails,
-  nationalPolling,
   nationalPollingHistoryPath,
   nationalPollingPath,
   partyAverageTrend,
   pollDateRange,
-  pollingAnalytics,
   pollingWindowStart,
   unexpressedVoteAverage,
 } from "@/lib/party-polling";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
+import { sitePolling } from "@/lib/site-polling";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -73,23 +70,18 @@ export default async function PollsPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const text = messages[locale];
   const regionalLocale = text.snapshotDateFormat;
-  const local = await localPollingData();
-  const publishedIds = new Set(
-    nationalPollDetails.map((poll) => poll.documentId),
-  );
-  const preview = (local?.additions ?? []).filter(
-    ({ poll }) => !publishedIds.has(poll.documentId),
-  );
-  const surveys = [
-    ...nationalPollDetails,
-    ...preview.map(({ poll, averagePolicy }) => ({ ...poll, averagePolicy })),
-  ].toSorted(
+  const {
+    analytics,
+    current: nationalPolling,
+    details,
+    localIds,
+  } = await sitePolling();
+  const surveys = details.toSorted(
     (a, b) =>
       b.publishedAt.localeCompare(a.publishedAt) ||
       b.fieldworkEnd.localeCompare(a.fieldworkEnd) ||
       b.documentId - a.documentId,
   );
-  const analytics = pollingAnalytics(local?.eligible ?? []);
   const { range, timeline } = analytics.annual;
   const polledIds = new Set(
     timeline.flatMap(({ shares }) => Object.keys(shares)),
@@ -420,7 +412,7 @@ export default async function PollsPage({ params }: Props) {
           </Card>
           <PollArchive
             surveys={surveys}
-            localPreviewIds={preview.map(({ poll }) => poll.documentId)}
+            localPreviewIds={localIds}
             text={text}
             methodologyUrl={methodologyHref(locale, "sources")}
           />
@@ -442,7 +434,11 @@ export default async function PollsPage({ params }: Props) {
             {text.pollComparisonMethod}{" "}
             <a
               className="law-link"
-              href={local ? "/sondaggi/storico/" : nationalPollingHistoryPath}
+              href={
+                localIds.length
+                  ? "/sondaggi/storico/"
+                  : nationalPollingHistoryPath
+              }
               download
             >
               {text.downloadPollHistory}

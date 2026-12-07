@@ -4,15 +4,18 @@ import { AnnualPartyTrend } from "@/components/annual-party-trend";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { partyPolling } from "@/lib/party-polling";
 import { pollingOptions } from "@/lib/polling-options";
+import { sitePolling } from "@/lib/site-polling";
 
 type Props = {
   locale: Locale;
   text: Messages;
 };
 
-export function PartyCards({ locale, text }: Props) {
+export async function PartyCards({ locale, text }: Props) {
+  const {
+    analytics: { averages, annual },
+  } = await sitePolling();
   const percentage = new Intl.NumberFormat(text.snapshotDateFormat, {
     style: "percent",
     minimumFractionDigits: 1,
@@ -25,7 +28,7 @@ export function PartyCards({ locale, text }: Props) {
   });
   const cards = pollingOptions
     .flatMap((party) => {
-      const polling = partyPolling.get(party.id);
+      const polling = averages.get(party.id);
       return polling ? [{ party, polling }] : [];
     })
     .sort((a, b) => b.polling.current.share - a.polling.current.share)
@@ -106,6 +109,7 @@ export function PartyCards({ locale, text }: Props) {
                 <AnnualPartyTrend
                   partyId={party.id}
                   text={text}
+                  annual={annual}
                   fillId={`overview-trend-fill-${party.id}`}
                 />
                 {previous && (

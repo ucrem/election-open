@@ -78,6 +78,7 @@ def run_job(job):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--once", action="store_true", help="Process at most one available job.")
+    parser.add_argument("--drain", action="store_true", help="Process queued jobs and stop when the queue is empty.")
     args = parser.parse_args()
     print("Local poll extraction worker started.", flush=True)
     while True:
@@ -85,12 +86,12 @@ def main():
             job = rpc("claim_admin_poll_extraction")
             if job:
                 run_job(job)
-            if args.once:
+            if args.once or (args.drain and not job):
                 return
             if not job:
                 sleep(2)
         except (OSError, RuntimeError) as error:
-            if args.once:
+            if args.once or args.drain:
                 raise
             print(f"Local poll queue unavailable: {type(error).__name__}", file=sys.stderr, flush=True)
             sleep(5)

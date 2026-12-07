@@ -4,10 +4,10 @@ import { PartyDirectory } from "@/components/party-directory";
 import { SiteHeader } from "@/components/site-header";
 import { isLocale, messages } from "@/lib/messages";
 import { getPartyDetails } from "@/lib/party-details";
-import { nationalPolling, partyPolling } from "@/lib/party-polling";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
 import { pageMetadata } from "@/lib/seo";
+import { sitePolling } from "@/lib/site-polling";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,6 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PartiesPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const {
+    current: nationalPolling,
+    analytics: { averages: partyPolling },
+  } = await sitePolling();
   const pollsById = new Map(
     nationalPolling.polls.map((poll) => [poll.documentId, poll]),
   );

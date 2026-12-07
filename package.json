@@ -1,6 +1,6 @@
 {
   "name": "electionopen",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@10.34.9",
@@ -11,6 +11,7 @@
     "dev": "node pipeline/dev.mjs",
     "polls:worker": "node pipeline/dev.mjs --worker-only",
     "build": "node scripts/build-public.mjs",
+    "build:runtime": "node scripts/build-runtime.mjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",

@@ -1,9 +1,40 @@
 export function adminConnection() {
+  if (process.env.VERCEL_ENV === "preview") return null;
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key || !URL.canParse(url)) return null;
-
+  const parsed = new URL(url);
+  if (
+    parsed.username ||
+    parsed.password ||
+    parsed.search ||
+    parsed.hash ||
+    parsed.pathname !== "/" ||
+    !(
+      parsed.protocol === "https:" ||
+      (parsed.protocol === "http:" && isLoopback(parsed.hostname))
+    )
+  )
+    return null;
   return { url, key };
+}
+
+function isLoopback(hostname: string) {
+  return ["127.0.0.1", "localhost", "[::1]"].includes(hostname);
+}
+
+export function runsWithDatabase() {
+  return (
+    process.env.ELECTIONOPEN_RUNTIME === "1" ||
+    (process.env.VERCEL_ENV === "production" &&
+      process.env.ELECTIONOPEN_BUILD_STATIC !== "1")
+  );
+}
+
+export function databaseSecret() {
+  return (
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+  );
 }
 
 export const adminCookieOptions = {
@@ -19,7 +50,7 @@ export function localAdminEnvironment(url: string) {
     process.env.NODE_ENV === "development" &&
     process.env.VERCEL !== "1" &&
     protocol === "http:" &&
-    ["127.0.0.1", "localhost", "[::1]"].includes(hostname)
+    isLoopback(hostname)
   );
 }
 

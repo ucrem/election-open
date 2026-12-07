@@ -8,7 +8,12 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { adminConnection, localAdminEnvironment } from "@/lib/admin-session";
+import {
+  adminConnection,
+  databaseSecret,
+  localAdminEnvironment,
+  runsWithDatabase,
+} from "@/lib/admin-session";
 import { pollingSchema, surveySchema } from "@/lib/party-polling";
 
 const transcriptionSchema = z.strictObject({
@@ -237,6 +242,7 @@ const databaseSchema = z.strictObject({
 type PollWorkspace = z.infer<typeof databaseSchema>;
 export type PollExtractionJob = PollWorkspace["extractionJobs"][number];
 export type AdminPollData = PollWorkspace & {
+  publishOnline: boolean;
   archive: PollWorkspace["history"];
   scenarioArchive: {
     title: string;
@@ -266,16 +272,16 @@ export function pollReviewEnabled() {
   const connection = adminConnection();
   return (
     connection !== null &&
-    localAdminEnvironment(connection.url) &&
-    Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)
+    (localAdminEnvironment(connection.url) || runsWithDatabase()) &&
+    Boolean(databaseSecret())
   );
 }
 
 function pollDatabase() {
   const connection = adminConnection();
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key || !connection || !localAdminEnvironment(connection.url)) {
-    throw new Error("Local survey database is not configured");
+  const key = databaseSecret();
+  if (!key || !connection || !pollReviewEnabled()) {
+    throw new Error("Survey database is not configured");
   }
   return createClient(connection.url, key, {
     auth: { autoRefreshToken: false, persistSession: false },
@@ -336,13 +342,20 @@ export async function adminPollData(): Promise<AdminPollData> {
     );
   return {
     ...workspace,
+    publishOnline: process.env.VERCEL_ENV === "production",
     archive: { ...history, retrievedOn, polls },
     scenarioArchive,
   };
 }
 
 export async function localPollingData() {
-  if (!pollReviewEnabled()) return null;
+  const configuration = adminConnection();
+  if (
+    !configuration ||
+    !localAdminEnvironment(configuration.url) ||
+    !pollReviewEnabled()
+  )
+    return null;
 
   const host = (await headers()).get("host");
   if (!host || !/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/i.test(host))

@@ -1,8 +1,34 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { adminConnection, adminCookieOptions } from "@/lib/admin-session";
+import publicationPauses from "../data/it/publication-pauses.json";
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (!/^\/admin(?:\/|$)/.test(pathname)) {
+    const now = Date.now();
+    const paused =
+      process.env.ELECTIONOPEN_PAUSE_PUBLIC === "1" ||
+      (publicationPauses as { startsAt: string; endsAt: string }[]).some(
+        ({ startsAt, endsAt }) =>
+          Date.parse(startsAt) <= now && now < Date.parse(endsAt),
+      );
+    if (!paused) return NextResponse.next();
+    const english = /^\/en(?:\/|$)/.test(pathname);
+    const title = english
+      ? "Poll publication paused"
+      : "Pubblicazione dei sondaggi sospesa";
+    return new NextResponse(
+      `<!doctype html><html lang="${english ? "en" : "it"}"><meta charset="utf-8"><meta name="robots" content="noindex"><title>${title}</title><main><h1>${title}</h1></main></html>`,
+      {
+        status: 503,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
+      },
+    );
+  }
   const connection = adminConnection();
   if (!connection || request.method !== "GET") return NextResponse.next();
 
@@ -26,4 +52,14 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = {
+  matcher: [
+    "/",
+    "/it/:path*",
+    "/en/:path*",
+    "/data/:path*",
+    "/sondaggi/:path*",
+    "/sitemap.xml",
+    "/admin/:path*",
+  ],
+};

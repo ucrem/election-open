@@ -9,6 +9,7 @@ import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
 const releases = [
+  { version: "v0.2.1", date: "2026-12-07" },
   { version: "v0.2.0", date: "2026-12-07" },
   { version: "v0.1.0", date: "2026-12-06" },
 ] as const;
@@ -16,6 +17,12 @@ const releases = [
 const content = {
   it: {
     description: "Le versioni pubbliche e le novità di ElectionOpen.",
+    adminHeading: "Area riservata e sondaggi da Supabase",
+    adminChanges: [
+      "Area riservata con 2FA per importare, verificare e pubblicare i sondaggi nazionali.",
+      "Home, pagina Sondaggi, schede dei partiti e download aggiornati direttamente da Supabase alla pubblicazione dei dati.",
+      "Estrazione dei dati dai PDF approvati tramite un job in background.",
+    ],
     latestHeading: "Sondaggi verificati e nuove medie",
     latestChanges: [
       "Undici rilevazioni verificate aggiunte allo storico. Cinque sono idonee per le medie. Lo storico mostra lo stato di idoneità.",
@@ -35,6 +42,12 @@ const content = {
   },
   en: {
     description: "Public releases and changes to ElectionOpen.",
+    adminHeading: "Admin area and Supabase-backed polling",
+    adminChanges: [
+      "A two-factor admin area for importing, reviewing and publishing national polls.",
+      "The home page, Polls, party profiles and downloads read updates directly from Supabase as soon as the data is published.",
+      "A background job extracts polling data from approved PDFs.",
+    ],
     latestHeading: "Verified surveys and new polling averages",
     latestChanges: [
       "Eleven verified surveys added to the archive. Five are eligible for the averages. The archive shows their eligibility status.",
@@ -66,6 +79,11 @@ export default async function ChangelogPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = content[locale];
+  const entries = {
+    "v0.2.1": { heading: copy.adminHeading, changes: copy.adminChanges },
+    "v0.2.0": { heading: copy.latestHeading, changes: copy.latestChanges },
+    "v0.1.0": { heading: copy.heading, changes: copy.changes },
+  };
 
   return (
     <>
@@ -82,7 +100,7 @@ export default async function ChangelogPage({ params }: Props) {
             <p>{copy.description}</p>
           </div>
         </header>
-        {releases.map(({ version, date }, index) => (
+        {releases.map(({ version, date }) => (
           <Card
             key={version}
             id={version}
@@ -92,7 +110,7 @@ export default async function ChangelogPage({ params }: Props) {
             <div className="card-heading">
               <div>
                 <h2 id={`release-title-${version}`}>
-                  {index === 0 ? copy.latestHeading : copy.heading}
+                  {entries[version].heading}
                 </h2>
                 <p>
                   <strong className="text-accent">{version}</strong> ·{" "}
@@ -112,11 +130,9 @@ export default async function ChangelogPage({ params }: Props) {
               </OutboundLink>
             </div>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-              {(index === 0 ? copy.latestChanges : copy.changes).map(
-                (change) => (
-                  <li key={change}>{change}</li>
-                ),
-              )}
+              {entries[version].changes.map((change) => (
+                <li key={change}>{change}</li>
+              ))}
             </ul>
           </Card>
         ))}

@@ -1,4 +1,4 @@
-"""Load the checked-in archive and existing review files into local Supabase."""
+"""Seed the published polling archive and recover local review files."""
 
 from base64 import b64decode, b64encode
 import json
@@ -16,26 +16,36 @@ class LocalDatabaseRedirects(HTTPRedirectHandler):
 
 def rpc(name, payload=None):
     url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    key = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     address = urlsplit(url)
+    local = address.scheme == "http" and address.hostname in {"127.0.0.1", "localhost", "::1"}
+    cloud = (
+        os.environ.get("ELECTIONOPEN_ALLOW_CLOUD_DATABASE") == "1"
+        and address.scheme == "https"
+        and re.fullmatch(r"[a-z0-9]+\.supabase\.co", address.hostname or "")
+        and address.port in {443, None}
+    )
     if (
-        not key or address.scheme != "http"
-        or address.hostname not in {"127.0.0.1", "localhost", "::1"}
+        not key or not (local or cloud)
         or address.username or address.password or address.path or address.query or address.fragment
     ):
-        raise RuntimeError("Configure a loopback Supabase URL and the local service role key.")
+        raise RuntimeError("Configure the authorized Supabase URL and server key.")
+
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {key}"
 
     request = Request(
         f"{url}/rest/v1/rpc/{name}",
         data=json.dumps(payload or {}).encode("utf-8"),
-        headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        headers=headers,
     )
     try:
         with build_opener(LocalDatabaseRedirects()).open(request, timeout=15) as response:
             data = response.read()
             return json.loads(data) if data else None
     except HTTPError as error:
-        raise RuntimeError(f"Local Supabase returned HTTP {error.code} for {name}.") from error
+        raise RuntimeError(f"Supabase returned HTTP {error.code} for {name}.") from error
 
 
 def load_pdf(digest):
@@ -63,7 +73,7 @@ def main():
         })
 
     legacy = REVIEW_DIRECTORY / "latest.json"
-    if not data.get("review") and legacy.exists():
+    if os.environ.get("ELECTIONOPEN_ALLOW_CLOUD_DATABASE") != "1" and not data.get("review") and legacy.exists():
         review = json.loads(legacy.read_bytes())
         pdfs = {}
         for deposit in review["deposits"]:
@@ -75,7 +85,7 @@ def main():
         save_review(review, pdfs, None)
 
     saved = rpc("admin_poll_datasets")
-    print(f"Local Supabase: {len(saved['current']['polls'])} current polls, "
+    print(f"Supabase: {len(saved['current']['polls'])} current polls, "
           f"{len(saved['history']['polls'])} historical polls, "
           f"{len((saved.get('review') or {}).get('deposits', []))} draft deposits.")
 
