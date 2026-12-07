@@ -129,7 +129,11 @@ if (publicationPaused() && !admin) {
       "build",
       ...process.argv.slice(2),
     ],
-    { cwd: root, stdio: "inherit" },
+    {
+      cwd: root,
+      stdio: "inherit",
+      env: { ...process.env, ELECTIONOPEN_BUILD_STATIC: "1" },
+    },
   );
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);

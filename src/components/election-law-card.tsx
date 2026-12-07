@@ -1,4 +1,5 @@
 import { ArrowDown, Scale } from "lucide-react";
+import { cache } from "react";
 import { CurrentCoalitionScenario } from "@/components/current-coalition-scenario";
 import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
@@ -11,45 +12,59 @@ import {
 } from "@/lib/governability";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import {
-  nationalPolling,
-  POLLING_WINDOW_DAYS,
-  selectCoalitionPoll,
-} from "@/lib/party-polling";
+import { POLLING_WINDOW_DAYS, selectCoalitionPoll } from "@/lib/party-polling";
 import { allocateSeats as allocateByLargestRemainder } from "@/lib/seats";
+import { sitePolling } from "@/lib/site-polling";
 
 const ballotHundredths = 10_000;
-const today = new Date().toLocaleDateString("sv-SE", {
-  timeZone: "Europe/Rome",
+const coalitionContext = cache(async () => {
+  const { current: nationalPolling } = await sitePolling();
+  const today = new Date().toLocaleDateString("sv-SE", {
+    timeZone: "Europe/Rome",
+  });
+  const latestCoalitionPoll = selectCoalitionPoll(nationalPolling.polls, today);
+  const validThrough = latestCoalitionPoll
+    ? new Date(
+        Date.parse(latestCoalitionPoll.fieldworkEnd) +
+          (POLLING_WINDOW_DAYS - 1) * 86_400_000,
+      )
+        .toISOString()
+        .slice(0, 10)
+    : today;
+  const ballot = latestCoalitionPoll?.coalitionBallot;
+  const results = ballot?.results ?? [];
+  const eligible =
+    today >= italianElectoralLaw.effectiveFrom &&
+    governabilityWinner(results, results);
+  const rankedResults = results.toSorted((a, b) => b.share - a.share);
+  const normalizedShares = allocateByLargestRemainder(
+    rankedResults.map(({ share }) => share),
+    ballotHundredths,
+  );
+  const displayedResults = rankedResults.map((result, index) => ({
+    ...result,
+    shareInHundredths: normalizedShares[index],
+  }));
+  const leaderId = ballotLeader(results)?.id;
+  const leader = displayedResults.find(({ id }) => id === leaderId);
+  const [, second] = displayedResults.filter(({ id }) => id !== "other");
+  const otherShare = results.find(({ id }) => id === "other")?.share ?? 0;
+  const totalHundredths = normalizedShares.reduce(
+    (sum, share) => sum + share,
+    0,
+  );
+  return {
+    latestCoalitionPoll,
+    validThrough,
+    ballot,
+    eligible,
+    displayedResults,
+    leader,
+    second,
+    otherShare,
+    totalHundredths,
+  };
 });
-const latestCoalitionPoll = selectCoalitionPoll(nationalPolling.polls, today);
-const validThrough = latestCoalitionPoll
-  ? new Date(
-      Date.parse(latestCoalitionPoll.fieldworkEnd) +
-        (POLLING_WINDOW_DAYS - 1) * 86_400_000,
-    )
-      .toISOString()
-      .slice(0, 10)
-  : today;
-const ballot = latestCoalitionPoll?.coalitionBallot;
-const results = ballot?.results ?? [];
-const eligible =
-  today >= italianElectoralLaw.effectiveFrom &&
-  governabilityWinner(results, results);
-const rankedResults = results.toSorted((a, b) => b.share - a.share);
-const normalizedShares = allocateByLargestRemainder(
-  rankedResults.map(({ share }) => share),
-  ballotHundredths,
-);
-const displayedResults = rankedResults.map((result, index) => ({
-  ...result,
-  shareInHundredths: normalizedShares[index],
-}));
-const leaderId = ballotLeader(results)?.id;
-const leader = displayedResults.find(({ id }) => id === leaderId);
-const [, second] = displayedResults.filter(({ id }) => id !== "other");
-const otherShare = results.find(({ id }) => id === "other")?.share ?? 0;
-const totalHundredths = normalizedShares.reduce((sum, share) => sum + share, 0);
 
 function coalitionVoteLabels(text: Messages) {
   const coalitionNames: Partial<Record<string, string>> = {
@@ -70,7 +85,9 @@ function coalitionVoteLabels(text: Messages) {
   };
 }
 
-export function ElectionLawSummary({ text }: { text: Messages }) {
+export async function ElectionLawSummary({ text }: { text: Messages }) {
+  const { latestCoalitionPoll, leader, validThrough } =
+    await coalitionContext();
   if (!latestCoalitionPoll || !leader) return null;
 
   const copy = text.electionLaw;
@@ -106,13 +123,24 @@ export function ElectionLawSummary({ text }: { text: Messages }) {
   );
 }
 
-export function ElectionLawCard({
+export async function ElectionLawCard({
   locale,
   text,
 }: {
   locale: Locale;
   text: Messages;
 }) {
+  const {
+    latestCoalitionPoll,
+    validThrough,
+    ballot,
+    eligible,
+    displayedResults,
+    leader,
+    second,
+    otherShare,
+    totalHundredths,
+  } = await coalitionContext();
   const copy = text.electionLaw;
   const { name, share } = coalitionVoteLabels(text);
   const points = new Intl.NumberFormat(text.snapshotDateFormat, {

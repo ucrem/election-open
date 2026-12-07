@@ -28,13 +28,13 @@ import {
   nationalPolling,
   nationalPollingHistoryPath,
   nationalPollingPath,
-  partyPolling,
   pollingWindowStart,
 } from "@/lib/party-polling";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
 import { partyOrientations } from "@/lib/political-orientation";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
+import { sitePolling } from "@/lib/site-polling";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -63,6 +63,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MethodologyPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const {
+    current: nationalPolling,
+    analytics: { averages: partyPolling },
+  } = await sitePolling();
   const text = messages[locale];
   const copy = methodologyContent[locale];
   const number = new Intl.NumberFormat(text.snapshotDateFormat, {

@@ -492,10 +492,12 @@ export const averageLabels = {
 function ArchivePollButton({
   extraction,
   archivePoll,
+  publishOnline,
 }: {
   extraction:
     Extract<NationalVoteExtraction, { status: "ready" }> | ScenarioExtraction;
   archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
+  publishOnline: boolean;
 }) {
   const [duplicate, setDuplicate] = useState<number>();
   const automatic = extraction.origin === "pdf";
@@ -518,9 +520,9 @@ function ArchivePollButton({
       if (result.status === "archived" || result.status === "already-archived")
         return "";
     } catch {
-      return "Impossibile salvare i dati nello storico locale. Riprova.";
+      return "Impossibile salvare i dati nello storico. Riprova.";
     }
-    return "Impossibile salvare i dati nello storico locale. Riprova.";
+    return "Impossibile salvare i dati nello storico. Riprova.";
   }, "");
 
   return (
@@ -533,8 +535,12 @@ function ArchivePollButton({
             : scenarios
               ? "Aggiungi gli scenari allo storico"
               : automatic
-                ? "Valida i dati e pubblica in locale"
-                : "Pubblica in locale"}
+                ? publishOnline
+                  ? "Valida i dati e pubblica sul sito"
+                  : "Valida i dati e pubblica in locale"
+                : publishOnline
+                  ? "Pubblica sul sito"
+                  : "Pubblica in locale"}
         </button>
       )}
       {error && (
@@ -589,6 +595,7 @@ export function OfficialPollReview({
   extractionJobs,
   archivedDocumentIds,
   archivedScenarioDocumentIds,
+  publishOnline,
   decide,
   archivePoll,
   preparePoll,
@@ -604,6 +611,7 @@ export function OfficialPollReview({
   extractionJobs: PollExtractionJob[];
   archivedDocumentIds: number[];
   archivedScenarioDocumentIds: number[];
+  publishOnline: boolean;
   decide: (change: PollDecisionChange) => Promise<void>;
   archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
   preparePoll: (input: PollPreparation) => Promise<void>;
@@ -950,10 +958,12 @@ export function OfficialPollReview({
                             >
                               {extraction.status === "ready"
                                 ? inHistory
-                                  ? "Pubblicato in locale"
+                                  ? publishOnline
+                                    ? "Pubblicato sul sito"
+                                    : "Pubblicato in locale"
                                   : extraction.origin === "pdf"
                                     ? "Estrazione da controllare"
-                                    : "Pronto per la pubblicazione locale"
+                                    : "Pronto per la pubblicazione"
                                 : extraction.status === "duplicate"
                                   ? "Duplicato"
                                   : extraction.status === "scenarios"
@@ -1024,6 +1034,7 @@ export function OfficialPollReview({
                             key={extraction.dataVersion ?? deposit.pdfSha256}
                             extraction={extraction}
                             archivePoll={archivePoll}
+                            publishOnline={publishOnline}
                           />
                         )}
                       </div>
@@ -1075,6 +1086,7 @@ export function OfficialPollReview({
                                   key={extraction.dataVersion}
                                   extraction={extraction}
                                   archivePoll={archivePoll}
+                                  publishOnline={publishOnline}
                                 />
                                 <details className="admin-review-issues mt-2">
                                   <summary>Correggi i dati estratti</summary>
@@ -1092,6 +1104,7 @@ export function OfficialPollReview({
                                 key={extraction.dataVersion}
                                 extraction={extraction}
                                 archivePoll={archivePoll}
+                                publishOnline={publishOnline}
                               />
                             )}
                             {extracting && (

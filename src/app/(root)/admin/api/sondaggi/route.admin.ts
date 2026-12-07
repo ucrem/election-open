@@ -1,4 +1,5 @@
 import { adminAccess, adminClient, adminSameOrigin } from "@/lib/admin-auth";
+import { after } from "next/server";
 import {
   adminPollData,
   fetchPollReview,
@@ -7,6 +8,11 @@ import {
   savePollDecision,
   type PollDecisionChange,
 } from "@/lib/admin-poll-review";
+import {
+  dispatchProductionPollJob,
+  usesProductionPollJobs,
+  wakeExtractionWorker,
+} from "@/lib/production-poll-jobs";
 
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store" };
@@ -20,6 +26,14 @@ async function respond(change?: "import" | PollDecisionChange) {
 
   try {
     if (change === "import") {
+      if (usesProductionPollJobs()) {
+        const workspace = await adminPollData();
+        await dispatchProductionPollJob("import");
+        return Response.json(
+          { ...workspace, importQueued: true },
+          { status: 202, headers },
+        );
+      }
       await fetchPollReview();
     } else if (change) {
       const { data, error } = await client.auth.getUser();
@@ -28,10 +42,11 @@ async function respond(change?: "import" | PollDecisionChange) {
       if (!(await savePollDecision(change, data.user.id))) {
         return Response.json(await adminPollData(), { status: 409, headers });
       }
+      if (change.decision === "approved") after(wakeExtractionWorker);
     }
     return Response.json(await adminPollData(), { headers });
   } catch (error) {
-    console.error("Local official poll API failed", error);
+    console.error("Official poll API failed", error);
     return new Response(null, { status: 503, headers });
   }
 }

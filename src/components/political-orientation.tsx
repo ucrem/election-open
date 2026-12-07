@@ -1,9 +1,9 @@
 import { ChartBar } from "lucide-react";
-import { localPollingData } from "@/lib/admin-poll-review";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { pollingAnalytics, pollingWindowStart } from "@/lib/party-polling";
+import { pollingWindowStart } from "@/lib/party-polling";
 import { politicalOrientation } from "@/lib/political-orientation";
+import { sitePolling } from "@/lib/site-polling";
 
 export async function PoliticalOrientation({
   locale,
@@ -12,8 +12,9 @@ export async function PoliticalOrientation({
   locale: Locale;
   text: Messages;
 }) {
-  const local = await localPollingData();
-  const { currentPolls, latest } = pollingAnalytics(local?.eligible ?? []);
+  const {
+    analytics: { currentPolls, latest },
+  } = await sitePolling();
   const aggregate = politicalOrientation(currentPolls, latest);
   const percentage = new Intl.NumberFormat(text.snapshotDateFormat, {
     style: "percent",

@@ -111,6 +111,7 @@ export const pollingSchema = z
   );
 
 export type Survey = z.infer<typeof surveySchema>;
+export type PollingSnapshot = z.infer<typeof pollingSchema>;
 
 export type PollPoint = {
   date: string;
@@ -268,7 +269,7 @@ export const nationalPollingPath = "/data/v1/it/national-polls.json";
 export const nationalPollingHistoryPath =
   "/data/v1/it/national-polls-history.json";
 
-const nationalHistory = pollingSchema.parse(historySnapshot);
+export const nationalHistory = pollingSchema.parse(historySnapshot);
 const combinedPolls = new Map(
   [...nationalHistory.polls, ...nationalPolling.polls].map((poll) => [
     poll.documentId,
@@ -382,8 +383,52 @@ export function pollingAnalytics(additionalEligiblePolls: Survey[]) {
   }
   if (!additions.size) return publishedAnalytics;
 
-  const current = [...nationalPolling.polls, ...additions.values()];
-  const archive = [...allPolls, ...additions.values()].sort(compareFieldwork);
+  return calculatePolling(
+    [...nationalPolling.polls, ...additions.values()],
+    [...allPolls, ...additions.values()].sort(compareFieldwork),
+  );
+}
+
+export function calculationInputs(
+  current: PollingSnapshot,
+  history: PollingSnapshot,
+  additions: Survey[],
+) {
+  const known = new Set(
+    [...current.polls, ...history.polls].map((poll) => poll.documentId),
+  );
+  const newPolls = additions.filter((poll) => !known.has(poll.documentId));
+  const qualifies = (poll: Survey) =>
+    !poll.averagePolicy || poll.averagePolicy === "eligible";
+  const latest = [...current.polls, ...newPolls.filter(qualifies)];
+  const all = [...history.polls, ...current.polls, ...newPolls];
+  const archive = Array.from(
+    new Map(all.map((poll) => [poll.documentId, poll])).values(),
+  );
+  return {
+    analytics: calculatePolling(latest, archive.filter(qualifies)),
+    current: pollingSnapshotWithRows(current, latest),
+    history: pollingSnapshotWithRows(history, archive),
+    details: [
+      ...current.polls,
+      ...history.polls.filter((poll) => poll.averagePolicy),
+      ...newPolls,
+    ],
+  };
+}
+
+function pollingSnapshotWithRows(snapshot: PollingSnapshot, rows: Survey[]) {
+  const polls = rows.toSorted(
+    (a, b) =>
+      a.publishedAt.localeCompare(b.publishedAt) || a.documentId - b.documentId,
+  );
+  const retrievedOn = [snapshot.retrievedOn, polls.at(-1)?.publishedAt ?? ""]
+    .sort()
+    .at(-1)!;
+  return { ...snapshot, polls, retrievedOn };
+}
+
+function calculatePolling(current: Survey[], archive: Survey[]) {
   const { summaries: averages, timeline } = summarizePolls(current);
   const annual = annualComparison(archive);
   return {

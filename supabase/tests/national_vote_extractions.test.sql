@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(35);
+select plan(38);
 
 insert into auth.users (id) values ('6542a96c-c96b-44ed-ba69-9720d11b2c74');
 insert into survey_data.administrators (user_id) values ('6542a96c-c96b-44ed-ba69-9720d11b2c74');
@@ -53,6 +53,9 @@ select ok(public.archive_admin_national_vote_extractions(array[900000003, 900000
 select ok(public.archive_admin_national_vote_extractions(array[900000003]::bigint[]), 'Retrying an archive request succeeds');
 select is((select count(*) from poll_data.local_poll_history where document_id = 900000003), 1::bigint, 'Stores exactly one archive entry even after retrying');
 select ok((public.admin_poll_workspace() -> 'archivedDocumentIds') @> '[900000003]'::jsonb, 'Exposes the archived ID in the workspace');
+select ok(not has_function_privilege('anon', 'public.published_polling_data()', 'EXECUTE'), 'Published polling data is accessed through the site');
+select ok(not (public.published_polling_data() ? 'review'), 'The public data feed omits private review metadata');
+select ok((public.published_polling_data() -> 'additions') @> '[{"documentId":900000003}]'::jsonb, 'A verified, archived survey is available to the site');
 select ok(not poll_data.is_published_document(900000003), 'Does not register the result in the published datasets');
 
 create temporary table duplicate_fixture as

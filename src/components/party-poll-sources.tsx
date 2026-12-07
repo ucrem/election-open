@@ -4,15 +4,17 @@ import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { nationalPolling, nationalPollingPath } from "@/lib/party-polling";
+import { nationalPollingPath } from "@/lib/party-polling";
+import { sitePolling } from "@/lib/site-polling";
 
-export function PartyPollSources({
+export async function PartyPollSources({
   locale,
   text,
 }: {
   locale: Locale;
   text: Messages;
 }) {
+  const { current: nationalPolling } = await sitePolling();
   const regionalLocale = text.snapshotDateFormat;
   const date = (value: string) =>
     formatDate(regionalLocale, value, { dateStyle: "short" });

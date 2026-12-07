@@ -34,7 +34,9 @@ const localDate = new Intl.DateTimeFormat("it-IT", {
 const newestFirst = (a: Survey, b: Survey) =>
   b.publishedAt.localeCompare(a.publishedAt) || b.documentId - a.documentId;
 
-async function requestPollData(options?: RequestInit): Promise<AdminPollData> {
+async function requestPollData(
+  options?: RequestInit,
+): Promise<AdminPollData & { importQueued?: boolean }> {
   const response = await fetch(endpoint, { ...options, cache: "no-store" });
   if (!response.ok)
     throw new Error(
@@ -307,7 +309,22 @@ export function AdminPollWorkspace({
         ({ documentId, pdfSha256 }) => `${documentId}:${pdfSha256}`,
       ),
     );
-    const result = await requestPollData({ method: "POST" });
+    let result = await requestPollData({ method: "POST" });
+    if (result.importQueued) {
+      const previous = result.review?.checkedAt;
+      let updated = false;
+      for (let attempt = 0; attempt < 30 && !updated; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 3_000));
+        result = await requestPollData();
+        updated = result.review?.checkedAt !== previous;
+      }
+      if (!updated) {
+        applyMutation(result);
+        return {
+          notice: "Controllo avviato. Aggiorna la pagina per vedere l’esito.",
+        };
+      }
+    }
     applyMutation(result);
     const deposits =
       result.review?.deposits.filter(
@@ -426,6 +443,7 @@ export function AdminPollWorkspace({
       extractionJobs={data.extractionJobs}
       archivedDocumentIds={data.archivedDocumentIds}
       archivedScenarioDocumentIds={data.archivedScenarioDocumentIds}
+      publishOnline={data.publishOnline}
       decide={decide}
       archivePoll={archivePoll}
       preparePoll={preparePoll}

@@ -14,7 +14,7 @@ import {
   municipalProjection,
   projectionLabel,
 } from "@/lib/municipal-projection";
-import { currentPollCutoff } from "@/lib/party-polling";
+import { sitePolling } from "@/lib/site-polling";
 import { siteOrigin } from "@/lib/seo";
 
 const websiteSchema = JSON.stringify({
@@ -39,10 +39,12 @@ const simulatorColors: Record<string, string> = {
   other: "#a7adb9",
 };
 
-export function Dashboard({ locale }: { locale: Locale }) {
+export async function Dashboard({ locale }: { locale: Locale }) {
   const text = messages[locale];
   const regionalLocale = text.snapshotDateFormat;
-  const latestPollDate = currentPollCutoff;
+  const {
+    analytics: { latest: latestPollDate },
+  } = await sitePolling();
   const date = formatDate(regionalLocale, latestPollDate, {
     dateStyle: "long",
   });

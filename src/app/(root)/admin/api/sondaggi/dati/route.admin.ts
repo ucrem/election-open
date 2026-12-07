@@ -1,4 +1,5 @@
 import { adminAccess, adminClient, adminSameOrigin } from "@/lib/admin-auth";
+import { after } from "next/server";
 import {
   adminPollData,
   archivePoll,
@@ -9,6 +10,7 @@ import {
   preparePoll,
   queuePollExtraction,
 } from "@/lib/admin-poll-review";
+import { wakeExtractionWorker } from "@/lib/production-poll-jobs";
 
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store" };
@@ -44,6 +46,7 @@ async function update(
       if (!input.success)
         return Response.json({ status: "invalid" }, { status: 400, headers });
       const status = await queuePollExtraction(input.data);
+      if (status === "queued") after(wakeExtractionWorker);
       return Response.json(
         { status, workspace: await adminPollData() },
         {
