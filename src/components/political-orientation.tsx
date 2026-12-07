@@ -1,0 +1,90 @@
+import { ChartBar } from "lucide-react";
+import { localPollingData } from "@/lib/admin-poll-review";
+import type { Locale, Messages } from "@/lib/messages";
+import { methodologyHref } from "@/lib/methodology";
+import { pollingAnalytics, pollingWindowStart } from "@/lib/party-polling";
+import { politicalOrientation } from "@/lib/political-orientation";
+
+export async function PoliticalOrientation({
+  locale,
+  text,
+}: {
+  locale: Locale;
+  text: Messages;
+}) {
+  const local = await localPollingData();
+  const { currentPolls, latest } = pollingAnalytics(local?.eligible ?? []);
+  const aggregate = politicalOrientation(currentPolls, latest);
+  const percentage = new Intl.NumberFormat(text.snapshotDateFormat, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const period = new Intl.DateTimeFormat(text.snapshotDateFormat, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).formatRange(new Date(pollingWindowStart(latest)), new Date(latest));
+  const copy = text.politicalOrientation;
+
+  return (
+    <section
+      className="seat-panel orientation-panel"
+      aria-labelledby="orientation-title"
+    >
+      <header className="orientation-heading">
+        <div className="orientation-heading-text">
+          <span className="seat-icon" aria-hidden="true">
+            <ChartBar size={18} />
+          </span>
+          <div>
+            <h2 id="orientation-title">{copy.title}</h2>
+            <p>{copy.description}</p>
+          </div>
+        </div>
+        <a
+          className="law-link"
+          href={methodologyHref(locale, "political-orientation")}
+        >
+          {text.methodology}
+        </a>
+      </header>
+      {aggregate ? (
+        <>
+          <dl className="orientation-shares">
+            {aggregate.shares.map(({ id, share }) => (
+              <div className="orientation-row" data-orientation={id} key={id}>
+                <dt>
+                  <span aria-hidden="true" />
+                  {copy[id]}
+                </dt>
+                <dd>
+                  <span className="orientation-track" aria-hidden="true">
+                    <span style={{ width: `${share}%` }} />
+                  </span>
+                  <strong>{percentage.format(share / 100)}</strong>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="orientation-footer">
+            <div>
+              <p>
+                <strong>
+                  {copy.coverage.replace(
+                    "{count}",
+                    String(aggregate.pollsters.length),
+                  )}
+                </strong>{" "}
+                · {period}
+              </p>
+              <p>{aggregate.pollsters.join(" · ")}</p>
+            </div>
+            <p>{copy.unclassifiedNote}</p>
+          </div>
+        </>
+      ) : (
+        <p className="orientation-footer">{copy.insufficient}</p>
+      )}
+    </section>
+  );
+}

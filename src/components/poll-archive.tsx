@@ -29,10 +29,12 @@ function PollResultList({
 
 export function PollArchive({
   surveys,
+  localPreviewIds,
   methodologyUrl,
   text,
 }: {
   surveys: Survey[];
+  localPreviewIds?: number[];
   methodologyUrl: string;
   text: Messages;
 }) {
@@ -44,6 +46,10 @@ export function PollArchive({
   const visible = surveys.filter(
     (survey) => !pollster || survey.pollster === pollster,
   );
+  const previewIds = new Set(localPreviewIds);
+  const visiblePreviews = visible.filter((poll) =>
+    previewIds.has(poll.documentId),
+  ).length;
   const integer = new Intl.NumberFormat(regionalLocale);
   const percent = new Intl.NumberFormat(regionalLocale, {
     style: "percent",
@@ -64,6 +70,8 @@ export function PollArchive({
           <h2 id="poll-archive-title">{text.pollArchiveTitle}</h2>
           <p role="status">
             {text.pollArchiveCount} {visible.length} / {surveys.length}
+            {visiblePreviews > 0 &&
+              ` · ${visiblePreviews} ${text.pollArchiveLocalPreview}`}
           </p>
         </div>
         <label className="poll-archive-filter">
@@ -136,14 +144,33 @@ export function PollArchive({
                         : text.pollScenarioQuestion}
                     </dd>
                   </div>
+                  {poll.averagePolicy && (
+                    <div>
+                      <dt>{text.pollArchiveAveragePolicy}</dt>
+                      <dd>
+                        {text.pollArchiveAverageStatuses[poll.averagePolicy]}
+                      </dd>
+                    </div>
+                  )}
                   <div>
-                    <dt>{text.pollUnexpressed}</dt>
-                    <dd>{percent.format(poll.nonExpressedShare / 100)}</dd>
+                    <dt>
+                      {poll.nonExpressedBase === "intending-to-vote"
+                        ? text.pollUndecidedAmongLikelyVoters
+                        : text.pollUnexpressed}
+                    </dt>
+                    <dd>
+                      {poll.nonExpressedShare === null
+                        ? "—"
+                        : percent.format(poll.nonExpressedShare / 100)}
+                    </dd>
                   </div>
                 </dl>
                 <h3>{text.pollPartyResults}</h3>
                 <p className="poll-result-base">{text.pollSharesBase}</p>
-                <PollResultList results={poll.results} percent={percent} />
+                <PollResultList
+                  results={poll.results.toSorted((a, b) => b.share - a.share)}
+                  percent={percent}
+                />
                 {poll.coalitionBallot && (
                   <>
                     <h3>{text.pollCoalitionResults}</h3>

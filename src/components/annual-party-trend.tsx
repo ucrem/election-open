@@ -7,12 +7,14 @@ export function AnnualPartyTrend({
   partyId,
   text,
   fillId,
+  annual = annualPartyPolling,
 }: {
   partyId: string;
   text: Messages;
   fillId: string;
+  annual?: Pick<typeof annualPartyPolling, "range" | "timeline">;
 }) {
-  const { range, timeline } = annualPartyPolling;
+  const { range, timeline } = annual;
   const trend = timeline.flatMap(({ date, shares }) => {
     const share = shares[partyId];
     return share === undefined ? [] : [{ date, share }];

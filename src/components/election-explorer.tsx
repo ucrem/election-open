@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Hemicycle } from "@/components/hemicycle";
 import { formatDate } from "@/lib/date-format";
+import { italianElectiveSeats as chambers } from "@/lib/italian-electoral-law";
 import { allocateSeats } from "@/lib/seats";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
@@ -20,7 +21,6 @@ type Props = {
   text: Messages;
 };
 
-const chambers = { camera: 400, senato: 200 } as const;
 type Chamber = keyof typeof chambers;
 const chamberOptions: Chamber[] = ["camera", "senato"];
 

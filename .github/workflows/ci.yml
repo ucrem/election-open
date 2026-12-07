@@ -31,14 +31,40 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Audit the Italian public data
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/data-quality"
+          status=0
+          python -m pipeline.quality_it --output-dir "$report" || status=$?
+          cat "$report/data-quality.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: italian-data-quality
+          path: ${{ runner.temp }}/data-quality/
+          retention-days: 7
       - run: python -m pytest -q
       - run: python -m pipeline.build --check
-      - run: python -m pipeline.build_municipal_projection --compress-only --check
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Identify the public export mode
+        id: publication
+        shell: bash
+        run: |
+          if [[ -f out/data/v1/it/publication.json ]]; then
+            echo 'status=active' >> "$GITHUB_OUTPUT"
+          else
+            echo 'status=paused' >> "$GITHUB_OUTPUT"
+          fi
+      - run: node scripts/build-public.mjs --assert-paused-output
+        if: steps.publication.outputs.status == 'paused'
       - run: pnpm exec playwright install --with-deps chromium
+        if: steps.publication.outputs.status == 'active'
       - run: pnpm test:e2e
+        if: steps.publication.outputs.status == 'active'

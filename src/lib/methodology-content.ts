@@ -34,7 +34,12 @@ const en = {
     },
   },
   averageIntro:
-    "The figures describe national voting intentions among respondents who expressed a choice. The average uses percentages published for individually reported parties. Coalition totals, joint lists, abstentions and undecided respondents are handled separately.",
+    "The figures describe national voting intentions among respondents who expressed a choice. The average includes separately reported and identifiable parties and lists, including Alleanza Verdi e Sinistra as one option. Unmatched joint lists, coalition totals, abstentions and undecided responses remain separate.",
+  orientation:
+    "For the political-orientation breakdown, each latest poll contributes one complete list ballot. We normalise that ballot to 100%, allocate each row once and combine the ballots using their declared sample sizes. The breakdown requires at least two pollsters. Unclassified includes residual categories and options with insufficient evidence for the fieldwork date. These groups describe political orientation, independently of electoral alliances. The underlying polling can include list questions presented in a coalition scenario.",
+  orientationOngoing: "current classification",
+  unexpressedAverage:
+    "The separate average uses surveys that explicitly report undecided respondents and abstainers together as a share of the full sample. We use the latest comparable survey from each pollster within the same 21-day window, weight by sample size and require at least two pollsters. General non-response and uncertainty among people intending to vote are excluded.",
   steps: [
     "Keep polls published by the calculation date with fieldwork ending during the preceding 21 days, including that date.",
     "Take the most recent eligible survey from each pollster. For each party, use the surveys that give it a separate figure.",
@@ -62,11 +67,11 @@ const en = {
   territorial:
     "This view uses directly published local polls where available. Each area uses the most recent eligible local survey and shows its fieldwork dates. Grey areas have no poll in the selected geographic level.",
   results:
-    "This view shows official Chamber of Deputies list votes from September 2022. ElectionOpen aligns those votes with current Istat boundaries. Valle d’Aosta has no comparable list vote in this dataset and is left without a list-vote projection.",
+    "This view shows official Chamber of Deputies list votes from September 2022, aligned to Istat administrative boundaries dated 1 January 2026. Valle d’Aosta has no comparable list vote in this dataset and is left without a list-vote projection.",
   seatModel:
     "The seat simulator is a nationwide proportional scenario. It starts with the same national shares as the map. It allocates each list’s integer seat quota, then assigns the remaining seats in order of largest fractional remainder. The scenario uses 400 Chamber seats or 200 elected Senate seats and applies no constituency or coalition rules.",
   coalition:
-    "The coalition card uses the latest survey with a separate national coalition question. It checks vote requirements for the governability bonus under Law no. 180/2026, applying the same survey figures to both chambers.",
+    "The coalition card uses a separate national coalition question from the last 21 days of fieldwork. It checks the vote requirements for the governability bonus under Law no. 180/2026 by applying the same point estimates to both chambers. The publication linked in the card is the reference for the question and its options.",
   coalitionRounding:
     "The displayed shares are normalised to exactly 100.00%. The threshold check uses the original published shares.",
   lawGuide: "Read the electoral law guide",
@@ -122,7 +127,12 @@ const it: typeof en = {
     },
   },
   averageIntro:
-    "Le percentuali descrivono le intenzioni di voto nazionali di chi ha espresso una scelta. La media usa le quote pubblicate per i partiti riportati singolarmente. Totali di coalizione, liste congiunte, astenuti e indecisi sono trattati separatamente.",
+    "Le percentuali descrivono le intenzioni di voto nazionali di chi ha espresso una scelta. La media comprende partiti e liste rilevati e identificati separatamente, incluso AVS come lista unica. Restano separati le liste congiunte senza corrispondenza, i totali di coalizione, gli astenuti e gli indecisi.",
+  orientation:
+    "Per l’indicatore politico usiamo una scheda completa delle liste per ciascun istituto, normalizziamo ogni scheda al 100%, contiamo ogni riga una sola volta e ponderiamo per il campione dichiarato. Servono almeno due istituti. Le voci residuali e le opzioni prive di una classificazione valida alla data di rilevazione restano non attribuite. L’indicatore raggruppa le liste per orientamento politico. Tra le fonti possono figurare quesiti sulle liste presentati in uno scenario di coalizione.",
+  orientationOngoing: "classificazione corrente",
+  unexpressedAverage:
+    "La media separata usa le rilevazioni che riportano esplicitamente indecisi e astenuti insieme sul totale degli intervistati. Prendiamo il sondaggio confrontabile più recente per istituto nella stessa finestra di 21 giorni, ponderiamo per dimensione del campione e richiediamo almeno due istituti. Le mancate risposte generiche e gli indecisi tra chi dichiara che andrebbe a votare restano esclusi.",
   steps: [
     "Consideriamo i sondaggi già pubblicati alla data del calcolo, con interviste concluse nei 21 giorni fino a quella data inclusa.",
     "Prendiamo la rilevazione più recente di ogni istituto che rispetta questi requisiti. Per ogni partito usiamo le rilevazioni che lo riportano separatamente.",
@@ -150,11 +160,11 @@ const it: typeof en = {
   territorial:
     "Questa vista usa i sondaggi locali pubblicati, dove disponibili. Ogni area mostra la rilevazione locale più recente disponibile con le date delle interviste. Le aree grigie sono prive di rilevazioni per il livello geografico selezionato.",
   results:
-    "Questa vista mostra i voti ufficiali di lista della Camera di settembre 2022. ElectionOpen li allinea ai confini Istat attuali. Per la Valle d’Aosta il dataset non contiene un voto di lista confrontabile e la proiezione di lista è assente.",
+    "Questa vista mostra i voti ufficiali di lista della Camera di settembre 2022, allineati ai confini amministrativi Istat del 1° gennaio 2026. Per la Valle d’Aosta il dataset non contiene un voto di lista confrontabile e la proiezione di lista è assente.",
   seatModel:
     "Il simulatore applica uno scenario proporzionale nazionale. Parte dalle stesse quote nazionali della mappa. Assegna la parte intera dei seggi spettanti a ciascuna lista e distribuisce quelli rimasti in ordine di resto decimale. Lo scenario usa 400 seggi per la Camera o 200 senatori elettivi e prescinde dalle regole sui collegi e sulle coalizioni.",
   coalition:
-    "La scheda delle coalizioni usa il sondaggio più recente con una domanda nazionale separata sulle coalizioni. Verifica i requisiti di voto per il premio di governabilità della legge 180/2026 applicando lo stesso sondaggio a entrambe le Camere.",
+    "La scheda usa un quesito nazionale diretto sulle coalizioni con rilevazione conclusa negli ultimi 21 giorni. Verifica i requisiti di voto per il premio della legge 180/2026 applicando le stesse stime puntuali a entrambe le Camere. La pubblicazione indicata nella scheda documenta il quesito e le sue opzioni.",
   coalitionRounding:
     "Le quote mostrate sono normalizzate al 100,00%. La verifica della soglia usa le quote originali pubblicate.",
   lawGuide: "Leggi la guida alla legge elettorale",

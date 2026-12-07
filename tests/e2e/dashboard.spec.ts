@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { createHash } from "node:crypto";
 import municipalMap from "../../public/data/v1/it/municipal-projection.json";
 import { formatDate } from "../../src/lib/date-format";
 import { ballotLeader, governabilityWinner } from "../../src/lib/governability";
@@ -9,15 +10,16 @@ import {
 } from "../../src/lib/municipal-projection";
 import {
   annualPartyPolling,
-  latestCoalitionPoll,
+  currentPollCutoff,
+  nationalPollDetails,
   nationalPolling,
   partyPolling,
   pollDateRange,
   pollInsights,
   pollingWindowStart,
+  selectCoalitionPoll,
 } from "../../src/lib/party-polling";
-import { partyProfiles } from "../../src/lib/party-profiles";
-import { partyRegister } from "../../src/lib/party-register";
+import { pollingOptions } from "../../src/lib/polling-options";
 import { allocateSeats } from "../../src/lib/seats";
 
 const { start: annualStart, end: annualEnd } = annualPartyPolling.range;
@@ -30,13 +32,30 @@ const percent = (share: number, locale = "en-GB", digits = 1) =>
     maximumFractionDigits: digits,
   }).format(share / 100);
 const nameOf = (id: string) =>
-  partyProfiles[id]?.name ??
-  partyRegister.parties.find((party) => party.id === id)?.name;
+  pollingOptions.find((option) => option.id === id)?.name;
 const ranked = [...partyPolling].sort(
   ([, a], [, b]) => b.current.share - a.current.share,
 );
 
-test("the public changelog links to the first GitHub release in both languages", async ({
+test("the public manifest identifies the datasets served by the export", async ({
+  request,
+}) => {
+  const root = "/data/v1/it/";
+  const manifest = await request.get(`${root}publication.json`);
+  expect(manifest.ok()).toBe(true);
+  const release = await manifest.json();
+  expect(release.latestPollPublishedAt).toBe(currentPollCutoff);
+  expect(release.projectionAsOf).toBe(municipalProjection.asOf);
+  const national = await request.get(`${root}national-polls.json`);
+  expect(national.ok()).toBe(true);
+  expect(
+    createHash("sha256")
+      .update(await national.body())
+      .digest("hex"),
+  ).toBe(release.sha256["national-polls.json"]);
+});
+
+test("the public changelog links to both GitHub releases in both languages", async ({
   page,
 }) => {
   await page.goto("/it/");
@@ -46,11 +65,18 @@ test("the public changelog links to the first GitHub release in both languages",
   await expect(changelog).not.toHaveAttribute("target", "_blank");
   await changelog.click();
   await expect(page).toHaveURL(/\/it\/changelog\/$/);
+  const latest = page.locator('[id="v0.2.0"]');
+  const first = page.locator('[id="v0.1.0"]');
+  const latestRelease =
+    "https://github.com/ucrem/election-open/releases/tag/v0.2.0";
   await expect(
     page.getByRole("heading", { name: "Prima versione pubblica" }),
   ).toBeVisible();
   const release = "https://github.com/ucrem/election-open/releases/tag/v0.1.0";
-  const releaseLink = page.getByRole("link", { name: "Release su GitHub" });
+  const releaseLink = first.getByRole("link", { name: "Release su GitHub" });
+  await expect(
+    latest.getByRole("link", { name: "Release su GitHub" }),
+  ).toHaveAttribute("href", latestRelease);
   await expect(releaseLink).toHaveAttribute("href", release);
   await expect(releaseLink).toHaveAttribute("rel", "noopener noreferrer");
   await page
@@ -68,11 +94,14 @@ test("the public changelog links to the first GitHub release in both languages",
     page.getByRole("heading", { name: "First public release" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "GitHub release" }),
+    first.getByRole("link", { name: "GitHub release" }),
   ).toHaveAttribute("href", release);
   await expect(
-    page.getByRole("link", { name: "GitHub release" }),
+    first.getByRole("link", { name: "GitHub release" }),
   ).toHaveAttribute("target", "_blank");
+  await expect(
+    latest.getByRole("link", { name: "GitHub release" }),
+  ).toHaveAttribute("href", latestRelease);
 });
 
 test("the public credits link to sources, licenses and the plain-text download", async ({
@@ -93,6 +122,9 @@ test("the public credits link to sources, licenses and the plain-text download",
     "href",
     "https://creativecommons.org/licenses/by-sa/4.0/",
   );
+  await expect(
+    page.locator("#avs").getByRole("link", { name: "Fonte" }),
+  ).toHaveAttribute("href", "https://verdisinistra.it/materiali/");
   const txt = page.getByRole("link", {
     name: "Scarica i crediti in formato TXT",
   });
@@ -190,6 +222,20 @@ test("the light theme follows the user across pages, reloads and languages", asy
   await expect(root).toHaveCSS("color-scheme", "light");
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/polls\/$/);
+  if (partyPolling.has("avs")) {
+    const avs = page.locator(".poll-average-list").getByRole("link", {
+      name: "Alleanza Verdi e Sinistra",
+      exact: true,
+    });
+    await expect(avs).toHaveAttribute(
+      "href",
+      "/en/methodology/#ballot-option-avs",
+    );
+    await expect(avs.locator("img")).toHaveAttribute(
+      "src",
+      "/party-logos/avs.webp",
+    );
+  }
   await expect(root).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(root).toHaveCSS("color-scheme", "dark");
@@ -217,7 +263,7 @@ test("the methodology documents the published polling average and anchors the da
   });
   await expect(
     page
-      .getByRole("region", { name: "Confronta l’andamento dei partiti" })
+      .getByRole("region", { name: messages.it.pollComparisonTitle })
       .getByRole("link", { name: "Metodologia" }),
   ).toHaveAttribute("href", "/it/methodology/#polling-trends");
   await expect(
@@ -331,7 +377,34 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   )!.date;
   const [leadingId, leading] = ranked[0];
   const leadingName = nameOf(leadingId)!;
-  const overviewCards = page.getByRole("region", { name: "Primi partiti" });
+  const overviewCards = page.getByRole("region", {
+    name: messages.it.topParties,
+  });
+  await expect(
+    overviewCards.getByRole("heading", { name: "Alleanza Verdi e Sinistra" }),
+  ).toBeVisible();
+  const orientation = page.getByRole("region", {
+    name: messages.it.politicalOrientation.title,
+  });
+  await expect(
+    orientation.getByText(messages.it.politicalOrientation.unclassified, {
+      exact: true,
+    }),
+  ).toBeVisible();
+  const orientationShares = (
+    await orientation.locator("dd strong").allTextContents()
+  ).map((share) => Number.parseFloat(share.replace(",", ".")));
+  expect(orientationShares).toHaveLength(4);
+  expect(orientationShares).toEqual(
+    orientationShares.toSorted((a, b) => b - a),
+  );
+  const mapBox = (await page
+    .getByRole("region", { name: messages.it.mapTitle })
+    .boundingBox())!;
+  const orientationBox = (await orientation.boundingBox())!;
+  expect(orientationBox.y).toBeGreaterThan(mapBox.y + mapBox.height);
+  expect(orientationBox.x).toBeCloseTo(mapBox.x);
+  expect(orientationBox.width).toBeCloseTo(mapBox.width);
   for (const date of [annualStart, annualEnd]) {
     await expect(overviewCards.locator(`time[datetime="${date}"]`)).toHaveCount(
       8,
@@ -352,11 +425,13 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   await expect(
     page.getByRole("heading", { name: "National polls" }),
   ).toBeVisible();
-  const comparison = page.getByRole("region", { name: "Compare party trends" });
+  const comparison = page.getByRole("region", {
+    name: messages.en.pollComparisonTitle,
+  });
   await expect(comparison).toContainText("Last 12 months");
   await expect(
     comparison.getByRole("list", {
-      name: "Latest estimates for selected parties",
+      name: messages.en.pollComparisonMetrics,
     }),
   ).toContainText(percent(partyPolling.get("it-ir-04")!.current.share));
   const partyPicker = comparison.locator(".poll-party-picker > summary");
@@ -494,8 +569,8 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     2,
   );
   const archive = page.getByRole("region", { name: "Survey archive" });
-  const count = nationalPolling.polls.length;
-  const firmSurveys = nationalPolling.polls.filter(
+  const count = nationalPollDetails.length;
+  const firmSurveys = nationalPollDetails.filter(
     ({ pollster }) => pollster === "YouTrend",
   );
   await expect(archive.getByRole("status")).toHaveText(
@@ -553,7 +628,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     annualEnd,
   );
   const cards = page.getByRole("region", {
-    name: "Leading parties",
+    name: messages.en.topParties,
     exact: true,
   });
   await expect(cards.getByRole("listitem")).toHaveCount(8);
@@ -572,8 +647,22 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   await expect(fdi.locator(".sparkline polyline")).toHaveCount(1);
   await expect(fdi).toHaveAttribute("data-alignment", "right");
   await expect(cards.getByText("seats", { exact: true })).toHaveCount(0);
+  if (ranked.slice(0, 8).some(([id]) => id === "avs")) {
+    const avs = cards
+      .getByRole("listitem")
+      .filter({ hasText: "Alleanza Verdi e Sinistra" });
+    await expect(avs.locator(".tile-logo")).toHaveAttribute(
+      "src",
+      "/party-logos/avs.webp",
+    );
+  }
   const logos = await cards.locator(".tile-logo").all();
-  expect(logos).toHaveLength(8);
+  expect(logos).toHaveLength(
+    ranked
+      .slice(0, 8)
+      .filter(([id]) => pollingOptions.find((option) => option.id === id)?.logo)
+      .length,
+  );
   for (const logo of logos) {
     await logo.scrollIntoViewIfNeeded();
     await expect
@@ -833,7 +922,9 @@ test("the party directory displays and filters the official register", async ({
     information.getByRole("link", { name: "Fonte della carica" }),
   ).toHaveAttribute("href", /^https:\/\/partitodemocratico\.it\//);
   const pdPoll = partyPolling.get("it-ir-29")!.current;
-  await expect(pd.getByText(percent(pdPoll.share, "it-IT"))).toBeVisible();
+  await expect(pd.locator(".party-drawer-share")).toHaveText(
+    percent(pdPoll.share, "it-IT"),
+  );
   await expect(
     pd.getByRole("img", { name: /Andamento nei sondaggi/ }),
   ).toBeVisible();
@@ -945,15 +1036,24 @@ test("the dashboard links to the bilingual electoral law guide", async ({
   ).toBeVisible();
 });
 
-test("the exported simulator starts from the national polls and can reset", async ({
+test("the public coalition scenario labels the direct poll and expires with its fieldwork", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/en/#simulator");
   const summary = page.getByRole("complementary", {
-    name: "National coalition ballot",
+    name: messages.en.electionLaw.comparison,
   });
-  const survey = latestCoalitionPoll!;
+  const law = page.getByRole("region", { name: "Electoral law 180/2026" });
+  const survey = selectCoalitionPoll(
+    nationalPolling.polls,
+    new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }),
+  );
+  if (!survey) {
+    await expect(law.getByText(messages.en.electionLaw.noPoll)).toBeVisible();
+    await expect(summary).toHaveCount(0);
+    return;
+  }
   const ballot = survey.coalitionBallot!;
   const leader = ballotLeader(ballot.results);
   const rankings = ballot.results.toSorted((a, b) => b.share - a.share);
@@ -977,11 +1077,6 @@ test("the exported simulator starts from the national polls and can reset", asyn
       .click();
     await expect(page).toHaveURL(/#election-law$/);
   }
-  const law = page.getByRole("region", { name: "Electoral law 180/2026" });
-  const simulator = page.getByRole("region", { name: "Seat simulator" });
-  await expect(
-    simulator.getByText("Simplified proportional scenario"),
-  ).toBeVisible();
   const comparison = law.locator(".law-comparison");
   await expect(comparison.locator(".law-threshold")).toContainText("42%");
   for (const [index, result] of rankings.entries()) {
@@ -993,6 +1088,15 @@ test("the exported simulator starts from the national polls and can reset", asyn
   await expect(
     law.getByText("Normalised shares", { exact: true }),
   ).toBeVisible();
+  if (
+    rankings.some(({ id }) => id === "centre-left" || id === "centre-right")
+  ) {
+    await expect(
+      comparison.getByText(messages.en.electionLaw.compositionNote, {
+        exact: true,
+      }),
+    ).toHaveCount(1);
+  }
   await expect(
     law.getByText("In this scenario", { exact: true }),
   ).toBeVisible();
@@ -1005,6 +1109,9 @@ test("the exported simulator starts from the national polls and can reset", asyn
   await expect(
     law.getByRole("link", { name: new RegExp(source) }),
   ).toHaveAttribute("href", ballot.publicationUrl);
+  await expect(
+    law.getByText(messages.en.electionLaw.pollUncertainty),
+  ).toBeVisible();
   await expect(page.locator(".seat-rail > section").first()).toHaveAttribute(
     "id",
     "election-law",
@@ -1012,6 +1119,23 @@ test("the exported simulator starts from the national polls and can reset", asyn
   expect(
     await law.evaluate((panel) => panel.scrollWidth <= panel.clientWidth),
   ).toBe(true);
+  await page.clock.setFixedTime(
+    new Date(Date.parse(survey.fieldworkEnd) + 22 * 86_400_000),
+  );
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(law.getByText(messages.en.electionLaw.noPoll)).toBeVisible();
+  await expect(summary).toHaveCount(0);
+});
+
+test("the exported simulator starts from the national polls and can reset", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/en/#simulator");
+  const simulator = page.getByRole("region", { name: "Seat simulator" });
+  await expect(
+    simulator.getByText("Simplified proportional scenario"),
+  ).toBeVisible();
   const leadingParty = simulator.getByRole("row").filter({
     has: page.getByRole("rowheader", { name: "Fratelli d'Italia" }),
   });
@@ -1052,7 +1176,6 @@ test("the exported simulator starts from the national polls and can reset", asyn
   await expect(
     simulator.getByRole("cell", { name: "400", exact: true }),
   ).toBeVisible();
-  await expect(comparison.locator(".law-total")).toHaveText(/Total\s*100\.00%/);
   await simulator.getByRole("button", { name: "Senate" }).click();
   await expect(simulator.locator(".hemicycle circle")).toHaveCount(200);
   await expect(

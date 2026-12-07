@@ -7,10 +7,38 @@ import {
   partyPollingTimeline,
   pollDateRange,
   pollInsights,
+  pollingAnalytics,
   pollingWindowStart,
+  unexpressedVoteAverage,
 } from "./party-polling";
 
 describe("Italian party cards polling", () => {
+  it("weights comparable full-sample undecided and abstention shares once per pollster", () => {
+    const { currentPolls, latest } = pollingAnalytics([]);
+    const youTrend = currentPolls.find(
+      ({ documentId }) => documentId === 14482,
+    )!;
+    const onlyNumbers = currentPolls.find(
+      ({ documentId }) => documentId === 14480,
+    )!;
+    const result = unexpressedVoteAverage(
+      [
+        ...currentPolls,
+        {
+          ...youTrend,
+          pollster: "Conditional",
+          nonExpressedBase: "intending-to-vote",
+        },
+      ],
+      latest,
+    );
+    expect(result?.pollsters).toEqual(["Only Numbers", "YouTrend"]);
+    expect(result?.share).toBeCloseTo(
+      (35.7 * youTrend.sampleSize + 40.7 * onlyNumbers.sampleSize) /
+        (youTrend.sampleSize + onlyNumbers.sampleSize),
+    );
+    expect(unexpressedVoteAverage([youTrend], latest)).toBeUndefined();
+  });
   it("uses only the most recent fieldwork per pollster in the current window", () => {
     const data = partyPolling.get("it-ir-04");
     const date = nationalPolling.polls
@@ -82,6 +110,80 @@ describe("Italian party cards polling", () => {
       }
     }
     expect(partyPollingTimeline[0].shares["it-ir-05"]).toBeUndefined();
+  });
+});
+
+describe("Local polling analytics", () => {
+  const defaultAnalytics = pollingAnalytics([]);
+  const template = nationalPolling.polls[0];
+  const partyId = "it-ir-04";
+  const prepared = {
+    ...template,
+    documentId: 900000001,
+    pollster: "Local polling fixture",
+    sampleSize: 1200,
+    results: [
+      { label: "Fratelli d’Italia", partyId, share: 70 },
+      { label: "Altre liste", share: 30 },
+    ],
+  };
+
+  it("affects historical estimates and counts each added deposit once", () => {
+    const publishedAt = pollingWindowStart(defaultAnalytics.latest);
+    const fieldworkEnd = new Date(Date.parse(publishedAt) - 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    const old = {
+      ...prepared,
+      publishedAt,
+      fieldworkStart: fieldworkEnd,
+      fieldworkEnd,
+    };
+    const analytics = pollingAnalytics([old, old, template]);
+
+    expect(analytics.averages.get(partyId)?.current).toEqual(
+      defaultAnalytics.averages.get(partyId)?.current,
+    );
+    expect(
+      analytics.annual.summaries
+        .get(partyId)
+        ?.trend.find(({ date }) => date === publishedAt)?.documents,
+    ).toContain(old.documentId);
+    expect(
+      analytics.insights.monthlyPublications.reduce(
+        (total, { count }) => total + count,
+        0,
+      ),
+    ).toBe(
+      pollInsights.monthlyPublications.reduce(
+        (total, { count }) => total + count,
+        0,
+      ) + 1,
+    );
+  });
+
+  it("uses an eligible survey inside the window in both the latest average and the institute comparison", () => {
+    const recent = {
+      ...prepared,
+      publishedAt: defaultAnalytics.latest,
+      fieldworkStart: defaultAnalytics.latest,
+      fieldworkEnd: defaultAnalytics.latest,
+    };
+    const analytics = pollingAnalytics([recent]);
+    const inputs = [...pollInsights.latestByPollster, recent].flatMap((poll) =>
+      poll.results
+        .filter((result) => result.partyId === partyId)
+        .map(({ share }) => ({ share, weight: poll.sampleSize })),
+    );
+    const share =
+      inputs.reduce((total, input) => total + input.share * input.weight, 0) /
+      inputs.reduce((total, input) => total + input.weight, 0);
+
+    expect(analytics.averages.get(partyId)?.current.share).toBeCloseTo(share);
+    expect(analytics.annual.timeline.at(-1)?.shares[partyId]).toBeCloseTo(
+      share,
+    );
+    expect(analytics.insights.latestByPollster).toContain(recent);
   });
 });
 

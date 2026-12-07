@@ -13,6 +13,7 @@ import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { datasetPath } from "@/lib/dataset";
+import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
 import { electoralLawUrl } from "@/lib/electoral-law-guide";
 import { geographySource } from "@/lib/geography";
@@ -30,8 +31,9 @@ import {
   partyPolling,
   pollingWindowStart,
 } from "@/lib/party-polling";
-import { partyProfiles } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
+import { partyOrientations } from "@/lib/political-orientation";
+import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -87,7 +89,9 @@ export default async function MethodologyPage({ params }: Props) {
   const examplePolls = example
     ? nationalPolling.polls.flatMap((poll) => {
         if (!example[1].current.documents.includes(poll.documentId)) return [];
-        const result = poll.results.find((row) => row.partyId === example[0]);
+        const result = poll.results.find(
+          (row) => ballotOptionId(row, poll.fieldworkEnd) === example[0],
+        );
         return result
           ? [
               {
@@ -108,9 +112,8 @@ export default async function MethodologyPage({ params }: Props) {
     0,
   );
   const exampleName =
-    example &&
-    (partyProfiles[example[0]]?.name ??
-      partyRegister.parties.find(({ id }) => id === example[0])?.name);
+    example && pollingOptions.find(({ id }) => id === example[0])?.name;
+  const orientationRules = { ...partyOrientations, ...electoralLists };
 
   return (
     <>
@@ -308,6 +311,35 @@ export default async function MethodologyPage({ params }: Props) {
                 </div>
               )}
               <p>{copy.averageLimits}</p>
+              <p>{copy.unexpressedAverage}</p>
+              <section id="political-orientation">
+                <h3>{text.politicalOrientation.title}</h3>
+                <p>{copy.orientation}</p>
+                <ul>
+                  {pollingOptions.flatMap(({ id, name }) => {
+                    const rule = orientationRules[id];
+                    return rule
+                      ? [
+                          <li key={id} id={`ballot-option-${id}`}>
+                            <OutboundLink href={rule.source}>
+                              {name}
+                            </OutboundLink>
+                            {" · "}
+                            {text.politicalOrientation[rule.bloc]}
+                            {" · "}
+                            <time dateTime={rule.validFrom}>
+                              {dates.format(new Date(rule.validFrom))}
+                            </time>
+                            {" – "}
+                            {rule.validThrough
+                              ? dates.format(new Date(rule.validThrough))
+                              : copy.orientationOngoing}
+                          </li>,
+                        ]
+                      : [];
+                  })}
+                </ul>
+              </section>
             </Card>
 
             <Card

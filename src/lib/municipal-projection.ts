@@ -1,4 +1,5 @@
 import summary from "../../public/data/v1/it/municipal-projection-summary.json";
+import { electoralLists } from "./electoral-lists";
 import type { Messages } from "./messages";
 import { partyProfiles } from "./party-profiles";
 
@@ -61,10 +62,11 @@ export async function readMunicipalMap(): Promise<MunicipalMapData> {
 
 export function projectionLabel(id: string, text: Messages) {
   const labels: Record<string, string> = {
-    avs: "Alleanza Verdi e Sinistra",
     "centre-lists": text.projectionCentreLists,
     "it-ir-47": "+Europa",
     other: text.projectionOther,
   };
-  return partyProfiles[id]?.name ?? labels[id] ?? id;
+  return (
+    partyProfiles[id]?.name ?? electoralLists[id]?.name ?? labels[id] ?? id
+  );
 }

@@ -53,7 +53,14 @@ export function PartyPollSources({
               .toReversed()
               .map((poll) => (
                 <tr key={poll.documentId} title={poll.title}>
-                  <th scope="row">{poll.pollster}</th>
+                  <th scope="row">
+                    {poll.pollster}
+                    <small className="block font-normal">
+                      {poll.questionType === "party-vote-in-coalition-scenario"
+                        ? text.pollScenarioQuestion
+                        : text.pollPartyQuestion}
+                    </small>
+                  </th>
                   <td>
                     {poll.publicationUrl ? (
                       <OutboundLink

@@ -1,7 +1,9 @@
+import { italianElectoralLaw } from "./italian-electoral-law";
+
 type BallotResult = { id: string; share: number };
 
-export const governabilityThreshold = 42;
-export const governabilitySeats = { camera: 70, senato: 35 };
+export const governabilityThreshold = italianElectoralLaw.voteThreshold;
+export const governabilitySeats = italianElectoralLaw.bonusSeats;
 
 export function ballotLeader<T extends BallotResult>(results: readonly T[]) {
   const [first, second] = results.toSorted((a, b) => b.share - a.share);

@@ -7,6 +7,113 @@
   "retrievedOn": "2026-12-06",
   "polls": [
     {
+      "mode": "CAWI",
+      "title": "Scenari politici, Fiducia e Midterm USA",
+      "results": [
+        {
+          "label": "Fratelli d’Italia",
+          "share": 26.3,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra",
+          "share": 6.5
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Lega",
+          "share": 5.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Il Centro Calenda - Azione",
+          "share": 2.8
+        },
+        {
+          "label": "Progetto Civico - Controcorrente - PSI",
+          "share": 2.0
+        },
+        {
+          "label": "Casa Riformista Italia Viva",
+          "share": 2.0
+        },
+        {
+          "label": "Sindaci d'Italia - ScN - Cateno De Luca",
+          "share": 1.4
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Più Europa",
+          "share": 0.9,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 0.8,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Rifondazione Comunista",
+          "share": 0.8
+        },
+        {
+          "label": "Ora!",
+          "share": 0.7
+        },
+        {
+          "label": "Italia Domani - Rizzo",
+          "share": 0.7
+        },
+        {
+          "label": "UDC",
+          "share": 0.5
+        },
+        {
+          "label": "Potere al Popolo",
+          "share": 0.5
+        },
+        {
+          "label": "Un’altra lista",
+          "share": 1.6
+        }
+      ],
+      "pollster": "BiDiMedia s.r.l.",
+      "pdfSha256": "5ddc33f32262cf80452aa116a7c17c045fe089b96f1d8a9929efac3f0cb46892",
+      "documentId": 14419,
+      "sampleSize": 1000,
+      "publishedAt": "2026-11-11",
+      "commissioner": "BiDiMedia s.r.l.",
+      "fieldworkEnd": "2026-11-11",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-10",
+      "publicationUrl": "https://sondaggibidimedia.com/sondaggio-bidimedia-11-novembre-2026/",
+      "nonExpressedShare": 24.0,
+      "averagePolicy": "eligible"
+    },
+    {
       "documentId": 14420,
       "pdfSha256": "1e148346a908c1c9ed8ea49afab6a62d895349642a5b58141d9d167d7e28648e",
       "title": "Osservatorio Italia",
@@ -81,6 +188,186 @@
           "share": 3.0
         }
       ]
+    },
+    {
+      "mode": "CAMI/CATI/CAWI",
+      "title": "politicomentro - intenzioni di voto e comunicazione efficace",
+      "results": [
+        {
+          "label": "Altri partiti",
+          "share": 2.2
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Progetto Civico Italia",
+          "share": 1.2
+        },
+        {
+          "label": "Sud Chiama Nord - Sindaci d'Italia",
+          "share": 1.6
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Azione",
+          "share": 3.1,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Lega Italia Federale",
+          "share": 5.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi Sinistra",
+          "share": 5.8
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.8,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.8,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.3,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        }
+      ],
+      "pollster": "LAB21 SRL",
+      "pdfSha256": "8277b7706b3ce92a79404d1e8ef6e3506dfeab2afe3346386272e14540e65c35",
+      "documentId": 14421,
+      "sampleSize": 1007,
+      "publishedAt": "2026-11-11",
+      "commissioner": "IL RIFOMISTA",
+      "fieldworkEnd": "2026-11-07",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-01",
+      "publicationUrl": "https://it.linkedin.com/posts/lab21-srl_lab21-politicometro-ilriformista-activity-7526288964639625216-jXxv",
+      "nonExpressedBase": "intending-to-vote",
+      "nonExpressedShare": 29.2,
+      "averagePolicy": "eligible"
+    },
+    {
+      "mode": "CATI/CAMI/CAWI",
+      "title": "Su intenzioni di voto, manovra e divergenze PD-M5S",
+      "results": [
+        {
+          "label": "FRATELLI D'ITALIA-GIORGIA MELONI",
+          "share": 28.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO-PSE-SOCIALISTI & DEMOCRATICI",
+          "share": 20.4,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE-2050-#PACE",
+          "share": 11.6,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "FORZA ITALIA-BERLUSCONI PRESIDENTE-PPE",
+          "share": 7.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "FUTURO NAZIONALE VANNACCI",
+          "share": 6.5,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "ALLEANZA VERDI E SINISTRA-EUROPA VERDE-SINISTRA ITALIANA",
+          "share": 6.0
+        },
+        {
+          "label": "LEGA-ITALIA FEDERALE",
+          "share": 6.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "AZIONE - IL CENTRO",
+          "share": 3.3
+        },
+        {
+          "label": "CASA RIFORMISTA-ITALIA VIVA-RENZI",
+          "share": 2.2
+        },
+        {
+          "label": "SCHIERARSI",
+          "share": 2.2
+        },
+        {
+          "label": "+EUROPA",
+          "share": 1.1,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "PROGETTO CIVICO",
+          "share": 1.1
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.1,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SUD CHIAMA NORD",
+          "share": 0.8,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "PIU' UNO",
+          "share": 0.5
+        },
+        {
+          "label": "Altri",
+          "share": 1.4
+        }
+      ],
+      "pollster": "Only Numbers",
+      "pdfSha256": "87c149f6b01bef71e114bada1d8e1e217266ae6e1a9fd8d7a513f07cee2d2e7b",
+      "documentId": 14423,
+      "sampleSize": 1000,
+      "publishedAt": "2026-11-12",
+      "commissioner": "Rai · Porta a Porta",
+      "fieldworkEnd": "2026-11-11",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-11",
+      "nonExpressedShare": 41.0,
+      "averagePolicy": "eligible"
     },
     {
       "documentId": 14438,
@@ -161,6 +448,95 @@
           "share": 2.6
         }
       ]
+    },
+    {
+      "mode": "CATI/CAMI/CAWI",
+      "title": "Politicomentro",
+      "results": [
+        {
+          "label": "Altri partiti",
+          "share": 1.3
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.2,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Progetto Civico Italia",
+          "share": 1.3
+        },
+        {
+          "label": "Sud Chiama Nord - Sindaci d'Italia",
+          "share": 1.6
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Azione - Il centro",
+          "share": 4.2
+        },
+        {
+          "label": "Lega Italia Federale",
+          "share": 5.7,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi Sinistra",
+          "share": 5.8
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.6,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.6,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.1,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        }
+      ],
+      "pollster": "LAB21 SRL",
+      "pdfSha256": "a9caca87523ffddc753211692b692a108d4e506c5277a4a9c3a876b4e4fd7cb2",
+      "documentId": 14440,
+      "sampleSize": 1006,
+      "publishedAt": "2026-11-18",
+      "commissioner": "IL RIFORMISTA",
+      "fieldworkEnd": "2026-11-17",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-10",
+      "publicationUrl": "https://www.ilriformista.it/sondaggio-lab21-azione-con-il-centro-decolla-42-puo-essere-lago-della-bilancia-538984/",
+      "nonExpressedBase": "intending-to-vote",
+      "nonExpressedShare": 28.9,
+      "averagePolicy": "eligible"
     },
     {
       "documentId": 14444,
@@ -319,6 +695,95 @@
       ]
     },
     {
+      "mode": "CATI/CAMI/CAWI",
+      "title": "politicometro",
+      "results": [
+        {
+          "label": "Altri partiti",
+          "share": 1.0
+        },
+        {
+          "label": "Noi Moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Partito Liberaldemocratico",
+          "share": 1.1,
+          "partyId": "it-ir-74"
+        },
+        {
+          "label": "Più Europa",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Progetto Civico Italia",
+          "share": 1.4
+        },
+        {
+          "label": "Sud Chiama Nord - Sindaci d'Italia",
+          "share": 1.6
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Azione - Il centro",
+          "share": 4.3
+        },
+        {
+          "label": "Lega Italia Federale",
+          "share": 5.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Alleanza Verdi Sinistra",
+          "share": 6.0
+        },
+        {
+          "label": "Futuro Nazionale",
+          "share": 6.3,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 6.4,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 13.2,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Partito Democratico",
+          "share": 20.0,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Fratelli d’Italia",
+          "share": 28.1,
+          "partyId": "it-ir-04"
+        }
+      ],
+      "pollster": "LAB21 SRL",
+      "pdfSha256": "aaaa665bc15a6493286d8ff8084f4401d277f837191be5eeefae7d0c244febbd",
+      "documentId": 14464,
+      "sampleSize": 1009,
+      "publishedAt": "2026-11-25",
+      "commissioner": "IL RIFORMISTA",
+      "fieldworkEnd": "2026-11-24",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-18",
+      "publicationUrl": "https://www.ilriformista.it/sondaggi-elezioni-politiche-premiati-calenda-e-il-centro-le-piazze-fanno-crescere-i-populisti-ma-le-due-coalizioni-sono-separate-da-pochi-decimi-539991/",
+      "nonExpressedBase": "intending-to-vote",
+      "nonExpressedShare": 28.7,
+      "averagePolicy": "eligible"
+    },
+    {
       "documentId": 14465,
       "pdfSha256": "e3431cc7fd6f1223fc346766ef899366494b6c7cfb9b95d39a55d3fcb35fda03",
       "title": "Osservatorio Italia",
@@ -331,6 +796,7 @@
       "fieldworkEnd": "2026-11-23",
       "publishedAt": "2026-11-25",
       "nonExpressedShare": 37.0,
+      "nonExpressedKind": "undecided-and-abstention",
       "results": [
         {
           "label": "Fratelli d'Italia",
@@ -407,6 +873,7 @@
       "fieldworkEnd": "2026-11-26",
       "publishedAt": "2026-11-27",
       "nonExpressedShare": 41.4,
+      "nonExpressedKind": "undecided-and-abstention",
       "results": [
         {
           "label": "FRATELLI D'ITALIA-GIORGIA MELONI",
@@ -578,6 +1045,7 @@
       "fieldworkEnd": "2026-11-30",
       "publishedAt": "2026-12-01",
       "nonExpressedShare": 40.7,
+      "nonExpressedKind": "undecided-and-abstention",
       "results": [
         {
           "label": "FRATELLI D'ITALIA-GIORGIA MELONI",
@@ -663,14 +1131,35 @@
       "fieldworkEnd": "2026-11-30",
       "publishedAt": "2026-12-02",
       "nonExpressedShare": 35.7,
+      "nonExpressedKind": "undecided-and-abstention",
       "coalitionBallot": {
         "publicationUrl": "https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte",
         "results": [
-          { "id": "centre-left", "label": "Centrosinistra", "share": 46.3 },
-          { "id": "centre-right", "label": "Centrodestra", "share": 42.9 },
-          { "id": "it-ir-78", "label": "Futuro Nazionale", "share": 5.4 },
-          { "id": "it-ir-51", "label": "Azione", "share": 3.9 },
-          { "id": "other", "label": "Altri", "share": 1.6 }
+          {
+            "id": "centre-left",
+            "label": "Centrosinistra",
+            "share": 46.3
+          },
+          {
+            "id": "centre-right",
+            "label": "Centrodestra",
+            "share": 42.9
+          },
+          {
+            "id": "it-ir-78",
+            "label": "Futuro Nazionale",
+            "share": 5.4
+          },
+          {
+            "id": "it-ir-51",
+            "label": "Azione",
+            "share": 3.9
+          },
+          {
+            "id": "other",
+            "label": "Altri",
+            "share": 1.6
+          }
         ]
       },
       "results": [

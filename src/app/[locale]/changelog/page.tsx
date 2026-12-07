@@ -8,13 +8,21 @@ import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
-const releaseDate = "2026-12-06";
-const version = "v0.1.0";
-const releaseUrl = `https://github.com/ucrem/election-open/releases/tag/${version}`;
+const releases = [
+  { version: "v0.2.0", date: "2026-12-07" },
+  { version: "v0.1.0", date: "2026-12-06" },
+] as const;
 
 const content = {
   it: {
     description: "Le versioni pubbliche e le novità di ElectionOpen.",
+    latestHeading: "Sondaggi verificati e nuove medie",
+    latestChanges: [
+      "Undici rilevazioni verificate aggiunte allo storico. Cinque sono idonee per le medie. Lo storico mostra lo stato di idoneità.",
+      "Orientamento politico in Home con quote ordinate, periodo e istituti. Nuova media di indecisi e astenuti nella pagina Sondaggi.",
+      "Proiezioni comunali aggiornate e verifica della versione dei dataset pubblicati.",
+      "Controllo automatico dell’archivio ufficiale e Vercel Web Analytics sulle pagine pubbliche in produzione.",
+    ],
     heading: "Prima versione pubblica",
     changes: [
       "Panoramica italiana con medie dei sondaggi, andamento dei partiti e fonti consultabili.",
@@ -27,6 +35,13 @@ const content = {
   },
   en: {
     description: "Public releases and changes to ElectionOpen.",
+    latestHeading: "Verified surveys and new polling averages",
+    latestChanges: [
+      "Eleven verified surveys added to the archive. Five are eligible for the averages. The archive shows their eligibility status.",
+      "Political orientation on the home page with ranked shares, time period and pollsters. The Polls page shows the average share of undecided respondents and abstainers.",
+      "Updated municipal projections and verification of the published dataset version.",
+      "Automatic checks of the official archive and Vercel Web Analytics on production public pages.",
+    ],
     heading: "First public release",
     changes: [
       "Italian dashboard with national polling averages, party trends and source references.",
@@ -67,36 +82,44 @@ export default async function ChangelogPage({ params }: Props) {
             <p>{copy.description}</p>
           </div>
         </header>
-        <Card
-          id={version}
-          className="mt-5 max-w-3xl"
-          aria-labelledby="release-title"
-        >
-          <div className="card-heading">
-            <div>
-              <h2 id="release-title">{copy.heading}</h2>
-              <p>
-                <strong className="text-accent">{version}</strong> ·{" "}
-                <time dateTime={releaseDate}>
-                  {formatDate(
-                    messages[locale].snapshotDateFormat,
-                    releaseDate,
-                    { dateStyle: "long" },
-                  )}
-                </time>
-              </p>
+        {releases.map(({ version, date }, index) => (
+          <Card
+            key={version}
+            id={version}
+            className="mt-5 max-w-3xl"
+            aria-labelledby={`release-title-${version}`}
+          >
+            <div className="card-heading">
+              <div>
+                <h2 id={`release-title-${version}`}>
+                  {index === 0 ? copy.latestHeading : copy.heading}
+                </h2>
+                <p>
+                  <strong className="text-accent">{version}</strong> ·{" "}
+                  <time dateTime={date}>
+                    {formatDate(messages[locale].snapshotDateFormat, date, {
+                      dateStyle: "long",
+                    })}
+                  </time>
+                </p>
+              </div>
+              <OutboundLink
+                className="quiet-button"
+                href={`https://github.com/ucrem/election-open/releases/tag/${version}`}
+              >
+                {copy.releaseLink}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </OutboundLink>
             </div>
-            <OutboundLink className="quiet-button" href={releaseUrl}>
-              {copy.releaseLink}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </OutboundLink>
-          </div>
-          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-            {copy.changes.map((change) => (
-              <li key={change}>{change}</li>
-            ))}
-          </ul>
-        </Card>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+              {(index === 0 ? copy.latestChanges : copy.changes).map(
+                (change) => (
+                  <li key={change}>{change}</li>
+                ),
+              )}
+            </ul>
+          </Card>
+        ))}
       </main>
     </>
   );

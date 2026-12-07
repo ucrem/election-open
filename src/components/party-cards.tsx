@@ -4,18 +4,15 @@ import { AnnualPartyTrend } from "@/components/annual-party-trend";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { getPartyDetails } from "@/lib/party-details";
 import { partyPolling } from "@/lib/party-polling";
-import { partyProfiles, partySymbol } from "@/lib/party-profiles";
-import type { PartyRegister } from "@/lib/party-register";
+import { pollingOptions } from "@/lib/polling-options";
 
 type Props = {
   locale: Locale;
-  parties: PartyRegister["parties"];
   text: Messages;
 };
 
-export function PartyCards({ locale, parties, text }: Props) {
+export function PartyCards({ locale, text }: Props) {
   const percentage = new Intl.NumberFormat(text.snapshotDateFormat, {
     style: "percent",
     minimumFractionDigits: 1,
@@ -26,12 +23,10 @@ export function PartyCards({ locale, parties, text }: Props) {
     maximumFractionDigits: 1,
     signDisplay: "exceptZero",
   });
-  const cards = parties
+  const cards = pollingOptions
     .flatMap((party) => {
       const polling = partyPolling.get(party.id);
-      return polling
-        ? [{ party, polling, profile: partyProfiles[party.id] }]
-        : [];
+      return polling ? [{ party, polling }] : [];
     })
     .sort((a, b) => b.polling.current.share - a.polling.current.share)
     .slice(0, 8);
@@ -57,11 +52,8 @@ export function PartyCards({ locale, parties, text }: Props) {
         aria-labelledby="party-cards-title"
         aria-describedby="party-cards-description"
       >
-        {cards.map(({ party, polling, profile }, position) => {
-          const { logo } = partySymbol(party.id, party.statuteUrl);
-          const alignment =
-            profile?.alignment ??
-            getPartyDetails(party.id, party.statuteUrl).alignment?.position;
+        {cards.map(({ party, polling }, position) => {
+          const { logo, alignment } = party;
           const trend = polling.trend;
           const previous = trend.at(-2);
           const change = previous
@@ -74,7 +66,7 @@ export function PartyCards({ locale, parties, text }: Props) {
                 <span className="tile-position" aria-hidden="true">
                   {position + 1}
                 </span>
-                <h3 title={party.name}>{profile?.name ?? party.name}</h3>
+                <h3>{party.name}</h3>
               </div>
               <div className="tile-values">
                 <div className="tile-identity">
@@ -102,7 +94,12 @@ export function PartyCards({ locale, parties, text }: Props) {
                       {percentage.format(polling.current.share / 100)}
                     </a>
                   </strong>
-                  <span>{text.voteShare}</span>
+                  <span>
+                    {text.pollContributorCount.replace(
+                      "{count}",
+                      String(polling.current.documents.length),
+                    )}
+                  </span>
                 </p>
               </div>
               <div className="tile-trend">
