@@ -17,23 +17,23 @@ import { PollTrendComparison } from "@/components/poll-trend-comparison";
 import { PollsterComparison } from "@/components/pollster-comparison";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
+import { localPollingData } from "@/lib/admin-poll-review";
+import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { getPartyDetails } from "@/lib/party-details";
 import {
-  annualPartyPolling,
+  nationalPollDetails,
   nationalPolling,
   nationalPollingHistoryPath,
   nationalPollingPath,
   partyAverageTrend,
-  partyPolling,
   pollDateRange,
-  pollInsights,
+  pollingAnalytics,
   pollingWindowStart,
+  unexpressedVoteAverage,
 } from "@/lib/party-polling";
-import { partyProfiles, partySymbol } from "@/lib/party-profiles";
-import { partyRegister } from "@/lib/party-register";
+import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -73,29 +73,39 @@ export default async function PollsPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const text = messages[locale];
   const regionalLocale = text.snapshotDateFormat;
-  const surveys = nationalPolling.polls.toSorted(
+  const local = await localPollingData();
+  const publishedIds = new Set(
+    nationalPollDetails.map((poll) => poll.documentId),
+  );
+  const preview = (local?.additions ?? []).filter(
+    ({ poll }) => !publishedIds.has(poll.documentId),
+  );
+  const surveys = [
+    ...nationalPollDetails,
+    ...preview.map(({ poll, averagePolicy }) => ({ ...poll, averagePolicy })),
+  ].toSorted(
     (a, b) =>
       b.publishedAt.localeCompare(a.publishedAt) ||
       b.fieldworkEnd.localeCompare(a.fieldworkEnd) ||
       b.documentId - a.documentId,
   );
+  const analytics = pollingAnalytics(local?.eligible ?? []);
+  const { range, timeline } = analytics.annual;
   const polledIds = new Set(
-    annualPartyPolling.timeline.flatMap(({ shares }) => Object.keys(shares)),
+    timeline.flatMap(({ shares }) => Object.keys(shares)),
   );
-  const polledParties = partyRegister.parties
-    .flatMap((party) => {
-      if (!polledIds.has(party.id)) return [];
-      const position = getPartyDetails(party.id, party.statuteUrl).alignment
-        ?.position;
+  const polledParties = pollingOptions
+    .flatMap(({ id, name, logo, alignment }) => {
+      if (!polledIds.has(id)) return [];
       return [
         {
-          id: party.id,
-          name: partyProfiles[party.id]?.name ?? party.name,
-          logo: partySymbol(party.id, party.statuteUrl).logo,
-          average: partyPolling.get(party.id),
+          id,
+          name,
+          logo,
+          average: analytics.averages.get(id),
           color:
-            partyPollColors[party.id] ??
-            (position ? pollAlignmentColors[position] : "#a4b7c8"),
+            partyPollColors[id] ??
+            (alignment ? pollAlignmentColors[alignment] : "#a4b7c8"),
         },
       ];
     })
@@ -126,8 +136,8 @@ export default async function PollsPage({ params }: Props) {
     { length: Math.ceil(barMax / barStep) },
     (_, index) => index * barStep,
   ).concat(barMax);
-  const latest = surveys[0].publishedAt;
-  const { range, timeline } = annualPartyPolling;
+  const { latest, insights } = analytics;
+  const unexpressed = unexpressedVoteAverage(analytics.currentPolls, latest);
   const dateInterval = new Intl.DateTimeFormat(regionalLocale, {
     dateStyle: "medium",
     timeZone: "UTC",
@@ -147,16 +157,18 @@ export default async function PollsPage({ params }: Props) {
   const leadingParties = averages.slice(0, 6);
   const nationalChanges = leadingParties
     .flatMap(({ id, name, color, average }) => {
-      const previous = pollInsights.previousAverages.get(id);
+      const previous = insights.previousAverages.get(id);
       return previous
         ? [{ id, name, color, change: average.current.share - previous.share }]
         : [];
     })
     .sort((a, b) => b.change - a.change);
   const byPollster = leadingParties.flatMap(({ id, name, color }) => {
-    const readings = pollInsights.latestByPollster
+    const readings = insights.latestByPollster
       .flatMap((poll) => {
-        const result = poll.results.find((result) => result.partyId === id);
+        const result = poll.results.find(
+          (row) => ballotOptionId(row, poll.fieldworkEnd) === id,
+        );
         return result
           ? [
               {
@@ -225,7 +237,7 @@ export default async function PollsPage({ params }: Props) {
             methodologyUrl={methodologyHref(locale, "polling-trends")}
             parties={nationalChanges}
             rangeLabel={dateInterval.formatRange(
-              new Date(pollInsights.previousDate),
+              new Date(insights.previousDate),
               new Date(latest),
             )}
             text={text}
@@ -240,7 +252,7 @@ export default async function PollsPage({ params }: Props) {
         </div>
         <PollCoverageChart
           methodologyUrl={methodologyHref(locale, "polling-trends")}
-          months={pollInsights.monthlyPublications}
+          months={insights.monthlyPublications}
           text={text}
         />
         <div className="polling-layout">
@@ -270,6 +282,23 @@ export default async function PollsPage({ params }: Props) {
                 {text.methodology}
               </a>
             </div>
+            <section
+              className="poll-unexpressed"
+              aria-labelledby="poll-unexpressed-title"
+            >
+              <div>
+                <h3 id="poll-unexpressed-title">{text.pollUnexpressed}</h3>
+                <p>{text.pollUnexpressedAverage.description}</p>
+                <p>
+                  {unexpressed
+                    ? `${text.pollUnexpressedAverage.coverage.replace("{count}", String(unexpressed.pollsters.length))} · ${unexpressed.pollsters.join(" · ")}`
+                    : text.pollUnexpressedAverage.insufficient}
+                </p>
+              </div>
+              {unexpressed && (
+                <strong>{percent.format(unexpressed.share / 100)}</strong>
+              )}
+            </section>
             <div
               className="poll-average-board"
               style={
@@ -296,7 +325,11 @@ export default async function PollsPage({ params }: Props) {
               <ul className="poll-average-list">
                 {averages.map(({ id, name, logo, average, color }) => {
                   const share = average.current.share;
-                  const previous = partyAverageTrend(id, average.trend).at(-2);
+                  const previous = partyAverageTrend(
+                    id,
+                    average.trend,
+                    analytics.annual,
+                  ).at(-2);
                   const change =
                     previous && Number((share - previous.share).toFixed(1));
                   const direction =
@@ -313,7 +346,13 @@ export default async function PollsPage({ params }: Props) {
                     >
                       <a
                         className="poll-average-party"
-                        href={`/${locale}/parties/#party=${id}`}
+                        aria-label={name}
+                        aria-describedby={`poll-support-${id}`}
+                        href={
+                          electoralLists[id]
+                            ? methodologyHref(locale, `ballot-option-${id}`)
+                            : `/${locale}/parties/#party=${id}`
+                        }
                       >
                         <span className="poll-average-logo" aria-hidden="true">
                           {logo ? (
@@ -322,7 +361,18 @@ export default async function PollsPage({ params }: Props) {
                             <Landmark size={17} />
                           )}
                         </span>
-                        <span>{name}</span>
+                        <span>
+                          {name}
+                          <small
+                            className="block font-normal"
+                            id={`poll-support-${id}`}
+                          >
+                            {text.pollContributorCount.replace(
+                              "{count}",
+                              String(average.current.documents.length),
+                            )}
+                          </small>
+                        </span>
                       </a>
                       <div className="poll-average-track" aria-hidden="true">
                         <span style={{ width: `${(share / barMax) * 100}%` }} />
@@ -331,6 +381,7 @@ export default async function PollsPage({ params }: Props) {
                         <AnnualPartyTrend
                           partyId={id}
                           text={text}
+                          annual={analytics.annual}
                           fillId={`poll-average-fill-${id}`}
                         />
                       </div>
@@ -369,6 +420,7 @@ export default async function PollsPage({ params }: Props) {
           </Card>
           <PollArchive
             surveys={surveys}
+            localPreviewIds={preview.map(({ poll }) => poll.documentId)}
             text={text}
             methodologyUrl={methodologyHref(locale, "sources")}
           />
@@ -388,7 +440,11 @@ export default async function PollsPage({ params }: Props) {
           </a>
           <p>
             {text.pollComparisonMethod}{" "}
-            <a className="law-link" href={nationalPollingHistoryPath} download>
+            <a
+              className="law-link"
+              href={local ? "/sondaggi/storico/" : nationalPollingHistoryPath}
+              download
+            >
               {text.downloadPollHistory}
             </a>
           </p>

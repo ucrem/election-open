@@ -3449,6 +3449,514 @@
           "share": 2.5
         }
       ]
+    },
+    {
+      "mode": "CAWI",
+      "title": "Nuovi equilibri politici tra alleanze, leadership e difesa",
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 28.2,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Lega",
+          "share": 6.2,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Noi moderati",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "PD (Partito Democratico)",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "AVS",
+          "share": 6.1
+        },
+        {
+          "label": "+Europa",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.1,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Azione - Spazio Politico",
+          "share": 3.2
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.5,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Futuro nazionale (Vannacci)",
+          "share": 6.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Sud chiama nord (Cateno De Luca)",
+          "share": 1.2,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "Altri di centro sinistra",
+          "share": 1.5
+        },
+        {
+          "label": "Altro partito",
+          "share": 2.6
+        }
+      ],
+      "pollster": "Eumetra MR S.p.A.",
+      "pdfSha256": "5980c080bd0ffd10648f4c8350a16e310d9e92abd8a533e382607b6651d5e38b",
+      "documentId": 14424,
+      "sampleSize": 800,
+      "publishedAt": "2026-11-12",
+      "commissioner": "Banijaý Italia srl",
+      "fieldworkEnd": "2026-11-11",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-10",
+      "nonExpressedShare": null,
+      "averagePolicy": "requires-review"
+    },
+    {
+      "mode": "CAWI",
+      "title": "Le elezioni Politiche del 2027",
+      "results": [
+        {
+          "label": "Fratelli d’Italia – Giorgia Meloni",
+          "share": 27.4,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Lega – Matteo Salvini",
+          "share": 5.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Forza Italia – Antonio Tajani",
+          "share": 6.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Noi moderati – Maurizio Lupi",
+          "share": 0.9,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Futuro Nazionale – Roberto Vannacci",
+          "share": 8.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Partito Democratico – Elly Schlein",
+          "share": 19.7,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Alleanza Verdi-Sinistra – Nicola Fratoianni/Angelo Bonelli",
+          "share": 6.2
+        },
+        {
+          "label": "Movimento 5 Stelle – Giuseppe Conte",
+          "share": 14.8,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Casa Riformista-Italia Viva – Matteo Renzi",
+          "share": 1.3
+        },
+        {
+          "label": "+Europa – Riccardo Magi",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Più Uno – Ernesto Maria Ruffini/Franco Gabrielli",
+          "share": 0.6
+        },
+        {
+          "label": "Primavera – Vincenzo Spadafora",
+          "share": 0.3
+        },
+        {
+          "label": "Avanti PSI – Enzo Maraio",
+          "share": 0.3
+        },
+        {
+          "label": "Progetto Civico – Alessandro Onorato",
+          "share": 0.5
+        },
+        {
+          "label": "Azione – Carlo Calenda",
+          "share": 2.7
+        },
+        {
+          "label": "Partito Liberal Democratico – Luigi Marattin",
+          "share": 0.5
+        },
+        {
+          "label": "Ora! – Michele Boldrin",
+          "share": 0.4
+        },
+        {
+          "label": "Potere al Popolo! – Marta Collot e Giuliano Granato",
+          "share": 0.7
+        },
+        {
+          "label": "Sud Chiama Nord – Cateno De Luca",
+          "share": 0.8
+        },
+        {
+          "label": "Un’altra lista",
+          "share": 1.5
+        }
+      ],
+      "pollster": "Ipsos Doxa",
+      "pdfSha256": "00bbedcf6ed54143bdcf97ff1773d4645aff800b8e95e68eb7b881a44f248af9",
+      "documentId": 14437,
+      "sampleSize": 1300,
+      "publishedAt": "2026-11-12",
+      "commissioner": "Associazione Primavera",
+      "fieldworkEnd": "2026-10-26",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-10-14",
+      "nonExpressedShare": 37.7,
+      "averagePolicy": "requires-review"
+    },
+    {
+      "mode": "CAWI",
+      "title": "Osservatorio Delphi novembre 2026",
+      "results": [
+        {
+          "label": "Fratelli d’Italia (Meloni)",
+          "share": 26.6,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Forza Italia (Tajani)",
+          "share": 7.1,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Lega (Salvini)",
+          "share": 6.6,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Noi Moderati (Lupi, Carfagna)",
+          "share": 0.8,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "Partito Democratico (Schlein)",
+          "share": 20.4,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "Movimento 5 Stelle (Conte)",
+          "share": 14.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Alleanza Verdi e Sinistra (Bonelli, Fratoianni)",
+          "share": 5.3
+        },
+        {
+          "label": "Italia Viva (Renzi)",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "PiùEuropa (Magi, Hallissey)",
+          "share": 1.6,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Azione (Calenda)",
+          "share": 2.9,
+          "partyId": "it-ir-51"
+        },
+        {
+          "label": "Futuro Nazionale (Vannacci)",
+          "share": 6.7,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Altre liste",
+          "share": 5.2
+        }
+      ],
+      "pollster": "Sigma Consulting - Piave Digital Agency",
+      "pdfSha256": "701bb14941a76fb3a02069faf5d505cc59157572bf2702e2e5444f44a828baf2",
+      "documentId": 14442,
+      "sampleSize": 800,
+      "publishedAt": "2026-11-18",
+      "commissioner": "Piave Digital Agency",
+      "fieldworkEnd": "2026-11-13",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-09",
+      "publicationUrl": "https://www.fanpage.it/politica/sondaggi-politici-schlein-sorpassa-conte-alle-primarie-campo-largo-ancora-in-vantaggio-sul-centrodestra/",
+      "nonExpressedShare": null,
+      "averagePolicy": "requires-review"
+    },
+    {
+      "mode": "CAWI",
+      "title": "Immigrazione, condono e tasse",
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.9,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Lega",
+          "share": 5.9,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.3,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Noi moderati",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "PD (Partito Democratico)",
+          "share": 20.8,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "AVS",
+          "share": 6.3
+        },
+        {
+          "label": "+Europa",
+          "share": 1.4,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.0,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Azione - Spazio Politico",
+          "share": 3.0
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Futuro nazionale (Vannacci)",
+          "share": 6.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Sud chiama nord (Cateno De Luca)",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "Altri di centro sinistra",
+          "share": 1.6
+        },
+        {
+          "label": "Altro partito",
+          "share": 3.3
+        }
+      ],
+      "pollster": "Eumetra MR S.p.A.",
+      "pdfSha256": "073554e172175bbb756cc0c072bc33249b6af539c0acbaa642d09d46c74e9968",
+      "documentId": 14450,
+      "sampleSize": 800,
+      "publishedAt": "2026-11-19",
+      "commissioner": "Banijaý Italia srl",
+      "fieldworkEnd": "2026-11-18",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-17",
+      "nonExpressedShare": null,
+      "averagePolicy": "requires-review"
+    },
+    {
+      "mode": "CAWI",
+      "title": "Leader dell'opposizione",
+      "results": [
+        {
+          "label": "Fratelli d'Italia",
+          "share": 27.5,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "Lega",
+          "share": 5.8,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "Forza Italia",
+          "share": 7.2,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "Noi moderati",
+          "share": 1.2,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "PD (Partito Democratico)",
+          "share": 20.6,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "AVS",
+          "share": 6.0
+        },
+        {
+          "label": "+Europa",
+          "share": 1.3,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "Movimento 5 Stelle",
+          "share": 12.4,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "Azione - Spazio Politico",
+          "share": 3.2
+        },
+        {
+          "label": "Italia Viva",
+          "share": 2.4,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "Futuro nazionale (Vannacci)",
+          "share": 6.1,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "Sud chiama nord (Cateno De Luca)",
+          "share": 1.0,
+          "partyId": "it-ir-67"
+        },
+        {
+          "label": "Altri di centro sinistra",
+          "share": 1.8
+        },
+        {
+          "label": "Altro partito",
+          "share": 3.7
+        }
+      ],
+      "pollster": "Eumetra MR S.p.A.",
+      "pdfSha256": "5869d050f3133e0b52f7bd88e4c0fd76b519ad76e17edc7014424d6bc456da6f",
+      "documentId": 14469,
+      "sampleSize": 800,
+      "publishedAt": "2026-11-26",
+      "commissioner": "Banijaý Italia srl",
+      "fieldworkEnd": "2026-11-25",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-24",
+      "nonExpressedShare": null,
+      "averagePolicy": "requires-review"
+    },
+    {
+      "mode": "CATI/CAMI/CAWI",
+      "title": "Intenzioni di voto, simulazione seggi, gradimento Governo, gradimento leader",
+      "results": [
+        {
+          "label": "FRATELLI D’ITALIA",
+          "share": 26.0,
+          "partyId": "it-ir-04"
+        },
+        {
+          "label": "FORZA ITALIA",
+          "share": 6.5,
+          "partyId": "it-ir-20"
+        },
+        {
+          "label": "NOI MODERATI",
+          "share": 1.0,
+          "partyId": "it-ir-56"
+        },
+        {
+          "label": "SDI SCN DE LUCA",
+          "share": 0.8
+        },
+        {
+          "label": "LEGA",
+          "share": 5.0,
+          "partyId": "it-ir-41"
+        },
+        {
+          "label": "FUTURO NAZIONALE",
+          "share": 8.0,
+          "partyId": "it-ir-78"
+        },
+        {
+          "label": "PARTITO DEMOCRATICO",
+          "share": 19.5,
+          "partyId": "it-ir-29"
+        },
+        {
+          "label": "MOVIMENTO 5 STELLE",
+          "share": 15.9,
+          "partyId": "it-ir-63"
+        },
+        {
+          "label": "ALLEANZA VERDI - SINISTRA",
+          "share": 5.8
+        },
+        {
+          "label": "+EUROPA",
+          "share": 2.0,
+          "partyId": "it-ir-47"
+        },
+        {
+          "label": "ITALIA VIVA",
+          "share": 2.0,
+          "partyId": "it-ir-52"
+        },
+        {
+          "label": "AZIONE IL CENTRO",
+          "share": 3.5
+        },
+        {
+          "label": "altre liste",
+          "share": 4.0
+        }
+      ],
+      "pollster": "Ipsos Doxa",
+      "pdfSha256": "a2c4733f7a5d40b3fddd96a08abb6dd56c0a41531da9a71767ee9161bce7f30c",
+      "documentId": 14472,
+      "sampleSize": 1000,
+      "publishedAt": "2026-11-28",
+      "commissioner": "Corriere della Sera",
+      "fieldworkEnd": "2026-11-26",
+      "questionType": "party-vote",
+      "fieldworkStart": "2026-11-23",
+      "nonExpressedShare": 40.3,
+      "averagePolicy": "excluded"
     }
   ]
 }

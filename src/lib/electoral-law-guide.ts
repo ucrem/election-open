@@ -1,4 +1,5 @@
 import type { Locale } from "./messages";
+import { italianElectoralLaw } from "./italian-electoral-law";
 
 type ArticleNumber = 1 | 2 | 6;
 
@@ -18,8 +19,7 @@ type Guide = {
   }[];
 };
 
-export const electoralLawUrl =
-  "https://www.gazzettaufficiale.it/eli/id/2026/10/09/26G00201/sg";
+export const electoralLawUrl = italianElectoralLaw.officialUrl;
 
 export function electoralLawArticleUrl(article: ArticleNumber) {
   return `https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00201&art.dataPubblicazioneGazzetta=2026-10-09&art.flagTipoArticolo=0&art.idArticolo=${article}&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1`;

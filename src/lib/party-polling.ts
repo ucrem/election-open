@@ -1,9 +1,16 @@
 import { z } from "zod";
+import pollsterAliases from "../../data/it/pollster-aliases.json";
 import snapshot from "../../public/data/v1/it/national-polls.json";
 import historySnapshot from "../../public/data/v1/it/national-polls-history.json";
+import { ballotOptionId, normalizeLabel } from "./electoral-lists";
 import { partyRegister } from "./party-register";
 
 const percent = z.number().min(0).max(100);
+export const pollAveragePolicySchema = z.enum([
+  "eligible",
+  "requires-review",
+  "excluded",
+]);
 const registeredIds = new Set(partyRegister.parties.map((party) => party.id));
 const coalitionBallotSchema = z.strictObject({
   publicationUrl: z.url({ protocol: /^https$/ }),
@@ -25,7 +32,7 @@ const coalitionBallotSchema = z.strictObject({
     ),
 });
 
-const surveySchema = z
+export const surveySchema = z
   .strictObject({
     documentId: z.number().int().positive(),
     pdfSha256: z.string().regex(/^[a-f0-9]{64}$/),
@@ -38,7 +45,10 @@ const surveySchema = z
     fieldworkStart: z.iso.date(),
     fieldworkEnd: z.iso.date(),
     publishedAt: z.iso.date(),
-    nonExpressedShare: percent,
+    nonExpressedShare: percent.nullable(),
+    nonExpressedBase: z.literal("intending-to-vote").optional(),
+    nonExpressedKind: z.literal("undecided-and-abstention").optional(),
+    averagePolicy: pollAveragePolicySchema.optional(),
     publicationUrl: z.url({ protocol: /^https$/ }).optional(),
     coalitionBallot: coalitionBallotSchema.optional(),
     results: z
@@ -56,9 +66,9 @@ const surveySchema = z
   })
   .refine(
     (survey) => {
-      const mapped = survey.results.flatMap((result) =>
-        result.partyId ? [result.partyId] : [],
-      );
+      const mapped = survey.results
+        .map((result) => ballotOptionId(result, survey.fieldworkEnd))
+        .filter((id) => id !== undefined);
       const total = survey.results.reduce(
         (sum, result) => sum + result.share,
         0,
@@ -76,7 +86,7 @@ const surveySchema = z
     },
   );
 
-const pollingSchema = z
+export const pollingSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
     country: z.literal("IT"),
@@ -132,15 +142,44 @@ export function pollingWindowStart(asOf: string) {
     .slice(0, 10);
 }
 
-function latestPollsAt(polls: Survey[], asOf: string) {
+export function latestPollsAt<Poll extends Survey>(
+  polls: Poll[],
+  asOf: string,
+) {
   const firstDay = pollingWindowStart(asOf);
-  const byPollster = new Map<string, Survey>();
-  for (const poll of polls) {
+  const aliases: Record<string, string> = pollsterAliases;
+  const byPollster = new Map<string, Poll>();
+  for (const poll of polls.toSorted(compareFieldwork)) {
     if (poll.publishedAt <= asOf && firstDay <= poll.fieldworkEnd) {
-      byPollster.set(poll.pollster, poll);
+      const label = normalizeLabel(poll.pollster);
+      byPollster.set(aliases[label] ?? label, poll);
     }
   }
   return [...byPollster.values()];
+}
+
+export function unexpressedVoteAverage(polls: Survey[], asOf: string) {
+  const comparable = latestPollsAt(
+    polls.filter(
+      (poll): poll is Survey & { nonExpressedShare: number } =>
+        poll.nonExpressedShare !== null &&
+        poll.nonExpressedKind === "undecided-and-abstention" &&
+        poll.nonExpressedBase !== "intending-to-vote",
+    ),
+    asOf,
+  );
+  if (comparable.length < 2) return undefined;
+
+  let weighted = 0;
+  let samples = 0;
+  for (const { nonExpressedShare, sampleSize } of comparable) {
+    weighted += nonExpressedShare * sampleSize;
+    samples += sampleSize;
+  }
+  return {
+    share: weighted / samples,
+    pollsters: comparable.map(({ pollster }) => pollster).sort(),
+  };
 }
 
 function pointsAt(polls: Survey[], asOf: string) {
@@ -149,17 +188,18 @@ function pointsAt(polls: Survey[], asOf: string) {
     { weightedSum: number; weight: number; documents: number[] }
   >();
   for (const poll of latestPollsAt(polls, asOf)) {
-    for (const { partyId, share } of poll.results) {
-      if (!partyId) continue;
-      const current = totals.get(partyId) ?? {
+    for (const row of poll.results) {
+      const id = ballotOptionId(row, poll.fieldworkEnd);
+      if (!id) continue;
+      const current = totals.get(id) ?? {
         weightedSum: 0,
         weight: 0,
         documents: [],
       };
-      current.weightedSum += share * poll.sampleSize;
+      current.weightedSum += row.share * poll.sampleSize;
       current.weight += poll.sampleSize;
       current.documents.push(poll.documentId);
-      totals.set(partyId, current);
+      totals.set(id, current);
     }
   }
   return new Map(
@@ -183,9 +223,8 @@ function compareFieldwork(a: Survey, b: Survey) {
 }
 
 function summarizePolls(polls: Survey[]) {
-  const byFieldwork = polls.toSorted(compareFieldwork);
   const dates = [...new Set(polls.map((poll) => poll.publishedAt))].sort();
-  const snapshots = dates.map((date) => pointsAt(byFieldwork, date));
+  const snapshots = dates.map((date) => pointsAt(polls, date));
   const latest = snapshots[snapshots.length - 1];
   const summaries = new Map<string, PartyPollSummary>(
     Array.from(latest, ([id, current]) => {
@@ -211,16 +250,20 @@ function summarizePolls(polls: Survey[]) {
 }
 
 export const nationalPolling = pollingSchema.parse(snapshot);
-export const latestCoalitionPoll = nationalPolling.polls
-  .toSorted(
-    (a, b) =>
-      b.fieldworkEnd.localeCompare(a.fieldworkEnd) ||
-      b.publishedAt.localeCompare(a.publishedAt) ||
-      b.documentId - a.documentId,
-  )
-  .find((poll) => poll.coalitionBallot);
+export function selectCoalitionPoll(polls: Survey[], asOf: string) {
+  const start = pollingWindowStart(asOf);
+  return polls
+    .filter(
+      (poll) =>
+        poll.coalitionBallot &&
+        poll.publishedAt <= asOf &&
+        poll.fieldworkEnd >= start,
+    )
+    .toSorted((a, b) => compareFieldwork(b, a))[0];
+}
 export const { summaries: partyPolling, timeline: partyPollingTimeline } =
   summarizePolls(nationalPolling.polls);
+export const currentPollCutoff = partyPollingTimeline.at(-1)!.date;
 export const nationalPollingPath = "/data/v1/it/national-polls.json";
 export const nationalPollingHistoryPath =
   "/data/v1/it/national-polls-history.json";
@@ -232,6 +275,13 @@ const combinedPolls = new Map(
     poll,
   ]),
 );
+export const nationalPollArchive = Array.from(combinedPolls.values());
+export const nationalPollDetails = [
+  ...nationalPolling.polls,
+  ...nationalHistory.polls.filter(
+    ({ averagePolicy }) => averagePolicy !== undefined,
+  ),
+];
 
 export function pollDateRange(end: string, months: number): PollDateRange {
   const [year, month, day] = end.split("-").map(Number);
@@ -257,50 +307,90 @@ function annualComparison(polls: Survey[]) {
   };
 }
 
-const allPolls = [...combinedPolls.values()].sort(compareFieldwork);
+const allPolls = nationalPollArchive
+  .filter(({ averagePolicy }) => !averagePolicy || averagePolicy === "eligible")
+  .toSorted(compareFieldwork);
 export const annualPartyPolling = annualComparison(allPolls);
 
-const { start: annualStart, end: latestPublication } = annualPartyPolling.range;
-
-export function partyAverageTrend(partyId: string, recent: PollPoint[]) {
+export function partyAverageTrend(
+  partyId: string,
+  recent: PollPoint[],
+  annual = annualPartyPolling,
+) {
   if (recent.length !== 1) return recent;
   const [current] = recent;
   const currentDocuments = current.documents.join(",");
-  const earlier = annualPartyPolling.summaries
+  const earlier = annual.summaries
     .get(partyId)
     ?.trend.filter(
       ({ date, documents }) =>
-        date >= annualStart &&
+        date >= annual.range.start &&
         date < current.date &&
         documents.join(",") !== currentDocuments,
     );
   return earlier?.length ? [...earlier, current] : recent;
 }
 
-const previousDate = new Date(Date.parse(latestPublication) - 30 * DAY)
-  .toISOString()
-  .slice(0, 10);
+function pollingInsights(
+  current: Survey[],
+  archive: Survey[],
+  { start, end }: PollDateRange,
+) {
+  const previousDate = new Date(Date.parse(end) - 30 * DAY)
+    .toISOString()
+    .slice(0, 10);
+  const monthlyCounts = new Map<string, number>();
+  for (const poll of archive) {
+    if (poll.publishedAt < start || poll.publishedAt > end) continue;
+    const month = poll.publishedAt.slice(0, 7);
+    monthlyCounts.set(month, (monthlyCounts.get(month) ?? 0) + 1);
+  }
+  const [year, month] = start.split("-").map(Number);
 
-const monthlyCounts = new Map<string, number>();
-for (const poll of allPolls) {
-  if (poll.publishedAt < annualStart || poll.publishedAt > latestPublication)
-    continue;
-  const month = poll.publishedAt.slice(0, 7);
-  monthlyCounts.set(month, (monthlyCounts.get(month) ?? 0) + 1);
+  return {
+    previousDate,
+    previousAverages: pointsAt(archive, previousDate),
+    latestByPollster: latestPollsAt(current, end),
+    monthlyPublications: Array.from({ length: 13 }, (_, index) => {
+      const date = new Date(Date.UTC(year, month - 1 + index, 1))
+        .toISOString()
+        .slice(0, 10);
+      return { date, count: monthlyCounts.get(date.slice(0, 7)) ?? 0 };
+    }),
+  };
 }
-const [year, month] = annualStart.split("-").map(Number);
 
-export const pollInsights = {
-  previousDate,
-  previousAverages: pointsAt(allPolls, previousDate),
-  latestByPollster: latestPollsAt(
-    nationalPolling.polls.toSorted(compareFieldwork),
-    latestPublication,
-  ),
-  monthlyPublications: Array.from({ length: 13 }, (_, index) => {
-    const date = new Date(Date.UTC(year, month - 1 + index, 1))
-      .toISOString()
-      .slice(0, 10);
-    return { date, count: monthlyCounts.get(date.slice(0, 7)) ?? 0 };
-  }),
+export const pollInsights = pollingInsights(
+  nationalPolling.polls,
+  allPolls,
+  annualPartyPolling.range,
+);
+
+const publishedAnalytics = {
+  averages: partyPolling,
+  annual: annualPartyPolling,
+  insights: pollInsights,
+  latest: currentPollCutoff,
+  currentPolls: nationalPolling.polls,
 };
+
+export function pollingAnalytics(additionalEligiblePolls: Survey[]) {
+  const additions = new Map<number, Survey>();
+  for (const poll of additionalEligiblePolls) {
+    if (!combinedPolls.has(poll.documentId))
+      additions.set(poll.documentId, poll);
+  }
+  if (!additions.size) return publishedAnalytics;
+
+  const current = [...nationalPolling.polls, ...additions.values()];
+  const archive = [...allPolls, ...additions.values()].sort(compareFieldwork);
+  const { summaries: averages, timeline } = summarizePolls(current);
+  const annual = annualComparison(archive);
+  return {
+    averages,
+    annual,
+    insights: pollingInsights(current, archive, annual.range),
+    latest: timeline[timeline.length - 1].date,
+    currentPolls: current,
+  };
+}

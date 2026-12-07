@@ -6,6 +6,7 @@ import {
 import { ElectionMap } from "@/components/election-map";
 import { PartyCards } from "@/components/party-cards";
 import { PartyPollSources } from "@/components/party-poll-sources";
+import { PoliticalOrientation } from "@/components/political-orientation";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate } from "@/lib/date-format";
 import { locales, messages, type Locale } from "@/lib/messages";
@@ -13,8 +14,7 @@ import {
   municipalProjection,
   projectionLabel,
 } from "@/lib/municipal-projection";
-import { nationalPolling } from "@/lib/party-polling";
-import { partyRegister } from "@/lib/party-register";
+import { currentPollCutoff } from "@/lib/party-polling";
 import { siteOrigin } from "@/lib/seo";
 
 const websiteSchema = JSON.stringify({
@@ -42,10 +42,7 @@ const simulatorColors: Record<string, string> = {
 export function Dashboard({ locale }: { locale: Locale }) {
   const text = messages[locale];
   const regionalLocale = text.snapshotDateFormat;
-  const latestPollDate = nationalPolling.polls.reduce(
-    (latest, poll) => (poll.publishedAt > latest ? poll.publishedAt : latest),
-    "",
-  );
+  const latestPollDate = currentPollCutoff;
   const date = formatDate(regionalLocale, latestPollDate, {
     dateStyle: "long",
   });
@@ -73,12 +70,11 @@ export function Dashboard({ locale }: { locale: Locale }) {
           </div>
           <ElectionLawSummary text={text} />
           <div className="election-explorer">
-            <PartyCards
-              locale={locale}
-              parties={partyRegister.parties}
-              text={text}
-            />
-            <ElectionMap locale={locale} text={text} />
+            <PartyCards locale={locale} text={text} />
+            <div className="map-column">
+              <ElectionMap locale={locale} text={text} />
+              <PoliticalOrientation locale={locale} text={text} />
+            </div>
             <div className="seat-rail">
               <ElectionLawCard locale={locale} text={text} />
               <ElectionExplorer

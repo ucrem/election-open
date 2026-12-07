@@ -1,6 +1,8 @@
 import { ArrowDown, Scale } from "lucide-react";
+import { CurrentCoalitionScenario } from "@/components/current-coalition-scenario";
 import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
+import { italianElectoralLaw } from "@/lib/italian-electoral-law";
 import {
   ballotLeader,
   governabilitySeats,
@@ -9,13 +11,31 @@ import {
 } from "@/lib/governability";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { latestCoalitionPoll } from "@/lib/party-polling";
+import {
+  nationalPolling,
+  POLLING_WINDOW_DAYS,
+  selectCoalitionPoll,
+} from "@/lib/party-polling";
 import { allocateSeats as allocateByLargestRemainder } from "@/lib/seats";
 
 const ballotHundredths = 10_000;
+const today = new Date().toLocaleDateString("sv-SE", {
+  timeZone: "Europe/Rome",
+});
+const latestCoalitionPoll = selectCoalitionPoll(nationalPolling.polls, today);
+const validThrough = latestCoalitionPoll
+  ? new Date(
+      Date.parse(latestCoalitionPoll.fieldworkEnd) +
+        (POLLING_WINDOW_DAYS - 1) * 86_400_000,
+    )
+      .toISOString()
+      .slice(0, 10)
+  : today;
 const ballot = latestCoalitionPoll?.coalitionBallot;
 const results = ballot?.results ?? [];
-const eligible = governabilityWinner(results, results);
+const eligible =
+  today >= italianElectoralLaw.effectiveFrom &&
+  governabilityWinner(results, results);
 const rankedResults = results.toSorted((a, b) => b.share - a.share);
 const normalizedShares = allocateByLargestRemainder(
   rankedResults.map(({ share }) => share),
@@ -25,7 +45,8 @@ const displayedResults = rankedResults.map((result, index) => ({
   ...result,
   shareInHundredths: normalizedShares[index],
 }));
-const leader = ballotLeader(displayedResults);
+const leaderId = ballotLeader(results)?.id;
+const leader = displayedResults.find(({ id }) => id === leaderId);
 const [, second] = displayedResults.filter(({ id }) => id !== "other");
 const otherShare = results.find(({ id }) => id === "other")?.share ?? 0;
 const totalHundredths = normalizedShares.reduce((sum, share) => sum + share, 0);
@@ -55,31 +76,33 @@ export function ElectionLawSummary({ text }: { text: Messages }) {
   const copy = text.electionLaw;
   const { name, share } = coalitionVoteLabels(text);
   return (
-    <aside className="mobile-law-summary" aria-label={copy.comparison}>
-      <div>
-        <p>{copy.leading}</p>
-        <strong>
-          {name(leader)} · {share(leader.shareInHundredths)}
-        </strong>
-        <p>
-          {latestCoalitionPoll.pollster} {copy.pollSource}{" "}
-          {latestCoalitionPoll.commissioner} ·{" "}
-          <time dateTime={latestCoalitionPoll.publishedAt}>
-            {formatDate(
-              text.snapshotDateFormat,
-              latestCoalitionPoll.publishedAt,
-              {
-                dateStyle: "medium",
-              },
-            )}
-          </time>
-        </p>
-      </div>
-      <a href="#election-law" className="law-link">
-        {copy.summaryLink}
-        <ArrowDown size={14} aria-hidden="true" />
-      </a>
-    </aside>
+    <CurrentCoalitionScenario lastDay={validThrough}>
+      <aside className="mobile-law-summary" aria-label={copy.comparison}>
+        <div>
+          <p>{copy.leading}</p>
+          <strong>
+            {name(leader)} · {share(leader.shareInHundredths)}
+          </strong>
+          <p>
+            {latestCoalitionPoll.pollster} {copy.pollSource}{" "}
+            {latestCoalitionPoll.commissioner} ·{" "}
+            <time dateTime={latestCoalitionPoll.publishedAt}>
+              {formatDate(
+                text.snapshotDateFormat,
+                latestCoalitionPoll.publishedAt,
+                {
+                  dateStyle: "medium",
+                },
+              )}
+            </time>
+          </p>
+        </div>
+        <a href="#election-law" className="law-link">
+          {copy.summaryLink}
+          <ArrowDown size={14} aria-hidden="true" />
+        </a>
+      </aside>
+    </CurrentCoalitionScenario>
   );
 }
 
@@ -126,7 +149,10 @@ export function ElectionLawCard({
         </div>
       </div>
       {ballot && latestCoalitionPoll ? (
-        <>
+        <CurrentCoalitionScenario
+          lastDay={validThrough}
+          expired={<p className="law-footer">{copy.noPoll}</p>}
+        >
           <div className="law-leader">
             <div>
               <p>{copy.leading}</p>
@@ -175,6 +201,9 @@ export function ElectionLawCard({
               </li>
             </ul>
             <p className="law-normalisation">{copy.normalised}</p>
+            {displayedResults.some(
+              ({ id }) => id === "centre-left" || id === "centre-right",
+            ) && <p className="mt-2">{copy.compositionNote}</p>}
           </div>
           <div className="law-bonus">
             <div className="law-bonus-heading">
@@ -205,6 +234,7 @@ export function ElectionLawCard({
             )}
             <p>{copy.assumption}</p>
             <p>{copy.rule}</p>
+            <p>{copy.pollUncertainty}</p>
           </div>
           <footer className="law-footer">
             <OutboundLink className="law-link" href={ballot.publicationUrl}>
@@ -219,8 +249,18 @@ export function ElectionLawCard({
                 )}
               </time>
             </OutboundLink>
+            <p>
+              {copy.fieldworkEnd}{" "}
+              <time dateTime={latestCoalitionPoll.fieldworkEnd}>
+                {formatDate(
+                  text.snapshotDateFormat,
+                  latestCoalitionPoll.fieldworkEnd,
+                  { dateStyle: "long" },
+                )}
+              </time>
+            </p>
           </footer>
-        </>
+        </CurrentCoalitionScenario>
       ) : (
         <p className="law-footer">{copy.noPoll}</p>
       )}

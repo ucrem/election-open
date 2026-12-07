@@ -1,4 +1,4 @@
-name: Refresh Italian national polls
+name: Check the Italian polling archive
 
 on:
   schedule:
@@ -16,9 +16,7 @@ jobs:
   refresh:
     if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 18
-    permissions:
-      contents: write
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,14 +26,30 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Check for a scheduled publication pause
+        id: policy
+        shell: bash
+        run: |
+          publication_status=$(node scripts/build-public.mjs --publication-status)
+          echo "status=$publication_status" >> "$GITHUB_OUTPUT"
+          if [[ "$publication_status" == paused ]]; then
+            echo 'Archive check skipped during the publication pause.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check the official polling archive
         id: polls
+        if: steps.policy.outputs.status == 'active'
+        shell: bash
         run: |
-          python -m pipeline.fetch_polls
+          cp public/data/v1/it/national-polls.json "$RUNNER_TEMP/previous-national-polls.json"
+          python -m pipeline.fetch_polls \
+            --revision-report "$RUNNER_TEMP/data-quality/poll-revisions.json" \
+            | tee "$RUNNER_TEMP/national-polls.log"
           if git diff --quiet -- public/data/v1/it/national-polls.json; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'The check produced no changes to the candidate dataset.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo 'Candidate changes are available for review. Review the official deposits in the admin panel before publishing them.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Rebuild and verify projections
         if: steps.polls.outputs.changed == 'true'
@@ -43,6 +57,29 @@ jobs:
           python -m pipeline.build_municipal_projection --download
           python -m pipeline.build_municipal_projection --compress-only --check
           python -m pytest -q
+      - name: Audit the candidate snapshots
+        if: ${{ !cancelled() && steps.polls.outcome != 'skipped' }}
+        shell: bash
+        env:
+          SOURCE_STATUS: ${{ steps.polls.outcome }}
+        run: |
+          report="$RUNNER_TEMP/data-quality"
+          status=0
+          python -m pipeline.quality_it --source-status "$SOURCE_STATUS" \
+            --source-log "$RUNNER_TEMP/national-polls.log" --output-dir "$report" \
+            --previous "$RUNNER_TEMP/previous-national-polls.json" || status=$?
+          if [[ -f "$report/poll-revisions.json" ]]; then
+            echo "Official archive checked at $(jq -r '.checkedAt' "$report/poll-revisions.json")" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat "$report/data-quality.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.polls.outcome != 'skipped' }}
+        with:
+          name: italian-data-quality
+          path: ${{ runner.temp }}/data-quality/
+          if-no-files-found: error
+          retention-days: 7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: steps.polls.outputs.changed == 'true'
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -58,17 +95,3 @@ jobs:
           pnpm build
           pnpm exec playwright install --with-deps chromium
           pnpm test:e2e
-      - name: Publish the verified snapshot to the default branch
-        if: steps.polls.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- public/data/v1/it/national-polls.json \
-            public/data/v1/it/municipal-projection.json \
-            public/data/v1/it/municipal-projection.json.gz \
-            public/data/v1/it/municipal-projection-summary.json
-          git commit -m 'Refresh Italian national polling data'
-          gh auth setup-git
-          git push origin "HEAD:$GITHUB_REF"

@@ -5,6 +5,7 @@ import { useId, useMemo, useState, type CSSProperties } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
 import { geography, geographySource, type MapLevel } from "@/lib/geography";
+import { electoralLists } from "@/lib/electoral-lists";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
@@ -122,7 +123,9 @@ export function ElectionMap({
         poll,
         leader: leader && name ? { name, share: leader.share } : undefined,
         shares: projected ? results?.projected?.shares : undefined,
-        alignment: id ? partyProfiles[id]?.alignment : undefined,
+        alignment: id
+          ? (partyProfiles[id]?.alignment ?? electoralLists[id]?.bloc)
+          : undefined,
       };
     });
   }, [level, municipalData, observed, projected, text]);
@@ -300,7 +303,12 @@ export function ElectionMap({
               </>
             )}
             <OutboundLink href={geographySource}>
-              {text.boundaries}
+              {text.boundaries}{" "}
+              <time dateTime={geography.asOf}>
+                {formatDate(text.snapshotDateFormat, geography.asOf, {
+                  dateStyle: "medium",
+                })}
+              </time>
             </OutboundLink>{" "}
             · <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
           </small>

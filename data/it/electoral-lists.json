@@ -1,0 +1,18 @@
+{
+  "avs": {
+    "name": "Alleanza Verdi e Sinistra",
+    "validFrom": "2022-09-25",
+    "source": "https://verdisinistra.it/programma/",
+    "logo": "/party-logos/avs.webp",
+    "logoSource": "https://verdisinistra.it/materiali/",
+    "aliases": [
+      "AVS",
+      "ALLEANZAVERDIESINISTRA",
+      "ALLEANZAVERDISINISTRA",
+      "ALLEANZAVERDIESINISTRAEUROPAVERDESINISTRAITALIANA",
+      "VERDIESINISTRA",
+      "VERDISINISTRA"
+    ],
+    "bloc": "left"
+  }
+}

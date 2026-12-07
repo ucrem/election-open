@@ -27,4 +27,13 @@ describe("governability bonus", () => {
     expect(ballotLeader(ballot(43, 43))).toBeUndefined();
     expect(ballotLeader(ballot(35, 29))).toBeUndefined();
   });
+
+  it("uses the source shares at the threshold before display normalisation", () => {
+    const source = [
+      { id: "centre-left", share: 41.99 },
+      { id: "centre-right", share: 39.9 },
+      { id: "other", share: 18 },
+    ];
+    expect(governabilityWinner(source, ballot(44, 40))).toBeUndefined();
+  });
 });

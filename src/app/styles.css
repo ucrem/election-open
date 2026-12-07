@@ -155,7 +155,8 @@ section[id] {
 .party-card-panel {
   grid-area: lists;
 }
-.map-panel {
+.map-column {
+  @apply grid min-w-0 gap-3;
   grid-area: map;
 }
 .seat-rail {
@@ -845,6 +846,62 @@ body:has(.party-drawer[open]) {
 }
 .law-vote {
   @apply flex items-baseline justify-between gap-2 text-xs tabular-nums;
+}
+.orientation-heading,
+.orientation-heading-text {
+  @apply flex items-start gap-3;
+}
+.orientation-heading {
+  @apply flex-wrap justify-between gap-y-2;
+}
+.orientation-heading-text h2 {
+  @apply text-sm font-semibold tracking-tight sm:text-base;
+}
+.orientation-heading-text p,
+.orientation-heading > a {
+  @apply text-xs leading-relaxed text-muted;
+}
+.orientation-heading > a {
+  @apply hover:text-accent;
+}
+.orientation-shares {
+  @apply mt-4 divide-y divide-outline overflow-hidden rounded-xl border border-outline bg-paper/50;
+}
+.orientation-row {
+  @apply grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-2 px-2.5 py-2 sm:grid-cols-[minmax(10rem,1fr)_minmax(0,2fr)] sm:gap-4 sm:px-3;
+  --orientation-color: #9daebf;
+}
+.orientation-row[data-orientation="right"] {
+  --orientation-color: #4a93f8;
+}
+.orientation-row[data-orientation="left"] {
+  --orientation-color: #e47586;
+}
+.orientation-row[data-orientation="centre"] {
+  --orientation-color: #d3a758;
+}
+.orientation-row dt {
+  @apply flex min-w-0 items-center gap-2 text-xs font-medium sm:text-sm;
+}
+.orientation-row dt > span {
+  @apply size-2 shrink-0 rounded-full;
+  background-color: var(--orientation-color);
+}
+.orientation-row dd {
+  @apply grid grid-cols-[minmax(0,1fr)_3.25rem] items-center gap-2 text-right text-sm tabular-nums sm:gap-3;
+}
+.orientation-track {
+  @apply h-1.5 overflow-hidden rounded-full bg-outline;
+}
+.orientation-track > span {
+  @apply block h-full rounded-full;
+  background-color: var(--orientation-color);
+}
+.orientation-footer {
+  @apply mt-3 grid gap-2 text-xs leading-relaxed text-muted;
+}
+.orientation-footer strong {
+  @apply font-semibold text-ink;
 }
 .law-total {
   @apply border-t border-outline pt-2 font-semibold;
@@ -1593,6 +1650,18 @@ body:has(.party-drawer[open]) {
 }
 .poll-average-window strong {
   @apply font-semibold whitespace-nowrap text-ink;
+}
+.poll-unexpressed {
+  @apply mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline bg-paper/50 px-3 py-2.5 sm:px-4;
+}
+.poll-unexpressed h3 {
+  @apply text-sm font-semibold text-ink;
+}
+.poll-unexpressed p {
+  @apply mt-0.5 text-xs leading-relaxed text-muted;
+}
+.poll-unexpressed > strong {
+  @apply text-2xl font-semibold tracking-tight text-accent tabular-nums;
 }
 .poll-average-columns {
   grid-template-columns: var(--poll-average-columns);

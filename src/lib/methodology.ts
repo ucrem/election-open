@@ -16,6 +16,8 @@ type MethodologySection =
   | "map-results"
   | "seat-simulator"
   | "coalition-scenario"
+  | "political-orientation"
+  | `ballot-option-${string}`
   | "demo";
 
 export function methodologyHref(locale: Locale, section?: MethodologySection) {

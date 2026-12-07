@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Document } from "@/components/document";
@@ -27,5 +28,10 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <Document locale={locale}>{children}</Document>;
+  return (
+    <Document locale={locale}>
+      {children}
+      {process.env.VERCEL_ENV === "production" && <Analytics />}
+    </Document>
+  );
 }

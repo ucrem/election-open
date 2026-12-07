@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
+import { electoralLists } from "@/lib/electoral-lists";
 import { geographySource } from "@/lib/geography";
 import { isLocale, messages } from "@/lib/messages";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
@@ -90,7 +91,7 @@ const copy = {
   },
 };
 
-const credits = partyRegister.parties.flatMap((party) => {
+const partyCredits = partyRegister.parties.flatMap((party) => {
   const { logo, logoSource } = partySymbol(party.id, party.statuteUrl);
   const named = namedSources[party.id];
   const url = named?.url ?? logoSource;
@@ -106,6 +107,23 @@ const credits = partyRegister.parties.flatMap((party) => {
       ]
     : [];
 });
+
+const credits: typeof partyCredits = [
+  ...partyCredits,
+  ...Object.entries(electoralLists).flatMap(([id, list]) =>
+    list?.logo && list.logoSource
+      ? [
+          {
+            id,
+            name: list.name,
+            logo: list.logo,
+            url: list.logoSource,
+            named: { url: list.logoSource },
+          },
+        ]
+      : [],
+  ),
+];
 
 type Props = { params: Promise<{ locale: string }> };
 

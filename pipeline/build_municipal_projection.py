@@ -23,6 +23,7 @@ from pipeline.build_camera_2022 import (
     import_votes,
     normalize,
 )
+from pipeline.poll_identity import electoral_list_id, pollster_key
 
 OUTPUT = DATA / "municipal-projection.json"
 COMPRESSED = DATA / "municipal-projection.json.gz"
@@ -50,12 +51,12 @@ LIST_GROUPS_2022 = {
 GROUPS = (*LIST_GROUPS_2022.values(), NEW_PARTY, OTHER)
 
 
-def poll_group(result):
+def poll_group(result, fieldwork_end=None):
     party = result.get("partyId")
     if party in GROUPS:
         return party
     label = normalize(result["label"])
-    if label.startswith(("ALLEANZAVERDIESINISTRA", "VERDISINISTRA")):
+    if electoral_list_id(label, fieldwork_end) == ALLIANCE:
         return ALLIANCE
     if party in {"it-ir-51", "it-ir-52"} or (
         "AZIONE" in label and "CENTRO" in label
@@ -74,10 +75,10 @@ def national_targets(snapshot):
             continue
         shares = Counter()
         for result in poll["results"]:
-            shares[poll_group(result)] += result["share"]
+            shares[poll_group(result, poll["fieldworkEnd"])] += result["share"]
         if set(GROUPS) - shares.keys():
             continue
-        latest[poll["pollster"]] = (poll, shares)
+        latest[pollster_key(poll["pollster"])] = (poll, shares)
     if not latest:
         return None
 

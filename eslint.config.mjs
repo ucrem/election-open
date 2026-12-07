@@ -5,6 +5,7 @@ import typescript from "typescript-eslint";
 
 export default defineConfig([
   globalIgnores([
+    ".local/**",
     ".next/**",
     "out/**",
     "next-env.d.ts",
