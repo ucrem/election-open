@@ -3,7 +3,7 @@
 import argparse
 from hashlib import sha256
 import json
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -30,6 +30,8 @@ MAX_BYTES = 8 * 1024 * 1024
 def source_digest(url):
     request = Request(url, headers={"User-Agent": "ElectionOpen public source verification"})
     with urlopen(request, timeout=16) as response:
+        if response.headers.get("cf-mitigated") == "challenge":
+            raise ValueError("pagina di verifica Cloudflare")
         body = response.read(MAX_BYTES + 1)
         if len(body) > MAX_BYTES:
             raise ValueError("Source exceeds the response limit")
@@ -54,19 +56,31 @@ def source_digest(url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record checks in the authorized Supabase environment.")
+    parser.add_argument("--source", action="append", choices=[identifier for identifier, *_ in TARGETS],
+                        help="Check only the specified source. Repeat to select more than one.")
+    parser.add_argument("--require-available", action="store_true", help="Exit with an error when a source is unavailable.")
     args = parser.parse_args()
+    unavailable = False
     for identifier, label, url in TARGETS:
+        if args.source and identifier not in args.source:
+            continue
         digest, failure = None, None
         try:
             digest = source_digest(url)
-        except (URLError, OSError, ValueError):
-            failure = "Fonte non raggiungibile o risposta non valida."
+        except HTTPError as error:
+            challenge = " (pagina di verifica Cloudflare)" if error.headers.get("cf-mitigated") == "challenge" else ""
+            failure = f"Fonte non raggiungibile: HTTP {error.code}{challenge}."
+        except (URLError, OSError, ValueError) as error:
+            failure = f"Fonte non raggiungibile o risposta non valida: {error}."
+        unavailable |= failure is not None
         if args.record:
             rpc("report_program_source", {
                 "p_id": identifier, "p_label": label, "p_url": url,
                 "p_digest": digest, "p_failure": failure,
             })
         print(f"{identifier}: {digest or failure}", flush=True)
+    if args.require_available and unavailable:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
