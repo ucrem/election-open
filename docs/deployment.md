@@ -35,6 +35,8 @@ Apply the program catalog migration before deploying v0.3.0. With the production
 
 Set `ELECTIONOPEN_PRODUCTION_PROGRAMS=1` for the **Check Italian program sources** workflow. It uses the existing GitHub `production` environment credentials and checks public source content on Tuesdays and Fridays at 07:43 UTC. The first run establishes the baseline. Subsequent changes or inaccessible sources appear under **Programmi** in the admin area. Review the original and create a draft from a signal when useful.
 
+The monitor reads the original Schlein interview from _Il Messaggero_ because the PD republication challenges requests from GitHub runners. For +Europa it verifies the statement on the party site or looks up the same permalink in the official RSS feed. Both channels use the article title and text for the same fingerprint. If the item leaves the feed and the article remains unavailable, the monitor reports that failure. To test both sources from GitHub Actions without saving results, manually run the workflow with **Check PD and +Europa without saving results** enabled.
+
 The Italian and English catalog and its JSON download read published revisions from Supabase in production. Static export and Vercel Preview use the versioned catalog snapshot. During local development apply the migrations, seed the same local Supabase stack and open `/admin/?sezione=programmi` to verify the workflow.
 
 ## GitHub Actions
