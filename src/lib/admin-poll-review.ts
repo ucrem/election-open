@@ -1,6 +1,5 @@
 import "server-only";
 
-import { createClient } from "@supabase/supabase-js";
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -8,13 +7,16 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { pollDatabase, pollReviewEnabled } from "@/lib/admin-poll-database";
 import {
-  adminConnection,
-  databaseSecret,
-  localAdminEnvironment,
-  runsWithDatabase,
-} from "@/lib/admin-session";
+  adminDepositSources,
+  type DepositSourceLink,
+} from "@/lib/admin-poll-sources";
+import { adminConnection, localAdminEnvironment } from "@/lib/admin-session";
 import { pollingSchema, surveySchema } from "@/lib/party-polling";
+import { pollCommissioner, pollText } from "@/lib/poll-text";
+
+export { pollDatabase, pollReviewEnabled } from "@/lib/admin-poll-database";
 
 const transcriptionSchema = z.strictObject({
   page: z.number().int().positive(),
@@ -31,35 +33,66 @@ export type ReviewPoll = z.infer<typeof reviewPollSchema>;
 const pollKindSchema = z.enum(["standard", "scenarios", "unclassified"]);
 export type PollKind = z.infer<typeof pollKindSchema>;
 
-const reviewSchema = z.strictObject({
-  checkedAt: z.iso.datetime({ offset: true }).nullable(),
-  since: z.iso.date().nullable(),
-  sourceUrl: pollingSchema.shape.sourceUrl,
-  complete: z.boolean(),
-  polls: z.array(reviewPollSchema),
-  deposits: z.array(
-    z.strictObject({
-      documentId: z.number().int().positive(),
-      title: z.string().min(1),
-      pollster: z.string().min(1),
-      commissioner: z.string().min(1),
-      publishedAt: z.iso.date().nullable(),
-      pdfSha256: z.string().regex(/^[a-f0-9]{64}$/),
-      pollKind: pollKindSchema.optional(),
-      origin: z.literal("manual").optional(),
-      importedAt: z.iso.datetime({ offset: true }).optional(),
-    }),
-  ),
-  unavailable: z.array(
-    z.strictObject({
-      submittedAt: z.iso.date(),
-      pollster: z.string().min(1),
-      commissioner: z.string().min(1),
-      reason: z.string(),
-    }),
-  ),
-  warnings: z.array(z.string()),
-});
+const reviewSchema = z
+  .strictObject({
+    checkedAt: z.iso.datetime({ offset: true }).nullable(),
+    generalCheckedAt: z.iso.datetime({ offset: true }).nullable().optional(),
+    sourceArchiveCheck: z
+      .object({
+        checkedAt: z.iso.datetime({ offset: true }),
+        latestDepositOn: z.iso.date().nullable(),
+        complete: z.boolean(),
+      })
+      .optional(),
+    sourceHistoricalChecks: z
+      .record(
+        z.string(),
+        z.object({
+          checkedAt: z.iso.datetime({ offset: true }),
+          complete: z.boolean(),
+        }),
+      )
+      .optional(),
+    since: z.iso.date().nullable(),
+    latestDepositOn: z.iso.date().nullish(),
+    sourceUrl: pollingSchema.shape.sourceUrl,
+    complete: z.boolean(),
+    polls: z.array(reviewPollSchema),
+    deposits: z.array(
+      z.strictObject({
+        documentId: z.number().int().positive(),
+        title: pollText,
+        pollster: pollText,
+        commissioner: pollCommissioner,
+        publishedAt: z.iso.date().nullable(),
+        pdfSha256: z.string().regex(/^[a-f0-9]{64}$/),
+        sourceSeries: z
+          .string()
+          .regex(/^[a-z0-9-]+$/)
+          .optional(),
+        fieldworkEnd: z.iso.date().optional(),
+        pollKind: pollKindSchema.optional(),
+        origin: z.literal("manual").optional(),
+        importedAt: z.iso.datetime({ offset: true }).optional(),
+      }),
+    ),
+    unavailable: z.array(
+      z.strictObject({
+        submittedAt: z.iso.date(),
+        pollster: pollText,
+        commissioner: pollCommissioner,
+        reason: z.string(),
+      }),
+    ),
+    warnings: z.array(z.string()),
+  })
+  .transform((review) => ({
+    ...review,
+    checkedAt:
+      review.generalCheckedAt === undefined
+        ? review.checkedAt
+        : review.generalCheckedAt,
+  }));
 
 export type PollReview = z.infer<typeof reviewSchema>;
 
@@ -243,6 +276,7 @@ type PollWorkspace = z.infer<typeof databaseSchema>;
 export type PollExtractionJob = PollWorkspace["extractionJobs"][number];
 export type AdminPollData = PollWorkspace & {
   publishOnline: boolean;
+  sourceLinks: DepositSourceLink[];
   archive: PollWorkspace["history"];
   scenarioArchive: {
     title: string;
@@ -268,31 +302,9 @@ function archivedPolls(data: PollWorkspace) {
   );
 }
 
-export function pollReviewEnabled() {
-  const connection = adminConnection();
-  return (
-    connection !== null &&
-    (localAdminEnvironment(connection.url) || runsWithDatabase()) &&
-    Boolean(databaseSecret())
-  );
-}
-
-function pollDatabase() {
-  const connection = adminConnection();
-  const key = databaseSecret();
-  if (!key || !connection || !pollReviewEnabled()) {
-    throw new Error("Survey database is not configured");
-  }
-  return createClient(connection.url, key, {
-    auth: { autoRefreshToken: false, persistSession: false },
-    global: {
-      fetch: (input, init) =>
-        fetch(input, { ...init, redirect: "error", cache: "no-store" }),
-    },
-  });
-}
-
-export async function adminPollData(): Promise<AdminPollData> {
+export async function adminPollData({
+  includeSourceLinks = true,
+}: { includeSourceLinks?: boolean } = {}): Promise<AdminPollData> {
   const { data, error } = await pollDatabase().rpc(
     "admin_poll_workspace_with_jobs",
   );
@@ -343,6 +355,9 @@ export async function adminPollData(): Promise<AdminPollData> {
   return {
     ...workspace,
     publishOnline: process.env.VERCEL_ENV === "production",
+    sourceLinks: includeSourceLinks
+      ? await adminDepositSources(deposits.keys())
+      : [],
     archive: { ...history, retrievedOn, polls },
     scenarioArchive,
   };
@@ -362,7 +377,7 @@ export async function localPollingData() {
     return null;
 
   try {
-    const data = await adminPollData();
+    const data = await adminPollData({ includeSourceLinks: false });
     const additions = archivedPolls(data);
     const eligible = additions.flatMap(({ poll, averagePolicy }) =>
       averagePolicy === "eligible" ? [poll] : [],
@@ -433,7 +448,10 @@ async function savePreparedPoll(
 }
 
 export async function preparePoll(preparation: PollPreparation) {
-  const deposit = approvedDeposit(await adminPollData(), preparation);
+  const deposit = approvedDeposit(
+    await adminPollData({ includeSourceLinks: false }),
+    preparation,
+  );
   if (!deposit) return "not-ready";
 
   const {
@@ -525,6 +543,49 @@ function localPython() {
     : windows
       ? "python"
       : "python3";
+}
+
+export async function fetchPollSources() {
+  if (!pollReviewEnabled()) throw new Error("Source checking is unavailable");
+  const options = { cwd: process.cwd(), timeout: 150_000, windowsHide: true };
+  await execute(
+    localPython(),
+    ["-m", "pipeline.poll_sources", "--record"],
+    options,
+  );
+  await execute(
+    localPython(),
+    [
+      "-m",
+      "pipeline.fetch_polls",
+      "--review-db",
+      "--sources-only",
+      "--pages",
+      "5",
+    ],
+    options,
+  );
+}
+
+export async function searchOfficialSourceDeposit(
+  series: string,
+  surveyDate: string,
+) {
+  if (!pollReviewEnabled()) throw new Error("Source checking is unavailable");
+  await execute(
+    localPython(),
+    [
+      "-m",
+      "pipeline.fetch_polls",
+      "--review-db",
+      "--sources-only",
+      "--source-series",
+      series,
+      "--source-date",
+      surveyDate,
+    ],
+    { cwd: process.cwd(), timeout: 60_000, windowsHide: true },
+  );
 }
 
 async function classifyImportedPdf(pdf: Buffer): Promise<PollKind> {

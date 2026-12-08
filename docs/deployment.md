@@ -30,6 +30,31 @@ The standalone static export retains the root HTML as a canonical duplicate of `
 4. Configure the GitHub `production` environment with `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Set the repository variable `ELECTIONOPEN_PRODUCTION_POLLS=1` after the database is ready. Set `ELECTIONOPEN_GITHUB_ACTIONS_TOKEN` in Vercel Production to a fine-grained token scoped to this repository with **Actions: write**. The admin panel dispatches the worker after a PDF is approved and for manual archive imports. A scheduled worker drains any pending extraction jobs. [Workflow dispatch permissions](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
 5. Before switching traffic, verify the production dataset count, the public polling pages, the two legacy polling download URLs and administrator access. The runtime routes read approved, archived surveys from Supabase on request. The public dataset RPC excludes review metadata and source PDFs.
 
+### Transfer approvals from Fonti
+
+The approved source surveys are stored in Supabase. Deploying the code and exporting the PDFs reviewed in Depositi leaves those approvals in the original database. The transfer preserves the publication, ballot, approval date and reviewer identifier. It restores the source observation if it is missing. PDF links are resolved against the target archive by series and survey date.
+
+Run the export with the local Supabase credentials. Keep the manifest in `.local` and confirm the expected count for the release.
+
+```sh
+python -m pipeline.transfer_poll_source_approvals export .local/releases/source-approvals.json --expected-count 10
+```
+
+Apply the release migrations to production, including `20261209010000_source_approval_transfer.sql`. Switch the process environment to the production Supabase credentials and set `ELECTIONOPEN_ALLOW_CLOUD_DATABASE=1`. Run the check first. It verifies the manifest and reports which approvals already exist. Apply the transfer during publication.
+
+```sh
+python -m pipeline.transfer_poll_source_approvals check .local/releases/source-approvals.json --expected-count 10
+python -m pipeline.transfer_poll_source_approvals apply .local/releases/source-approvals.json --expected-count 10
+```
+
+The transfer is transactional. Identical approvals are skipped on retry. A conflicting or revoked approval aborts the transfer and needs editorial review. The manifest contains approval metadata and should stay out of version control. After applying it, compare the public current and historical downloads and confirm the records in Fonti.
+
+To pick up the previously missed Termometro Politico deposit n. 14476, run a source deposit check that includes 30 November 2026. A check in Depositi imports the PDF for review.
+
+```sh
+python -m pipeline.fetch_polls --review-db --sources-only --since 2026-11-30 --pages 5
+```
+
 ### Web Analytics
 
 Enable **Analytics** for the Vercel project and enable access to system environment variables so the build receives `VERCEL_ENV`. The Italian and English site layouts include the `@vercel/analytics` component in Vercel production builds. Web Analytics page views are included in Hobby within its usage limits. [Quickstart](https://vercel.com/docs/analytics/quickstart) · [System environment variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Usage limits](https://vercel.com/docs/analytics/limits-and-pricing)

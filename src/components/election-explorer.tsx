@@ -64,7 +64,10 @@ export function ElectionExplorer({ locale, pollDate, lists, text }: Props) {
             {edited ? (
               text.simulatorCustom
             ) : (
-              <a className="seat-source" href="#party-polls">
+              <a
+                className="seat-source"
+                href={methodologyHref(locale, "map-projection")}
+              >
                 {text.simulatorPolling}{" "}
                 <time dateTime={pollDate}>
                   {formatDate(text.snapshotDateFormat, pollDate, {

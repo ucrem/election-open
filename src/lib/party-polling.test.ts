@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import swg from "../../data/it/poll-source-swg-2026-12-07.json";
 import {
   annualPartyPolling,
+  calculationInputs,
+  nationalHistory,
   nationalPolling,
   partyAverageTrend,
   partyPolling,
@@ -9,10 +12,42 @@ import {
   pollInsights,
   pollingAnalytics,
   pollingWindowStart,
+  sourceSurveySchema,
+  surveySchema,
   unexpressedVoteAverage,
 } from "./party-polling";
 
 describe("Italian party cards polling", () => {
+  it("repairs older polling text without changing identifiers or shares", () => {
+    const source = nationalPolling.polls[0]!;
+    const repaired = surveySchema.parse({
+      ...source,
+      title: "Voto, prioritÃ  e affluenza",
+      commissioner: "Rai Â· Porta a Porta",
+      results: [
+        { label: "Fratelli dâ€™Italia", partyId: "it-ir-04", share: 29 },
+        { label: "PiÃ¹ Europa", partyId: "it-ir-47", share: 2 },
+        { label: "ITALIA VIVAâ€“C.RIF.", share: 3 },
+        { label: "Altre liste già registrate", share: 66 },
+      ],
+    });
+    expect(repaired).toMatchObject({
+      documentId: source.documentId,
+      pdfSha256: source.pdfSha256,
+      title: "Voto, priorità e affluenza",
+      commissioner: "Rai · Porta a Porta",
+      results: [
+        { label: "Fratelli d’Italia", partyId: "it-ir-04", share: 29 },
+        { label: "Più Europa", partyId: "it-ir-47", share: 2 },
+        { label: "ITALIA VIVA–C.RIF.", share: 3 },
+        { label: "Altre liste già registrate", share: 66 },
+      ],
+    });
+    expect(
+      surveySchema.parse({ ...source, commissioner: "IL RIFOMISTA" })
+        .commissioner,
+    ).toBe("IL RIFORMISTA");
+  });
   it("weights comparable full-sample undecided and abstention shares once per pollster", () => {
     const { currentPolls, latest } = pollingAnalytics([]);
     const youTrend = currentPolls.find(
@@ -185,6 +220,68 @@ describe("Local polling analytics", () => {
     );
     expect(analytics.insights.latestByPollster).toContain(recent);
   });
+});
+
+it("uses the validated SWG release before deposit and counts the official edition once after import", () => {
+  const source = sourceSurveySchema.parse({
+    documentId: -1,
+    title: swg.title,
+    pollster: "SWG",
+    commissioner: "TG La7",
+    mode: swg.mode,
+    sampleSize: swg.sampleSize,
+    questionType: "party-vote-in-coalition-scenario",
+    fieldworkStart: swg.fieldworkStart,
+    fieldworkEnd: swg.fieldworkEnd,
+    publishedAt: swg.publishedAt.slice(0, 10),
+    nonExpressedShare: swg.nonExpressedShare,
+    publicationUrl: swg.url,
+    results: swg.results,
+    sourcePublication: {
+      series: "swg-la7-national",
+      channel: "la7",
+      validatedAt: "2026-12-08T09:00:00+01:00",
+    },
+  });
+  const before = calculationInputs(nationalPolling, nationalHistory, [source]);
+  const average = before.analytics.averages.get("it-ir-04")?.current;
+  expect(before.analytics.latest).toBe("2026-12-07");
+  expect(average?.documents).toContain(-1);
+  expect(
+    before.analytics.insights.latestByPollster.filter(
+      ({ pollster }) => pollster === "SWG",
+    ),
+  ).toEqual([source]);
+  expect(
+    before.analytics.annual.timeline.at(-1)?.shares["it-ir-04"],
+  ).toBeCloseTo(average!.share);
+  expect(before.analytics.averages.get("it-ir-04")?.trend.at(-1)?.date).toBe(
+    "2026-12-07",
+  );
+
+  const { sourcePublication, ...fields } = source;
+  const archived = surveySchema.parse({
+    ...fields,
+    documentId: 900000001,
+    pdfSha256: "a".repeat(64),
+  });
+  const linked = {
+    ...source,
+    sourcePublication: { ...sourcePublication, depositId: archived.documentId },
+  };
+  const after = calculationInputs(nationalPolling, nationalHistory, [
+    linked,
+    archived,
+  ]);
+  expect(after.history.polls.some(({ documentId }) => documentId === -1)).toBe(
+    false,
+  );
+  expect(after.analytics.averages.get("it-ir-04")?.current.documents).toContain(
+    archived.documentId,
+  );
+  expect(after.analytics.averages.get("it-ir-04")?.current.share).toBeCloseTo(
+    average!.share,
+  );
 });
 
 describe("Italian annual party comparison", () => {

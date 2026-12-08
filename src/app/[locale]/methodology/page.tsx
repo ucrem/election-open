@@ -272,7 +272,12 @@ export default async function MethodologyPage({ params }: Props) {
                             <td>{number.format(share)}%</td>
                             <td>{number.format(poll.sampleSize)}</td>
                             <td>{number.format(weighted)}</td>
-                            <td>{poll.documentId}</td>
+                            <td>
+                              {poll.sourcePublication
+                                ? (poll.sourcePublication.depositId ??
+                                  text.partyPollDirectSource)
+                                : poll.documentId}
+                            </td>
                             <td>
                               <time dateTime={poll.fieldworkEnd}>
                                 {dates.format(new Date(poll.fieldworkEnd))}
@@ -316,16 +321,22 @@ export default async function MethodologyPage({ params }: Props) {
               )}
               <p>{copy.averageLimits}</p>
               <p>{copy.unexpressedAverage}</p>
-              <section id="political-orientation">
+              <section
+                id="political-orientation"
+                className="methodology-detail"
+              >
                 <h3>{text.politicalOrientation.title}</h3>
                 <p>{copy.orientation}</p>
-                <ul>
+                <ul className="methodology-orientation-sources">
                   {pollingOptions.flatMap(({ id, name }) => {
                     const rule = orientationRules[id];
                     return rule
                       ? [
                           <li key={id} id={`ballot-option-${id}`}>
-                            <OutboundLink href={rule.source}>
+                            <OutboundLink
+                              className="law-link"
+                              href={rule.source}
+                            >
                               {name}
                             </OutboundLink>
                             {" · "}

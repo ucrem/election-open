@@ -22,6 +22,7 @@ import type { PartyRegister } from "@/lib/party-register";
 
 type PollSource = {
   documentId: number;
+  depositId?: number;
   pollster: string;
   publishedAt: string;
   publicationUrl?: string;
@@ -300,11 +301,15 @@ export function PartyDrawer({
                             className="law-link"
                             href={item.publicationUrl}
                           >
-                            {text.partyPollDocument} {item.documentId}
+                            {item.depositId
+                              ? `${text.partyPollDocument} ${item.depositId}`
+                              : text.partyPollDirectSource}
                           </OutboundLink>
                         ) : (
                           <>
-                            {text.partyPollDocument} {item.documentId}
+                            {item.depositId
+                              ? `${text.partyPollDocument} ${item.depositId}`
+                              : text.partyPollDirectSource}
                           </>
                         )}
                       </span>

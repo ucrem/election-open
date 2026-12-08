@@ -19,7 +19,7 @@ import type {
   PollPreparation,
 } from "@/lib/admin-poll-review";
 import type { Survey } from "@/lib/party-polling";
-import type { AdminSection } from "./workspace";
+import { pollDepositsHref } from "./poll-navigation";
 import {
   averageLabels,
   OfficialPollReview,
@@ -95,7 +95,15 @@ function AdminOverview({
   const { current, review } = data;
   const recent = current.polls.toSorted(newestFirst).slice(0, 5);
   const institutes = new Set(archive.map((poll) => poll.pollster)).size;
-  const pending = (review?.deposits.length ?? 0) - data.decisions.length;
+  const handled = new Set([
+    ...data.decisions.map(({ documentId }) => documentId),
+    ...data.sourceLinks
+      .filter(({ state }) => state !== "incomplete")
+      .map(({ documentId }) => documentId),
+  ]);
+  const pending =
+    review?.deposits.filter(({ documentId }) => !handled.has(documentId))
+      .length ?? 0;
   return (
     <>
       <dl className="admin-metrics">
@@ -135,8 +143,8 @@ function AdminOverview({
                   : `${pending} depositi in attesa di verifica.`}
             </p>
           </div>
-          <Link href="/admin/?sezione=importazioni" className="admin-secondary">
-            Apri importazioni <ArrowUpRight size={15} aria-hidden="true" />
+          <Link href={pollDepositsHref} className="admin-secondary">
+            Apri depositi <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -250,7 +258,7 @@ export function AdminPollWorkspace({
   section,
   initialData,
 }: {
-  section: Exclude<AdminSection, "account">;
+  section: "panoramica" | "storico" | "depositi";
   initialData: AdminPollData;
 }) {
   const [data, setData] = useState(initialData);
@@ -313,7 +321,7 @@ export function AdminPollWorkspace({
     if (result.importQueued) {
       const previous = result.review?.checkedAt;
       let updated = false;
-      for (let attempt = 0; attempt < 30 && !updated; attempt++) {
+      for (let attempt = 0; attempt < 60 && !updated; attempt++) {
         await new Promise((resolve) => setTimeout(resolve, 3_000));
         result = await requestPollData();
         updated = result.review?.checkedAt !== previous;
@@ -439,6 +447,7 @@ export function AdminPollWorkspace({
       importPolls={importPolls}
       addDraft={addDraft}
       decisions={data.decisions}
+      sourceLinks={data.sourceLinks}
       extractions={data.extractions}
       extractionJobs={data.extractionJobs}
       archivedDocumentIds={data.archivedDocumentIds}

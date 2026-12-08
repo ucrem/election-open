@@ -14,7 +14,7 @@ const en = {
   },
   dataAcquired: "National polls retrieved on",
   sourcesIntro:
-    "The archive records the pollster, commissioner, fieldwork dates, publication date, sample size and official deposit number. These reports form a documented selection of available polls.",
+    "The archive records the pollster, commissioner, fieldwork dates, publication date and sample size. Each survey identifies its direct publication or official deposit. Validated direct publications enter the averages and are linked to the deposit once it is found.",
   officialSources: {
     polls: {
       title: "Official polling archive",
@@ -53,7 +53,7 @@ const en = {
   exampleDenominator: "Total sample",
   exampleResult: "Shown on the site",
   exampleExplanation:
-    "The table lists the surveys behind this average. Find the deposit numbers in the official archive or download the input file to reproduce the calculation.",
+    "The table lists the surveys behind this average. Follow the source links or download the input file to reproduce the calculation.",
   examplePrecision:
     "The calculation keeps full precision. The published average is rounded to one decimal place.",
   trendsIntro:
@@ -63,7 +63,7 @@ const en = {
   trendsCoverage:
     "The pollster comparison shows individual survey figures, with their dates. The monthly chart counts published reports in the 12-month archive. Its first and last months may be partial.",
   projection:
-    "The projection starts from municipal list votes in 2022 and adjusts the local profiles to match current national polling shares. The adjustment preserves the 2022 municipal vote totals as weights. Regions and provinces are obtained by aggregating the fitted municipal totals. The map colour represents the political orientation of the leading list in the selected view.",
+    "The projection starts from municipal list votes in 2022 and adjusts the local profiles to match the national polling snapshot dated on the map. This snapshot can precede the latest national averages. The adjustment preserves the 2022 municipal vote totals as weights. Regions and provinces are obtained by aggregating the fitted municipal totals. The map colour represents the political orientation of the leading list in the selected view.",
   territorial:
     "This view uses directly published local polls where available. Each area uses the most recent eligible local survey and shows its fieldwork dates. Grey areas have no poll in the selected geographic level.",
   results:
@@ -78,7 +78,7 @@ const en = {
   officialLaw: "Official text of Law no. 180/2026",
   parliamentSeats: "Chamber of Deputies · chamber sizes",
   downloadsIntro:
-    "Download the datasets used in the published site. The polling files include archive identifiers, retrieval dates and SHA-256 checksums of the deposited documents.",
+    "Download the datasets used on the site. Official surveys include archive identifiers and SHA-256 checksums. Direct publications include the source URL and the date of validation.",
   downloads: {
     national: "Current national polls",
     history: "Historical national polls",
@@ -107,7 +107,7 @@ const it: typeof en = {
   },
   dataAcquired: "Sondaggi nazionali acquisiti il",
   sourcesIntro:
-    "Per ogni sondaggio riportiamo istituto, committente, date delle interviste, data di pubblicazione, dimensione del campione e numero di deposito. L’archivio raccoglie una selezione documentata delle rilevazioni disponibili.",
+    "Per ogni sondaggio riportiamo istituto, committente, date delle interviste e di pubblicazione, campione e fonte. Le pubblicazioni dirette entrano nelle medie dopo la validazione e vengono collegate al deposito ufficiale quando è disponibile.",
   officialSources: {
     polls: {
       title: "Archivio ufficiale dei sondaggi",
@@ -146,7 +146,7 @@ const it: typeof en = {
   exampleDenominator: "Campione totale",
   exampleResult: "Valore mostrato sul sito",
   exampleExplanation:
-    "La tabella riporta le rilevazioni da cui si ottiene questa media. I numeri di deposito permettono di ritrovarle nell’archivio ufficiale. Puoi rifare il calcolo scaricando il file dei dati.",
+    "La tabella riporta le rilevazioni da cui si ottiene questa media. Puoi consultare le fonti e rifare il calcolo scaricando il file dei dati.",
   examplePrecision:
     "Il calcolo conserva la precisione originale. La media pubblicata è arrotondata a un decimale.",
   trendsIntro:
@@ -156,7 +156,7 @@ const it: typeof en = {
   trendsCoverage:
     "Il confronto fra istituti riporta i valori e le date delle singole rilevazioni. Il grafico mensile conta i rapporti pubblicati nell’archivio dei 12 mesi. Il primo e l’ultimo mese possono essere parziali.",
   projection:
-    "La stima parte dai voti di lista nei comuni nel 2022 e adatta i profili locali alle quote dei sondaggi nazionali attuali. Il calcolo mantiene come pesi i totali dei voti comunali del 2022. Province e regioni si ottengono aggregando i risultati comunali stimati. Il colore rappresenta l’orientamento della lista in testa nella vista selezionata.",
+    "La stima parte dai voti di lista nei comuni nel 2022 e adatta i profili locali alle quote dei sondaggi nazionali disponibili alla data indicata sulla mappa. Questa data può precedere quella delle medie nazionali in home. Il calcolo mantiene come pesi i totali dei voti comunali del 2022. Province e regioni si ottengono aggregando i risultati comunali stimati. Il colore rappresenta l’orientamento della lista in testa nella vista selezionata.",
   territorial:
     "Questa vista usa i sondaggi locali pubblicati, dove disponibili. Ogni area mostra la rilevazione locale più recente disponibile con le date delle interviste. Le aree grigie sono prive di rilevazioni per il livello geografico selezionato.",
   results:
@@ -171,7 +171,7 @@ const it: typeof en = {
   officialLaw: "Testo ufficiale della legge n. 180/2026",
   parliamentSeats: "Camera dei deputati · composizione delle Camere",
   downloadsIntro:
-    "Scarica i dataset usati dal sito. I file dei sondaggi includono i numeri di deposito, le date di acquisizione e le impronte SHA-256 dei documenti depositati.",
+    "Scarica i dataset usati dal sito. Per i depositi ufficiali trovi il numero e l’impronta SHA-256 del documento. Per le pubblicazioni dirette trovi l’indirizzo della fonte e la data di validazione.",
   downloads: {
     national: "Sondaggi nazionali correnti",
     history: "Storico dei sondaggi nazionali",

@@ -114,6 +114,8 @@ export default async function AdminPage({
 }: {
   searchParams: Promise<{
     sezione?: string | string[];
+    vista?: string | string[];
+    rilevazione?: string | string[];
     programma?: string | string[];
     stato?: string | string[];
     fonte?: string | string[];
@@ -143,6 +145,14 @@ export default async function AdminPage({
     return (
       <AdminWorkspace
         section={section}
+        sourceSelection={
+          typeof query.rilevazione === "string" ? query.rilevazione : undefined
+        }
+        sourcesView={
+          query.vista === "depositi" || query.sezione === "importazioni"
+            ? "depositi"
+            : "rilevazioni"
+        }
         programSelection={
           typeof query.programma === "string" ? query.programma : undefined
         }

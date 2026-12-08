@@ -5,8 +5,12 @@ on:
     inputs:
       operation:
         type: choice
-        options: [extract, import]
+        options: [extract, import, sources, source-history]
         default: extract
+      source_series:
+        type: string
+      source_date:
+        type: string
   schedule:
     - cron: "7,37 * * * *"
 
@@ -38,5 +42,25 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - if: inputs.operation == 'import'
         run: python -m pipeline.fetch_polls --review-db --pages 2
-      - if: inputs.operation != 'import'
+      - if: github.event_name == 'schedule' || inputs.operation == 'sources'
+        name: Install chart text recognition
+        continue-on-error: true
+        run: |
+          if ! command -v tesseract; then
+            sudo apt-get update -qq
+            sudo apt-get install -y tesseract-ocr
+          fi
+      - if: github.event_name == 'schedule' || inputs.operation == 'sources'
+        name: Import publications from polling sources
+        run: python -m pipeline.poll_sources --record
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'sources') }}
+        name: Link publications to official deposits
+        run: python -m pipeline.fetch_polls --review-db --sources-only --pages 5
+      - if: inputs.operation == 'source-history'
+        name: Search the official archive for one source poll
+        env:
+          SOURCE_SERIES: ${{ inputs.source_series }}
+          SOURCE_DATE: ${{ inputs.source_date }}
+        run: python -m pipeline.fetch_polls --review-db --sources-only --source-series "$SOURCE_SERIES" --source-date "$SOURCE_DATE"
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'extract') }}
         run: python -m pipeline.poll_extraction_worker --drain

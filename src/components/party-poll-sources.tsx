@@ -95,7 +95,12 @@ export async function PartyPollSources({
                     </time>
                   </td>
                   <td>{count.format(poll.sampleSize)}</td>
-                  <td>{poll.documentId}</td>
+                  <td>
+                    {poll.sourcePublication
+                      ? (poll.sourcePublication.depositId ??
+                        text.partyPollDirectSource)
+                      : poll.documentId}
+                  </td>
                 </tr>
               ))}
           </tbody>

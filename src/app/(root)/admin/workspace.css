@@ -181,6 +181,34 @@
   letter-spacing: inherit;
 }
 
+.admin-source-views {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-source-views > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-bottom: -1px;
+  padding-inline: 0.35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--admin-muted);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.admin-source-views > a:hover {
+  color: var(--admin-text);
+}
+
+.admin-source-views > a[aria-current="page"] {
+  border-bottom-color: var(--admin-accent);
+  color: var(--admin-accent);
+}
+
 .admin-workspace .admin-metrics {
   margin-top: 0;
 }
@@ -253,8 +281,7 @@
 
 .admin-import-toolbar > p,
 .admin-import-meta,
-.admin-import-dates,
-.admin-import-empty {
+.admin-import-footer {
   color: var(--admin-muted);
   font-size: 0.82rem;
   line-height: 1.5;
@@ -293,134 +320,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.admin-import-table-scroll {
-  overflow: auto;
-  border: 1px solid var(--admin-border);
-  border-radius: 0.75rem;
-}
-
-.admin-import-table {
-  width: 100%;
-  min-width: 62rem;
-  font-size: 0.87rem;
-  text-align: left;
-}
-
-.admin-import-table > :is(thead, tbody) > tr > :is(th, td) {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--admin-border);
-  vertical-align: middle;
-  white-space: normal;
-}
-
-.admin-import-table > tbody > tr:last-child > :is(th, td),
-.admin-import-table > tbody > tr:has(+ tr[hidden]:last-child) > :is(th, td) {
-  border-bottom: 0;
-}
-
-.admin-workspace .admin-import-table > thead th {
-  background: #172a37;
-  color: var(--admin-muted);
-  font-size: 0.79rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.admin-import-row:nth-of-type(even) {
-  background: #0e1c29;
-}
-
-.admin-import-row:target {
-  outline: 1px solid var(--admin-accent);
-  outline-offset: -1px;
-}
-
-.admin-import-title,
-.admin-import-meta,
-.admin-import-id,
-.admin-import-institute,
-.admin-import-dates span {
-  display: block;
-}
-
-.admin-import-title,
-.admin-import-institute {
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-
-.admin-import-id {
-  margin-bottom: 0.22rem;
-  color: var(--admin-accent);
-  font-size: 0.76rem;
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-import-dates span,
-.admin-import-decision-date {
-  white-space: nowrap;
-}
-
-.admin-import-extraction-state {
-  margin-bottom: 0.25rem;
-}
-
-.admin-import-extraction-state[data-state="ready"] {
-  color: var(--admin-accent);
-}
-
-.admin-import-extraction-state[data-state="incomplete"] {
-  color: #ffda92;
-}
-
-.admin-import-status {
-  display: inline-block;
-  padding: 0.23rem 0.5rem;
-  border-radius: 0.4rem;
-  background: #392f1c;
-  color: #ffda92;
-  font-size: 0.77rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.admin-import-status[data-status="approved"] {
-  background: #193937;
-  color: var(--admin-accent);
-}
-
-.admin-import-status[data-status="discarded"] {
-  background: #3a2a35;
-  color: #ffb8c5;
-}
-
-.admin-import-decision-date {
-  margin-top: 0.26rem;
-  font-size: 0.74rem;
-}
-
-.admin-import-actions,
-.admin-import-data-toggle {
-  font-size: 0.79rem;
-}
-
 .admin-import-actions {
-  min-width: 15rem;
-  gap: 0.3rem;
-}
-
-.admin-import-actions .admin-secondary,
-.admin-import-data-toggle {
-  gap: 0.32rem;
-  min-height: 2rem;
-  padding: 0.32rem 0.5rem;
-  white-space: nowrap;
-}
-
-.admin-import-actions .admin-import-download {
-  min-width: 2rem;
-  justify-content: center;
+  gap: 0.4rem;
 }
 
 .admin-import-actions button[value="approved"] {
@@ -430,28 +331,6 @@
 
 .admin-import-actions button[value="approved"]:hover:not(:disabled) {
   background: #193937;
-}
-
-.admin-import-data-toggle[aria-expanded="true"] svg {
-  rotate: 180deg;
-}
-
-.admin-import-detail {
-  background: #0d1a26;
-}
-
-.admin-import-detail h3 {
-  font-size: 0.92rem;
-  font-weight: 650;
-}
-
-.admin-import-detail > td > section {
-  max-width: 57rem;
-}
-
-.admin-import-detail .admin-draft-table thead th {
-  background: #172a37;
-  color: var(--admin-muted);
 }
 
 .admin-import-footer .admin-review-issues {
@@ -502,49 +381,5 @@
   .admin-workspace .admin-dashboard {
     width: min(100% - 1.75rem, 76rem);
     padding-block: 1.6rem 2.6rem;
-  }
-
-  .admin-import-table,
-  .admin-import-table > tbody {
-    display: block;
-    min-width: 0;
-  }
-
-  .admin-import-table > thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .admin-import-table > tbody > tr:not([hidden]) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.62rem 0.8rem;
-    padding: 0.8rem;
-    border-bottom: 1px solid var(--admin-border);
-  }
-
-  .admin-import-table > tbody > tr > :is(th, td) {
-    min-width: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .admin-import-row > th,
-  .admin-import-action-cell,
-  .admin-import-detail > td,
-  .admin-import-empty {
-    grid-column: 1 / -1;
-  }
-
-  .admin-import-dates span,
-  .admin-import-decision-date {
-    white-space: normal;
-  }
-
-  .admin-import-actions {
-    min-width: 0;
   }
 }
