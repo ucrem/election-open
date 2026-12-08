@@ -1,5 +1,7 @@
 import { Download } from "lucide-react";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
+import { OutboundLink } from "@/components/outbound-link";
 import {
   ProgramExplorer,
   type ProgramSubject,
@@ -26,6 +28,7 @@ import { readProgramCatalog } from "@/lib/program-catalog-server";
 import { programCopy } from "@/lib/program-copy";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
+import { datasetSchema } from "@/lib/structured-data";
 import "./programs.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -50,6 +53,10 @@ export default async function ProgramsPage({ params }: Props) {
     process.env.VERCEL_ENV === "preview" ? undefined : sitePolling(),
   ]);
   const { records } = catalog;
+  const lastChecked = records.reduce(
+    (latest, { checkedOn }) => (checkedOn > latest ? checkedOn : latest),
+    "",
+  );
   const { averages, latest } = polling?.analytics ?? {
     averages: partyPolling,
     latest: currentPollCutoff,
@@ -107,7 +114,19 @@ export default async function ProgramsPage({ params }: Props) {
   const copy = programCopy[locale];
   return (
     <>
-      <SiteHeader locale={locale} page="programs/" />
+      <SiteHeader locale={locale} page="programs" />
+      <JsonLd
+        value={datasetSchema({
+          locale,
+          page: "programs",
+          name:
+            locale === "it"
+              ? "Catalogo dei programmi elettorali italiani"
+              : "Catalogue of Italian election programmes",
+          description: copy.subtitle,
+          download: programCatalogPath,
+        })}
+      />
       <main id="content" className="page-shell programs-page">
         <header className="program-hero italy-banner">
           <div>
@@ -117,6 +136,14 @@ export default async function ProgramsPage({ params }: Props) {
             </p>
             <h1>{copy.title}</h1>
             <p className="program-intro">{copy.subtitle}</p>
+            {lastChecked && (
+              <p className="program-intro">
+                {copy.catalogChecked}{" "}
+                <time dateTime={lastChecked}>
+                  {formatDate(locale, lastChecked, { dateStyle: "long" })}
+                </time>
+              </p>
+            )}
           </div>
         </header>
         <ProgramExplorer
@@ -141,6 +168,14 @@ export default async function ProgramsPage({ params }: Props) {
               <a className="law-link" href={partyActivityPath}>
                 {copy.activitySources}
               </a>
+            </p>
+            <p>
+              <OutboundLink
+                className="law-link"
+                href="https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022"
+              >
+                {copy.officialArchive}
+              </OutboundLink>
             </p>
           </details>
           <a className="quiet-button" href={programCatalogPath} download>

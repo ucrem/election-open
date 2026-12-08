@@ -1,6 +1,9 @@
 import { Globe2 } from "lucide-react";
+import { JsonLd } from "@/components/json-ld";
 import { locales, messages, type Locale } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
+import type { SitePage } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader({
@@ -8,22 +11,16 @@ export function SiteHeader({
   page = "",
 }: {
   locale: Locale;
-  page?:
-    | "changelog/"
-    | "credits/"
-    | "electoral-law/"
-    | "methodology/"
-    | "parties/"
-    | "polls/"
-    | "programs/"
-    | "";
+  page?: SitePage;
 }) {
   const text = messages[locale];
   const home = `/${locale}/`;
   const navBase = page ? home : "";
+  const suffix = page ? `${page}/` : "";
 
   return (
     <>
+      {page && <JsonLd value={breadcrumbSchema(locale, page)} />}
       <a className="skip-link" href="#content">
         {text.skip}
       </a>
@@ -72,31 +69,31 @@ export function SiteHeader({
             <a href={`${navBase}#overview`}>{text.overview}</a>
             <a
               href={`${home}parties/`}
-              aria-current={page === "parties/" ? "page" : undefined}
+              aria-current={page === "parties" ? "page" : undefined}
             >
               {text.parties}
             </a>
             <a
               href={`${home}polls/`}
-              aria-current={page === "polls/" ? "page" : undefined}
+              aria-current={page === "polls" ? "page" : undefined}
             >
               {text.polls}
             </a>
             <a
               href={`${home}programs/`}
-              aria-current={page === "programs/" ? "page" : undefined}
+              aria-current={page === "programs" ? "page" : undefined}
             >
               {locale === "it" ? "Programmi" : "Programs"}
             </a>
             <a
               href={methodologyHref(locale)}
-              aria-current={page === "methodology/" ? "page" : undefined}
+              aria-current={page === "methodology" ? "page" : undefined}
             >
               {text.methodology}
             </a>
             <a
               href={`${home}changelog/`}
-              aria-current={page === "changelog/" ? "page" : undefined}
+              aria-current={page === "changelog" ? "page" : undefined}
             >
               Changelog
             </a>
@@ -112,7 +109,7 @@ export function SiteHeader({
               {locales.map((language) => (
                 <a
                   key={language}
-                  href={`/${language}/${page}`}
+                  href={`/${language}/${suffix}`}
                   lang={language}
                   hrefLang={language}
                   aria-label={language === "it" ? "Italiano" : "English"}

@@ -54,6 +54,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+        env:
+          ELECTIONOPEN_INDEXABLE: "1"
       - name: Identify the public export mode
         id: publication
         shell: bash
@@ -69,4 +71,14 @@ jobs:
         if: steps.publication.outputs.status == 'active'
       - run: pnpm test:e2e
         if: steps.publication.outputs.status == 'active'
+        env:
+          ELECTIONOPEN_INDEXABLE: "1"
       - run: pnpm build:runtime
+        env:
+          VERCEL_ENV: preview
+          ELECTIONOPEN_INDEXABLE: "1"
+      - run: pnpm test:e2e --project=desktop tests/e2e/seo.spec.ts
+        if: steps.publication.outputs.status == 'active'
+        env:
+          ELECTIONOPEN_TEST_RUNTIME: "1"
+          ELECTIONOPEN_INDEXABLE: "1"

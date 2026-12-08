@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const runtime = process.env.ELECTIONOPEN_TEST_RUNTIME === "1";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   forbidOnly: Boolean(process.env.CI),
@@ -12,7 +14,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "python tests/serve_static.py",
+    command: runtime
+      ? "node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4183"
+      : "python tests/serve_static.py",
+    env: runtime
+      ? { ELECTIONOPEN_RUNTIME: "1", VERCEL_ENV: "preview" }
+      : undefined,
     url: "http://127.0.0.1:4183/it/",
   },
 });

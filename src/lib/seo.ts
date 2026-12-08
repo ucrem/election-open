@@ -1,37 +1,30 @@
 import type { Metadata } from "next";
+import { allowIndexing, siteOrigin } from "@/lib/indexing";
 import { locales, type Locale } from "@/lib/messages";
-
-const liveOrigin = "https://election-open.vercel.app";
-export const siteOrigin = new URL(
-  process.env.ELECTIONOPEN_CANONICAL_ORIGIN || liveOrigin,
-);
-export const allowIndexing =
-  process.env.ELECTIONOPEN_INDEXABLE === "1" &&
-  process.env.VERCEL_ENV !== "preview";
 
 const pageCopy = {
   "": {
     it: {
-      title: "Sondaggi elettorali e proiezioni in Italia",
+      title: "Simulatore elettorale e proiezioni dei seggi in Italia",
       description:
-        "Consulta le medie dei sondaggi politici in Italia, la mappa delle proiezioni, il simulatore dei seggi e le fonti dei dati di ElectionOpen.",
+        "Simula i seggi alla Camera e al Senato, esplora le proiezioni per territorio e consulta le intenzioni di voto e le fonti di ElectionOpen.",
     },
     en: {
-      title: "Italian Election Polls and Projections",
+      title: "Italian Election Simulator and Seat Projections",
       description:
-        "Explore Italian polling averages, an interactive projection map, a seat simulator and the open data behind ElectionOpen.",
+        "Simulate seats in Italy’s Chamber and Senate, explore projections by area and consult voting intentions and their sources.",
     },
   },
   polls: {
     it: {
-      title: "Sondaggi politici in Italia e andamento dei partiti",
+      title: "Sondaggi politici e intenzioni di voto in Italia",
       description:
-        "Confronta le intenzioni di voto dei partiti italiani negli ultimi 12 mesi, consulta le medie e scarica le singole rilevazioni con le loro fonti.",
+        "Consulta la media dei sondaggi politici in Italia, confronta partiti e istituti e scarica lo storico delle rilevazioni con le fonti.",
     },
     en: {
-      title: "Italian Political Polls and Party Trends",
+      title: "Italian Political Polls and Voting Intentions",
       description:
-        "Compare 12 months of voting intentions by party, see national polling averages and download individual surveys with their sources.",
+        "See Italy’s polling averages, compare voting intentions by party and polling firm, and download the survey archive with sources.",
     },
   },
   parties: {
@@ -48,12 +41,12 @@ const pageCopy = {
   },
   programs: {
     it: {
-      title: "Programmi elettorali, coalizioni e impegni del Governo",
+      title: "Programmi elettorali italiani e impegni del Governo",
       description:
         "Confronta le proposte dei partiti italiani, consulta i programmi elettorali del 2022 e segui le misure del Governo con atti e fonti originali.",
     },
     en: {
-      title: "Italian Election Programs, Coalitions and Government Commitments",
+      title: "Italian Election Programs and Government Commitments",
       description:
         "Compare Italian party proposals, browse the 2022 election programs and follow government measures through official documents and data.",
     },
@@ -108,7 +101,7 @@ const pageCopy = {
   },
 };
 
-type SitePage = keyof typeof pageCopy;
+export type SitePage = keyof typeof pageCopy;
 export const sitePages = Object.keys(pageCopy) as SitePage[];
 
 export function pageUrl(locale: Locale, page: SitePage) {
@@ -135,7 +128,7 @@ export function pageMetadata(locale: Locale, page: SitePage = ""): Metadata {
     icons: {
       icon: { url: "/favicon-italy.svg", type: "image/svg+xml", sizes: "any" },
     },
-    robots: { index: allowIndexing, follow: true },
+    robots: { index: allowIndexing, follow: allowIndexing },
     openGraph: {
       type: "website",
       siteName: "ElectionOpen",
@@ -155,4 +148,8 @@ export function pageMetadata(locale: Locale, page: SitePage = ""): Metadata {
       images: [{ url: image, alt: "ElectionOpen" }],
     },
   };
+}
+
+export function breadcrumbName(locale: Locale, page: Exclude<SitePage, "">) {
+  return pageCopy[page][locale].title;
 }

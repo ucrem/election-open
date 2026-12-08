@@ -32,7 +32,7 @@ export default async function ElectoralLawPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="electoral-law/" />
+      <SiteHeader locale={locale} page="electoral-law" />
       <main id="content" className="page-shell law-guide">
         <a
           className="law-guide-back law-link"
