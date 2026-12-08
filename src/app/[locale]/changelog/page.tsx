@@ -9,6 +9,7 @@ import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
 const releases = [
+  { version: "v0.4.0", date: "2026-12-09" },
   { version: "v0.3.1", date: "2026-12-08" },
   { version: "v0.3.0", date: "2026-12-08" },
   { version: "v0.2.1", date: "2026-12-07" },
@@ -18,6 +19,13 @@ const releases = [
 
 const content = {
   it: {
+    pollingSourcesHeading: "Sondaggi dalle fonti e depositi ufficiali",
+    pollingSourcesChanges: [
+      "Le rilevazioni validate da istituti ed editori entrano nelle medie e nei grafici alla pubblicazione su ElectionOpen. Il deposito della Presidenza viene collegato quando è disponibile.",
+      "Nell’area riservata, Fonti riunisce Rilevazioni e Depositi. La tabella mostra lo stato della validazione e apre le percentuali e i PDF nei dettagli.",
+      "Recupero dei depositi con campioni descritti come aventi diritto al voto e possibilità di revocare una validazione con motivazione.",
+      "Metodologia aggiornata e date distinte per le medie nazionali e la proiezione usata da mappa e simulatore.",
+    ],
     seoHeading: "Indicizzazione e fonti più accessibili",
     seoChanges: [
       "Reindirizzamenti permanenti verso gli indirizzi ufficiali e protezione delle anteprime dall’indicizzazione.",
@@ -58,6 +66,13 @@ const content = {
     releaseLink: "Release su GitHub",
   },
   en: {
+    pollingSourcesHeading: "Direct polling sources and official filings",
+    pollingSourcesChanges: [
+      "Approved surveys from pollsters and publishers enter the averages and charts when published on ElectionOpen. The government filing is linked when available.",
+      "The admin Sources section brings surveys and filings together. The tables show review status and open vote shares and PDFs in the detail panel.",
+      "Import support for filings whose samples are described as eligible voters, plus the option to revoke an approval and record a reason.",
+      "Updated methodology and separate dates for national averages and the projection used by the map and seat simulator.",
+    ],
     seoHeading: "Search indexing and easier access to sources",
     seoChanges: [
       "Permanent redirects to the canonical addresses and indexing protection for previews.",
@@ -112,6 +127,10 @@ export default async function ChangelogPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const copy = content[locale];
   const entries = {
+    "v0.4.0": {
+      heading: copy.pollingSourcesHeading,
+      changes: copy.pollingSourcesChanges,
+    },
     "v0.3.1": { heading: copy.seoHeading, changes: copy.seoChanges },
     "v0.3.0": { heading: copy.programsHeading, changes: copy.programsChanges },
     "v0.2.1": { heading: copy.adminHeading, changes: copy.adminChanges },
