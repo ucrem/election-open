@@ -1,6 +1,7 @@
 """Import verified national voting-intention questions from the PCM archive."""
 
 import argparse
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from hashlib import sha256
@@ -18,6 +19,7 @@ from bs4 import BeautifulSoup
 
 from pipeline.build_camera_2022 import DATA, ROOT, normalize
 from pipeline.poll_identity import new_editions
+from pipeline.poll_source_catalog import SERIES, archive_key, archive_series, monitored_author
 
 ARCHIVE = "https://www.sondaggipoliticoelettorali.it/"
 LIST = "ListaSondaggi.aspx?st=SONDAGGI"
@@ -72,6 +74,30 @@ class UnsupportedReport(ValueError):
     """The report requires manual review before it can enter the dataset."""
 
 
+@dataclass(frozen=True)
+class SourceArchiveQuery:
+    series: str
+    wave_date: date
+    start: date
+    has_fieldwork_end: bool
+
+    @classmethod
+    def from_wave(cls, wave):
+        wave_date = date.fromisoformat(wave["surveyDate"])
+        publications = wave["publications"]
+        starts = [date.fromisoformat(item["fieldworkStart"]) for item in publications
+                  if item.get("fieldworkStart") and item.get("fieldworkEnd") == wave["surveyDate"]]
+        return cls(wave["series"], wave_date, min(starts, default=wave_date - timedelta(days=14)),
+                   any(item.get("fieldworkEnd") == wave["surveyDate"] for item in publications))
+
+    @property
+    def key(self):
+        return f"{self.series}:{self.wave_date}"
+
+    def matches(self, series, end, published):
+        return series == self.series and (end if self.has_fieldwork_end else published) == self.wave_date
+
+
 def write_review_file(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
@@ -102,14 +128,18 @@ def review_pdf_fingerprint(pdf):
 
 
 class PollReview:
-    def __init__(self, *, documents_only=False):
+    def __init__(self, *, documents_only=False, sources_only=False, source_query=None):
         self.documents_only = documents_only
+        self.sources_only = sources_only
+        self.source_query = source_query
+        self.source_historical_checks = {}
         self.deadline = monotonic() + 75
         self.deposits = {}
         self.pdfs = {}
         self.unavailable = []
         self.warnings = []
         self.complete = True
+        self.latest_deposit_on = None
 
     def open(self, session, request):
         remaining = self.deadline - monotonic()
@@ -152,7 +182,7 @@ class PollReview:
             if digest in self.pdfs
         }
 
-    def result(self, since, polls, published_ids, previous):
+    def result(self, since, polls, published_ids, previous, *, archive_only=False):
         previous = previous or {"deposits": [], "polls": []}
         deposits = {
             item["documentId"]: item for item in previous["deposits"]
@@ -179,9 +209,10 @@ class PollReview:
             key=lambda item: (item["publishedAt"] or "", item["documentId"]),
             reverse=True,
         )
-        return {
+        result = {
             "checkedAt": checked_at,
             "since": since.isoformat(),
+            "latestDepositOn": self.latest_deposit_on.isoformat() if self.latest_deposit_on else None,
             "sourceUrl": ARCHIVE,
             "complete": self.complete,
             "polls": list(parsed.values()),
@@ -189,6 +220,25 @@ class PollReview:
             "unavailable": self.unavailable,
             "warnings": self.warnings,
         }
+        if archive_only:
+            if not self.source_query:
+                result["sourceArchiveCheck"] = {
+                    key: result[key] for key in ("checkedAt", "latestDepositOn", "complete")
+                }
+            elif "sourceArchiveCheck" in previous:
+                result["sourceArchiveCheck"] = previous["sourceArchiveCheck"]
+            result["generalCheckedAt"] = previous.get("generalCheckedAt", previous.get("checkedAt"))
+            for key in ("since", "latestDepositOn", "complete", "unavailable", "warnings"):
+                if key in previous:
+                    result[key] = previous[key]
+            if not result["generalCheckedAt"]:
+                result.update(since=None, latestDepositOn=None, complete=False, unavailable=[], warnings=[])
+        elif "sourceArchiveCheck" in previous:
+            result["sourceArchiveCheck"] = previous["sourceArchiveCheck"]
+        history_checks = {**previous.get("sourceHistoricalChecks", {}), **self.source_historical_checks}
+        if history_checks:
+            result["sourceHistoricalChecks"] = history_checks
+        return result
 
     def save(self, since, polls, published_ids):
         path = REVIEW_DIRECTORY / "latest.json"
@@ -244,6 +294,14 @@ def load_field(soup, suffix):
     if match is None or not match.get_text(strip=True):
         raise UnsupportedReport(f"Missing archive field {suffix}")
     return match
+
+
+def optional_archive_date(soup, suffix):
+    item = soup.select_one(f'p[id$="ReadOnly_{suffix}"]')
+    try:
+        return archive_date(item.get_text(strip=True)) if item else None
+    except ValueError:
+        return None
 
 
 def source_name(pollster, commissioner):
@@ -331,13 +389,16 @@ def report(opener, url, detail, source, known_ids, today, review=None):
     national_areas = {"ITALIA", "TOTALEITALIA", "NAZIONALE", "NAZIONALETOTALEITALIA"}
     if review is not None and review.documents_only:
         national_areas.update({
+            "NAZIONALEITALIA",
             "TUTTOILTERRITORIOITALIANO", "TUTTOILTERRITORIONAZIONALEITALIANO",
             "INTEROTERRITORIONAZIONALE", "RAPPRESENTARELAPOPOLAZIONEITALIANAMAGGIORENNE",
         })
     if normalize(field("Estensione_Territoriale")) not in national_areas:
         return None
     population = normalize(field("Popolazione_Riferimento"))
-    adult_sample = "MAGGIORENN" in population or "18ANNI" in population
+    adult_sample = any(marker in population for marker in (
+        "MAGGIORENN", "18ANNI", "AVENTEDIRITTOALVOTO", "AVENTIDIRITTOALVOTO",
+    ))
     if review is None and not adult_sample:
         raise UnsupportedReport("Unrecognised national adult sample")
     pollster, commissioner = source or (author, commissioner)
@@ -346,6 +407,19 @@ def report(opener, url, detail, source, known_ids, today, review=None):
         if review is None:
             return None
         supported_series = False
+
+    series_id = None
+    if review is not None and adult_sample and monitored_author(author):
+        medium = detail.select_one('p[id$="ReadOnly_Mezzo_Comunic_massa"]')
+        series_id = archive_series(author, field("Committente"), medium.get_text(" ", strip=True) if medium else "")
+    if review is not None and review.sources_only and not series_id:
+        return None
+    published = optional_archive_date(detail, "Data_Pubblicazione")
+    fieldwork_end = optional_archive_date(detail, "DataRealizzazioneA")
+    if review is not None and review.source_query and not review.source_query.matches(
+        series_id, fieldwork_end, published
+    ):
+        return None
 
     button = detail.select_one('input[type="submit"][name$="DomandeRisposte"]')
     if button is None:
@@ -362,6 +436,9 @@ def report(opener, url, detail, source, known_ids, today, review=None):
         any(fragment in normalize(item.get("value", "")) for fragment in (
             "INTENZIONIDIVOTO", "QUALEPARTITOVOT", "PERQUALEPARTIT", "QUALELISTAVOT",
             "QUALELISTAPARTITODAREBBEILSUOVOTO", "QUALETRAQUESTELISTEOPARTITIVOT",
+            "AQUALEDEISEGUENTIPARTITIDAREBBEILSUOVOTO",
+            "COSAVOTEREBBEALLEPROSSIMEELEZIONIPOLITICHE", "CHIVOTEREBBESE",
+            "SESIVOTASSEOGGIPERLEPOLITICHE",
         ))
         for item in all_questions
     )
@@ -379,14 +456,12 @@ def report(opener, url, detail, source, known_ids, today, review=None):
         return None
 
     if review is not None:
-        published_text = detail.select_one('p[id$="ReadOnly_Data_Pubblicazione"]')
-        try:
-            published = archive_date(published_text.get_text(strip=True)).isoformat() if published_text else None
-        except ValueError:
-            published = None
+        series = {}
+        if series_id and fieldwork_end and fieldwork_end <= today:
+            series = {"sourceSeries": series_id, "fieldworkEnd": fieldwork_end.isoformat()}
         review.add(
             pdf, documentId=document_id, title=field("Titolo"), pollster=pollster,
-            commissioner=commissioner, publishedAt=published,
+            commissioner=commissioner, publishedAt=published.isoformat() if published else None, **series,
         )
         if review.documents_only or not supported_series or len(eligible) != 1 or not adult_sample:
             return None
@@ -434,11 +509,35 @@ def report(opener, url, detail, source, known_ids, today, review=None):
     return poll
 
 
-def open_listing(review=None):
+def open_listing(review=None, archive_author=None):
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     opener = partial(review.open, session) if review else partial(session.open, timeout=20)
     page(opener, ARCHIVE)
     url, listing = page(opener, LIST)
+    source_query = review.source_query if review else None
+    if archive_author or source_query:
+        rows = listing.select('input[type="submit"][name*="_Row"][name$="_DataInserimento"]')
+        if review is not None and rows:
+            review.latest_deposit_on = archive_date(listing_row(rows[0])[0])
+        search = listing.select_one('input[name$="$FiltriListaSondaggi"]')
+        if not search:
+            raise RuntimeError("The official archive search filter is unavailable")
+        form = search.find_parent("form")
+        fields = {element["name"]: element.get("value", "") for element in form.select('input[type="hidden"][name]')}
+        fields[search["name"]] = search["value"]
+        filters = {}
+        if archive_author:
+            fields["ctl00$Contenuto$sbxAutore"] = "Contiene"
+            filters["Autore"] = archive_author
+        if source_query:
+            filters["DataRealizzazioneDa"] = source_query.start.strftime("%d/%m/%Y")
+            filters["DataRealizzazioneA"] = source_query.wave_date.strftime("%d/%m/%Y")
+        fields.update({f"ctl00$Contenuto${key}": value for key, value in filters.items()})
+        url, listing = page(opener, urljoin(url, form.get("action") or url), fields, referer=url)
+        for key, value in filters.items():
+            field = listing.select_one(f'input[name$="${key}"]')
+            if not field or field.get("value") != value:
+                raise RuntimeError("The official archive did not apply the search filters")
     return opener, url, listing
 
 
@@ -455,9 +554,9 @@ def listing_row(button):
     )
 
 
-def read_deposit(index, button, row, source, known_ids, today, review=None):
+def read_deposit(index, button, row, source, known_ids, today, review=None, archive_author=None):
     # The portal keeps the current deposit and question in the session.
-    opener, url, listing = open_listing(review)
+    opener, url, listing = open_listing(review, archive_author) if archive_author else open_listing(review)
     for _ in range(index):
         advance = next_page(listing)
         if advance is None:
@@ -470,28 +569,43 @@ def read_deposit(index, button, row, source, known_ids, today, review=None):
     return report(opener, url, detail, source, known_ids, today, review)
 
 
-def scan(known_ids, today, since, pages, review=None):
-    opener, url, listing = open_listing(review)
+def scan(known_ids, today, since, pages, review=None, archive_author=None):
+    opener, url, listing = open_listing(review, archive_author) if archive_author else open_listing(review)
+    source_query = review.source_query if review else None
+    series = SERIES[source_query.series] if source_query else None
     for index in range(pages):
         rows = listing.select('input[type="submit"][name*="_Row"][name$="_DataInserimento"]')
         if not rows:
+            if source_query:
+                return
             raise RuntimeError("Official archive listing did not return any deposits")
         for button in rows:
             row = listing_row(button)
             date_text, author, commissioner = row
             submitted = archive_date(date_text)
+            if review is not None and (review.latest_deposit_on is None or submitted > review.latest_deposit_on):
+                review.latest_deposit_on = submitted
             if submitted < since:
                 return
             source = source_name(author, commissioner)
+            if archive_author == "SWG" and source != ("SWG", "La7"):
+                continue
+            if series and not re.fullmatch(series["author"], archive_key(author)):
+                continue
+            if review is not None and review.sources_only and not monitored_author(author):
+                continue
             if source is None and review is None:
                 continue
             try:
-                poll = read_deposit(index, button, row, source, known_ids, today, review)
+                options = {"archive_author": archive_author} if archive_author else {}
+                poll = read_deposit(index, button, row, source, known_ids, today, review, **options)
             except UnsupportedReport as error:
                 if review is None:
                     print(f"{submitted} {author} / {commissioner}: needs review ({error})")
                 else:
                     review.warnings.append(f"{submitted} · {author} / {commissioner}: {error}.")
+                    if source_query:
+                        review.fail("Alcune schede corrispondenti richiedono una verifica manuale.")
                 continue
             except (TimeoutError, URLError) as error:
                 if review is None:
@@ -522,6 +636,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=int, default=5)
     parser.add_argument("--since", type=date.fromisoformat)
+    parser.add_argument("--swg-only", action="store_true", help="Use the official author filter to look for SWG/La7 deposits")
+    parser.add_argument("--sources-only", action="store_true", help="Look for official deposits for monitored source series")
+    parser.add_argument("--source-series", choices=SERIES)
+    parser.add_argument("--source-date", type=date.fromisoformat)
     parser.add_argument("--revision-report", type=Path, help="Record suspected archive revisions without publishing them")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--dry-run", action="store_true")
@@ -530,6 +648,10 @@ def main():
     args = parser.parse_args()
     if args.pages < 1:
         parser.error("--pages must be positive")
+    if (args.swg_only or args.sources_only) and not args.review_db:
+        parser.error("--swg-only and --sources-only require --review-db")
+    if bool(args.source_series) != bool(args.source_date) or (args.source_series and not args.sources_only):
+        parser.error("--source-series and --source-date must be used together with --sources-only")
     today = datetime.now(timezone.utc).date()
     if args.review_db:
         from pipeline.poll_database import load_pdf, rpc, save_review
@@ -539,21 +661,38 @@ def main():
     else:
         snapshot = json.loads(SNAPSHOT.read_bytes())
         history = json.loads(HISTORY.read_bytes())
-    since = args.since or date.fromisoformat(snapshot["retrievedOn"]) - timedelta(days=7)
+    scoped = args.swg_only or args.sources_only
+    if scoped:
+        since = args.since or today - timedelta(days=14)
+    else:
+        since = args.since or date.fromisoformat(snapshot["retrievedOn"]) - timedelta(days=7)
     known_ids = {row["documentId"] for data in (snapshot, history) for row in data["polls"]}
+    if args.source_series:
+        search_source_history(rpc, load_pdf, save_review, known_ids, today, args.pages,
+                              target=(args.source_series, args.source_date.isoformat()))
+        return
+    if args.sources_only:
+        search_source_history(rpc, load_pdf, save_review, known_ids, today, args.pages)
+        database = rpc("admin_poll_datasets")
     if args.review or args.review_db:
-        review = PollReview(documents_only=args.review_db)
+        review = PollReview(documents_only=args.review_db, sources_only=args.sources_only)
         polls = []
         try:
-            polls.extend(scan(known_ids.copy(), today, since, args.pages, review))
+            scan_options = {"archive_author": "SWG"} if args.swg_only else {}
+            polls.extend(scan(known_ids.copy(), today, since, args.pages, review, **scan_options))
         except (URLError, TimeoutError, RuntimeError) as error:
             review.fail(f"Controllo interrotto dall’archivio ufficiale ({error}).")
         if args.review_db:
             previous = database.get("review")
             review.reuse_equivalent_pdfs(previous, polls, load_pdf)
-            save_review(review.result(since, polls, known_ids, previous), review.pdfs, previous)
+            save_review(review.result(since, polls, known_ids, previous, archive_only=scoped),
+                        review.pdfs, previous)
         else:
             review.save(since, polls, known_ids)
+        if review.latest_deposit_on:
+            print(f"Latest deposit visible in the official archive: {review.latest_deposit_on}")
+        if not review.complete:
+            print(f"The official archive check was partial ({len(review.unavailable)} unavailable deposits).")
         print(f"{len(review.deposits)} official reports downloaded for local review")
         return
     try:
@@ -579,6 +718,40 @@ def main():
         temporary = SNAPSHOT.with_suffix(".tmp")
         temporary.write_bytes((json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n").encode())
         temporary.replace(SNAPSHOT)
+
+
+def search_source_history(rpc, load_pdf, save_review, known_ids, today, pages, *, target=None):
+    waves = rpc("admin_poll_sources")["waves"]
+    previous = rpc("admin_poll_datasets").get("review") or {}
+    checks = previous.get("sourceHistoricalChecks", {})
+    if target:
+        waves = [wave for wave in waves if (wave["series"], wave["surveyDate"]) == target]
+        if not waves:
+            raise RuntimeError("The source wave is no longer available")
+    else:
+        cutoff = (today - timedelta(days=14)).isoformat()
+        retry_before = (today - timedelta(days=7)).isoformat()
+        waves = [
+            wave for wave in waves if not wave["deposits"] and wave["surveyDate"] < cutoff
+            and checks.get(f'{wave["series"]}:{wave["surveyDate"]}', {}).get("checkedAt", "") < retry_before
+        ][:2]
+
+    for wave in waves:
+        query = SourceArchiveQuery.from_wave(wave)
+        review = PollReview(documents_only=True, sources_only=True, source_query=query)
+        review.deadline = monotonic() + 30
+        try:
+            list(scan(known_ids.copy(), today, date.min, pages, review))
+        except (URLError, TimeoutError, RuntimeError) as error:
+            review.fail(f"Ricerca storica interrotta dall’archivio ufficiale ({error}).")
+        review.source_historical_checks[query.key] = {
+            "checkedAt": datetime.now(timezone.utc).isoformat(),
+            "complete": review.complete,
+        }
+        previous = rpc("admin_poll_datasets").get("review")
+        review.reuse_equivalent_pdfs(previous, [], load_pdf)
+        save_review(review.result(query.start, [], known_ids, previous, archive_only=True), review.pdfs, previous)
+        print(f"{query.key}: {len(review.deposits)} reports, complete={review.complete}")
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ import {
 import {
   annualPartyPolling,
   currentPollCutoff,
-  nationalPollDetails,
+  nationalPollArchive,
   nationalPolling,
   partyPolling,
   pollDateRange,
@@ -580,8 +580,8 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     2,
   );
   const archive = page.getByRole("region", { name: "Survey archive" });
-  const count = nationalPollDetails.length;
-  const firmSurveys = nationalPollDetails.filter(
+  const count = nationalPollArchive.length;
+  const firmSurveys = nationalPollArchive.filter(
     ({ pollster }) => pollster === "YouTrend",
   );
   await expect(archive.getByRole("status")).toHaveText(
@@ -1261,8 +1261,10 @@ test("the exported simulator starts from the national polls and can reset", asyn
     }),
   ).toBeVisible();
   await expect(
-    simulator.getByRole("link", { name: /Polling average as of/ }),
-  ).toHaveAttribute("href", "#party-polls");
+    simulator.getByRole("link", {
+      name: /Simulator baseline from the map projection/,
+    }),
+  ).toHaveAttribute("href", "/en/methodology/#map-projection");
   await expect(simulator.locator(".hemicycle circle")).toHaveCount(400);
   await simulator.getByText("Adjust vote weights").click();
   await expect
@@ -1296,6 +1298,8 @@ test("the exported simulator starts from the national polls and can reset", asyn
     leadingParty.getByRole("cell", { name: displayedShare }),
   ).toBeVisible();
   await expect(
-    simulator.getByRole("link", { name: /Polling average as of/ }),
+    simulator.getByRole("link", {
+      name: /Simulator baseline from the map projection/,
+    }),
   ).toBeVisible();
 });

@@ -5,7 +5,8 @@ export function usesProductionPollJobs() {
 }
 
 export async function dispatchProductionPollJob(
-  operation: "extract" | "import",
+  operation: "extract" | "import" | "sources" | "source-history",
+  target?: { series: string; surveyDate: string },
 ) {
   const token = process.env.ELECTIONOPEN_GITHUB_ACTIONS_TOKEN;
   if (!token)
@@ -19,7 +20,16 @@ export async function dispatchProductionPollJob(
         Accept: "application/vnd.github+json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ref: "main", inputs: { operation } }),
+      body: JSON.stringify({
+        ref: "main",
+        inputs: {
+          operation,
+          ...(target && {
+            source_series: target.series,
+            source_date: target.surveyDate,
+          }),
+        },
+      }),
       signal: AbortSignal.timeout(8_000),
       redirect: "error",
     },

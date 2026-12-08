@@ -75,10 +75,10 @@ export default async function PollsPage({ params }: Props) {
   const {
     analytics,
     current: nationalPolling,
-    details,
+    history,
     localIds,
   } = await sitePolling();
-  const surveys = details.toSorted(
+  const surveys = history.polls.toSorted(
     (a, b) =>
       b.publishedAt.localeCompare(a.publishedAt) ||
       b.fieldworkEnd.localeCompare(a.fieldworkEnd) ||

@@ -104,6 +104,7 @@ const en = {
   partyProfileCredits: "Symbol credits",
   credits: "Credits",
   partyPollDocument: "Deposit no.",
+  partyPollDirectSource: "Direct source",
   partyPollCommissioner: "Commissioner",
   partyPollFieldwork: "Fieldwork",
   downloadPartyPolls: "Download polling data",
@@ -112,7 +113,7 @@ const en = {
   nationalPollsDescription:
     "Voting intentions in Italy, with the polling average, recent trends and the results of each survey.",
   openPolls: "Explore national polls",
-  nationalPollsAsOf: "Latest publication",
+  nationalPollsAsOf: "Latest survey included in the average",
   pollArchiveTitle: "Survey archive",
   pollArchiveCount: "Surveys shown",
   pollArchiveLocalPreview: "in local preview",
@@ -187,7 +188,7 @@ const en = {
   example: "Demo polling charts",
   demoPollsTitle: "Demo polls",
   demoNotice: "The demonstration polling charts use fictional data.",
-  updated: "Latest national poll publication",
+  updated: "Latest national poll included in the average",
   politicalOrientation: {
     title: "Voting intention by political orientation",
     description: "Shares among respondents who expressed a voting intention.",
@@ -248,7 +249,7 @@ const en = {
   },
   simulatorTitle: "Seat simulator",
   simulatorDescription: "Simplified proportional scenario",
-  simulatorPolling: "Polling average as of",
+  simulatorPolling: "Simulator baseline from the map projection as of",
   simulatorCustom: "Custom vote weights",
   simulatorNote:
     "The simulator uses largest remainders in one national district. Electoral thresholds, coalitions and Italian allocation rules are outside this model.",
@@ -264,7 +265,8 @@ const en = {
   mapProjection: "Projection",
   mapObserved: "Local polls",
   mapHistorical: "Chamber 2022",
-  mapProjectionDescription: "National polls applied to the 2022 list vote",
+  mapProjectionDescription:
+    "2022 list vote adjusted using the polling snapshot dated",
   mapHistoricalDescription: "Leading list by directly cast list votes",
   mapProjectionUnavailable: "No 2022 list vote",
   mapSearchMunicipality: "Search for a municipality",
@@ -420,6 +422,7 @@ const it: typeof en = {
   partyProfileCredits: "Crediti del simbolo",
   credits: "Crediti",
   partyPollDocument: "Deposito n.",
+  partyPollDirectSource: "Fonte diretta",
   partyPollCommissioner: "Committente",
   partyPollFieldwork: "Rilevazione",
   downloadPartyPolls: "Scarica i dati dei sondaggi",
@@ -428,7 +431,7 @@ const it: typeof en = {
   nationalPollsDescription:
     "Le intenzioni di voto in Italia, con la media dei sondaggi, gli andamenti recenti e i risultati delle singole rilevazioni.",
   openPolls: "Esplora i sondaggi nazionali",
-  nationalPollsAsOf: "Ultima pubblicazione",
+  nationalPollsAsOf: "Ultimo sondaggio incluso nella media",
   pollArchiveTitle: "Archivio delle rilevazioni",
   pollArchiveCount: "Rilevazioni mostrate",
   pollArchiveLocalPreview: "in anteprima locale",
@@ -502,7 +505,7 @@ const it: typeof en = {
   example: "Grafici dimostrativi",
   demoPollsTitle: "Sondaggi dimostrativi",
   demoNotice: "I grafici dimostrativi dei sondaggi usano dati fittizi.",
-  updated: "Ultimo sondaggio nazionale pubblicato",
+  updated: "Ultimo sondaggio nazionale incluso nella media",
   politicalOrientation: {
     title: "Intenzioni di voto per orientamento politico",
     description: "Quote tra chi ha espresso un’intenzione di voto.",
@@ -564,7 +567,7 @@ const it: typeof en = {
   },
   simulatorTitle: "Simulatore dei seggi",
   simulatorDescription: "Scenario proporzionale semplificato",
-  simulatorPolling: "Media dei sondaggi al",
+  simulatorPolling: "Base del simulatore, proiezione del",
   simulatorCustom: "Pesi di voto personalizzati",
   simulatorNote:
     "Il simulatore usa i maggiori resti in un collegio nazionale unico. Soglie, coalizioni e regole elettorali italiane sono fuori dal modello.",
@@ -581,7 +584,7 @@ const it: typeof en = {
   mapObserved: "Sondaggi locali",
   mapHistorical: "Camera 2022",
   mapProjectionDescription:
-    "Sondaggi nazionali applicati ai voti di lista del 2022",
+    "Voti di lista del 2022 adattati ai sondaggi disponibili al",
   mapHistoricalDescription: "Prima lista per voti espressi direttamente",
   mapProjectionUnavailable: "Senza voto di lista nel 2022",
   mapSearchMunicipality: "Cerca un comune",

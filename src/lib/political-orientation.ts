@@ -20,14 +20,17 @@ type Classification = {
 
 const pollingAlignmentStart = {
   "it-ir-04": "2024-12-17",
+  "it-ir-05": "2026-08-08",
   "it-ir-20": "2024-12-17",
   "it-ir-29": "2024-12-17",
   "it-ir-41": "2024-12-17",
   "it-ir-47": "2026-11-07",
   "it-ir-51": "2025-02-16",
   "it-ir-52": "2025-09-04",
+  "it-ir-56": "2025-05-15",
   "it-ir-63": "2024-12-17",
-  "it-ir-78": "2026-11-27",
+  "it-ir-74": "2025-06-28",
+  "it-ir-78": "2026-06-14",
 };
 
 export const partyOrientations: Partial<Record<string, Classification>> =

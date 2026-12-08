@@ -134,7 +134,12 @@ export function PollArchive({
                   </div>
                   <div>
                     <dt>{text.partyPollDocument}</dt>
-                    <dd>{poll.documentId}</dd>
+                    <dd>
+                      {poll.sourcePublication
+                        ? (poll.sourcePublication.depositId ??
+                          text.partyPollDirectSource)
+                        : poll.documentId}
+                    </dd>
                   </div>
                   <div>
                     <dt>{text.pollBallotType}</dt>

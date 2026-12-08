@@ -192,7 +192,7 @@ export function ElectionMap({
                 : text.mapHistoricalDescription}
             {!observed && (
               <>
-                {" · "}
+                {projected ? " " : " · "}
                 <time
                   dateTime={
                     projected

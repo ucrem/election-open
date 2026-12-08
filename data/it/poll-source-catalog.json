@@ -1,0 +1,459 @@
+{
+  "series": [
+    {
+      "id": "swg-la7-national",
+      "institute": "SWG",
+      "edition": "TG La7",
+      "author": "SWG(?:SPA)?",
+      "commissioner": "LA7"
+    },
+    {
+      "id": "youtrend-sky",
+      "institute": "YouTrend / Quorum",
+      "edition": "Sky TG24",
+      "author": "YOUTREND|QUORUM(?:SRL)?|QUORUMYOUTREND|YOUTRENDQUORUM",
+      "commissioner": "SKYTG24|SKYITALIASRL"
+    },
+    {
+      "id": "lab21-riformista",
+      "institute": "LAB21",
+      "edition": "Politicometro · Il Riformista",
+      "author": "(?:LAB21|21LAB)(?:SRL)?",
+      "commissioner": "(?:IL)?RIFO(?:R)?MISTA"
+    },
+    {
+      "id": "lab21-affari",
+      "institute": "LAB21",
+      "edition": "Affaritaliani",
+      "author": "(?:LAB21|21LAB)(?:SRL)?",
+      "commissioner": "AFFARITALIANI(?:IT)?"
+    },
+    {
+      "id": "only-numbers-rai",
+      "institute": "Only Numbers",
+      "edition": "Porta a Porta",
+      "author": "ONLYNUMBERS(?:SRL)?",
+      "commissioner": "RAIPORTAAPORTA"
+    },
+    {
+      "id": "only-numbers-rti",
+      "institute": "Only Numbers",
+      "edition": "Realpolitik",
+      "author": "ONLYNUMBERS(?:SRL)?",
+      "commissioner": "RTI(?:RETITELEVISIVEITALIANESPA|REALPOLITIK)?",
+      "media": "REALPOLITIK"
+    },
+    {
+      "id": "emg-tg3",
+      "institute": "EMG",
+      "edition": "TG3",
+      "author": "EMG(?:ACQUA|DIFFERENT)?(?:SRL|SPA)?",
+      "commissioner": "RAITG3|TG3|RAI|RAIRADIOTELEVISIONEITALIANASPA|EMG(?:DIFFERENT)?",
+      "media": "TG3|LASTAMPA"
+    },
+    {
+      "id": "ipsos-corriere",
+      "institute": "Ipsos Doxa",
+      "edition": "Corriere della Sera",
+      "author": "IPSOS(?:DOXA)?(?:SRL|SPA)?",
+      "commissioner": "(?:IL)?CORRIEREDELLASERA|RCS(?:MEDIAGROUPSPA)?"
+    },
+    {
+      "id": "eumetra-la7",
+      "institute": "Eumetra",
+      "edition": "Piazzapulita",
+      "author": "EUMETRA(?:MR)?(?:SRL|SPA)?",
+      "commissioner": "BAN[I]?JAY?ITALIASRL|LA7|BAN[I]?JAYAITALIASRL",
+      "media": "PIAZZAPULITA"
+    },
+    {
+      "id": "termometro-national",
+      "institute": "Termometro Politico",
+      "edition": "Sondaggi nazionali",
+      "author": "TERMOMETROPOLITICO",
+      "commissioner": "TRUEDATA|TERMOMETROPOLITICO"
+    },
+    {
+      "id": "noto-rai",
+      "institute": "Noto Sondaggi",
+      "edition": "Porta a Porta",
+      "author": "NOTO(?:SONDAGGI)?(?:SRL)?|IPR(?:MARKETING)?",
+      "commissioner": "RAIPORTAAPORTA|RAI",
+      "media": "PORTAAPORTA"
+    },
+    {
+      "id": "bidimedia-national",
+      "institute": "BiDiMedia",
+      "edition": "Sondaggi nazionali",
+      "author": "(?:SONDAGGI)?BIDIMEDIA(?:SRL)?",
+      "commissioner": "(?:SONDAGGI)?BIDIMEDIA(?:SRL)?|AUTOCOMMISSIONATO|AUTOPRODOTTO"
+    },
+    {
+      "id": "ixe-national",
+      "institute": "Ixè",
+      "edition": "Osservatorio Politico Nazionale",
+      "author": "(?:ISTITUTO)?IXE?(?:SRL)?",
+      "commissioner": "(?:ISTITUTO)?IXE?(?:SRL)?|AUTOCOMMISSIONATO|AUTOPRODOTTO"
+    },
+    {
+      "id": "piepoli-national",
+      "institute": "Istituto Piepoli",
+      "edition": "Intenzioni di voto",
+      "author": "(?:ISTITUTO)?PIEPOLI(?:SPA|SRL)?",
+      "commissioner": "(?:ISTITUTO)?PIEPOLI(?:SPA|SRL)?|LA7"
+    },
+    {
+      "id": "cluster17-fatto",
+      "institute": "Cluster17",
+      "edition": "Il Fatto Quotidiano",
+      "author": "CLUSTER17(?:SAS)?",
+      "commissioner": "(?:IL)?FATTOQUOTIDIANO|SEIF"
+    },
+    {
+      "id": "tecne-dire",
+      "institute": "Tecnè",
+      "edition": "Agenzia Dire",
+      "author": "TECNE(?:SRL|SPA)?",
+      "commissioner": "(?:AGENZIA)?DIRE"
+    },
+    {
+      "id": "demopolis-national",
+      "institute": "Demopolis",
+      "edition": "Barometro Politico",
+      "author": "(?:ISTITUTO)?DEMOPOLIS(?:SRL|ISTITUTODIRICERCHE)?",
+      "commissioner": "(?:ISTITUTO)?DEMOPOLIS(?:SRL)?|BAROMETROPOLITICODEMOPOLIS|AUTOCOMMISSIONATO|LA7",
+      "media": "DEMOPOLIS|OTTOEMEZZO|LA7|9COLONNEILGIORNALEFANPAGE"
+    }
+  ],
+  "channels": [
+    {
+      "id": "la7",
+      "series": "swg-la7-national",
+      "name": "TG La7",
+      "role": "Testata",
+      "url": "https://tg.la7.it/listing/sondaggi",
+      "adapter": "la7"
+    },
+    {
+      "id": "swg",
+      "series": "swg-la7-national",
+      "name": "Radar SWG",
+      "role": "Istituto",
+      "url": "https://www.swg.it/osservatorio",
+      "adapter": "swg"
+    },
+    {
+      "id": "sky-tg24",
+      "series": "youtrend-sky",
+      "name": "Sky TG24",
+      "role": "Committente",
+      "url": "https://tg24.sky.it/argomenti/youtrend",
+      "links": "/politica/(?:video/)?20",
+      "candidate": "sondagg|intenzioni di voto",
+      "require": "you *trend",
+      "ballotStart": "intenzioni di voto\\s+fratelli",
+      "ballotStop": "intenzioni di voto per coalizione",
+      "examples": [
+        "https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte"
+      ]
+    },
+    {
+      "id": "youtrend",
+      "series": "youtrend-sky",
+      "name": "YouTrend",
+      "role": "Istituto",
+      "url": "https://www.youtrend.it/category/sondaggi-elettorali/",
+      "candidate": "sondagg|intenzioni di voto",
+      "require": "sky *tg24"
+    },
+    {
+      "id": "il-riformista",
+      "series": "lab21-riformista",
+      "name": "Il Riformista",
+      "role": "Testata",
+      "url": "https://www.ilriformista.it/?s=politicometro",
+      "candidate": "sondagg|politicometro",
+      "require": "politicometro",
+      "examples": [
+        "https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/"
+      ]
+    },
+    {
+      "id": "affaritaliani",
+      "series": "lab21-affari",
+      "name": "Affaritaliani",
+      "role": "Committente",
+      "url": "https://www.affaritaliani.it/politica/",
+      "links": "/politica/",
+      "candidate": "sondagg|intenzioni di voto",
+      "require": "lab *21|baldassari",
+      "examples": [
+        "https://www.affaritaliani.it/politica/sondaggi-onorato-e-il-nome-a-sorpresa-per-guidare-il-campo-largo-sul-podio-con-conte-e-schlein.html"
+      ]
+    },
+    {
+      "id": "adnkronos-porta-a-porta",
+      "series": "only-numbers-rai",
+      "name": "Adnkronos",
+      "role": "Testata",
+      "url": "https://www.adnkronos.com/politica/",
+      "links": "/politica/",
+      "candidate": "sondagg|intenzioni di voto",
+      "require": "only numbers",
+      "alsoRequire": "porta a porta",
+      "ballotStop": "in generale, il campo largo|nell['’]ipotesi in cui",
+      "examples": [
+        "https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L"
+      ]
+    },
+    {
+      "id": "rai-only-numbers",
+      "series": "only-numbers-rai",
+      "name": "RaiPlay · Porta a Porta",
+      "role": "Committente",
+      "url": "https://www.raiplay.it/programmi/portaaporta",
+      "links": "/(?:video|dirette)/",
+      "candidate": "sondagg|ghisleri|only.numbers",
+      "require": "only numbers|ghisleri"
+    },
+    {
+      "id": "mediaset-realpolitik",
+      "series": "only-numbers-rti",
+      "name": "Mediaset · Realpolitik",
+      "role": "Committente",
+      "url": "https://mediasetinfinity.mediaset.it/programmi-tv/realpolitik_SE000000002501",
+      "links": "/video/realpolitik/",
+      "candidate": "sondagg|ghisleri",
+      "require": "only numbers|ghisleri"
+    },
+    {
+      "id": "libero-realpolitik",
+      "series": "only-numbers-rti",
+      "name": "Libero · Realpolitik",
+      "role": "Testata",
+      "url": "https://www.liberoquotidiano.it/politica/",
+      "candidate": "sondagg|gh[i]?ls?eri|ghisleri",
+      "require": "only numbers",
+      "alsoRequire": "realpolitik",
+      "examples": [
+        "https://www.liberoquotidiano.it/news/politica/il-sondaggio-ghilseri-chi-sale-e-chi-scende-ce-una-sorpresa-clamorosa/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://www.liberoquotidiano.it/news/politica/il-sondaggio-ghilseri-chi-sale-e-chi-scende-ce-una-sorpresa-clamorosa/": "2026-11-26"
+      }
+    },
+    {
+      "id": "tg3-emg",
+      "series": "emg-tg3",
+      "name": "RaiNews · TG3",
+      "role": "Committente",
+      "url": "https://www.rainews.it/notiziari/tg3",
+      "candidate": "sondagg|emg|masia",
+      "require": "\\bemg\\b|fabrizio masia"
+    },
+    {
+      "id": "la-stampa-emg",
+      "series": "emg-tg3",
+      "name": "La Stampa · Osservatorio EMG",
+      "role": "Testata",
+      "url": "https://www.lastampa.it/politica/",
+      "candidate": "sondagg|emg|masia",
+      "require": "osservatorio emg|fabrizio masia",
+      "examples": [
+        "https://www.lastampa.it/politica/2026/12/03/news/sondaggio_emg_centrodestra_centrosinistra-15816545/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://www.lastampa.it/politica/2026/12/03/news/sondaggio_emg_centrodestra_centrosinistra-15816545/": "2026-12-01"
+      }
+    },
+    {
+      "id": "bidimedia-emg",
+      "series": "emg-tg3",
+      "name": "BiDiMedia · EMG",
+      "role": "Ripresa con dati",
+      "url": "https://sondaggibidimedia.com/",
+      "candidate": "sondaggio.emg",
+      "require": "emg",
+      "alsoRequire": "tg3",
+      "examples": [
+        "https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/"
+      ]
+    },
+    {
+      "id": "ipsos",
+      "series": "ipsos-corriere",
+      "name": "Ipsos Doxa",
+      "role": "Istituto",
+      "url": "https://www.ipsos.com/it-it/sondaggi-politici-oggi",
+      "adapter": "rolling",
+      "require": "corriere della sera"
+    },
+    {
+      "id": "corriere-ipsos",
+      "series": "ipsos-corriere",
+      "name": "Corriere della Sera",
+      "role": "Committente",
+      "url": "https://www.corriere.it/politica/",
+      "links": "/politica/",
+      "candidate": "sondagg|pagnoncelli|ipsos",
+      "require": "ipsos|pagnoncelli"
+    },
+    {
+      "id": "piazzapulita",
+      "series": "eumetra-la7",
+      "name": "La7 · Piazzapulita",
+      "role": "Programma",
+      "url": "https://www.la7.it/piazzapulita",
+      "links": "/piazzapulita/(?:video|articolo)/",
+      "candidate": "sondagg|eumetra|mannheimer",
+      "require": "eumetra|mannheimer",
+      "examples": [
+        "https://www.la7.it/piazzapulita/video/sondaggi-eumetra-campo-largo-avanti-di-02-punti-sui-partiti-di-governo-in-calo-futuro-nazionale-23-10-2026-662958"
+      ],
+      "exampleFieldworkEnd": {
+        "https://www.la7.it/piazzapulita/video/sondaggi-eumetra-campo-largo-avanti-di-02-punti-sui-partiti-di-governo-in-calo-futuro-nazionale-23-10-2026-662958": "2026-10-21"
+      }
+    },
+    {
+      "id": "termometro",
+      "series": "termometro-national",
+      "name": "Termometro Politico",
+      "role": "Istituto",
+      "url": "https://www.termometropolitico.it/sondaggi1/i-nostri-sondaggi",
+      "candidate": "sondagg|intenzioni di voto",
+      "examples": [
+        "https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html"
+      ]
+    },
+    {
+      "id": "rai-noto",
+      "series": "noto-rai",
+      "name": "RaiPlay · Porta a Porta",
+      "role": "Committente",
+      "url": "https://www.raiplay.it/programmi/portaaporta",
+      "links": "/(?:video|dirette)/",
+      "candidate": "sondagg|antonio.noto",
+      "require": "noto sondaggi|antonio noto",
+      "scenario": true
+    },
+    {
+      "id": "libero-noto",
+      "series": "noto-rai",
+      "name": "Libero · Noto",
+      "role": "Testata",
+      "url": "https://www.liberoquotidiano.it/politica/",
+      "candidate": "sondaggio.noto",
+      "require": "istituto noto|noto sondaggi",
+      "alsoRequire": "porta a porta",
+      "scenario": true,
+      "examples": [
+        "https://www.liberoquotidiano.it/news/politica/sondaggio-noto-cosa-succede-se-vincono-conte-o-schlein-due-scenari-clamorosi-sinistra-in-trappola/"
+      ]
+    },
+    {
+      "id": "bidimedia",
+      "series": "bidimedia-national",
+      "name": "BiDiMedia",
+      "role": "Istituto",
+      "url": "https://sondaggibidimedia.it/",
+      "candidate": "sondaggio.bidimedia",
+      "excludeTitle": "le coalizioni|sicilia|giovani e politica",
+      "examples": [
+        "https://sondaggibidimedia.it/2026/11/12/sondaggio-bidimedia-11-novembre-2026/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://sondaggibidimedia.it/2026/11/12/sondaggio-bidimedia-11-novembre-2026/": "2026-11-11"
+      }
+    },
+    {
+      "id": "ixe",
+      "series": "ixe-national",
+      "name": "Istituto Ixè",
+      "role": "Istituto",
+      "url": "https://www.istitutoixe.it/archivio-ricerche-i-nostri-dati/",
+      "candidate": "intenzioni.di.voto",
+      "nationalReport": "/Ixe-Politico[^/]*\\.pdf$",
+      "examples": [
+        "https://www.istitutoixe.it/2026/11/11/intenzioni-di-voto-novembre-2026/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://www.istitutoixe.it/2026/11/11/intenzioni-di-voto-novembre-2026/": "2026-11-09"
+      }
+    },
+    {
+      "id": "piepoli",
+      "series": "piepoli-national",
+      "name": "Istituto Piepoli",
+      "role": "Istituto",
+      "url": "https://www.istitutopiepoli.it/news/",
+      "candidate": "sondagg|intenzioni di voto"
+    },
+    {
+      "id": "bidimedia-piepoli",
+      "series": "piepoli-national",
+      "name": "BiDiMedia · Piepoli",
+      "role": "Ripresa con dati",
+      "url": "https://sondaggibidimedia.com/",
+      "candidate": "sondaggio.piepoli",
+      "require": "istituto piepoli",
+      "examples": [
+        "https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/"
+      ]
+    },
+    {
+      "id": "cluster17",
+      "series": "cluster17-fatto",
+      "name": "Cluster17",
+      "role": "Istituto",
+      "url": "https://cluster17.com/category/sondages/",
+      "candidate": "itali|fatto.quotidiano",
+      "require": "fatto quotidiano",
+      "examples": [
+        "https://cluster17.com/intentions-de-vote-pour-les-elections-legislatives-italiennes-fratelli-ditalia-reste-largement-en-tete-mais-lemergence-de-futuro-nazionale-rebat-les-cartes-a-droite/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://cluster17.com/intentions-de-vote-pour-les-elections-legislatives-italiennes-fratelli-ditalia-reste-largement-en-tete-mais-lemergence-de-futuro-nazionale-rebat-les-cartes-a-droite/": "2026-09-24"
+      }
+    },
+    {
+      "id": "il-fatto-cluster17",
+      "series": "cluster17-fatto",
+      "name": "Il Fatto Quotidiano",
+      "role": "Committente",
+      "url": "https://www.ilfattoquotidiano.it/?s=cluster+17",
+      "candidate": "cluster.?(?:17)|sondagg",
+      "require": "cluster\\s*17",
+      "examples": [
+        "https://www.ilfattoquotidiano.it/in-edicola/articoli/2026/10/05/il-sondaggio-cluster-17-per-il-fatto-il-campo-largo-puo-vincere-la-destra-sempre-ostaggio-dei-voti-di-vannacci/8527450/"
+      ],
+      "exampleFieldworkEnd": {
+        "https://www.ilfattoquotidiano.it/in-edicola/articoli/2026/10/05/il-sondaggio-cluster-17-per-il-fatto-il-campo-largo-puo-vincere-la-destra-sempre-ostaggio-dei-voti-di-vannacci/8527450/": "2026-09-24"
+      }
+    },
+    {
+      "id": "dire-tecne",
+      "series": "tecne-dire",
+      "name": "Agenzia Dire",
+      "role": "Committente",
+      "url": "https://www.dire.it/?s=sondaggio+tecne",
+      "candidate": "sondagg|tecn[eèé]",
+      "require": "tecn[eèé]",
+      "examples": [
+        "https://www.dire.it/04-07-2026/1253387-sondaggio-dire-tecne-il-campo-largo-tallona-il-centrodestra-cresce-vannacci/"
+      ]
+    },
+    {
+      "id": "demopolis",
+      "series": "demopolis-national",
+      "name": "Barometro Demopolis",
+      "role": "Istituto",
+      "url": "https://www.demopolis.it/?cat=4",
+      "candidate": "barometro|intenzioni.di.voto|peso.dei.partiti",
+      "publicationText": "article .entry-inner > p.wp-block-paragraph",
+      "examples": ["https://www.demopolis.it/?p=13478"],
+      "exampleFieldworkEnd": {
+        "https://www.demopolis.it/?p=13478": "2026-07-29"
+      }
+    }
+  ]
+}

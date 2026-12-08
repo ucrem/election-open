@@ -43,6 +43,37 @@ describe("Italian polling options and political orientation", () => {
     ).toBeUndefined();
   });
 
+  it("uses documented alignments for individually polled parties in the November window", () => {
+    const source = nationalPolling.polls[0]!;
+    const date = "2026-11-24";
+    const ballot = {
+      ...source,
+      fieldworkStart: date,
+      fieldworkEnd: date,
+      publishedAt: date,
+      results: [
+        { partyId: "it-ir-05", label: "Avanti PSI", share: 15 },
+        { partyId: "it-ir-56", label: "Noi Moderati", share: 10 },
+        { partyId: "it-ir-74", label: "Partito Liberaldemocratico", share: 15 },
+        { partyId: "it-ir-78", label: "Futuro Nazionale", share: 20 },
+        { label: "Altri", share: 40 },
+      ],
+    };
+    const result = politicalOrientation(
+      [
+        { ...ballot, pollster: "SWG" },
+        { ...ballot, pollster: "YouTrend" },
+      ],
+      date,
+    );
+    expect(result?.shares).toEqual([
+      { id: "unclassified", share: 40 },
+      { id: "right", share: 30 },
+      { id: "left", share: 15 },
+      { id: "centre", share: 15 },
+    ]);
+  });
+
   it("excludes coalition questions before publication and after the inclusive window", () => {
     const source = nationalPolling.polls.find((poll) => poll.coalitionBallot)!;
     const limit = (days: number) =>

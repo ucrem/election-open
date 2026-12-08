@@ -40,17 +40,19 @@ if (process.env.VERCEL_ENV === "production") {
       redirect: "error",
       signal: AbortSignal.timeout(10_000),
     });
-  const [pollResponse, programResponse] = await Promise.all([
-    loadData("published_polling_data"),
+  const [pollResponse, programResponse, approvalResponse] = await Promise.all([
+    loadData("site_polling_data"),
     loadData("program_catalog"),
+    loadData("export_poll_source_approvals"),
   ]);
-  if (!pollResponse.ok || !programResponse.ok)
+  if (!pollResponse.ok || !programResponse.ok || !approvalResponse.ok)
     throw new Error(
       "Apply the production Supabase migrations before deploying ElectionOpen.",
     );
-  const [published, programs] = await Promise.all([
+  const [published, programs, sourceApprovals] = await Promise.all([
     pollResponse.json(),
     programResponse.json(),
+    approvalResponse.json(),
   ]);
   if (!published?.current?.polls?.length || !published?.history?.polls?.length)
     throw new Error(
@@ -59,6 +61,10 @@ if (process.env.VERCEL_ENV === "production") {
   if (!programs?.records?.length)
     throw new Error(
       "Seed the production program catalog before deploying ElectionOpen.",
+    );
+  if (!Array.isArray(published?.sources) || !Array.isArray(sourceApprovals))
+    throw new Error(
+      "Verify that all production source approvals are available to the public polling data.",
     );
 }
 

@@ -3,12 +3,11 @@ import {
   ArrowUpRight,
   Archive,
   Check,
-  ChevronDown,
   FileText,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import {
-  Fragment,
   useActionState,
   useEffect,
   useState,
@@ -30,9 +29,13 @@ import type {
   ScenarioExtraction,
 } from "@/lib/admin-poll-review";
 import type { Survey } from "@/lib/party-polling";
+import type { DepositSourceLink } from "@/lib/admin-poll-sources";
 import { ImportPollsButton } from "./import-button";
 import { ManualDraftForm } from "./manual-draft-form";
+import { PollDetailsButton, PollDrawer } from "./poll-drawer";
+import { pollDepositPdfHref, pollSourceHref } from "./poll-navigation";
 import { PollPreparationForm } from "./poll-preparation-form";
+import styles from "./poll-table.module.css";
 
 const localDate = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "medium",
@@ -40,6 +43,15 @@ const localDate = new Intl.DateTimeFormat("it-IT", {
 });
 const localTime = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Europe/Rome",
+});
+const compactDate = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "short",
+  timeZone: "UTC",
+});
+const compactTime = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "short",
   timeStyle: "short",
   timeZone: "Europe/Rome",
 });
@@ -270,10 +282,12 @@ function ExtractionDetails({
   extraction,
   archive,
   pdf,
+  onFollowDeposit,
 }: {
   extraction: NationalVoteExtraction;
   archive: Survey[];
   pdf: string;
+  onFollowDeposit?: () => void;
 }) {
   if (extraction.status === "scenarios") {
     return (
@@ -347,6 +361,7 @@ function ExtractionDetails({
             <a
               className="underline"
               href={`#deposito-${extraction.duplicateOf}`}
+              onClick={onFollowDeposit}
             >
               Vai al deposito {extraction.duplicateOf}
             </a>
@@ -584,6 +599,300 @@ function ExtractPollButton({
   );
 }
 
+type DepositReviewRow = {
+  deposit: PollReview["deposits"][number];
+  saved?: PollDecision;
+  source?: DepositSourceLink;
+  kind: PollKind;
+  verification: keyof typeof verificationLabels;
+  handledInSources: boolean;
+};
+
+type DepositActions = {
+  publishOnline: boolean;
+  decide: (change: PollDecisionChange) => Promise<void>;
+  archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
+  preparePoll: (input: PollPreparation) => Promise<void>;
+  extractPoll: (request: PollDocument) => Promise<void>;
+};
+
+function verificationLabel(row: DepositReviewRow) {
+  if (row.source?.state === "validated") return "Validato in Fonti";
+  if (row.source?.state === "ready") return "Da validare in Fonti";
+  return verificationLabels[row.verification];
+}
+
+function extractionCount(extraction?: NationalVoteExtraction | null) {
+  if (extraction?.status === "ready") return extraction.poll.results.length;
+  if (extraction?.status === "scenarios")
+    return `${extraction.scenarios.length} scenari`;
+  if (extraction?.status === "incomplete")
+    return (
+      extraction.results.filter(({ share }) => share !== null).length ||
+      undefined
+    );
+}
+
+function DepositReviewContent({
+  row,
+  poll,
+  extraction,
+  job,
+  inHistory,
+  inScenarioHistory,
+  alreadyPublished,
+  archive,
+  actions,
+  onClose,
+}: {
+  row: DepositReviewRow;
+  poll?: ReviewPoll;
+  extraction?: NationalVoteExtraction;
+  job?: PollExtractionJob;
+  inHistory: boolean;
+  inScenarioHistory: boolean;
+  alreadyPublished: boolean;
+  archive: Survey[];
+  actions: DepositActions;
+  onClose: () => void;
+}) {
+  const { deposit, saved, source, kind, handledInSources } = row;
+  const pdf = pollDepositPdfHref(deposit.documentId);
+  const latest = job?.status === "completed" ? job.result : null;
+  const showLatest = latest && latest.dataVersion !== extraction?.dataVersion;
+  const extracting = job?.status === "queued" || job?.status === "running";
+  const canWork =
+    saved?.decision === "approved" &&
+    !alreadyPublished &&
+    !inHistory &&
+    !extracting;
+  const canExtract =
+    canWork && (!extraction || extraction.status === "incomplete");
+  const canArchive =
+    canWork &&
+    !inScenarioHistory &&
+    kind !== "scenarios" &&
+    extraction?.status === "ready";
+  const canArchiveScenarios =
+    canWork && !inScenarioHistory && extraction?.status === "scenarios";
+
+  return (
+    <>
+      <header className={styles.drawerHeader}>
+        <div className={styles.drawerHeading}>
+          <div>
+            <p className={styles.meta}>Deposito n. {deposit.documentId}</p>
+            <h2 id="poll-deposit-title">{deposit.title}</h2>
+          </div>
+          <button
+            type="button"
+            className={`admin-secondary ${styles.close}`}
+            aria-label="Chiudi deposito"
+            onClick={onClose}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+      <div
+        className={`${styles.drawerBody} ${styles.documents} ${styles.depositDetails}`}
+      >
+        <section aria-label="Scheda del deposito">
+          <dl className={styles.facts}>
+            <div>
+              <dt>Istituto</dt>
+              <dd>{deposit.pollster}</dd>
+            </div>
+            <div>
+              <dt>Committente</dt>
+              <dd>{deposit.commissioner}</dd>
+            </div>
+            {deposit.publishedAt && (
+              <div>
+                <dt>Pubblicato il</dt>
+                <dd>
+                  <time dateTime={deposit.publishedAt}>
+                    {localDate.format(new Date(deposit.publishedAt))}
+                  </time>
+                </dd>
+              </div>
+            )}
+            {deposit.importedAt && (
+              <div>
+                <dt>Acquisito il</dt>
+                <dd>
+                  <time dateTime={deposit.importedAt}>
+                    {localTime.format(new Date(deposit.importedAt))}
+                  </time>
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>Validazione</dt>
+              <dd>
+                {verificationLabel(row)}
+                {saved && !handledInSources && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <time dateTime={saved.decidedAt}>
+                      {localTime.format(new Date(saved.decidedAt))}
+                    </time>
+                  </>
+                )}
+              </dd>
+            </div>
+            {deposit.origin === "manual" && (
+              <div>
+                <dt>Origine</dt>
+                <dd>PDF caricato manualmente</dd>
+              </div>
+            )}
+            {source && (
+              <div>
+                <dt>Fonte</dt>
+                <dd>
+                  <Link href={pollSourceHref(source.series, source.surveyDate)}>
+                    Apri rilevazione in Fonti
+                  </Link>
+                </dd>
+              </div>
+            )}
+          </dl>
+          {alreadyPublished && (
+            <p className="admin-review-note">Già nel dataset pubblico</p>
+          )}
+          {inHistory && (
+            <p className="admin-review-note">
+              {actions.publishOnline
+                ? "Pubblicato sul sito"
+                : "Pubblicato in locale"}
+            </p>
+          )}
+          {inScenarioHistory && (
+            <p className="admin-review-note">Scenari nello storico locale</p>
+          )}
+          {extraction?.status === "ready" && (
+            <p className="admin-review-note">
+              {averageLabels[extraction.averagePolicy]}
+            </p>
+          )}
+        </section>
+        {(extraction || poll) && (
+          <section aria-label={`Dati del deposito ${deposit.documentId}`}>
+            {extraction ? (
+              <ExtractionDetails
+                extraction={extraction}
+                archive={archive}
+                pdf={pdf}
+                onFollowDeposit={onClose}
+              />
+            ) : (
+              poll && (
+                <>
+                  <h3>Dati estratti da verificare</h3>
+                  <DraftResults poll={poll} archive={archive} pdf={pdf} />
+                </>
+              )
+            )}
+          </section>
+        )}
+        {showLatest && (
+          <details className="admin-review-issues">
+            <summary>Esito dell’ultimo job PDF</summary>
+            <ExtractionDetails
+              extraction={latest}
+              archive={archive}
+              pdf={pdf}
+              onFollowDeposit={onClose}
+            />
+          </details>
+        )}
+        {job?.status === "failed" && (
+          <p className="admin-review-note" role="status">
+            Estrazione non riuscita
+          </p>
+        )}
+        {extracting && (
+          <p className="admin-review-note" role="status">
+            I dati compariranno qui quando l’estrazione sarà terminata.
+          </p>
+        )}
+        {canArchive && extraction.origin === "pdf" && (
+          <div>
+            <ArchivePollButton
+              key={extraction.dataVersion}
+              extraction={extraction}
+              archivePoll={actions.archivePoll}
+              publishOnline={actions.publishOnline}
+            />
+            <details className="admin-review-issues mt-2">
+              <summary>Correggi i dati estratti</summary>
+              <PollPreparationForm
+                key={extraction.dataVersion}
+                initial={extraction}
+                deposit={deposit}
+                prepare={actions.preparePoll}
+              />
+            </details>
+          </div>
+        )}
+        {canArchiveScenarios && (
+          <ArchivePollButton
+            key={extraction.dataVersion}
+            extraction={extraction}
+            archivePoll={actions.archivePoll}
+            publishOnline={actions.publishOnline}
+          />
+        )}
+        {canExtract && (
+          <div>
+            <ExtractPollButton
+              deposit={deposit}
+              extractPoll={actions.extractPoll}
+            />
+            {kind !== "scenarios" && (
+              <PollPreparationForm
+                key={extraction?.dataVersion ?? deposit.pdfSha256}
+                initial={
+                  extraction?.status === "incomplete" ? extraction : undefined
+                }
+                deposit={deposit}
+                prepare={actions.preparePoll}
+              />
+            )}
+          </div>
+        )}
+      </div>
+      <footer className={styles.drawerFooter}>
+        <div className="admin-import-actions">
+          <OutboundLink className="admin-secondary" href={`${pdf}?view=1`}>
+            <FileText size={15} aria-hidden="true" /> Apri PDF
+          </OutboundLink>
+          <a className="admin-secondary" href={pdf} download>
+            <ArrowDownToLine size={15} aria-hidden="true" /> Scarica PDF
+          </a>
+          {!handledInSources && (
+            <DecisionControls
+              deposit={deposit}
+              saved={saved}
+              decide={actions.decide}
+            />
+          )}
+          {canArchive && extraction.origin !== "pdf" && (
+            <ArchivePollButton
+              key={extraction.dataVersion ?? deposit.pdfSha256}
+              extraction={extraction}
+              archivePoll={actions.archivePoll}
+              publishOnline={actions.publishOnline}
+            />
+          )}
+        </div>
+      </footer>
+    </>
+  );
+}
+
 export function OfficialPollReview({
   review,
   archive,
@@ -591,6 +900,7 @@ export function OfficialPollReview({
   importPolls,
   addDraft,
   decisions,
+  sourceLinks,
   extractions,
   extractionJobs,
   archivedDocumentIds,
@@ -607,6 +917,7 @@ export function OfficialPollReview({
   importPolls: () => Promise<{ notice: string; pollKind?: PollKind }>;
   addDraft: (form: FormData) => Promise<PollKind>;
   decisions: PollDecision[];
+  sourceLinks: DepositSourceLink[];
   extractions: NationalVoteExtraction[];
   extractionJobs: PollExtractionJob[];
   archivedDocumentIds: number[];
@@ -622,7 +933,7 @@ export function OfficialPollReview({
     kind: PollKind;
     hash: string;
   }>();
-  const [expandedDeposit, setExpandedDeposit] = useState<number | null>(null);
+  const [selectedDeposit, setSelectedDeposit] = useState<number | null>(null);
   const hash = useSyncExternalStore(
     subscribeToHash,
     () => window.location.hash,
@@ -633,13 +944,16 @@ export function OfficialPollReview({
   const jobs = new Map(extractionJobs.map((job) => [job.documentId, job]));
   const archived = new Set(archivedDocumentIds);
   const archivedScenarios = new Set(archivedScenarioDocumentIds);
-  const published = new Set(
+  const published = new Map(
     archive
       .filter(({ documentId }) => !archived.has(documentId))
-      .map(({ documentId }) => documentId),
+      .map((poll) => [poll.documentId, poll]),
   );
   const reviewed = new Map(
     decisions.map((decision) => [decision.documentId, decision]),
+  );
+  const sources = new Map(
+    sourceLinks.map((source) => [source.documentId, source]),
   );
   const deposits = (review?.deposits ?? []).toSorted((a, b) => {
     const importedA = a.importedAt ? Date.parse(a.importedAt) : 0;
@@ -650,8 +964,9 @@ export function OfficialPollReview({
       b.documentId - a.documentId
     );
   });
-  const rows = deposits.map((deposit) => {
+  const rows: DepositReviewRow[] = deposits.map((deposit) => {
     const saved = reviewed.get(deposit.documentId);
+    const source = sources.get(deposit.documentId);
     const extraction = prepared.get(deposit.documentId);
     const kind =
       extraction?.status === "scenarios"
@@ -660,11 +975,20 @@ export function OfficialPollReview({
           (results.has(deposit.documentId) || extraction?.status === "ready"
             ? "standard"
             : "unclassified"));
+    const verification: keyof typeof verificationLabels =
+      source?.state === "validated"
+        ? "approved"
+        : source?.state === "ready"
+          ? "pending"
+          : (saved?.decision ?? "pending");
     return {
       deposit,
       saved,
       kind,
-      verification: saved?.decision ?? ("pending" as const),
+      source,
+      verification,
+      handledInSources:
+        source?.state === "validated" || source?.state === "ready",
     };
   });
   const targetId = /^#deposito-(\d+)$/.exec(hash)?.[1];
@@ -682,6 +1006,9 @@ export function OfficialPollReview({
     activeFilter === "all"
       ? categoryRows
       : categoryRows.filter((row) => row.verification === activeFilter);
+  const selectedRow = rows.find(
+    ({ deposit }) => deposit.documentId === selectedDeposit,
+  );
 
   useEffect(() => {
     if (linkedKind === kind && targetId)
@@ -715,6 +1042,14 @@ export function OfficialPollReview({
               {localTime.format(new Date(review.checkedAt))}
             </time>
             {!review.complete && " · esito parziale"}
+            {review.latestDepositOn && (
+              <>
+                {" · Ultimo deposito visibile nell’archivio: "}
+                <time dateTime={review.latestDepositOn}>
+                  {localDate.format(new Date(review.latestDepositOn))}
+                </time>
+              </>
+            )}
           </p>
         )}
       </div>
@@ -747,7 +1082,7 @@ export function OfficialPollReview({
       <div
         className="admin-import-filters"
         role="group"
-        aria-label="Filtra per stato del PDF"
+        aria-label="Filtra per stato della validazione"
       >
         {reviewFilters.map(([id, label]) => (
           <button
@@ -769,381 +1104,180 @@ export function OfficialPollReview({
         ))}
       </div>
       <div
-        className="admin-import-table-scroll"
+        className={styles.tableScroll}
         role="region"
         aria-label="Tabella depositi"
         tabIndex={0}
       >
-        <table
-          className="admin-import-table"
-          aria-label="Depositi in ordine di acquisizione"
-          role="table"
-        >
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">
-                Deposito
+        <table className={`${styles.table} ${styles.surveyTable}`}>
+          <caption className="sr-only">
+            Depositi in ordine di acquisizione
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" title="Data di pubblicazione">
+                Data
               </th>
-              <th scope="col" role="columnheader">
-                Istituto e committente
+              <th scope="col">Istituto</th>
+              <th scope="col">Validazione</th>
+              <th scope="col">Committente</th>
+              <th scope="col">Documento</th>
+              <th scope="col">Acquisito</th>
+              <th scope="col" className={styles.numericCell}>
+                Risultati acquisiti
               </th>
-              <th scope="col" role="columnheader">
-                Date
-              </th>
-              <th scope="col" role="columnheader">
-                Verifica PDF
-              </th>
-              <th scope="col" role="columnheader">
-                Dati
-              </th>
-              <th scope="col" role="columnheader">
-                Azioni
+              <th scope="col">Deposito</th>
+              <th scope="col" className={styles.optionCell}>
+                Opzioni
               </th>
             </tr>
           </thead>
-          <tbody role="rowgroup">
+          <tbody>
             {visibleRows.length === 0 && (
-              <tr role="row">
-                <td colSpan={6} className="admin-import-empty" role="cell">
+              <tr>
+                <td colSpan={9} className={styles.muted}>
                   Nessun deposito per questo stato.
                 </td>
               </tr>
             )}
-            {visibleRows.map(({ deposit, saved, verification, kind }) => {
-              const { documentId, importedAt, publishedAt } = deposit;
-              const poll = results.get(documentId);
-              const extraction = prepared.get(documentId);
+            {visibleRows.map((row) => {
+              const { deposit, source, saved, verification, handledInSources } =
+                row;
+              const { documentId, publishedAt, importedAt } = deposit;
+              const pdf = pollDepositPdfHref(documentId);
               const job = jobs.get(documentId);
-              const extractionJob = job?.status;
-              const latestResult =
-                extractionJob === "completed" ? job?.result : null;
-              const latestCount =
-                latestResult?.status === "ready"
-                  ? latestResult.poll.results.length
-                  : latestResult?.status === "incomplete"
-                    ? latestResult.results.filter(({ share }) => share !== null)
-                        .length
-                    : 0;
-              const showLatest =
-                latestResult &&
-                latestResult.dataVersion !== extraction?.dataVersion;
-              const extracting =
-                extractionJob === "queued" || extractionJob === "running";
-              const extractionStatus =
-                extractionJob === "queued"
-                  ? "Estrazione in coda"
-                  : extractionJob === "running"
-                    ? "Estrazione in corso"
-                    : extractionJob === "failed"
-                      ? "Estrazione non riuscita"
-                      : latestResult
-                        ? latestResult.status === "scenarios"
-                          ? `Job completato · ${latestResult.scenarios.length} scenari`
-                          : latestCount > 0
-                            ? latestResult.status === "incomplete"
-                              ? `Estrazione parziale · ${latestCount} quote`
-                              : `Job completato · ${latestCount} quote lette`
-                            : "Job completato · nessuna quota letta"
-                        : null;
-              const inHistory = archived.has(documentId);
-              const inScenarioHistory = archivedScenarios.has(documentId);
-              const alreadyPublished = published.has(documentId);
-              const canExtract =
-                verification === "approved" &&
-                !alreadyPublished &&
-                !inHistory &&
-                !extracting &&
-                (!extraction || extraction.status === "incomplete");
-              const canPrepare = canExtract && kind !== "scenarios";
-              const availableForArchive =
-                verification === "approved" &&
-                !inHistory &&
-                !inScenarioHistory &&
-                !alreadyPublished &&
-                !extracting;
-              const canArchive =
-                availableForArchive &&
-                kind !== "scenarios" &&
-                extraction?.status === "ready";
-              const canArchiveScenarios =
-                availableForArchive && extraction?.status === "scenarios";
-              const hasDetail =
-                !!poll ||
-                !!extraction ||
-                !!latestResult ||
-                canExtract ||
-                extracting;
-              const pdf = `/admin/importazioni/sondaggio-${documentId}.pdf`;
-              const expanded = hasDetail && expandedDeposit === documentId;
-              const detailId = `dati-deposito-${documentId}`;
+              const quoteCount =
+                source?.quoteCount ??
+                extractionCount(prepared.get(documentId)) ??
+                extractionCount(job?.result) ??
+                results.get(documentId)?.results.length ??
+                published.get(documentId)?.results.length;
+              const quoteStatus =
+                job?.status === "queued"
+                  ? "In coda"
+                  : job?.status === "running"
+                    ? "In lettura"
+                    : "—";
+              const open = () => setSelectedDeposit(documentId);
+              const state =
+                verification === "approved" || source?.state === "ready"
+                  ? "approved"
+                  : verification === "discarded"
+                    ? "discarded"
+                    : "incomplete";
               return (
-                <Fragment key={documentId}>
-                  <tr
-                    id={`deposito-${documentId}`}
-                    className="admin-import-row"
-                    role="row"
-                  >
-                    <th scope="row" role="rowheader">
-                      <span className="admin-import-id">
-                        #{documentId}
-                        {deposit.origin === "manual" && " · PDF manuale"}
-                      </span>
-                      <span className="admin-import-title">
-                        {deposit.title}
-                      </span>
-                    </th>
-                    <td role="cell">
-                      <span className="admin-import-institute">
-                        {deposit.pollster}
-                      </span>
-                      <span className="admin-import-meta">
-                        {deposit.commissioner}
-                      </span>
-                    </td>
-                    <td className="admin-import-dates" role="cell">
-                      {publishedAt && (
-                        <span>
-                          Pubbl.{" "}
-                          <time dateTime={publishedAt}>
-                            {localDate.format(new Date(publishedAt))}
-                          </time>
-                        </span>
-                      )}
-                      {importedAt && (
-                        <span>
-                          Acq.{" "}
-                          <time dateTime={importedAt}>
-                            {localTime.format(new Date(importedAt))}
-                          </time>
-                        </span>
-                      )}
-                      {!publishedAt && !importedAt && "—"}
-                    </td>
-                    <td role="cell">
-                      <span
-                        className="admin-import-status"
-                        data-status={verification}
-                        role="status"
+                <tr
+                  id={`deposito-${documentId}`}
+                  className={`${styles.surveyRow} ${styles.depositRow}`}
+                  key={documentId}
+                >
+                  <td className={styles.dateCell}>
+                    {publishedAt ? (
+                      <time dateTime={publishedAt}>
+                        {compactDate.format(new Date(publishedAt))}
+                      </time>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <th scope="row">{deposit.pollster}</th>
+                  <td>
+                    {source && handledInSources ? (
+                      <Link
+                        className={styles.status}
+                        data-state={state}
+                        href={pollSourceHref(source.series, source.surveyDate)}
                       >
-                        {verificationLabels[verification]}
+                        {verificationLabel(row)}
+                      </Link>
+                    ) : (
+                      <span className={styles.status} data-state={state}>
+                        {verificationLabel(row)}
                       </span>
-                      {saved && (
-                        <time
-                          className="admin-import-meta admin-import-decision-date"
-                          dateTime={saved.decidedAt}
-                        >
-                          {localTime.format(new Date(saved.decidedAt))}
-                        </time>
-                      )}
-                    </td>
-                    <td role="cell">
-                      {alreadyPublished ? (
-                        <span className="admin-import-meta">
-                          Già nel dataset pubblico
-                        </span>
-                      ) : hasDetail ? (
-                        <>
-                          {extractionStatus && (
-                            <span
-                              className="admin-import-meta admin-import-extraction-state"
-                              role="status"
-                            >
-                              {extractionStatus}
-                            </span>
-                          )}
-                          {extraction && !extracting && (
-                            <span
-                              className="admin-import-meta admin-import-extraction-state"
-                              data-state={extraction.status}
-                            >
-                              {extraction.status === "ready"
-                                ? inHistory
-                                  ? publishOnline
-                                    ? "Pubblicato sul sito"
-                                    : "Pubblicato in locale"
-                                  : extraction.origin === "pdf"
-                                    ? "Estrazione da controllare"
-                                    : "Pronto per la pubblicazione"
-                                : extraction.status === "duplicate"
-                                  ? "Duplicato"
-                                  : extraction.status === "scenarios"
-                                    ? inScenarioHistory
-                                      ? "Scenari nello storico locale"
-                                      : "Scenari fuori dalle medie"
-                                    : "Incompleto"}
-                            </span>
-                          )}
-                          {extraction?.status === "ready" && (
-                            <span className="admin-import-meta admin-import-extraction-state">
-                              {averageLabels[extraction.averagePolicy]}
-                            </span>
-                          )}
-                          <button
-                            className="admin-secondary admin-import-data-toggle"
-                            type="button"
-                            aria-expanded={expanded}
-                            aria-controls={detailId}
-                            onClick={() =>
-                              setExpandedDeposit(expanded ? null : documentId)
-                            }
-                          >
-                            {expanded ? "Chiudi dati" : "Vedi dati"}
-                            <ChevronDown size={14} aria-hidden="true" />
-                          </button>
-                        </>
-                      ) : (
-                        <span className="admin-import-meta">
-                          {verification === "approved"
-                            ? "Da estrarre"
-                            : verification === "discarded"
-                              ? "—"
-                              : "Dopo validazione"}
-                        </span>
-                      )}
-                    </td>
-                    <td className="admin-import-action-cell" role="cell">
-                      <div className="admin-import-actions">
-                        <a
-                          className="admin-secondary"
-                          href={`${pdf}?view=1`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FileText size={15} aria-hidden="true" /> Verifica PDF
-                        </a>
-                        <a
-                          className="admin-secondary admin-import-download"
-                          href={pdf}
-                          download
-                          aria-label="Scarica PDF"
-                          title="Scarica PDF"
-                        >
-                          <ArrowDownToLine size={16} aria-hidden="true" />
-                        </a>
-                        <DecisionControls
-                          deposit={deposit}
-                          saved={saved}
-                          decide={async (change) => {
-                            await decide(change);
-                            if (change.decision === "approved")
-                              setExpandedDeposit(documentId);
-                          }}
-                        />
-                        {canArchive && extraction.origin !== "pdf" && (
-                          <ArchivePollButton
-                            key={extraction.dataVersion ?? deposit.pdfSha256}
-                            extraction={extraction}
-                            archivePoll={archivePoll}
-                            publishOnline={publishOnline}
-                          />
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                  {hasDetail && (
-                    <tr
-                      id={detailId}
-                      className="admin-import-detail"
-                      hidden={!expanded}
-                      role="row"
+                    )}
+                  </td>
+                  <td>{deposit.commissioner}</td>
+                  <td className={styles.documentCell}>
+                    <OutboundLink
+                      href={`${pdf}?view=1`}
+                      title={`Apri PDF del deposito ${documentId}`}
                     >
-                      <td colSpan={6} role="cell">
-                        {expanded && (
-                          <section
-                            aria-label={`Dati del deposito ${documentId}`}
-                          >
-                            {extraction ? (
-                              <ExtractionDetails
-                                extraction={extraction}
-                                archive={archive}
-                                pdf={pdf}
-                              />
-                            ) : (
-                              poll && (
-                                <>
-                                  <h3>Dati estratti da verificare</h3>
-                                  <DraftResults
-                                    poll={poll}
-                                    archive={archive}
-                                    pdf={pdf}
-                                  />
-                                </>
-                              )
-                            )}
-                            {showLatest && (
-                              <details className="admin-review-issues mt-2">
-                                <summary>Esito dell’ultimo job PDF</summary>
-                                <ExtractionDetails
-                                  extraction={latestResult}
-                                  archive={archive}
-                                  pdf={pdf}
-                                />
-                              </details>
-                            )}
-                            {canArchive && extraction.origin === "pdf" && (
-                              <>
-                                <ArchivePollButton
-                                  key={extraction.dataVersion}
-                                  extraction={extraction}
-                                  archivePoll={archivePoll}
-                                  publishOnline={publishOnline}
-                                />
-                                <details className="admin-review-issues mt-2">
-                                  <summary>Correggi i dati estratti</summary>
-                                  <PollPreparationForm
-                                    key={extraction.dataVersion}
-                                    initial={extraction}
-                                    deposit={deposit}
-                                    prepare={preparePoll}
-                                  />
-                                </details>
-                              </>
-                            )}
-                            {canArchiveScenarios && (
-                              <ArchivePollButton
-                                key={extraction.dataVersion}
-                                extraction={extraction}
-                                archivePoll={archivePoll}
-                                publishOnline={publishOnline}
-                              />
-                            )}
-                            {extracting && (
-                              <p className="admin-review-note">
-                                I dati compariranno qui quando il job avrà
-                                finito.
-                              </p>
-                            )}
-                            {canExtract && (
-                              <ExtractPollButton
-                                deposit={deposit}
-                                extractPoll={extractPoll}
-                              />
-                            )}
-                            {canPrepare && (
-                              <PollPreparationForm
-                                key={
-                                  extraction?.dataVersion ?? deposit.pdfSha256
-                                }
-                                initial={
-                                  extraction?.status === "incomplete"
-                                    ? extraction
-                                    : undefined
-                                }
-                                deposit={deposit}
-                                prepare={preparePoll}
-                              />
-                            )}
-                          </section>
-                        )}
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
+                      {deposit.title}
+                    </OutboundLink>
+                  </td>
+                  <td className={styles.dateCell}>
+                    {importedAt ? (
+                      <time dateTime={importedAt}>
+                        {compactTime.format(new Date(importedAt))}
+                      </time>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td className={styles.numericCell}>
+                    {typeof quoteCount === "number"
+                      ? `${quoteCount} ${quoteCount === 1 ? "voce" : "voci"}`
+                      : (quoteCount ?? quoteStatus)}
+                  </td>
+                  <td className={styles.dateCell}>n. {documentId}</td>
+                  <td className={styles.optionCell}>
+                    <div className={styles.rowActions}>
+                      <PollDetailsButton
+                        label={`Apri deposito n. ${documentId}`}
+                        panel="poll-deposit-detail"
+                        onClick={open}
+                      />
+                      {!handledInSources && saved?.decision !== "approved" && (
+                        <button
+                          className={`admin-secondary ${styles.primaryAction}`}
+                          type="button"
+                          aria-label={`Valida PDF del deposito ${documentId}`}
+                          aria-haspopup="dialog"
+                          aria-controls="poll-deposit-detail"
+                          onClick={open}
+                        >
+                          Valida PDF
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      <PollDrawer
+        id="poll-deposit-detail"
+        titleId="poll-deposit-title"
+        className={styles.documentDrawer}
+        open={Boolean(selectedRow)}
+        onClose={() => setSelectedDeposit(null)}
+      >
+        {selectedRow && (
+          <DepositReviewContent
+            key={selectedRow.deposit.documentId}
+            row={selectedRow}
+            poll={results.get(selectedRow.deposit.documentId)}
+            extraction={prepared.get(selectedRow.deposit.documentId)}
+            job={jobs.get(selectedRow.deposit.documentId)}
+            inHistory={archived.has(selectedRow.deposit.documentId)}
+            inScenarioHistory={archivedScenarios.has(
+              selectedRow.deposit.documentId,
+            )}
+            alreadyPublished={published.has(selectedRow.deposit.documentId)}
+            archive={archive}
+            actions={{
+              publishOnline,
+              decide,
+              archivePoll,
+              preparePoll,
+              extractPoll,
+            }}
+            onClose={() => setSelectedDeposit(null)}
+          />
+        )}
+      </PollDrawer>
       {review && (
         <footer className="admin-import-footer">
           {(review.warnings.length > 0 || review.unavailable.length > 0) && (

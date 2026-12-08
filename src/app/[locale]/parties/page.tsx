@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { isLocale, messages } from "@/lib/messages";
 import { hasDocumentedPartyActivity } from "@/lib/party-activity";
 import { getPartyDetails } from "@/lib/party-details";
+import { ballotOptionId } from "@/lib/electoral-lists";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
 import { pageMetadata } from "@/lib/seo";
@@ -42,12 +43,15 @@ export default async function PartiesPage({ params }: Props) {
         sources: poll.current.documents.flatMap((id) => {
           const item = pollsById.get(id);
           const result = item?.results.find(
-            ({ partyId }) => partyId === party.id,
+            (row) => ballotOptionId(row, item.fieldworkEnd) === party.id,
           );
           return item && result
             ? [
                 {
                   documentId: item.documentId,
+                  depositId: item.sourcePublication
+                    ? item.sourcePublication.depositId
+                    : item.documentId,
                   pollster: item.pollster,
                   publishedAt: item.publishedAt,
                   publicationUrl: item.publicationUrl,

@@ -1484,6 +1484,12 @@ body:has(.party-drawer[open]) {
 .methodology-detail-links {
   @apply flex flex-wrap items-baseline gap-x-3 gap-y-1;
 }
+.methodology-orientation-sources {
+  @apply grid gap-1.5 text-sm leading-relaxed text-muted;
+}
+.methodology-orientation-sources a {
+  @apply underline underline-offset-2;
+}
 .methodology-card-link {
   @apply justify-self-end text-xs;
 }

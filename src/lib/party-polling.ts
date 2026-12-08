@@ -2,7 +2,12 @@ import { z } from "zod";
 import pollsterAliases from "../../data/it/pollster-aliases.json";
 import snapshot from "../../public/data/v1/it/national-polls.json";
 import historySnapshot from "../../public/data/v1/it/national-polls-history.json";
-import { ballotOptionId, normalizeLabel } from "./electoral-lists";
+import {
+  ballotOptionId,
+  normalizeLabel,
+  sourcePartyId,
+} from "./electoral-lists";
+import { pollCommissioner, pollText } from "./poll-text";
 import { partyRegister } from "./party-register";
 
 const percent = z.number().min(0).max(100);
@@ -18,7 +23,7 @@ const coalitionBallotSchema = z.strictObject({
     .array(
       z.strictObject({
         id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-        label: z.string().min(1),
+        label: pollText,
         share: percent,
       }),
     )
@@ -32,59 +37,85 @@ const coalitionBallotSchema = z.strictObject({
     ),
 });
 
-export const surveySchema = z
-  .strictObject({
+const surveyFields = z.strictObject({
+  title: pollText,
+  pollster: pollText,
+  commissioner: pollCommissioner,
+  mode: pollText,
+  sampleSize: z.number().int().positive(),
+  questionType: z.enum(["party-vote", "party-vote-in-coalition-scenario"]),
+  fieldworkStart: z.iso.date(),
+  fieldworkEnd: z.iso.date(),
+  publishedAt: z.iso.date(),
+  nonExpressedShare: percent.nullable(),
+  nonExpressedBase: z.literal("intending-to-vote").optional(),
+  nonExpressedKind: z.literal("undecided-and-abstention").optional(),
+  averagePolicy: pollAveragePolicySchema.optional(),
+  publicationUrl: z.url({ protocol: /^https$/ }).optional(),
+  coalitionBallot: coalitionBallotSchema.optional(),
+  results: z
+    .array(
+      z.strictObject({
+        label: pollText,
+        share: percent,
+        partyId: z
+          .string()
+          .refine((id) => registeredIds.has(id))
+          .optional(),
+      }),
+    )
+    .min(1),
+});
+
+function validSurvey(survey: z.infer<typeof surveyFields>) {
+  const mapped = survey.results
+    .map((result) => ballotOptionId(result, survey.fieldworkEnd))
+    .filter((id) => id !== undefined);
+  const total = survey.results.reduce((sum, result) => sum + result.share, 0);
+  return (
+    survey.fieldworkStart <= survey.fieldworkEnd &&
+    survey.fieldworkEnd <= survey.publishedAt &&
+    new Set(mapped).size === mapped.length &&
+    Math.abs(total - 100) <= 0.21
+  );
+}
+
+const invalidSurvey =
+  "Invalid survey dates, repeated party IDs or vote total outside rounding tolerance";
+
+export const surveySchema = surveyFields
+  .extend({
     documentId: z.number().int().positive(),
     pdfSha256: z.string().regex(/^[a-f0-9]{64}$/),
-    title: z.string().min(1),
-    pollster: z.string().min(1),
-    commissioner: z.string().min(1),
-    mode: z.string().min(1),
-    sampleSize: z.number().int().positive(),
-    questionType: z.enum(["party-vote", "party-vote-in-coalition-scenario"]),
-    fieldworkStart: z.iso.date(),
-    fieldworkEnd: z.iso.date(),
-    publishedAt: z.iso.date(),
-    nonExpressedShare: percent.nullable(),
-    nonExpressedBase: z.literal("intending-to-vote").optional(),
-    nonExpressedKind: z.literal("undecided-and-abstention").optional(),
-    averagePolicy: pollAveragePolicySchema.optional(),
-    publicationUrl: z.url({ protocol: /^https$/ }).optional(),
-    coalitionBallot: coalitionBallotSchema.optional(),
-    results: z
-      .array(
-        z.strictObject({
-          label: z.string().min(1),
-          share: percent,
-          partyId: z
-            .string()
-            .refine((id) => registeredIds.has(id))
-            .optional(),
-        }),
-      )
-      .min(1),
+    sourcePublication: z.undefined().optional(),
   })
-  .refine(
-    (survey) => {
-      const mapped = survey.results
-        .map((result) => ballotOptionId(result, survey.fieldworkEnd))
-        .filter((id) => id !== undefined);
-      const total = survey.results.reduce(
-        (sum, result) => sum + result.share,
-        0,
-      );
-      return (
-        survey.fieldworkStart <= survey.fieldworkEnd &&
-        survey.fieldworkEnd <= survey.publishedAt &&
-        new Set(mapped).size === mapped.length &&
-        Math.abs(total - 100) <= 0.21
-      );
-    },
-    {
-      message:
-        "Invalid survey dates, repeated party IDs or vote total outside rounding tolerance",
-    },
-  );
+  .refine(validSurvey, invalidSurvey);
+
+export const sourceSurveySchema = surveyFields
+  .extend({
+    // The internal key is disjoint from positive official document IDs.
+    documentId: z.number().int().negative(),
+    pdfSha256: z.undefined().optional(),
+    publicationUrl: z.url({ protocol: /^https$/ }),
+    results: surveyFields.shape.results.transform((rows) =>
+      rows.map((row) => {
+        const partyId = row.partyId ?? sourcePartyId(row.label);
+        return partyId ? { ...row, partyId } : row;
+      }),
+    ),
+    sourcePublication: z.strictObject({
+      series: z.string(),
+      channel: z.string(),
+      validatedAt: z.iso.datetime({ offset: true }),
+      depositId: z.number().int().positive().optional(),
+    }),
+  })
+  .refine(validSurvey, invalidSurvey);
+
+export const calculationSurveySchema = z.union([
+  surveySchema,
+  sourceSurveySchema,
+]);
 
 export const pollingSchema = z
   .strictObject({
@@ -94,7 +125,7 @@ export const pollingSchema = z
     base: z.literal("expressed-vote-intentions"),
     sourceUrl: z.literal("https://www.sondaggipoliticoelettorali.it/"),
     retrievedOn: z.iso.date(),
-    polls: z.array(surveySchema).min(1),
+    polls: z.array(calculationSurveySchema).min(1),
   })
   .refine(
     (data) => {
@@ -110,7 +141,7 @@ export const pollingSchema = z
     },
   );
 
-export type Survey = z.infer<typeof surveySchema>;
+export type Survey = z.infer<typeof calculationSurveySchema>;
 export type PollingSnapshot = z.infer<typeof pollingSchema>;
 
 export type PollPoint = {
@@ -277,12 +308,6 @@ const combinedPolls = new Map(
   ]),
 );
 export const nationalPollArchive = Array.from(combinedPolls.values());
-export const nationalPollDetails = [
-  ...nationalPolling.polls,
-  ...nationalHistory.polls.filter(
-    ({ averagePolicy }) => averagePolicy !== undefined,
-  ),
-];
 
 export function pollDateRange(end: string, months: number): PollDateRange {
   const [year, month, day] = end.split("-").map(Number);
@@ -397,7 +422,19 @@ export function calculationInputs(
   const known = new Set(
     [...current.polls, ...history.polls].map((poll) => poll.documentId),
   );
-  const newPolls = additions.filter((poll) => !known.has(poll.documentId));
+  const primaryIds = new Set(
+    additions
+      .filter((poll) => !poll.sourcePublication)
+      .map((poll) => poll.documentId),
+  );
+  const newPolls = additions.filter((poll) => {
+    const deposit = poll.sourcePublication?.depositId;
+    return (
+      !known.has(poll.documentId) &&
+      (deposit === undefined ||
+        (!known.has(deposit) && !primaryIds.has(deposit)))
+    );
+  });
   const qualifies = (poll: Survey) =>
     !poll.averagePolicy || poll.averagePolicy === "eligible";
   const latest = [...current.polls, ...newPolls.filter(qualifies)];
@@ -409,11 +446,6 @@ export function calculationInputs(
     analytics: calculatePolling(latest, archive.filter(qualifies)),
     current: pollingSnapshotWithRows(current, latest),
     history: pollingSnapshotWithRows(history, archive),
-    details: [
-      ...current.polls,
-      ...history.polls.filter((poll) => poll.averagePolicy),
-      ...newPolls,
-    ],
   };
 }
 

@@ -18,7 +18,7 @@ export async function GET(
   if (!pollReviewEnabled()) return new Response(null, { status: 404, headers });
 
   const { artifact } = await params;
-  const data = await adminPollData();
+  const data = await adminPollData({ includeSourceLinks: false });
   const json = {
     "bozza.json": {
       body: data.review && { ...data.review, extractions: data.extractions },

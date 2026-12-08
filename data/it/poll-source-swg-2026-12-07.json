@@ -1,0 +1,37 @@
+{
+  "surveyDate": "2026-12-07",
+  "title": "Orientamenti di voto del 7 dicembre 2026",
+  "url": "https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023",
+  "publishedAt": "2026-12-07T16:01:23+01:00",
+  "fieldworkStart": "2026-12-02",
+  "fieldworkEnd": "2026-12-07",
+  "sampleSize": 1200,
+  "mode": "CATI/CAMI/CAWI",
+  "nonExpressedShare": 28,
+  "evidence": [
+    "https://tg.la7.it/sites/default/files/swg_tg_la7_7dic2026_stime1.jpeg",
+    "https://tg.la7.it/sites/default/files/swg_tg_la7_7dic2026_stime2.jpeg"
+  ],
+  "results": [
+    { "label": "Partito Democratico", "share": 20.1 },
+    { "label": "Movimento 5 Stelle", "share": 13.1 },
+    { "label": "Alleanza Verdi e Sinistra", "share": 6.2 },
+    { "label": "Italia Viva – Casa Riformista", "share": 2.2 },
+    { "label": "+Europa", "share": 1.4 },
+    { "label": "Avanti PSI", "share": 1 },
+    { "label": "Altri centrosinistra", "share": 1 },
+    { "label": "Fratelli d’Italia", "share": 28.4 },
+    { "label": "Forza Italia", "share": 7 },
+    { "label": "Lega", "share": 5.8 },
+    { "label": "Noi Moderati", "share": 1.2 },
+    { "label": "Sindaci d’Italia – Sud chiama Nord", "share": 1 },
+    { "label": "Futuro Nazionale", "share": 5.9 },
+    { "label": "Il Centro – Azione", "share": 3.3 },
+    { "label": "Altre liste", "share": 2.4 }
+  ],
+  "coalitionSubtotals": [
+    { "label": "Centrosinistra", "share": 45 },
+    { "label": "Centrodestra", "share": 43.4 }
+  ],
+  "transcription": "verified"
+}

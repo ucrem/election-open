@@ -14,6 +14,41 @@ def answer(*rows):
     return BeautifulSoup("<p>" + "<br>".join(rows) + "</p>", "html.parser").p
 
 
+def test_swg_archive_check_preserves_the_general_archive_status():
+    review = fetch_polls.PollReview(documents_only=True)
+    review.latest_deposit_on = date(2026, 12, 8)
+    previous = {
+        "checkedAt": "2026-12-07T10:00:00+00:00", "since": "2026-12-01",
+        "latestDepositOn": "2026-12-06", "complete": False, "deposits": [], "polls": [],
+        "unavailable": [{"reason": "timeout"}], "warnings": ["Partial check"],
+    }
+    scoped = review.result(date(2026, 11, 24), [], set(), previous, archive_only=True)
+    assert scoped["checkedAt"] != previous["checkedAt"]
+    assert scoped["generalCheckedAt"] == previous["checkedAt"]
+    assert scoped["latestDepositOn"] == previous["latestDepositOn"]
+    assert scoped["warnings"] == previous["warnings"]
+    assert scoped["sourceArchiveCheck"] == {
+        "checkedAt": scoped["checkedAt"], "latestDepositOn": "2026-12-08", "complete": True,
+    }
+    general = review.result(date(2026, 12, 1), [], set(), scoped)
+    assert general["complete"] is True
+    assert "generalCheckedAt" not in general
+    assert general["sourceArchiveCheck"] == scoped["sourceArchiveCheck"]
+
+
+def test_historical_source_search_uses_fieldwork_or_the_original_release_date():
+    release = {"series": "lab21-riformista", "surveyDate": "2026-11-11", "publications": [{}]}
+    end, published = date(2026, 11, 7), date(2026, 11, 11)
+    query = fetch_polls.SourceArchiveQuery.from_wave(release)
+    assert query.matches("lab21-riformista", end, published)
+    assert not query.matches("lab21-affari", end, published)
+
+    release.update(surveyDate="2026-11-07", publications=[{"fieldworkEnd": "2026-11-07"}])
+    query = fetch_polls.SourceArchiveQuery.from_wave(release)
+    assert query.matches("lab21-riformista", end, published)
+    assert not query.matches("lab21-riformista", published, end)
+
+
 def test_swg_subtotals_and_joint_lists_do_not_enter_party_results_twice():
     rows, non_expressed, kind = vote_rows(
         answer(
@@ -85,6 +120,24 @@ def test_partial_review_preserves_downloaded_pdfs_and_removes_published_deposits
     assert not saved["complete"]
     assert [deposit["documentId"] for deposit in saved["deposits"]] == [2]
     assert (tmp_path / "pdf" / f"{sha256(pdf).hexdigest()}.pdf").read_bytes() == pdf
+
+
+def test_review_records_latest_visible_deposit_even_when_no_pdfs_are_downloaded(monkeypatch):
+    listing = BeautifulSoup("""
+        <table><tr>
+            <td><input type="submit" name="List_Row1_DataInserimento" value="03/12/2026"></td>
+            <td><input name="List_Row1_Realizzatore" value="SWG S.p.A."></td>
+            <td><input name="List_Row1_Committente" value="La7"></td>
+        </tr></table>
+    """, "html.parser")
+    monkeypatch.setattr(fetch_polls, "open_listing", lambda review: (None, fetch_polls.ARCHIVE, listing))
+    monkeypatch.setattr(fetch_polls, "read_deposit", lambda *args: None)
+    review = fetch_polls.PollReview(documents_only=True)
+    today = date(2026, 12, 8)
+    since = date(2026, 12, 1)
+
+    assert list(fetch_polls.scan(set(), today, since, 2, review)) == []
+    assert review.result(since, [], set(), None)["latestDepositOn"] == "2026-12-03"
 
 
 def test_review_reuses_pdf_for_archive_metadata_changes_only():
@@ -177,6 +230,30 @@ def test_archive_page_uses_its_declared_character_encoding(monkeypatch):
     monkeypatch.setattr(fetch_polls, "request", lambda *_, **__: ("detail", headers, encoded))
     _, html = fetch_polls.page(None, "detail")
     assert fetch_polls.load_field(html, "Committente").get_text(strip=True) == "Banijaý Italia srl"
+
+
+def test_source_check_keeps_termometro_deposit_with_eligible_voter_sample(monkeypatch):
+    detail = BeautifulSoup("""
+        <p id="ReadOnly_Realizzatore">Termometro Politico</p>
+        <p id="ReadOnly_Committente">True Data</p>
+        <p id="ReadOnly_Estensione_Territoriale">Italia</p>
+        <p id="ReadOnly_Popolazione_Riferimento">Popolazione residente in Italia avente diritto al voto</p>
+        <p id="ReadOnly_Titolo">Sondaggio su Di Battista</p>
+        <p id="ReadOnly_Data_Pubblicazione">27/11/2026</p>
+        <p id="ReadOnly_DataRealizzazioneA">26/11/2026</p>
+        <input type="submit" name="OpenDomandeRisposte">
+    """, "html.parser")
+    questions = BeautifulSoup("""
+        <input type="submit" name="Questions_Row1_Domanda" value="Cosa voterebbe alle prossime elezioni politiche?">
+    """, "html.parser")
+    monkeypatch.setattr(fetch_polls, "submit", lambda *_: ("questions", questions))
+    monkeypatch.setattr(fetch_polls, "request", lambda *_: (
+        "pdf", {"Content-Disposition": "attachment; filename=Sondaggio14476.pdf"}, b"%PDF-1.4 fixture",
+    ))
+    review = fetch_polls.PollReview(documents_only=True, sources_only=True)
+    fetch_polls.report(None, "detail", detail, None, set(), date(2026, 12, 9), review)
+    assert review.deposits[14476]["sourceSeries"] == "termometro-national"
+    assert review.deposits[14476]["fieldworkEnd"] == "2026-11-26"
 
 
 def test_download_time_and_existing_transcription_are_tied_to_the_pdf_version():

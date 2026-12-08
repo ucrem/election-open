@@ -3,27 +3,26 @@ import {
   Archive,
   ArrowUpRight,
   ChartNoAxesCombined,
-  FileDown,
   Files,
   LayoutDashboard,
   LogOut,
+  Radio,
   ShieldCheck,
   UserRound,
 } from "lucide-react";
 import { adminPollData, pollReviewEnabled } from "@/lib/admin-poll-review";
+import { adminPollSources } from "@/lib/admin-poll-sources";
 import { signOutAdmin } from "./actions";
 import { AdminPasswordForm } from "./forms";
+import { pollDepositsHref, pollSourcesHref } from "./poll-navigation";
 import { AdminPollWorkspace } from "./poll-workspace";
+import { PollSources } from "./poll-sources";
 import { AdminProgramWorkspace } from "./program-workspace";
 import "./workspace.css";
 
 const navigation = {
   panoramica: { label: "Panoramica", href: "/admin/", icon: LayoutDashboard },
-  importazioni: {
-    label: "Importazioni",
-    href: "/admin/?sezione=importazioni",
-    icon: FileDown,
-  },
+  fonti: { label: "Fonti", href: pollSourcesHref, icon: Radio },
   storico: {
     label: "Storico sondaggi",
     href: "/admin/?sezione=storico",
@@ -42,10 +41,12 @@ const navigation = {
 } as const;
 
 export type AdminSection = keyof typeof navigation;
+export type AdminSourcesView = "rilevazioni" | "depositi";
 
 export function adminSection(
   value: string | string[] | undefined,
 ): AdminSection {
+  if (value === "importazioni") return "fonti";
   return typeof value === "string" && Object.hasOwn(navigation, value)
     ? (value as AdminSection)
     : "panoramica";
@@ -202,34 +203,47 @@ const headings = {
       "Consulta i dati del tuo profilo e aggiorna le credenziali di accesso.",
   },
 } satisfies Record<
-  Exclude<AdminSection, "importazioni" | "programmi">,
+  Exclude<AdminSection, "fonti" | "programmi">,
   { title: string; description: string }
 >;
 
 export async function AdminWorkspace({
   section,
+  sourcesView,
+  sourceSelection,
   profile,
   programSelection,
   programFilter,
   programSource,
 }: {
   section: AdminSection;
+  sourcesView: AdminSourcesView;
+  sourceSelection?: string;
   profile: Profile;
   programSelection?: string;
   programFilter?: string;
   programSource?: string;
 }) {
   const heading =
-    section === "importazioni" || section === "programmi"
-      ? null
-      : headings[section];
+    section === "fonti" || section === "programmi" ? null : headings[section];
+  const showSources = section === "fonti" && sourcesView === "rilevazioni";
   const data =
-    section !== "account" && section !== "programmi" && pollReviewEnabled()
+    section !== "account" &&
+    section !== "programmi" &&
+    !showSources &&
+    pollReviewEnabled()
       ? await adminPollData().catch((error: unknown) => {
           console.error(
             "The local poll dashboard could not read Supabase",
             error,
           );
+          return null;
+        })
+      : null;
+  const sources =
+    showSources && pollReviewEnabled()
+      ? await adminPollSources().catch((error: unknown) => {
+          console.error("Could not read the poll source workspace", error);
           return null;
         })
       : null;
@@ -243,7 +257,7 @@ export async function AdminWorkspace({
       <main
         id="content"
         className={
-          section === "importazioni" || section === "programmi"
+          section === "fonti" || section === "programmi"
             ? "admin-dashboard admin-dashboard--imports"
             : "admin-dashboard"
         }
@@ -259,8 +273,36 @@ export async function AdminWorkspace({
             <p>{heading.description}</p>
           </header>
         )}
+        {section === "fonti" && (
+          <nav className="admin-source-views" aria-label="Viste di Fonti">
+            <Link
+              href={pollSourcesHref}
+              aria-current={sourcesView === "rilevazioni" ? "page" : undefined}
+            >
+              Rilevazioni
+            </Link>
+            <Link
+              href={pollDepositsHref}
+              aria-current={sourcesView === "depositi" ? "page" : undefined}
+            >
+              Depositi
+            </Link>
+          </nav>
+        )}
         {section === "account" ? (
           <AdminAccount profile={profile} />
+        ) : showSources ? (
+          sources ? (
+            <PollSources
+              key={sourceSelection}
+              initial={sources}
+              initialSelection={sourceSelection}
+            />
+          ) : (
+            <p className="admin-account-note">
+              Fonti dei sondaggi non disponibili nel database.
+            </p>
+          )
         ) : section === "programmi" ? (
           <AdminProgramWorkspace
             selection={programSelection}
@@ -270,7 +312,7 @@ export async function AdminWorkspace({
         ) : data ? (
           <AdminPollWorkspace
             key={section}
-            section={section}
+            section={section === "fonti" ? "depositi" : section}
             initialData={data}
           />
         ) : (
