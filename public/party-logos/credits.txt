@@ -10,6 +10,107 @@ party detail panel links directly to the source for each of these files.
 Some statutes reproduce symbols in grayscale. Where a public electoral notice
 is used, the image represents the emblem filed for the election cited.
 
+Colour sources for registered party symbols:
+
+register-01.webp — Partito della Rifondazione Comunista, official party website.
+https://home.rifondazione.eu/wp-content/uploads/2025/08/cropped-RIFONDAZIONE3000-scaled-1-192x192.png
+
+register-08.webp — Süd-Tiroler Freiheit, official party website.
+https://suedtiroler-freiheit.com/wp-content/uploads/2018/08/logo-pwa-splash-400x400.png
+
+register-09.webp — Partito Autonomista Trentino Tirolese, official party website.
+https://patt.tn.it/wp-content/uploads/2025/12/LogoPatt.png
+
+register-11.webp — Lega Nord per l'Indipendenza della Padania, 2021 party statute, PDF page 10.
+https://static.leganord.org/files/LN_Statuto_2021.pdf#page=10
+
+register-13.webp — Europa Verde, European Green Party member page.
+https://europeangreens.eu/our-member-parties/it/
+
+register-15.webp — Destre Unite, official party website.
+https://destreunite.it/wp-content/uploads/2026/07/Logo-Destre-Unite.jpeg
+
+register-17.webp — Centro Democratico, official party website.
+https://www.ilcentrodemocratico.it/wp-content/uploads/2013/04/cropped-Simbolo_Cd-192x192.png
+
+register-18.webp — Italia dei Valori, official party website.
+https://www.italiadeivalori.it/
+
+register-26.webp — Union Valdôtaine, official party website.
+https://www.unionvaldotaine.org/wp-content/uploads/2026/03/cropped-logo-283x283.webp
+
+register-31.webp — Die Freiheitlichen, official party website.
+https://die-freiheitlichen.com/wp-content/uploads/2018/03/favicon.png
+
+register-37.webp — Popolo Idea Libertà, official party website.
+https://www.movimentoidea.it/wp-content/uploads/2016/11/Movimento-Idea.png
+
+register-44.webp — Sinistra Italiana, official symbol download package (ZIP).
+https://www.sinistraitaliana.si/wp-content/uploads/2017/03/sinistra-italiana_simbolo.zip
+
+register-45.webp — Movimento politico Pensiero e Azione (PPA / Popolo Partite IVA), symbol filed for the 2022 general election, Ministry of the Interior.
+https://dait.interno.gov.it/documenti/trasparenza/POLITICHE_20220925/Contrassegni/Accettato/Piccolo/030PPA_SOST_SIE.PNG
+
+register-49.webp — Patto per il Nord, official party website.
+https://www.pattoperilnord.it/assets/images/logo.png
+
+register-50.webp — Dieci Volte Meglio, symbol filed for the 2018 general election, Ministry of the Interior.
+https://dait.interno.gov.it/documenti/trasparenza/politiche2018/Contrassegni/Accettato/Piccolo/007DIECIVOLTEMEGLIO_SIE.PNG
+
+register-54.webp — Team K, official party website.
+https://www.team-k.eu/wp-content/uploads/2020/07/Logo_TeamK.png
+
+register-55.webp — Cambiamo!, official party statute, PDF page 1.
+https://cambiamo.eu/pdf/statuto_c.pdf#page=1
+
+register-57.webp — Siciliani Liberi, national assembly candidacy form, PDF page 1.
+https://www.sicilianiliberi.org/wp-content/uploads/2024/09/Modulo-candidatura-assemblea-nazionale-REV.pdf#page=1
+
+register-58.webp — Pour l'Autonomie, official party website.
+https://www.pourlautonomie.org/wp-content/uploads/2020/08/logo_pourlautonomie_200_menu.png
+
+register-59.webp — Italexit per l'Italia, original vector from the official party website.
+https://italexitperlitalia.it/assets/Italexit.svg
+
+register-61.webp — Europeisti, official website of the party registered under that name.
+https://europeisti.org/wp-content/uploads/2021/04/logoEuropeistilight@2x.png
+
+register-64.webp — Sicilia Vera, 2022 Sicilian regional election form, Municipality of Aci Bonaccorsi, PDF page 12.
+https://comune.acibonaccorsi.ct.it/altri-contenuti/allegati/Allegato_4.pdf#page=12
+
+register-65.webp — Moderati, official party statute, PDF page 14.
+https://moderati.eu/wp-content/uploads/2025/01/statuto-dal-23.05.2022.pdf#page=14
+
+register-66.webp — Italia al Centro, "Italia al Centro con Toti" variant from the official party website.
+https://www.italiaalcentro.org/wp-content/uploads/2022/07/LOGOIACp.png
+
+register-67.webp — Sud chiama Nord, official party website.
+https://sud-chiamanord.it/favicon.png
+
+register-69.webp — Campobase, official party website.
+https://www.campobasetrentino.it/wp-content/uploads/2024/04/cropped-favicon-logo-neutro-1.png
+
+register-70.webp — Rassemblement Valdôtain, white lion on a red field, official party website icon.
+https://rassemblementvaldotain.it/wp-content/uploads/2024/05/cropped-cropped-Foto-profilo_1.png
+
+register-72.webp — Patto per l'Autonomia, official party website.
+https://www.pattoperlautonomia.eu/images/logo/logopatto-newsletter.png
+
+register-73.webp — Democrazia Cristiana con Rotondi, official party website.
+https://dcconrotondi.it/wp-content/uploads/2025/11/Democrazia-Cristiana-con-Rotondi-500-sr.png
+
+register-74.webp — Partito Liberaldemocratico, official party website.
+https://partitoliberaldemocratico.com/wp-content/uploads/2025/04/simbolo-cmyk.png
+
+register-75.webp — Forza del Popolo, official party website.
+https://www.forzadelpopolo.org/wp-content/uploads/2023/07/cropped-confondobianco.png
+
+register-76.webp — Partito Popolare del Nord, official party website.
+https://partitopopolarenord.org/wp-content/themes/autonomia_e_liberta/images/PPN-logo.png
+
+register-77.webp — Sinistra Futura, official party website.
+https://www.sinistrafutura.it/wp-content/uploads/2024/10/Simbolo-SF-Costituente-300x300.png
+
 fdi.webp — Fratelli d'Italia, from the party's logo download.
 https://www.fratelli-italia.it/fratelli-ditalia-cambia-simbolo/
 
@@ -65,19 +166,8 @@ https://www.udc-italia.it/
 possibile.webp — Possibile, from the party website.
 https://www.possibile.com/
 
-radicali-italiani.webp — Radicali Italiani, from the party website.
-https://radicali.it/
+radicali-italiani.webp — Radicali Italiani, red rose from the official party website icon.
+https://radicali.it/wp-content/uploads/2021/03/cropped-rosa-270x270.png
 
-The colours summarize general political orientation. The reference for the
-five covered parties is the CHES Europe 2024 general left–right axis (lrgen,
-0 = extreme left, 10 = extreme right). Approximate categories for these cards:
-centre-left (2 to <4.5), centre (4.5 to <5.5), centre-right (5.5 to <7.5),
-and right (7.5 to 10). PD (2.93) and M5S (3.33) are centre-left, Forza Italia
-(6.73) is centre-right, and FdI (8.47) and Lega (8.67) are right.
-https://www.chesdata.eu/ches-europe/
-https://doi.org/10.1016/j.electstud.2025.102981
-
-Futuro Nazionale was founded after the CHES survey. Its right category follows
-the current statute and independent coverage.
-https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.codiceRedazionale=26A05996&atto.dataPubblicazioneGazzetta=2026-11-27
-https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b
+The colours indicate the political alignment assigned by ElectionOpen.
+Each party profile links to the relevant document where available.

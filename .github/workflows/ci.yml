@@ -47,6 +47,7 @@ jobs:
           retention-days: 7
       - run: python -m pytest -q
       - run: python -m pipeline.build --check
+      - run: python -m pipeline.program_catalog --check
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint

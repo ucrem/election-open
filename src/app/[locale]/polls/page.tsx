@@ -182,7 +182,7 @@ export default async function PollsPage({ params }: Props) {
     <>
       <SiteHeader locale={locale} page="polls/" />
       <main id="content" className="page-shell polling-page">
-        <header className="polling-page-heading">
+        <header className="polling-page-heading italy-banner">
           <div>
             <p className="polling-country">
               <span className="italy-flag" aria-hidden="true" />

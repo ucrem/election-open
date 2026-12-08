@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   ChartNoAxesCombined,
   FileDown,
+  Files,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -13,6 +14,7 @@ import { adminPollData, pollReviewEnabled } from "@/lib/admin-poll-review";
 import { signOutAdmin } from "./actions";
 import { AdminPasswordForm } from "./forms";
 import { AdminPollWorkspace } from "./poll-workspace";
+import { AdminProgramWorkspace } from "./program-workspace";
 import "./workspace.css";
 
 const navigation = {
@@ -26,6 +28,11 @@ const navigation = {
     label: "Storico sondaggi",
     href: "/admin/?sezione=storico",
     icon: Archive,
+  },
+  programmi: {
+    label: "Programmi",
+    href: "/admin/?sezione=programmi",
+    icon: Files,
   },
   account: {
     label: "Account",
@@ -195,20 +202,29 @@ const headings = {
       "Consulta i dati del tuo profilo e aggiorna le credenziali di accesso.",
   },
 } satisfies Record<
-  Exclude<AdminSection, "importazioni">,
+  Exclude<AdminSection, "importazioni" | "programmi">,
   { title: string; description: string }
 >;
 
 export async function AdminWorkspace({
   section,
   profile,
+  programSelection,
+  programFilter,
+  programSource,
 }: {
   section: AdminSection;
   profile: Profile;
+  programSelection?: string;
+  programFilter?: string;
+  programSource?: string;
 }) {
-  const heading = section === "importazioni" ? null : headings[section];
+  const heading =
+    section === "importazioni" || section === "programmi"
+      ? null
+      : headings[section];
   const data =
-    section !== "account" && pollReviewEnabled()
+    section !== "account" && section !== "programmi" && pollReviewEnabled()
       ? await adminPollData().catch((error: unknown) => {
           console.error(
             "The local poll dashboard could not read Supabase",
@@ -227,7 +243,7 @@ export async function AdminWorkspace({
       <main
         id="content"
         className={
-          section === "importazioni"
+          section === "importazioni" || section === "programmi"
             ? "admin-dashboard admin-dashboard--imports"
             : "admin-dashboard"
         }
@@ -245,6 +261,12 @@ export async function AdminWorkspace({
         )}
         {section === "account" ? (
           <AdminAccount profile={profile} />
+        ) : section === "programmi" ? (
+          <AdminProgramWorkspace
+            selection={programSelection}
+            filter={programFilter}
+            source={programSource}
+          />
         ) : data ? (
           <AdminPollWorkspace
             key={section}

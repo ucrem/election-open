@@ -9,6 +9,7 @@ import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
 const releases = [
+  { version: "v0.3.0", date: "2026-12-08" },
   { version: "v0.2.1", date: "2026-12-07" },
   { version: "v0.2.0", date: "2026-12-07" },
   { version: "v0.1.0", date: "2026-12-06" },
@@ -16,6 +17,14 @@ const releases = [
 
 const content = {
   it: {
+    programsHeading: "Programmi elettorali e impegni del Governo",
+    programsChanges: [
+      "Catalogo con proposte di partiti e coalizioni, archivio 2022 e confronto per tema.",
+      "Verifica dei 149 punti dell’accordo di governo del 2022, con atti e fonti sullo stato di attuazione.",
+      "Votazioni su 381 leggi della XIX legislatura, con risultati per gruppo e voti nominali dove documentati.",
+      "Schede dei partiti aggiornate con fonti, simboli e andamento nei sondaggi. Il registro distingue le organizzazioni con attività documentata e quelle in archivio.",
+      "Revisione e pubblicazione delle schede dall’area riservata.",
+    ],
     description: "Le versioni pubbliche e le novità di ElectionOpen.",
     adminHeading: "Area riservata e sondaggi da Supabase",
     adminChanges: [
@@ -41,6 +50,14 @@ const content = {
     releaseLink: "Release su GitHub",
   },
   en: {
+    programsHeading: "Election programs and government commitments",
+    programsChanges: [
+      "Catalog of party and coalition proposals, 2022 archive and topic comparison.",
+      "Review of all 149 items in the 2022 government agreement, with legislation and sources on implementation.",
+      "Votes on 381 laws from Italy’s 19th Parliament, with group results and individual votes where documented.",
+      "Updated party profiles with sources, symbols and polling trends. The directory shows which organisations have documented activity and which are archived.",
+      "Review and publishing workflow in the admin area.",
+    ],
     description: "Public releases and changes to ElectionOpen.",
     adminHeading: "Admin area and Supabase-backed polling",
     adminChanges: [
@@ -80,6 +97,7 @@ export default async function ChangelogPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const copy = content[locale];
   const entries = {
+    "v0.3.0": { heading: copy.programsHeading, changes: copy.programsChanges },
     "v0.2.1": { heading: copy.adminHeading, changes: copy.adminChanges },
     "v0.2.0": { heading: copy.latestHeading, changes: copy.latestChanges },
     "v0.1.0": { heading: copy.heading, changes: copy.changes },

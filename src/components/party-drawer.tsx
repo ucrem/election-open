@@ -1,10 +1,18 @@
 "use client";
 
-import { Clipboard, ExternalLink, X } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  ChevronDown,
+  Clipboard,
+  ExternalLink,
+  X,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type RefObject } from "react";
 import { OutboundLink } from "@/components/outbound-link";
-import { PartySparkline } from "@/components/party-sparkline";
+import { PartyDrawerTrend } from "@/components/party-drawer-trend";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
@@ -21,6 +29,7 @@ type PollSource = {
 };
 
 export type PartyEntry = PartyRegister["parties"][number] & {
+  active: boolean;
   displayName: string;
   logo?: string;
   logoSource?: string;
@@ -84,10 +93,13 @@ export function PartyDrawer({
   );
   const regionalLocale = text.snapshotDateFormat;
   const poll = party.poll;
-  const { office, leadership, alignment } = party.details;
+  const { websiteUrl, websiteArchiveUrl, office, leadership, alignment } =
+    party.details;
   const previous = poll?.trend.at(-2);
-  const first = poll?.trend.at(0);
-  const last = poll?.trend.at(-1);
+  const change =
+    poll && previous
+      ? Number((poll.current.share - previous.share).toFixed(1))
+      : undefined;
   const percent = new Intl.NumberFormat(regionalLocale, {
     style: "percent",
     minimumFractionDigits: 1,
@@ -123,6 +135,9 @@ export function PartyDrawer({
           <X size={21} aria-hidden="true" />
         </button>
       </header>
+      {!party.active && (
+        <p className="text-sm text-muted">{text.partyArchiveTitle}</p>
+      )}
       <section
         className="party-drawer-section"
         aria-labelledby="party-drawer-information"
@@ -170,6 +185,45 @@ export function PartyDrawer({
               )}
             </dd>
           </div>
+          <div>
+            <dt>{text.partyOrientation}</dt>
+            <dd className="party-drawer-alignment">
+              {alignment ? (
+                <>
+                  <strong>{partyAlignmentLabel(alignment, text)}</strong>
+                  <OutboundLink className="law-link" href={alignment.sourceUrl}>
+                    {alignment.sourceTitle}
+                  </OutboundLink>
+                </>
+              ) : (
+                <span>{text.partyAlignmentUnknown}</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{text.partyWebsite}</dt>
+            <dd>
+              {websiteUrl ? (
+                <OutboundLink
+                  className="law-link party-drawer-website"
+                  href={websiteUrl}
+                >
+                  {new URL(websiteUrl).hostname.replace(/^www\./, "")}
+                  <ExternalLink size={13} aria-hidden="true" />
+                </OutboundLink>
+              ) : websiteArchiveUrl ? (
+                <OutboundLink
+                  className="law-link party-drawer-website"
+                  href={websiteArchiveUrl}
+                >
+                  {text.partyWebsiteArchive}
+                  <ExternalLink size={13} aria-hidden="true" />
+                </OutboundLink>
+              ) : (
+                <span>{text.partyWebsiteUnavailable}</span>
+              )}
+            </dd>
+          </div>
         </dl>
       </section>
       <section
@@ -179,21 +233,29 @@ export function PartyDrawer({
         <h3 id="party-drawer-polls">{text.partyPollAverage}</h3>
         {poll ? (
           <>
-            <dl className="party-drawer-facts">
+            <dl className="party-poll-metrics">
               <div>
                 <dt>{text.voteShare}</dt>
                 <dd className="party-drawer-share">
                   {percent.format(poll.current.share / 100)}
                 </dd>
               </div>
-              {previous && (
+              {change !== undefined && (
                 <div>
                   <dt>{text.partyPollChange}</dt>
-                  <dd>
-                    {points.format(
-                      Number((poll.current.share - previous.share).toFixed(1)),
-                    )}{" "}
-                    {text.percentagePoints}
+                  <dd
+                    className="party-poll-change"
+                    data-direction={
+                      change > 0 ? "up" : change < 0 ? "down" : "flat"
+                    }
+                  >
+                    {change > 0 && (
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    )}
+                    {change < 0 && (
+                      <ArrowDownRight size={16} aria-hidden="true" />
+                    )}
+                    {points.format(change)} {text.percentagePoints}
                   </dd>
                 </div>
               )}
@@ -204,27 +266,23 @@ export function PartyDrawer({
                   dateStyle: "long",
                 })}
               </time>
-              {" · "}
-              {text.partyPollSourceCount} {poll.sources.length}
+              <span>
+                {text.partyPollSourceCount} {poll.sources.length}
+              </span>
             </p>
-            {first && last && first.date !== last.date && (
-              <figure className="party-poll-trend">
-                <figcaption>{text.partyPollTrend}</figcaption>
-                <PartySparkline trend={poll.trend} text={text} wide />
-                <div className="party-trend-dates">
-                  {[first, last].map(({ date }) => (
-                    <time key={date} dateTime={date}>
-                      {formatDate(regionalLocale, date, {
-                        day: "numeric",
-                        month: "short",
-                      })}
-                    </time>
-                  ))}
-                </div>
-              </figure>
-            )}
+            {poll.trend.length > 1 &&
+              poll.trend[0].date !== poll.trend.at(-1)?.date && (
+                <PartyDrawerTrend
+                  trend={poll.trend}
+                  text={text}
+                  percent={percent}
+                />
+              )}
             <details className="party-poll-sources">
-              <summary>{text.partyCurrentPollSources}</summary>
+              <summary>
+                {text.partyCurrentPollSources}
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
               <ul>
                 {poll.sources.map((item) => (
                   <li key={item.documentId}>
@@ -276,7 +334,7 @@ export function PartyDrawer({
         aria-labelledby="party-drawer-register"
       >
         <h3 id="party-drawer-register">{text.partyRegistryDetails}</h3>
-        <dl className="party-drawer-facts">
+        <dl className="party-drawer-facts party-drawer-registry">
           {party.displayName !== party.name && (
             <div>
               <dt>{text.partyOfficialName}</dt>
@@ -287,23 +345,20 @@ export function PartyDrawer({
             <dt>{text.partyRegistration}</dt>
             <dd>{party.id.slice("it-ir-".length)}/IR</dd>
           </div>
-          <div className="party-drawer-information">
-            <dt>{text.partyOrientation}</dt>
-            <dd>
-              {alignment ? (
-                <>
-                  <strong>{partyAlignmentLabel(alignment, text)}</strong>
-                  <OutboundLink className="law-link" href={alignment.sourceUrl}>
-                    {text.partyAlignmentSource}
-                  </OutboundLink>
-                </>
-              ) : (
-                <span>{text.partyAlignmentUnknown}</span>
-              )}
-            </dd>
-          </div>
         </dl>
         <ul className="party-drawer-links">
+          {party.active && (
+            <li>
+              <Link
+                className="quiet-button"
+                href={`/${locale}/programs/?party=${party.id}`}
+              >
+                {locale === "it"
+                  ? "Programmi e proposte"
+                  : "Programs and proposals"}
+              </Link>
+            </li>
+          )}
           <li>
             <OutboundLink className="quiet-button" href={party.statuteUrl}>
               {text.partyStatute}

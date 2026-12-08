@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PartyDirectory } from "@/components/party-directory";
 import { SiteHeader } from "@/components/site-header";
 import { isLocale, messages } from "@/lib/messages";
+import { hasDocumentedPartyActivity } from "@/lib/party-activity";
 import { getPartyDetails } from "@/lib/party-details";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
@@ -32,6 +33,7 @@ export default async function PartiesPage({ params }: Props) {
     const poll = partyPolling.get(party.id);
     return {
       ...party,
+      active: hasDocumentedPartyActivity(party.id),
       displayName: profile?.name ?? party.name,
       ...partySymbol(party.id, party.statuteUrl),
       details: getPartyDetails(party.id, party.statuteUrl),

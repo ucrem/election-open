@@ -46,6 +46,18 @@ const pageCopy = {
         "Browse Italy’s registered political parties, their statutes, political alignment, headquarters, leadership and available polling averages.",
     },
   },
+  programs: {
+    it: {
+      title: "Programmi elettorali, coalizioni e impegni del Governo",
+      description:
+        "Confronta le proposte dei partiti italiani, consulta i programmi elettorali del 2022 e segui le misure del Governo con atti e fonti originali.",
+    },
+    en: {
+      title: "Italian Election Programs, Coalitions and Government Commitments",
+      description:
+        "Compare Italian party proposals, browse the 2022 election programs and follow government measures through official documents and data.",
+    },
+  },
   methodology: {
     it: {
       title: "Metodologia dei sondaggi e delle proiezioni",

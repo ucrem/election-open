@@ -13,6 +13,13 @@ html[data-theme="light"] {
   --light-positive: #1d644f;
   --light-negative: #943854;
 
+  .party-drawer {
+    --drawer-surface: var(--light-subtle);
+    --drawer-plot: var(--light-surface);
+    --drawer-positive: var(--light-positive);
+    --drawer-negative: var(--light-negative);
+  }
+
   :is(
     .site-header,
     .mobile-law-summary,
@@ -68,7 +75,7 @@ html[data-theme="light"] {
     background-color: #b37b24;
   }
 
-  :is(.polling-page-heading, .methodology-hero) {
+  :is(.italy-banner, .methodology-hero) {
     background:
       radial-gradient(ellipse at 87% 14%, #d2ebe8, transparent 65%),
       radial-gradient(circle, #597b8f26 0.6px, transparent 1px) 2px 2px / 8px
@@ -77,7 +84,7 @@ html[data-theme="light"] {
     border-color: var(--color-outline);
   }
 
-  .polling-page-heading::before {
+  .italy-banner::before {
     background:
       linear-gradient(180deg, transparent 15%, #f7fbfd66 62%, #f7fbfd),
       var(--italy-tricolor);
@@ -118,8 +125,6 @@ html[data-theme="light"] {
   :is(
     .party-directory-overview,
     .party-directory-toolbar,
-    .party-drawer-section,
-    .party-poll-trend,
     .methodology-source-list a,
     .methodology-example-table,
     .methodology-equation > div,

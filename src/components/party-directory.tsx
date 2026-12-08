@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownToLine, ChevronRight, Search } from "lucide-react";
+import { Archive, ArrowDownToLine, ChevronRight, Search } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import {
@@ -12,25 +12,12 @@ import {
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
+import {
+  groupByPartyAlignment,
+  partyAlignmentGroups,
+  type PartyAlignmentGroup,
+} from "@/lib/party-alignment";
 import type { PartyRegister } from "@/lib/party-register";
-
-const partyGroups = [
-  "left",
-  "centre",
-  "right",
-  "cross-spectrum",
-  "unknown",
-] as const;
-type PartyGroup = (typeof partyGroups)[number];
-
-const groupByAlignment = {
-  left: "left",
-  "centre-left": "left",
-  centre: "centre",
-  "centre-right": "right",
-  right: "right",
-  "cross-spectrum": "cross-spectrum",
-} as const;
 
 function searchKey(value: string) {
   return value
@@ -80,13 +67,19 @@ export function PartyDirectory({
   const closeButton = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  const archive = useRef<HTMLDetailsElement>(null);
+  const previousSelection = useRef<PartyEntry | undefined>(undefined);
   const term = searchKey(query);
-  const visible = entries.filter(
+  const active = entries.filter((entry) => entry.active);
+  const archived = entries
+    .filter((entry) => !entry.active)
+    .sort((a, b) => a.displayName.localeCompare(b.displayName, locale));
+  const visible = active.filter(
     ({ name, displayName, poll }) =>
       (!pollingOnly || !!poll) &&
       (searchKey(name).includes(term) || searchKey(displayName).includes(term)),
   );
-  const grouped: Record<PartyGroup, PartyEntry[]> = {
+  const grouped: Record<PartyAlignmentGroup, PartyEntry[]> = {
     left: [],
     right: [],
     centre: [],
@@ -95,9 +88,11 @@ export function PartyDirectory({
   };
   for (const party of visible) {
     const alignment = party.details.alignment?.position;
-    grouped[alignment ? groupByAlignment[alignment] : "unknown"].push(party);
+    grouped[alignment ? groupByPartyAlignment[alignment] : "unknown"].push(
+      party,
+    );
   }
-  const visibleGroups = partyGroups.filter(
+  const visibleGroups = partyAlignmentGroups.filter(
     (group) => grouped[group].length > 0,
   );
   const date = formatDate(text.snapshotDateFormat, source.retrievedOn, {
@@ -107,12 +102,28 @@ export function PartyDirectory({
   useEffect(() => {
     const dialog = drawer.current;
     if (!dialog) return;
-    if (selected && !dialog.open) {
-      dialog.showModal();
-      closeButton.current?.focus();
-    } else if (!selected && dialog.open) {
-      dialog.close();
+    const previous = previousSelection.current;
+    previousSelection.current = selected;
+    if (selected) {
+      if (!selected.active && archive.current) archive.current.open = true;
+      if (!dialog.open) {
+        dialog.showModal();
+        closeButton.current?.focus();
+      }
+      return;
     }
+    if (!previous) return;
+    if (dialog.open) dialog.close();
+    const button = trigger.current;
+    trigger.current = null;
+    const fallback = previous.active
+      ? search.current
+      : archive.current?.querySelector("summary");
+    const frame = requestAnimationFrame(() => {
+      if (button?.isConnected) button.focus();
+      else fallback?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [selected]);
 
   function openParty(id: string, button: HTMLButtonElement) {
@@ -136,8 +147,40 @@ export function PartyDirectory({
         window.dispatchEvent(new Event("hashchange"));
       }
     }
-    if (trigger.current?.isConnected) trigger.current.focus();
-    else search.current?.focus({ preventScroll: true });
+  }
+
+  function renderCards(parties: PartyEntry[]) {
+    return (
+      <ul className="party-directory-list">
+        {parties.map((party) => {
+          const alignment = party.details.alignment;
+          return (
+            <li key={party.id}>
+              <button
+                type="button"
+                className="list-tile directory-party"
+                data-alignment={alignment?.position}
+                aria-haspopup="dialog"
+                onClick={(event) => openParty(party.id, event.currentTarget)}
+              >
+                <PartyMark party={party} text={text} />
+                <span className="directory-party-name">
+                  <strong>{party.displayName}</strong>
+                  {alignment && (
+                    <span>{partyAlignmentLabel(alignment, text)}</span>
+                  )}
+                </span>
+                <ChevronRight
+                  className="directory-party-arrow"
+                  size={16}
+                  aria-hidden="true"
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
   }
 
   return (
@@ -155,6 +198,7 @@ export function PartyDirectory({
           <div className="election-title">
             <h1 id="party-directory-title">{text.registeredParties}</h1>
           </div>
+          <p className="text-sm text-muted">{text.partyDirectoryActive}</p>
           <p className="party-directory-date">
             <OutboundLink href={source.url}>{text.partySource}</OutboundLink>
             <a className="law-link" href={methodologyHref(locale, "sources")}>
@@ -166,6 +210,18 @@ export function PartyDirectory({
               <time dateTime={source.retrievedOn}>{date}</time>
             </span>
           </p>
+          {archived.length > 0 && (
+            <a
+              className="quiet-button justify-self-start"
+              href="#party-archive"
+              onClick={() => {
+                if (archive.current) archive.current.open = true;
+              }}
+            >
+              <Archive size={16} aria-hidden="true" />
+              {text.partyArchiveTitle}
+            </a>
+          )}
         </div>
         {visibleGroups.length > 0 && (
           <nav
@@ -223,7 +279,7 @@ export function PartyDirectory({
         <div className="party-directory-actions">
           <span className="directory-count" aria-live="polite">
             {text.partyDirectoryShowing} <strong>{visible.length}</strong> /{" "}
-            {entries.length}
+            {active.length}
           </span>
           <a
             className="quiet-button party-register-download"
@@ -254,39 +310,7 @@ export function PartyDirectory({
                     {grouped[group].length}
                   </span>
                 </div>
-                <ul className="party-directory-list">
-                  {grouped[group].map((party) => {
-                    const alignment = party.details.alignment;
-                    return (
-                      <li key={party.id}>
-                        <button
-                          type="button"
-                          className="list-tile directory-party"
-                          data-alignment={alignment?.position}
-                          aria-haspopup="dialog"
-                          onClick={(event) =>
-                            openParty(party.id, event.currentTarget)
-                          }
-                        >
-                          <PartyMark party={party} text={text} />
-                          <span className="directory-party-name">
-                            <strong>{party.displayName}</strong>
-                            {alignment && (
-                              <span>
-                                {partyAlignmentLabel(alignment, text)}
-                              </span>
-                            )}
-                          </span>
-                          <ChevronRight
-                            className="directory-party-arrow"
-                            size={16}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                {renderCards(grouped[group])}
               </section>
             );
           })}
@@ -295,6 +319,23 @@ export function PartyDirectory({
         <p className="party-empty" role="status">
           {text.noParties}
         </p>
+      )}
+      {archived.length > 0 && (
+        <details
+          ref={archive}
+          id="party-archive"
+          className="party-directory-group mt-5 scroll-mt-24"
+          data-group="unknown"
+        >
+          <summary className="cursor-pointer rounded px-1 py-2 font-semibold text-ink">
+            {text.partyArchiveTitle}{" "}
+            <span className="ml-1 text-xs text-muted">({archived.length})</span>
+          </summary>
+          <p className="mb-3 px-1 text-sm text-muted">
+            {text.partyArchiveDescription}
+          </p>
+          {renderCards(archived)}
+        </details>
       )}
       <dialog
         ref={drawer}

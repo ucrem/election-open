@@ -108,7 +108,7 @@ section[id] {
   @apply font-display text-[clamp(2.5rem,4vw,4rem)] leading-none font-normal tracking-tight;
 }
 .italy-flag,
-.polling-page-heading {
+.italy-banner {
   --italy-tricolor: linear-gradient(
     90deg,
     #32b887 33.333%,
@@ -397,7 +397,12 @@ section[id] {
   @apply rounded-xl border border-outline bg-[#101d2a] px-4 py-5 text-sm text-muted;
 }
 .party-drawer {
-  @apply fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-[33rem] overflow-y-auto border-l border-outline bg-[#101d2a] text-ink;
+  --drawer-surface: #142432;
+  --drawer-plot: #0e1b28;
+  --drawer-positive: #83dcc5;
+  --drawer-negative: #f0a8b6;
+  @apply fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-[35rem] overflow-y-auto overscroll-contain border-outline bg-[#0f1b28] text-ink sm:border-l;
+  box-shadow: -20px 0 64px #020a1366;
 }
 .party-drawer::backdrop {
   background-color: #050c14b8;
@@ -406,75 +411,193 @@ body:has(.party-drawer[open]) {
   @apply overflow-hidden;
 }
 .party-drawer-content {
-  @apply min-h-full px-4 pt-4 pb-8 sm:px-6;
+  --drawer-gutter: clamp(0.875rem, 3.8vw, 1.5rem);
+  min-height: 100%;
+  padding-inline: var(--drawer-gutter);
+  padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
 }
 .party-drawer-header {
-  @apply sticky top-0 z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b border-outline bg-[#101d2a] py-3;
+  @apply sticky top-0 z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-outline bg-[#0f1b28] py-3.5 sm:gap-3.5 sm:py-4;
+  margin-inline: calc(-1 * var(--drawer-gutter));
+  padding-inline: var(--drawer-gutter);
 }
 .party-drawer-header h2 {
-  @apply self-center text-xl leading-snug font-semibold wrap-anywhere sm:text-2xl;
+  @apply text-xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-[1.65rem];
 }
 .party-drawer-close {
-  @apply grid size-10 shrink-0 place-items-center self-center rounded-lg border border-outline bg-[#172a39] text-ink hover:border-accent;
+  @apply grid size-11 shrink-0 place-items-center rounded-xl border border-outline bg-[#172a39] text-muted hover:border-accent hover:text-ink;
 }
 .party-drawer-facts {
-  @apply grid gap-x-4 gap-y-3 py-4 text-sm sm:grid-cols-2;
+  @apply grid gap-x-4 gap-y-3 text-sm;
 }
-.party-drawer-facts dt {
-  @apply mb-1 text-xs font-medium text-muted;
+.party-drawer-facts dt,
+.party-poll-metrics dt {
+  @apply mb-1.5 text-xs leading-snug font-medium text-muted;
 }
 .party-drawer-facts dd {
-  @apply font-semibold tabular-nums;
+  @apply leading-snug font-semibold wrap-anywhere;
 }
 .party-drawer-section {
-  @apply mt-4 rounded-xl border border-outline bg-[#152634] p-3.5 text-sm;
+  @apply mt-3.5 rounded-2xl border border-outline p-3.5 text-sm sm:mt-4 sm:p-4;
+  background-color: var(--drawer-surface);
 }
 .party-drawer-section h3 {
-  @apply font-semibold;
+  @apply text-base leading-tight font-semibold tracking-tight;
 }
 .party-drawer-section p {
   @apply mt-1.5 leading-relaxed text-muted;
 }
-.party-drawer-section .party-drawer-facts {
-  @apply pt-3 pb-1;
+.party-drawer-information {
+  @apply mt-3.5 gap-y-0;
 }
-.party-drawer-information dd {
-  @apply wrap-anywhere;
+.party-drawer-information > div {
+  @apply min-w-0 border-b border-outline py-2;
+}
+.party-drawer-information > div:first-child {
+  @apply pt-0;
+}
+.party-drawer-information > div:last-child {
+  @apply border-b-0 pb-0;
+}
+@media (min-width: 320px) {
+  .party-drawer-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .party-drawer-information > div:nth-child(2) {
+    padding-top: 0;
+  }
+  .party-drawer-information > div:nth-last-child(2) {
+    border-bottom-width: 0;
+    padding-bottom: 0;
+  }
 }
 .party-drawer-information dd span {
-  @apply block font-normal text-muted;
+  @apply mt-0.5 block text-xs leading-relaxed font-normal text-muted;
+}
+.party-drawer-section .law-link {
+  @apply inline-block text-xs leading-snug font-medium text-accent underline-offset-3;
 }
 .party-drawer-information .law-link {
-  @apply mt-1 inline-block text-xs font-medium;
+  @apply mt-1.5;
 }
-.party-drawer-facts .party-drawer-share {
-  @apply text-2xl tracking-tight text-accent;
+.party-drawer-alignment strong {
+  @apply w-fit rounded-md bg-accent/10 px-2 py-0.5 text-xs leading-snug text-accent;
+  display: block;
 }
-.party-drawer-poll-date,
+.party-drawer-information .party-drawer-website {
+  @apply mt-0 inline-flex max-w-full items-center gap-1.5 text-sm font-semibold;
+}
+.party-drawer-website svg {
+  @apply shrink-0;
+}
+.party-poll-section {
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-accent) 6%, transparent),
+    transparent 58%
+  );
+}
+.party-poll-metrics {
+  @apply mt-3.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-3 tabular-nums sm:gap-5;
+}
+.party-drawer-share {
+  @apply text-[clamp(2rem,8vw,2.875rem)] leading-none font-semibold tracking-[-0.06em] text-accent;
+}
+.party-poll-change {
+  @apply inline-flex min-h-7 w-fit items-center gap-1 rounded-md bg-outline/55 px-2 py-0.5 text-sm leading-tight font-semibold text-ink;
+}
+.party-poll-change[data-direction="up"] {
+  color: var(--drawer-positive);
+  background-color: color-mix(in srgb, var(--drawer-positive) 12%, transparent);
+}
+.party-poll-change[data-direction="down"] {
+  color: var(--drawer-negative);
+  background-color: color-mix(in srgb, var(--drawer-negative) 12%, transparent);
+}
+.party-drawer-section .party-drawer-poll-date {
+  @apply mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs;
+}
+.party-drawer-poll-date span::before {
+  content: "·";
+  margin-inline-end: 0.5rem;
+}
+.party-trend-reading,
+.party-trend-scale,
 .party-trend-dates {
-  @apply text-xs text-muted;
+  @apply text-xs text-muted tabular-nums;
 }
 .party-poll-trend {
-  @apply mt-3 rounded-lg border border-outline bg-[#101d2a] p-2.5;
+  @apply mt-3.5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-3.5 rounded-xl border border-outline p-3 sm:p-3.5;
+  background: var(--drawer-plot);
 }
 .party-poll-trend figcaption {
-  @apply text-xs font-semibold;
+  @apply col-span-2 col-start-1 row-start-1 pr-24 text-xs leading-snug font-semibold;
 }
-.party-poll-trend .sparkline {
-  @apply mt-1 block h-16 w-full;
+.party-trend-reading {
+  @apply col-start-2 row-start-1 flex justify-end gap-x-1.5 whitespace-nowrap;
 }
-.party-poll-trend .sparkline polyline {
-  stroke: var(--color-accent);
+.party-trend-reading strong {
+  @apply font-semibold text-accent;
+}
+.party-trend-scale {
+  @apply -my-[0.55em] flex flex-col items-end justify-between self-stretch text-[0.6875rem] leading-none;
+}
+.party-trend-plot {
+  @apply relative h-22 min-w-0 sm:h-26;
+}
+.party-trend-plot svg {
+  @apply absolute inset-0 size-full overflow-visible;
+}
+.party-trend-grid {
+  fill: none;
+  stroke: var(--color-outline);
   vector-effect: non-scaling-stroke;
 }
+.party-trend-tint {
+  stop-color: var(--color-accent);
+}
+.party-trend-line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.party-trend-selector {
+  @apply absolute inset-0 cursor-crosshair touch-pan-y rounded-xs;
+}
+.party-trend-selector::before {
+  @apply pointer-events-none absolute inset-y-0 border-l border-dashed;
+  content: "";
+  left: var(--point-x);
+  border-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
+}
+.party-trend-selector::after {
+  @apply pointer-events-none absolute size-2.5 -translate-1/2 rounded-full border-2 bg-accent;
+  content: "";
+  left: var(--point-x);
+  top: var(--point-y);
+  border-color: var(--drawer-plot);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
 .party-trend-dates {
-  @apply flex justify-between;
+  @apply relative col-start-2 -mt-2 flex justify-between;
+}
+.party-trend-middle-date {
+  @apply absolute -translate-x-1/2;
 }
 .party-poll-sources {
-  @apply mt-3 border-t border-outline pt-2.5 text-xs text-muted;
+  @apply mt-3 border-t border-outline text-xs text-muted;
 }
 .party-poll-sources summary {
-  @apply w-fit font-semibold text-accent hover:underline;
+  @apply flex min-h-10 items-center justify-between gap-2 pt-2 font-semibold text-accent hover:underline;
+}
+.party-poll-sources summary::-webkit-details-marker {
+  @apply hidden;
+}
+.party-poll-sources[open] summary svg {
+  @apply rotate-180;
 }
 .party-poll-sources ul {
   @apply mt-2 divide-y divide-outline;
@@ -488,17 +611,20 @@ body:has(.party-drawer[open]) {
 .party-poll-sources li strong {
   @apply text-ink;
 }
-.party-drawer-section .law-link {
-  @apply mt-2 inline-block text-xs text-accent;
+.party-drawer-registry {
+  @apply mt-3 grid-cols-[minmax(0,1fr)_auto];
 }
-.party-poll-sources li .law-link {
-  @apply mt-0;
+.party-drawer-registry > :last-child {
+  @apply tabular-nums;
 }
 .party-drawer-links {
-  @apply mt-2 flex flex-wrap items-center gap-2 text-xs;
+  @apply mt-3 flex flex-wrap items-center gap-2 border-t border-outline pt-3 text-xs;
+}
+.party-drawer-links .quiet-button {
+  @apply min-h-9;
 }
 .party-drawer-share-link {
-  @apply mt-4 flex flex-wrap items-center gap-2 text-xs text-muted;
+  @apply mt-3.5 flex flex-wrap items-center gap-2 text-xs text-muted;
 }
 .party-drawer-share-link input {
   @apply w-full rounded-md border border-outline bg-[#152634] px-2 py-1.5;
@@ -1171,12 +1297,14 @@ body:has(.party-drawer[open]) {
 }
 .polling-page-heading {
   @apply relative isolate flex flex-wrap items-end justify-between gap-5 overflow-hidden rounded-[1.25rem] border border-outline px-4 py-6 sm:px-7 lg:px-9 lg:py-8;
+}
+.italy-banner {
   background:
     radial-gradient(ellipse at 92% 20%, #24575056, transparent 62%),
     radial-gradient(circle, #c0e8ef18 0.6px, transparent 1px) 2px 2px / 8px 8px,
     #101b28;
 }
-.polling-page-heading::before {
+.italy-banner::before {
   content: "";
   @apply pointer-events-none absolute inset-y-0 end-0 -z-10 opacity-20 sm:opacity-30;
   width: clamp(14rem, 40%, 46rem);
@@ -1914,7 +2042,7 @@ tbody tr:last-child > * {
     @apply flex-wrap gap-y-0 pt-3;
   }
   .main-nav {
-    @apply order-3 w-full justify-between gap-1.5 text-xs;
+    @apply order-3 w-full flex-wrap justify-between gap-x-1.5 gap-y-0 text-xs;
   }
   .main-nav a {
     @apply px-0.5 pt-4 pb-3;
@@ -1953,9 +2081,9 @@ tbody tr:last-child > * {
   }
 }
 
-@media (max-width: 24rem) {
+@media (max-width: 28rem) {
   .main-nav {
-    @apply flex-wrap gap-y-0 text-[0.6875rem];
+    @apply text-[0.6875rem];
   }
   .main-nav a {
     @apply px-0;

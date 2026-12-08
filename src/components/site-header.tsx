@@ -15,6 +15,7 @@ export function SiteHeader({
     | "methodology/"
     | "parties/"
     | "polls/"
+    | "programs/"
     | "";
 }) {
   const text = messages[locale];
@@ -80,6 +81,12 @@ export function SiteHeader({
               aria-current={page === "polls/" ? "page" : undefined}
             >
               {text.polls}
+            </a>
+            <a
+              href={`${home}programs/`}
+              aria-current={page === "programs/" ? "page" : undefined}
+            >
+              {locale === "it" ? "Programmi" : "Programs"}
             </a>
             <a
               href={methodologyHref(locale)}

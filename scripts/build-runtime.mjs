@@ -26,9 +26,8 @@ if (process.env.VERCEL_ENV === "production") {
     throw new Error(
       "Vercel Production requires the hosted Supabase project URL.",
     );
-  const response = await fetch(
-    new URL("/rest/v1/rpc/published_polling_data", target),
-    {
+  const loadData = (rpc) =>
+    fetch(new URL(`/rest/v1/rpc/${rpc}`, target), {
       method: "POST",
       headers: {
         apikey: key,
@@ -40,16 +39,26 @@ if (process.env.VERCEL_ENV === "production") {
       body: "{}",
       redirect: "error",
       signal: AbortSignal.timeout(10_000),
-    },
-  );
-  if (!response.ok)
+    });
+  const [pollResponse, programResponse] = await Promise.all([
+    loadData("published_polling_data"),
+    loadData("program_catalog"),
+  ]);
+  if (!pollResponse.ok || !programResponse.ok)
     throw new Error(
       "Apply the production Supabase migrations before deploying ElectionOpen.",
     );
-  const published = await response.json();
+  const [published, programs] = await Promise.all([
+    pollResponse.json(),
+    programResponse.json(),
+  ]);
   if (!published?.current?.polls?.length || !published?.history?.polls?.length)
     throw new Error(
       "Seed the production polling archive before deploying ElectionOpen.",
+    );
+  if (!programs?.records?.length)
+    throw new Error(
+      "Seed the production program catalog before deploying ElectionOpen.",
     );
 }
 

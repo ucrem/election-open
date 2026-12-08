@@ -8,3 +8,4 @@ test-results
 next-env.d.ts
 pnpm-lock.yaml
 public/data/
+data/it/program-archive-index.json
