@@ -39,7 +39,9 @@ const namedSources: Partial<
   "it-ir-47": { url: "https://www.piueuropa.eu/" },
   "it-ir-51": { url: "https://www.azione.it/" },
   "it-ir-52": { url: "https://www.italiaviva.it/logoufficiale" },
-  "it-ir-53": { url: "https://radicali.it/" },
+  "it-ir-53": {
+    url: "https://radicali.it/wp-content/uploads/2021/03/cropped-rosa-270x270.png",
+  },
   "it-ir-56": { url: "https://www.noimoderati.it/" },
   "it-ir-63": { url: "https://www.movimento5stelle.eu/" },
   "it-ir-71": { url: "https://www.voltitalia.it/" },
@@ -49,18 +51,17 @@ const namedSources: Partial<
 const copy = {
   it: {
     introduction:
-      "Fonti e attribuzioni per i simboli dei partiti, gli orientamenti politici e la cartografia di ElectionOpen.",
+      "Fonti e attribuzioni per i simboli dei partiti e la cartografia di ElectionOpen.",
     symbols: "Simboli dei partiti",
     symbolNote:
       "I simboli identificano i partiti. Mantengono i rispettivi diritti e sono esclusi dalla licenza MIT dell’applicazione. Le copie pubblicate sono ridimensionate in proporzione e convertite in WebP.",
     register: "Simboli da statuti e documenti elettorali",
     registerNote:
       "Le fonti includono statuti depositati, siti ufficiali e documenti elettorali pubblici. Alcuni statuti riproducono il simbolo in scala di grigi.",
-    orientation: "Orientamento politico",
+    orientation: "Collocazione politica",
     orientationNote:
-      "Per i partiti coperti dal CHES Europe 2024 usiamo la scala generale da 0 (sinistra) a 10 (destra). Le schede dei partiti riportano le fonti delle altre classificazioni.",
-    chesPaper: "Studio e metodologia CHES",
-    fnStatute: "Statuto di Futuro Nazionale",
+      "ElectionOpen raggruppa i partiti per area politica. Le schede riportano il documento usato per assegnare la collocazione.",
+    orientationMethodology: "Come sono raggruppate le liste nei sondaggi",
     map: "Confini cartografici",
     mapNote:
       "I confini amministrativi italiani di Istat sono semplificati e adattati per la mappa interattiva.",
@@ -70,7 +71,7 @@ const copy = {
   },
   en: {
     introduction:
-      "Sources and attribution for party symbols, political alignment and ElectionOpen’s maps.",
+      "Sources and attribution for party symbols and ElectionOpen’s maps.",
     symbols: "Party symbols",
     symbolNote:
       "The symbols identify the parties. They retain their respective rights and are outside the application’s MIT license. The published copies are proportionally resized and converted to WebP.",
@@ -79,9 +80,8 @@ const copy = {
       "Sources include registered statutes, official party websites and public electoral documents. Some statutes reproduce symbols in grayscale.",
     orientation: "Political alignment",
     orientationNote:
-      "For parties covered by CHES Europe 2024, we use the general scale from 0 (left) to 10 (right). The party directory links to sources for the other classifications.",
-    chesPaper: "CHES study and methodology",
-    fnStatute: "Futuro Nazionale’s statute",
+      "ElectionOpen groups parties by political alignment. The party profiles link to the documents used to assign each alignment.",
+    orientationMethodology: "How polling lists are grouped",
     map: "Map boundaries",
     mapNote:
       "Istat’s Italian administrative boundaries are simplified and adapted for the interactive map.",
@@ -228,40 +228,12 @@ export default async function CreditsPage({ params }: Props) {
           >
             <h2 id="orientation-credits-title">{text.orientation}</h2>
             <p>{text.orientationNote}</p>
-            <ul className="grid gap-2 text-sm">
-              <li>
-                <OutboundLink
-                  className="law-link"
-                  href="https://www.chesdata.eu/ches-europe/"
-                >
-                  CHES Europe 2024
-                </OutboundLink>
-              </li>
-              <li>
-                <OutboundLink
-                  className="law-link"
-                  href="https://doi.org/10.1016/j.electstud.2025.102981"
-                >
-                  {text.chesPaper}
-                </OutboundLink>
-              </li>
-              <li>
-                <OutboundLink
-                  className="law-link"
-                  href="https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.codiceRedazionale=26A05996&atto.dataPubblicazioneGazzetta=2026-11-27"
-                >
-                  {text.fnStatute}
-                </OutboundLink>
-              </li>
-              <li>
-                <OutboundLink
-                  className="law-link"
-                  href="https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b"
-                >
-                  Associated Press
-                </OutboundLink>
-              </li>
-            </ul>
+            <a
+              className="law-link"
+              href={`/${locale}/methodology/#political-orientation`}
+            >
+              {text.orientationMethodology}
+            </a>
           </Card>
           <Card
             id="map-boundaries"

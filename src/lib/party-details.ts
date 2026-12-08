@@ -8,6 +8,8 @@ const officeFields = {
 };
 
 const partyDetailsSchema = z.strictObject({
+  websiteUrl: sourceUrl.optional(),
+  websiteArchiveUrl: sourceUrl.optional(),
   office: z
     .union([
       z.strictObject({ ...officeFields, sourceUrl }),
@@ -54,6 +56,7 @@ const partyDetailsSchema = z.strictObject({
         "cross-spectrum",
       ]),
       sourceUrl,
+      sourceTitle: z.string().min(1),
       historical: z.literal(true).optional(),
     })
     .optional(),
@@ -68,8 +71,11 @@ const { parties } = z
   .parse(snapshot);
 
 export function getPartyDetails(id: string, statuteUrl: string) {
-  const { office, leadership, alignment } = parties[id] ?? {};
+  const { websiteUrl, websiteArchiveUrl, office, leadership, alignment } =
+    parties[id] ?? {};
   return {
+    websiteUrl,
+    websiteArchiveUrl,
     office: office && {
       city: office.city,
       address: office.address,
@@ -85,3 +91,7 @@ export function getPartyDetails(id: string, statuteUrl: string) {
 }
 
 export type PartyDetails = ReturnType<typeof getPartyDetails>;
+
+export function getPartyAlignment(id: string) {
+  return parties[id]?.alignment;
+}

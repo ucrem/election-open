@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-06",
+  "checkedOn": "2026-12-08",
   "parties": {
     "it-ir-01": {
       "office": {
@@ -16,8 +16,10 @@
       },
       "alignment": {
         "position": "left",
-        "sourceUrl": "https://www.rifondazione.it/"
-      }
+        "sourceUrl": "https://www.rifondazione.it/prc2015/?page_id=19",
+        "sourceTitle": "Statuto di Rifondazione Comunista"
+      },
+      "websiteUrl": "https://web.rifondazione.it/"
     },
     "it-ir-02": {
       "office": {
@@ -31,7 +33,8 @@
           "Giulio Pirovano"
         ],
         "sourceUrl": "https://www.solidarieta-italia.eu/public/pdf/Assemblea%20ordinaria%20soci%202026.pdf#page=1"
-      }
+      },
+      "websiteUrl": "https://www.solidarieta-italia.eu/"
     },
     "it-ir-03": {
       "office": {
@@ -48,8 +51,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.alternativapopolare.it/alternativa-popolare-centrodestra-avanti-insieme/"
-      }
+        "sourceUrl": "https://www.alternativapopolare.it/alternativa-popolare-centrodestra-avanti-insieme/",
+        "sourceTitle": "Posizione di Alternativa Popolare sul centrodestra"
+      },
+      "websiteUrl": "https://www.alternativapopolare.it/"
     },
     "it-ir-04": {
       "office": {
@@ -66,8 +71,10 @@
       },
       "alignment": {
         "position": "right",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://www.fratelli-italia.it/fdi-assemblea-nazionale-approva-linea-meloni-e-mozione-fondazione-an-e-congresso/",
+        "sourceTitle": "Mozione dell’Assemblea nazionale di Fratelli d’Italia"
+      },
+      "websiteUrl": "https://www.fratelli-italia.it/"
     },
     "it-ir-05": {
       "office": {
@@ -83,8 +90,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.partitosocialista.it/idee-prima-delle-formule-il-contributo-socialista-al-centrosinistra/"
-      }
+        "sourceUrl": "https://www.partitosocialista.it/maraio-eletto-allunanimita-segretario-del-psi/",
+        "sourceTitle": "Linea politica del congresso nazionale del PSI"
+      },
+      "websiteUrl": "https://www.partitosocialista.it/"
     },
     "it-ir-07": {
       "office": {
@@ -101,8 +110,10 @@
       },
       "alignment": {
         "position": "left",
-        "sourceUrl": "https://www.verdi.bz.it/it/la-storia-dei-verdi-sudtirolesi/"
-      }
+        "sourceUrl": "https://www.verdi.bz.it/it/la-storia-dei-verdi-sudtirolesi/",
+        "sourceTitle": "Storia e identità dei Verdi sudtirolesi"
+      },
+      "websiteUrl": "https://www.verdi.bz.it/"
     },
     "it-ir-08": {
       "office": {
@@ -117,10 +128,7 @@
         ],
         "sourceUrl": "https://suedtiroler-freiheit.com/bewegung/landesleitung/"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
-      }
+      "websiteUrl": "https://suedtiroler-freiheit.com/"
     },
     "it-ir-09": {
       "office": {
@@ -132,12 +140,9 @@
         "names": [
           "Simone Marchiori"
         ],
-        "sourceUrl": "https://www.rainews.it/tgr/trento/video/2025/02/simoni-confermato-alla-segreteria-del-patt-152473e1-0856-4f75-9159-6db864665797.html"
+        "sourceUrl": "https://patt.tn.it/partito/organizzazione/organi-e-cariche/"
       },
-      "alignment": {
-        "position": "centre",
-        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
-      }
+      "websiteUrl": "https://patt.tn.it/"
     },
     "it-ir-11": {
       "office": {
@@ -153,8 +158,10 @@
       },
       "alignment": {
         "position": "right",
-        "sourceUrl": "https://doi.org/10.1080/13597566.2018.1512977"
-      }
+        "sourceUrl": "https://patriots.eu/patriots-eu-welcomes-four-new-member-parties/",
+        "sourceTitle": "Adesione della Lega Nord a Patriots.eu"
+      },
+      "websiteUrl": "https://leganord.org/"
     },
     "it-ir-13": {
       "office": {
@@ -171,8 +178,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://europaverde.it/consiglio-federale-nazionale-del-30-novembre-2025/",
+        "sourceTitle": "Deliberazioni del Consiglio federale di Europa Verde"
+      },
+      "websiteUrl": "https://europaverde.it/"
     },
     "it-ir-14": {
       "office": {
@@ -188,8 +197,10 @@
       },
       "alignment": {
         "position": "cross-spectrum",
-        "sourceUrl": "https://www.maiemondiale.com/index.php/0202/11/04/congresso-maie-patagonia-merlo-ribadisce-la-sua-terza-posizione-ne-destra-ne-sinistra/"
-      }
+        "sourceUrl": "https://www.maiemondiale.com/index.php/0202/11/04/congresso-maie-patagonia-merlo-ribadisce-la-sua-terza-posizione-ne-destra-ne-sinistra/",
+        "sourceTitle": "Posizione del MAIE al congresso della Patagonia"
+      },
+      "websiteUrl": "https://www.maiemondiale.com/"
     },
     "it-ir-15": {
       "office": {
@@ -205,8 +216,10 @@
       },
       "alignment": {
         "position": "right",
-        "sourceUrl": "https://www.gazzettaufficiale.it/eli/gu/2015/05/29/123/sg/pdf#page=28"
-      }
+        "sourceUrl": "https://www.gazzettaufficiale.it/eli/gu/2015/05/29/123/sg/pdf#page=28",
+        "sourceTitle": "Statuto del Movimento per le Destre Unite"
+      },
+      "websiteUrl": "https://destreunite.it/"
     },
     "it-ir-17": {
       "office": {
@@ -222,8 +235,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.ilcentrodemocratico.it/2022/10/23/cd-tabacci-ricostruire-centrosinistra-unica-alternativa-a-destra/"
-      }
+        "sourceUrl": "https://www.ilcentrodemocratico.it/2022/10/23/cd-tabacci-ricostruire-centrosinistra-unica-alternativa-a-destra/",
+        "sourceTitle": "Relazione approvata dal Consiglio nazionale di Centro Democratico"
+      },
+      "websiteUrl": "https://www.ilcentrodemocratico.it/"
     },
     "it-ir-18": {
       "office": {
@@ -239,8 +254,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.noimoderati.it/il-partito"
-      }
+        "sourceUrl": "https://www.noimoderati.it/il-partito",
+        "sourceTitle": "Federazione con Italia dei Valori nella storia di Noi Moderati"
+      },
+      "websiteUrl": "https://www.italiadeivalori.it/"
     },
     "it-ir-19": {
       "office": {
@@ -255,10 +272,7 @@
         ],
         "sourceUrl": "https://www.svp.eu/de/menschen/dieter-steger--2-97.html"
       },
-      "alignment": {
-        "position": "centre",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+      "websiteUrl": "https://www.svp.eu/"
     },
     "it-ir-20": {
       "office": {
@@ -275,8 +289,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://forzaitalia.it/wp-content/uploads/2024/02/mozione-Tajani.pdf#page=1",
+        "sourceTitle": "Mozione politica del congresso di Forza Italia del 2024"
+      },
+      "websiteUrl": "https://forzaitalia.it/"
     },
     "it-ir-22": {
       "office": {
@@ -290,10 +306,7 @@
         ],
         "sourceUrl": "https://www.tribunaribeirao.com.br/usei-2-0-sangregorio-fragali-e-lorenzato/"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.tribunaribeirao.com.br/usei-2-0-sangregorio-fragali-e-lorenzato/"
-      }
+      "websiteUrl": "https://usei-it.org/"
     },
     "it-ir-25": {
       "office": {
@@ -309,8 +322,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.udc-italia.it/consiglio-nazionale-udc-identita-territori-ed-europa-al-centro-della-nuova-stagione/"
-      }
+        "sourceUrl": "https://www.udc-italia.it/consiglio-nazionale-udc-identita-territori-ed-europa-al-centro-della-nuova-stagione/",
+        "sourceTitle": "Consiglio nazionale dell’UDC del 26 febbraio 2026"
+      },
+      "websiteUrl": "https://www.udc-italia.it/"
     },
     "it-ir-26": {
       "office": {
@@ -324,21 +339,14 @@
         ],
         "sourceUrl": "https://www.unionvaldotaine.org/mouvement/president/"
       },
-      "alignment": {
-        "position": "cross-spectrum",
-        "sourceUrl": "https://www.ansa.it/valledaosta/notizie/2026/05/18/farcoz-union-valdotaine-non-si-riconosce-in-contrapposizioni-destra-sinistra_f9364a5d-95d7-4d47-bf84-ff3ff8198420.html"
-      }
+      "websiteUrl": "https://www.unionvaldotaine.org/"
     },
     "it-ir-27": {
       "office": {
         "city": "Lecce",
         "statutePage": 9
       },
-      "alignment": {
-        "position": "centre-left",
-        "sourceUrl": "https://www.pugliain.net/la-puglia-piu-rinnova-patto-centrosinistra/",
-        "historical": true
-      }
+      "websiteUrl": "https://www.lapugliainpiu.it/"
     },
     "it-ir-28": {
       "office": {
@@ -352,10 +360,7 @@
         ],
         "sourceUrl": "https://www.partitoliberaleitaliano.org/squadra/"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.partitoliberaleitaliano.org/nuove-adesioni-al-pli-mentre-trufolo-prepara-il-congresso-nazionale-e-il-patto-federativo-con-il-centrodestra/"
-      }
+      "websiteUrl": "https://www.partitoliberaleitaliano.org/"
     },
     "it-ir-29": {
       "office": {
@@ -372,8 +377,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://partitodemocratico.it/manifesto-dei-valori/",
+        "sourceTitle": "Manifesto dei valori del Partito Democratico"
+      },
+      "websiteUrl": "https://partitodemocratico.it/"
     },
     "it-ir-31": {
       "office": {
@@ -387,10 +394,7 @@
         ],
         "sourceUrl": "https://die-freiheitlichen.com/landesparteivorstand/"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://doi.org/10.1080/17449057.2024.2401711"
-      }
+      "websiteUrl": "https://die-freiheitlichen.com/"
     },
     "it-ir-32": {
       "office": {
@@ -406,8 +410,10 @@
       },
       "alignment": {
         "position": "left",
-        "sourceUrl": "https://pagellapolitica.it/articoli/possibile-elezioni-2022"
-      }
+        "sourceUrl": "https://www.possibile.com/manifesto-possibile-politica-seria/",
+        "sourceTitle": "Manifesto di Possibile per una politica seria"
+      },
+      "websiteUrl": "https://www.possibile.com/"
     },
     "it-ir-34": {
       "office": {
@@ -423,29 +429,23 @@
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://www.stella-alpina.org/"
-      }
+        "sourceUrl": "https://www.stella-alpina.org/",
+        "sourceTitle": "Identità del movimento Stella Alpina"
+      },
+      "websiteUrl": "https://www.stella-alpina.org/"
     },
     "it-ir-37": {
       "office": {
         "city": "Roma",
         "statutePage": 9
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.ilcittadinoonline.it/economia-e-politica/la-mia-idea-centrodestra/",
-        "historical": true
-      }
+      "websiteUrl": "https://www.movimentoidea.it/"
     },
     "it-ir-39": {
+      "websiteArchiveUrl": "https://web.archive.org/web/20120106050542if_/http://www.alpevda.eu/homepage.asp?l=1",
       "office": {
         "city": "Aosta",
         "statutePage": 9
-      },
-      "alignment": {
-        "position": "centre-left",
-        "sourceUrl": "https://cise.luiss.it/2013/05/29/elezioni-in-valle-daosta-benvenuto-bipolarismo/",
-        "historical": true
       }
     },
     "it-ir-41": {
@@ -463,8 +463,10 @@
       },
       "alignment": {
         "position": "right",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://static.legaonline.it/files/Programma_Lega_2022.pdf",
+        "sourceTitle": "Programma nazionale della Lega per le politiche del 2022"
+      },
+      "websiteUrl": "https://legaonline.it/"
     },
     "it-ir-43": {
       "office": {
@@ -476,12 +478,14 @@
         "names": [
           "Paolo Ciani"
         ],
-        "sourceUrl": "https://www.democraziasolidale.it/campaign/la-sanita-futura-un-nuovo-patto-per-la-salute-degli-italiani/"
+        "sourceUrl": "https://www.democraziasolidale.it/team/paolo-ciani/"
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.democraziasolidale.it/costruire-comunita/"
-      }
+        "sourceUrl": "https://www.democraziasolidale.it/presenti-con-liste-e-candidati-demos-nelle-prossime-elezioni-regionali/",
+        "sourceTitle": "Resoconto della Direzione nazionale di Demos"
+      },
+      "websiteUrl": "https://www.democraziasolidale.it/"
     },
     "it-ir-44": {
       "office": {
@@ -493,14 +497,17 @@
         "names": [
           "Nicola Fratoianni"
         ],
-        "sourceUrl": "https://www.ansa.it/sito/notizie/politica/2026/11/17/fratoianni-a-huffpost-caro-conte-se-non-ce-patrimoniale-non-ce-coalizione_95100f14-a927-4366-a8e3-b32b75c4dbf7.html"
+        "sourceUrl": "https://www.sinistraitaliana.si/public/Format_adesione.pdf"
       },
       "alignment": {
         "position": "left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://www.sinistraitaliana.si/chi-siamo/statuto/",
+        "sourceTitle": "Statuto approvato dal congresso di Sinistra Italiana"
+      },
+      "websiteUrl": "https://www.sinistraitaliana.si/"
     },
     "it-ir-45": {
+      "websiteArchiveUrl": "https://web.archive.org/web/20220928/https://ppa-pensieroazione.com/",
       "office": {
         "city": "Torino",
         "statutePage": 5
@@ -520,8 +527,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://www.piueuropa.eu/centrosinistra_avviato_il_tavolo_per_il_programma_comune_obiettivo_concludere_entro_novembre",
+        "sourceTitle": "Comunicato comune sul programma del centrosinistra"
+      },
+      "websiteUrl": "https://www.piueuropa.eu/"
     },
     "it-ir-49": {
       "office": {
@@ -533,23 +542,16 @@
         "names": [
           "Paolo Grimoldi"
         ],
-        "sourceUrl": "https://www.vogheranews.it/wp/2026/11/strade-26-11-2026-degrado-infrastrutturale-che-affligge-il-nostro-territorio-tour-denuncia-di-patto-il-nord-sui-ponti-della-provincia-di-pavia/"
+        "sourceUrl": "https://www.pattoperilnord.it/consulte"
       },
-      "alignment": {
-        "position": "cross-spectrum",
-        "sourceUrl": "https://www.lanazione.it/massa-carrara/cronaca/la-scossa-di-patto-per-6b872b88"
-      }
+      "websiteUrl": "https://www.pattoperilnord.it/"
     },
     "it-ir-50": {
       "office": {
         "city": "Roma",
         "statutePage": 4
       },
-      "alignment": {
-        "position": "cross-spectrum",
-        "sourceUrl": "https://www.pensalibero.it/10-volte-meglio-partito-start-non-politica-solo-cultura-ormai-destra-sinistra-concetti-obsoleti-parla-francesca-cortese-candidata-capolist/",
-        "historical": true
-      }
+      "websiteUrl": "https://10voltemeglio.it/"
     },
     "it-ir-51": {
       "office": {
@@ -565,9 +567,11 @@
         "sourceUrl": "https://www.azione.it/congresso-2024-2025/"
       },
       "alignment": {
-        "position": "centre-left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "position": "centre",
+        "sourceUrl": "https://www.azione.it/mozione-nati-per-correre/",
+        "sourceTitle": "Mozione congressuale «Nati per Correre»"
+      },
+      "websiteUrl": "https://www.azione.it/"
     },
     "it-ir-52": {
       "office": {
@@ -584,8 +588,10 @@
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://www.italiaviva.it/campobasso_italia_viva_entra_in_comune_borghi_costruire_centro_che_guarda_a_sinistra"
-      }
+        "sourceUrl": "https://democrats.eu/it/partiti/italia-viva/",
+        "sourceTitle": "Italia Viva nel Partito Democratico Europeo"
+      },
+      "websiteUrl": "https://www.italiaviva.it/"
     },
     "it-ir-53": {
       "office": {
@@ -594,16 +600,13 @@
         "sourceUrl": "https://radicali.it/contatti/"
       },
       "leadership": {
-        "role": "acting-secretary",
+        "role": "secretary",
         "names": [
-          "Matteo Hallissey"
+          "Pietro Borsari"
         ],
-        "sourceUrl": "https://congresso.radicali.it/programma/"
+        "sourceUrl": "https://radicali.it/2026/12/congresso-radicali-italiani-pietro-borsari-eletto-segretario-paolo-vigevano-presidente-patrizia-de-grazia-tesoriera-francesca-pascale-coordinatrice-nazionale/"
       },
-      "alignment": {
-        "position": "centre",
-        "sourceUrl": "https://pagellapolitica.it/articoli/mille-modi-partiti-centro"
-      }
+      "websiteUrl": "https://radicali.it/"
     },
     "it-ir-54": {
       "office": {
@@ -615,12 +618,14 @@
         "names": [
           "Paul Köllensperger"
         ],
-        "sourceUrl": "https://www.rainews.it/amp/tgr/bolzano/articoli/2024/02/kollensperger-confermato-presidente-del-team-k-svp-con-i-postfascisti-noi-necessari-3aeb88cf-eb69-49f7-b61c-506d7ec8997c.html"
+        "sourceUrl": "https://www.team-k.eu/it/il-movimento/"
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://www.cogitatiopress.com/politicsandgovernance/article/view/7453"
-      }
+        "sourceUrl": "https://www.cogitatiopress.com/politicsandgovernance/article/download/7453/3624#page=9",
+        "sourceTitle": "Scheda di Team K nello studio sui partiti di Bolzano"
+      },
+      "websiteUrl": "https://www.team-k.eu/it/"
     },
     "it-ir-55": {
       "office": {
@@ -629,8 +634,11 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.gazzettadalba.it/2021/02/nasce-ad-alba-la-nuova-sezione-di-cuneo-di-cambiamo-con-toti/"
-      }
+        "sourceUrl": "https://cambiamo.eu/pdf/statuto_c.pdf#page=1",
+        "sourceTitle": "Statuto di Cambiamo!",
+        "historical": true
+      },
+      "websiteUrl": "https://cambiamo.eu/"
     },
     "it-ir-56": {
       "office": {
@@ -647,8 +655,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://www.noimoderati.it/il-partito"
-      }
+        "sourceUrl": "https://www.noimoderati.it/il-partito",
+        "sourceTitle": "Identità e storia di Noi Moderati"
+      },
+      "websiteUrl": "https://www.noimoderati.it/"
     },
     "it-ir-57": {
       "office": {
@@ -662,10 +672,7 @@
         ],
         "sourceUrl": "https://www.sicilianiliberi.org/segreteria/"
       },
-      "alignment": {
-        "position": "cross-spectrum",
-        "sourceUrl": "https://www.sicilianiliberi.org/2019/05/29/a-proposito-dellastensionismo/"
-      }
+      "websiteUrl": "https://www.sicilianiliberi.org/"
     },
     "it-ir-58": {
       "office": {
@@ -679,10 +686,7 @@
         ],
         "sourceUrl": "https://www.ansa.it/amp/valledaosta/notizie/2026/05/25/rinnovati-i-vertici-di-pour-lautonomie-marco-carrel-presidente_c6980337-8ca6-40a8-99b3-3937bc6cbf7d.html"
       },
-      "alignment": {
-        "position": "centre",
-        "sourceUrl": "https://autonomistidicentro.it/"
-      }
+      "websiteUrl": "https://www.pourlautonomie.org/"
     },
     "it-ir-59": {
       "office": {
@@ -698,11 +702,7 @@
         ],
         "sourceUrl": "https://italexitperlitalia.it/sito/segreteria_nazionale"
       },
-      "alignment": {
-        "position": "right",
-        "sourceUrl": "https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F13608746.2024.2429199&file=fses_a_2429199_sm2880.pdf#page=8",
-        "historical": true
-      }
+      "websiteUrl": "https://italexitperlitalia.it/"
     },
     "it-ir-60": {
       "office": {
@@ -716,10 +716,7 @@
         ],
         "sourceUrl": "https://www.coraggioitalia.it/presidente/"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://cdn.pagellapolitica.it/wp-content/uploads/2022/08/PER_L_ITALIA_Accordo_quadro_di_programma_per_un_Governo_di_centrodestra.pdf#page=1"
-      }
+      "websiteUrl": "https://www.coraggioitalia.it/"
     },
     "it-ir-61": {
       "office": {
@@ -735,8 +732,10 @@
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://europeisti.org/presentazione/"
-      }
+        "sourceUrl": "https://europeisti.org/presentazione/",
+        "sourceTitle": "Presentazione del partito Europeisti"
+      },
+      "websiteUrl": "https://europeisti.org/"
     },
     "it-ir-63": {
       "office": {
@@ -753,26 +752,17 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.chesdata.eu/ches-europe/"
-      }
+        "sourceUrl": "https://www.movimento5stelle.eu/nova2026/",
+        "sourceTitle": "Percorso programmatico del Movimento 5 Stelle per la coalizione progressista"
+      },
+      "websiteUrl": "https://www.movimento5stelle.eu/"
     },
     "it-ir-64": {
       "office": {
         "city": "Messina",
         "statutePage": 3
       },
-      "leadership": {
-        "role": "leader",
-        "names": [
-          "Cateno De Luca"
-        ],
-        "sourceUrl": "https://www.lasicilia.it/news/politica/1255421/cateno-de-luca-presenta-liste-e-candidati-con-una-new-entry.html"
-      },
-      "alignment": {
-        "position": "cross-spectrum",
-        "sourceUrl": "https://ilsicilia.it/il-cammino-di-cateno-anche-per-le-politiche-con-pino-aprile-premier-puntiamo-al-4-01/",
-        "historical": true
-      }
+      "websiteUrl": "https://www.siciliavera.com/"
     },
     "it-ir-65": {
       "office": {
@@ -786,12 +776,10 @@
         ],
         "sourceUrl": "https://moderati.eu/wp-content/uploads/2026/10/2025-MODERATI-verbale-Assemblea-approv.-bilancio-22.05.2026.pdf#page=2"
       },
-      "alignment": {
-        "position": "centre",
-        "sourceUrl": "https://torino.corriere.it/notizie/politica/26_giugno_06/verso-le-comunali-e-sfida-al-centro-portas-chiavarino-il-moderato-pronto-per-il-listone-se-lo-russo-lo-chiede-ci-uniamo-9e5c70d4-5156-44c5-8acb-40d5a1edbxlk_amp.shtml"
-      }
+      "websiteUrl": "https://moderati.eu/"
     },
     "it-ir-66": {
+      "websiteUrl": "https://www.italiaalcentro.org/",
       "office": {
         "city": "Roma",
         "statutePage": 3
@@ -801,11 +789,7 @@
         "names": [
           "Gaetano Quagliariello"
         ],
-        "sourceUrl": "https://www.lasicilia.it/news/adnkronos/1252305/italia-al-centro-quagliariello-recuperare-ruolo-partiti-e-valore-competenza.html"
-      },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.laverita.info/interviste-e-personaggi/favorire-le-nascite-e-urgente-come-lemergenza-del-clima-gaetano-quagliariello-lintervista"
+        "sourceUrl": "https://www.italiaalcentro.org/gaetano-quagliariello-coordinatore-nazionale/"
       }
     },
     "it-ir-67": {
@@ -820,20 +804,14 @@
         ],
         "sourceUrl": "https://sud-chiamanord.it/blog/de-luca-sud-chiama-nord-cresce-il-centrodestra-arretra-siamo-l-unica-vera-alternativa-per-governare-la-sicilia"
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.ansa.it/sito/notizie/politica/2026/10/29/ansacateno-de-luca-vuol-contare-nel-centrodestra-voto-a-maggio_1d932b47-d181-4679-82c8-62b8f04bf021.html"
-      }
+      "websiteUrl": "https://sud-chiamanord.it/"
     },
     "it-ir-68": {
       "office": {
         "city": "Roma",
         "statutePage": 3
       },
-      "alignment": {
-        "position": "centre-right",
-        "sourceUrl": "https://www.saronnonews.it/2025/03/21/gilli-e-litalia-ce-rispondono-a-cassani-sulla-candidatura-di-rienzo-azzi-a-sindaco-di-saronno/"
-      }
+      "websiteUrl": "https://www.litaliace.it/"
     },
     "it-ir-69": {
       "office": {
@@ -850,8 +828,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://www.rainews.it/amp/tgr/trento/video/2025/04/campobase-siamo-il-perno-territoriale-del-centrosinistra-a-trento-2884c5e2-94af-4860-bdd2-c8541ff9ad21.html"
-      }
+        "sourceUrl": "https://www.campobasetrentino.it/direttivo-di-campobase-20-settembre-2024/",
+        "sourceTitle": "Posizione del direttivo Campobase sulle comunali di Trento"
+      },
+      "websiteUrl": "https://www.campobasetrentino.it/"
     },
     "it-ir-70": {
       "office": {
@@ -867,8 +847,10 @@
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://autonomistidicentro.it/"
-      }
+        "sourceUrl": "https://rassemblementvaldotain.it/vertici-e-linea-politica-confermata/",
+        "sourceTitle": "Linea politica del secondo congresso di Rassemblement Valdôtain"
+      },
+      "websiteUrl": "https://rassemblementvaldotain.it/"
     },
     "it-ir-71": {
       "office": {
@@ -877,8 +859,10 @@
       },
       "alignment": {
         "position": "centre-left",
-        "sourceUrl": "https://volteuropa.org/news/volt-italia-selects-francesca-romana-dantuono-as-lead-candidate-for-2027-general-election-positioning-itself-as-a-pillar-of-italy-s-progressive-coalition"
-      }
+        "sourceUrl": "https://www.voltitalia.it/statuto/",
+        "sourceTitle": "Statuto di Volt Italia"
+      },
+      "websiteUrl": "https://www.voltitalia.it/"
     },
     "it-ir-72": {
       "office": {
@@ -892,10 +876,7 @@
         ],
         "sourceUrl": "https://www.pattoperlautonomia.eu/tutte-le-notizie/1745-a-palmanova-l-assemblea-generale-del-patto-per-l-autonomia-eletto-il-nuovo-consiglio-direttivo-riconfermato-segretario-moretuzzo-lavoreremo-per-rafforzare-la-collaborazione-con-le-realta-civiche-e-municipaliste-3"
       },
-      "alignment": {
-        "position": "centre-left",
-        "sourceUrl": "https://www.ansa.it/friuliveneziagiulia/notizie/2023/01/13/regionali-fvg-c.sinistra-verso-la-candidatura-di-moretuzzo_d2eefd41-0578-4f9f-b6d4-d9a53dd9c031.html"
-      }
+      "websiteUrl": "https://www.pattoperlautonomia.eu/"
     },
     "it-ir-73": {
       "office": {
@@ -911,8 +892,10 @@
       },
       "alignment": {
         "position": "centre-right",
-        "sourceUrl": "https://dcconrotondi.it/3230/news/iscrivetevi-alla-dc/"
-      }
+        "sourceUrl": "https://dcconrotondi.it/3230/news/iscrivetevi-alla-dc/",
+        "sourceTitle": "Lettera del presidente di Democrazia Cristiana con Rotondi agli iscritti"
+      },
+      "websiteUrl": "https://dcconrotondi.it/"
     },
     "it-ir-74": {
       "office": {
@@ -928,8 +911,10 @@
       },
       "alignment": {
         "position": "centre",
-        "sourceUrl": "https://partitoliberaldemocratico.com/"
-      }
+        "sourceUrl": "https://partitoliberaldemocratico.com/",
+        "sourceTitle": "Identità del Partito Liberaldemocratico"
+      },
+      "websiteUrl": "https://partitoliberaldemocratico.com/"
     },
     "it-ir-75": {
       "office": {
@@ -945,8 +930,10 @@
       },
       "alignment": {
         "position": "cross-spectrum",
-        "sourceUrl": "https://www.forzadelpopolo.org/domande-frequenti/"
-      }
+        "sourceUrl": "https://www.forzadelpopolo.org/domande-frequenti/",
+        "sourceTitle": "Posizione politica di Forza del Popolo nelle FAQ ufficiali"
+      },
+      "websiteUrl": "https://www.forzadelpopolo.org/"
     },
     "it-ir-76": {
       "office": {
@@ -959,7 +946,8 @@
           "Roberto Castelli"
         ],
         "sourceUrl": "https://partitopopolarenord.org/contatti/"
-      }
+      },
+      "websiteUrl": "https://partitopopolarenord.org/"
     },
     "it-ir-77": {
       "office": {
@@ -975,8 +963,10 @@
       },
       "alignment": {
         "position": "left",
-        "sourceUrl": "https://www.sinistrafutura.it/documentazione/"
-      }
+        "sourceUrl": "https://www.sinistrafutura.it/wp-content/uploads/2025/03/Manifesto-Sinistra-Futura.pdf",
+        "sourceTitle": "Manifesto per una nuova sinistra"
+      },
+      "websiteUrl": "https://www.sinistrafutura.it/"
     },
     "it-ir-78": {
       "office": {
@@ -993,8 +983,10 @@
       },
       "alignment": {
         "position": "right",
-        "sourceUrl": "https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b"
-      }
+        "sourceUrl": "https://futuronazionale.it/programma/",
+        "sourceTitle": "Programma di Futuro Nazionale 2027–2037"
+      },
+      "websiteUrl": "https://futuronazionale.it/"
     }
   }
 }

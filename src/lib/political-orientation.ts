@@ -1,4 +1,6 @@
 import { electoralLists, ballotOptionId } from "./electoral-lists";
+import { groupByPartyAlignment } from "./party-alignment";
+import { getPartyAlignment } from "./party-details";
 import { latestPollsAt, type Survey } from "./party-polling";
 import { allocateSeats } from "./seats";
 
@@ -16,33 +18,28 @@ type Classification = {
   source: string;
 };
 
-const chesEurope2024 = "https://www.chesdata.eu/ches-europe/";
-const ches = {
-  validFrom: "2024-12-17",
-  source: chesEurope2024,
+const pollingAlignmentStart = {
+  "it-ir-04": "2024-12-17",
+  "it-ir-20": "2024-12-17",
+  "it-ir-29": "2024-12-17",
+  "it-ir-41": "2024-12-17",
+  "it-ir-47": "2026-11-07",
+  "it-ir-51": "2025-02-16",
+  "it-ir-52": "2025-09-04",
+  "it-ir-63": "2024-12-17",
+  "it-ir-78": "2026-11-27",
 };
 
-export const partyOrientations: Partial<Record<string, Classification>> = {
-  "it-ir-04": { ...ches, bloc: "right" },
-  "it-ir-20": { ...ches, bloc: "right" },
-  "it-ir-29": { ...ches, bloc: "left" },
-  "it-ir-41": { ...ches, bloc: "right" },
-  "it-ir-47": { ...ches, bloc: "left" },
-  "it-ir-51": { ...ches, bloc: "left" },
-  "it-ir-52": {
-    bloc: "centre",
-    validFrom: "2025-09-04",
-    source:
-      "https://www.italiaviva.it/campobasso_italia_viva_entra_in_comune_borghi_costruire_centro_che_guarda_a_sinistra",
-  },
-  "it-ir-63": { ...ches, bloc: "left" },
-  "it-ir-78": {
-    bloc: "right",
-    validFrom: "2026-11-27",
-    source:
-      "https://www.gazzettaufficiale.it/eli/gu/2026/11/27/277/sg/pdf#page=123",
-  },
-};
+export const partyOrientations: Partial<Record<string, Classification>> =
+  Object.fromEntries(
+    Object.entries(pollingAlignmentStart).flatMap(([id, validFrom]) => {
+      const alignment = getPartyAlignment(id);
+      if (!alignment || alignment.historical) return [];
+      const bloc = groupByPartyAlignment[alignment.position];
+      if (bloc === "cross-spectrum") return [];
+      return [[id, { bloc, validFrom, source: alignment.sourceUrl }]];
+    }),
+  );
 
 export function politicalOrientation(polls: Survey[], asOf: string) {
   const selected = latestPollsAt(polls, asOf);

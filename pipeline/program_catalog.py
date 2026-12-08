@@ -11,11 +11,14 @@ from pipeline.poll_database import rpc
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data/it/program-archive-index.json"
 EDITORIAL = ROOT / "data/it/program-editorial.json"
+PARTY_ACTIVITY = ROOT / "public/data/v1/it/party-activity.json"
 SNAPSHOT = ROOT / "public/data/v1/it/programs.json"
 ARCHIVE_SITE = "https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022"
 ARCHIVE_BASE = "https://dait.interno.gov.it/documenti/trasparenza/POLITICHE_20220925"
 ARCHIVE_URL = f"{ARCHIVE_BASE}/POLITICHE_20220925.json"
 ARCHIVE_DATE = "2022-09-25"
+# The ministry confirms this deposit in its index but denies access to the Word file.
+ARCHIVE_INDEX_ONLY = {"it-2022-list-32"}
 ARCHIVE_IDS = {
     7: ["it-ir-51", "it-ir-52"],
     9: ["it-ir-41"],
@@ -43,6 +46,10 @@ def archive_index():
         raise ValueError("Unexpected election in the official archive")
     rows = []
     for symbol in original["contrass"]:
+        # The ministry index repeats the AVS programme under 65/A and 65/B.
+        # Both PDF paths return 404, while the parent 65 record has the same file.
+        if str(symbol["n_ord"]) == "65" and symbol["l_fasc"] in {"A", "B"}:
+            continue
         files = [entry["f_doc"] for entry in symbol["e_file"] or []
                  if str(entry["tp_doc"]) == "2" and entry["f_doc"]]
         if not files:
@@ -78,6 +85,14 @@ def catalog():
         }.get(scope, "it-next-politics")
         for item in group["records"]:
             record = {key: value for key, value in item.items() if key != "sources"}
+            if discussion := item.get("discussion"):
+                record["discussion"] = {
+                    **discussion,
+                    "positions": [
+                        {**position, "source": evidence(position["source"])}
+                        for position in discussion["positions"]
+                    ],
+                }
             current.append({
                 "scope": scope, "contest": contest, "actor": group["id"], "actorName": group["name"],
                 "partyIds": group.get("partyIds", []), "checkedOn": data["checkedOn"],
@@ -98,11 +113,21 @@ def catalog():
         "summary": {
             "it": "Documento classificato come programma elettorale nell’indice del Viminale per le politiche del 25 settembre 2022.",
             "en": "Document listed as an election program in the Interior Ministry index for the 25 September 2022 election.",
+        } if row["id"] not in ARCHIVE_INDEX_ONLY else {
+            "it": "Il Viminale registra il deposito del programma per le politiche del 25 settembre 2022. Il file Word del deposito non è accessibile.",
+            "en": "The Interior Ministry records the program filing for the 25 September 2022 election. The filed Word document is unavailable.",
         },
         "checkedOn": archive["checkedOn"],
         "sources": [
-            *({"kind": "archive", "label": "Ministero dell’Interno · PDF", "url": url} for url in row["files"]),
+            *({"kind": "archive", "label": "Ministero dell’Interno · Programma depositato", "url": url}
+              for url in row["files"] if row["id"] not in ARCHIVE_INDEX_ONLY),
             {"kind": "archive", "label": "Elezioni trasparenti", "url": ARCHIVE_SITE},
+            *([{
+                "kind": "party",
+                "label": "Partito Comunista dei Lavoratori · documento sul sito del partito",
+                "url": "https://pclavoratori.it/7286-2/",
+                "date": "2022-08-06",
+            }] if row["id"] == "it-2022-list-32" else []),
         ],
     } for row in archive["records"]]
 
@@ -110,6 +135,19 @@ def catalog():
     if len(combined) != len({record["id"] for record in combined}):
         raise ValueError("Duplicate program record IDs")
     return {"schemaVersion": 1, "country": "IT", "records": combined}
+
+
+def public_catalog(data):
+    active = json.loads(PARTY_ACTIVITY.read_bytes())["evidence"]
+
+    def included(record):
+        if record["scope"] != "party":
+            return True
+        party_ids = record["partyIds"]
+        subject = party_ids[0] if len(party_ids) == 1 else record["actor"]
+        return subject in active
+
+    return {**data, "records": [record for record in data["records"] if included(record)]}
 
 
 def main():
@@ -125,7 +163,8 @@ def main():
         ARCHIVE.write_bytes(json_bytes({"checkedOn": checked_on, "records": archive_index()}))
 
     data = catalog()
-    payload = json_bytes(data)
+    public = public_catalog(data)
+    payload = json_bytes(public)
     if args.check or args.seed:
         if not SNAPSHOT.exists() or SNAPSHOT.read_bytes() != payload:
             parser.exit(1, "Program snapshot is stale. Run python -m pipeline.program_catalog.\n")
@@ -134,7 +173,7 @@ def main():
 
     if args.seed:
         print(f"Seeded {rpc('seed_program_catalog', {'p_catalog': data})} catalog records.")
-    counts = {scope: sum(item["scope"] == scope for item in data["records"])
+    counts = {scope: sum(item["scope"] == scope for item in public["records"])
               for scope in ("party", "coalition", "government", "archive")}
     print(f"Program catalog: {counts}")
 

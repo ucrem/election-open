@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import {
+  governmentCommitmentStatuses,
+  partyProgramContests,
   programScopes,
   programSourceKinds,
   programStatuses,
@@ -12,6 +14,8 @@ import {
   type ProgramSignal,
 } from "@/lib/program-catalog";
 import {
+  governmentChapters,
+  governmentProgressCopy,
   programScopeCopy,
   programStatusCopy,
   programTopicsCopy,
@@ -23,6 +27,14 @@ const emptyEvidence: ProgramRecord["sources"][number] = {
   url: "",
   kind: "party",
 };
+
+const partyContestLabels = {
+  "it-next-politics": "Nazionale",
+  "it-territorial-policy": "Territoriale",
+  "it-politics-2018": "Politiche 2018",
+  "it-politics-2022": "Politiche 2022",
+  "it-historical-policy": "Storico nazionale",
+} satisfies Record<(typeof partyProgramContests)[number], string>;
 
 function newRecord(): ProgramRecord {
   return {
@@ -162,6 +174,8 @@ export function ProgramEditor({
               setRecord((current) => ({
                 ...current,
                 scope,
+                commitment:
+                  scope === "government" ? current.commitment : undefined,
                 contest:
                   scope === "archive"
                     ? "it-politics-2022"
@@ -178,6 +192,99 @@ export function ProgramEditor({
             ))}
           </select>
         </label>
+        {record.scope === "party" && (
+          <label>
+            Ambito della proposta
+            <select
+              aria-label="Ambito della proposta"
+              value={record.contest}
+              onChange={(event) => {
+                const contest = partyProgramContests.find(
+                  (value) => value === event.target.value,
+                );
+                if (contest) set("contest", contest);
+              }}
+            >
+              {partyProgramContests.map((contest) => (
+                <option key={contest} value={contest}>
+                  {partyContestLabels[contest]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {record.scope === "government" && (
+          <label>
+            Tipo di scheda Governo
+            <select
+              value={record.commitment ? "commitment" : "measure"}
+              onChange={(event) =>
+                set(
+                  "commitment",
+                  event.target.value === "commitment"
+                    ? {
+                        chapter: 1,
+                        progress: "in_progress",
+                        pledge: { it: "", en: "" },
+                      }
+                    : undefined,
+                )
+              }
+            >
+              <option value="measure">Atto o dato di approfondimento</option>
+              <option value="commitment">Impegno del programma</option>
+            </select>
+          </label>
+        )}
+        {record.commitment && (
+          <>
+            <label>
+              Capitolo del programma
+              <select
+                value={record.commitment.chapter}
+                onChange={(event) => {
+                  if (record.commitment)
+                    set("commitment", {
+                      ...record.commitment,
+                      chapter: Number(event.target.value),
+                    });
+                }}
+              >
+                {governmentChapters.map((chapter, index) => (
+                  <option key={index} value={index + 1}>
+                    {index + 1}. {chapter.it}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Stato di attuazione
+              <select
+                value={record.commitment.progress}
+                onChange={(event) => {
+                  const progress = governmentCommitmentStatuses.find(
+                    (state) => state === event.target.value,
+                  );
+                  if (record.commitment && progress)
+                    set("commitment", {
+                      ...record.commitment,
+                      progress,
+                      remaining:
+                        progress === "in_progress"
+                          ? record.commitment.remaining
+                          : undefined,
+                    });
+                }}
+              >
+                {governmentCommitmentStatuses.map((state) => (
+                  <option key={state} value={state}>
+                    {governmentProgressCopy[state].it}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
         <label>
           Stato della fonte
           <select
@@ -225,6 +332,75 @@ export function ProgramEditor({
                 }
               />
             </label>
+            {record.commitment && (
+              <label>
+                Impegno dichiarato {lang.toUpperCase()}
+                <textarea
+                  required
+                  maxLength={800}
+                  value={record.commitment.pledge[lang]}
+                  onChange={(event) => {
+                    if (record.commitment)
+                      set("commitment", {
+                        ...record.commitment,
+                        pledge: {
+                          ...record.commitment.pledge,
+                          [lang]: event.target.value,
+                        },
+                      });
+                  }}
+                />
+              </label>
+            )}
+            {record.commitment && (
+              <label>
+                Scadenze e proroghe {lang.toUpperCase()}
+                <textarea
+                  maxLength={800}
+                  required={Boolean(record.commitment.temporary)}
+                  value={record.commitment.temporary?.[lang] ?? ""}
+                  onChange={(event) => {
+                    if (!record.commitment) return;
+                    const temporary = {
+                      it: "",
+                      en: "",
+                      ...record.commitment.temporary,
+                      [lang]: event.target.value,
+                    };
+                    set("commitment", {
+                      ...record.commitment,
+                      temporary:
+                        temporary.it.trim() || temporary.en.trim()
+                          ? temporary
+                          : undefined,
+                    });
+                  }}
+                />
+              </label>
+            )}
+            {record.commitment?.progress === "in_progress" && (
+              <label>
+                Cosa manca {lang.toUpperCase()}
+                <textarea
+                  required
+                  maxLength={800}
+                  value={record.commitment.remaining?.[lang] ?? ""}
+                  onChange={(event) => {
+                    if (record.commitment)
+                      set("commitment", {
+                        ...record.commitment,
+                        remaining: {
+                          ...(record.commitment.remaining ?? {
+                            it: "",
+                            en: "",
+                          }),
+                          [lang]: event.target.value,
+                        },
+                      });
+                  }}
+                />
+              </label>
+            )}
             <label>
               Sintesi {lang.toUpperCase()}
               <textarea

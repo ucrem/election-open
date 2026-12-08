@@ -13,12 +13,21 @@ export const programTopics = [
   "foreign",
   "industry",
   "transport",
+  "infrastructure",
+  "migration",
 ] as const;
 export const programScopes = [
   "party",
   "coalition",
   "government",
   "archive",
+] as const;
+export const partyProgramContests = [
+  "it-next-politics",
+  "it-territorial-policy",
+  "it-politics-2018",
+  "it-politics-2022",
+  "it-historical-policy",
 ] as const;
 export const programStatuses = [
   "announced",
@@ -42,6 +51,16 @@ export const programSourceKinds = [
   "government",
   "statistics",
   "archive",
+  "reporting",
+] as const;
+export const governmentProgress = [
+  "fulfilled",
+  "in_progress",
+  "no_action_found",
+] as const;
+export const governmentCommitmentStatuses = [
+  ...governmentProgress,
+  "not_delivered",
 ] as const;
 
 const localized = (max: number) =>
@@ -73,11 +92,7 @@ export const programRecordSchema = z
   .strictObject({
     id: programSlug,
     scope: z.enum(programScopes),
-    contest: z.enum([
-      "it-politics-2022",
-      "it-next-politics",
-      "it-legislature-19",
-    ]),
+    contest: z.enum([...partyProgramContests, "it-legislature-19"]),
     actor: programSlug,
     actorName: z.string().trim().min(1).max(200),
     partyIds: z
@@ -91,6 +106,30 @@ export const programRecordSchema = z
     date: z.iso.date().optional(),
     checkedOn: z.iso.date(),
     sources: z.array(programEvidenceSchema).min(1).max(25),
+    discussion: z
+      .strictObject({
+        positions: z
+          .array(
+            z.strictObject({
+              proponent: z.string().trim().min(1).max(160),
+              proposal: localized(800),
+              source: programEvidenceSchema,
+            }),
+          )
+          .min(1)
+          .max(10),
+        outcome: localized(800),
+      })
+      .optional(),
+    commitment: z
+      .strictObject({
+        chapter: z.number().int().min(1).max(15),
+        progress: z.enum(governmentCommitmentStatuses),
+        pledge: localized(800),
+        remaining: localized(800).optional(),
+        temporary: localized(800).optional(),
+      })
+      .optional(),
     electoralLinks: z
       .array(
         z.strictObject({
@@ -108,7 +147,14 @@ export const programRecordSchema = z
         : item.scope === "government"
           ? "it-legislature-19"
           : "it-next-politics";
-    if (item.contest !== contest)
+    if (
+      item.contest !== contest &&
+      !(
+        item.scope === "party" &&
+        item.contest !== "it-legislature-19" &&
+        partyProgramContests.includes(item.contest)
+      )
+    )
       ctx.addIssue({
         code: "custom",
         path: ["contest"],
@@ -119,6 +165,12 @@ export const programRecordSchema = z
         code: "custom",
         path: ["topics"],
         message: "Duplicate topics",
+      });
+    if (item.commitment && item.scope !== "government")
+      ctx.addIssue({
+        code: "custom",
+        path: ["commitment"],
+        message: "Commitment tracking is only available for government records",
       });
     if (item.date && item.date > item.checkedOn)
       ctx.addIssue({
@@ -164,6 +216,12 @@ export type ProgramCatalog = z.infer<typeof programCatalogSchema>;
 export type ProgramScope = ProgramRecord["scope"];
 export type ProgramStatus = ProgramRecord["status"];
 export type ProgramTopic = ProgramRecord["topics"][number];
+
+export function programActorKey(record: ProgramRecord) {
+  return record.scope === "party" && record.partyIds.length === 1
+    ? (record.partyIds[0] ?? record.actor)
+    : record.actor;
+}
 export type ProgramRevision = z.infer<typeof programRevisionSchema>;
 export type ProgramSignal = z.infer<typeof programSignalSchema>;
 export const programCatalogPath = "/data/v1/it/programs.json";

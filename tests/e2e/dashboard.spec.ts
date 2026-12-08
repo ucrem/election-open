@@ -55,7 +55,7 @@ test("the public manifest identifies the datasets served by the export", async (
   ).toBe(release.sha256["national-polls.json"]);
 });
 
-test("the public changelog links to both GitHub releases in both languages", async ({
+test("the public changelog links to GitHub releases in both languages", async ({
   page,
 }) => {
   await page.goto("/it/");
@@ -67,6 +67,9 @@ test("the public changelog links to both GitHub releases in both languages", asy
   await expect(page).toHaveURL(/\/it\/changelog\/$/);
   const latest = page.locator('[id="v0.2.0"]');
   const first = page.locator('[id="v0.1.0"]');
+  const programs = page.locator('[id="v0.3.0"]');
+  const programsRelease =
+    "https://github.com/ucrem/election-open/releases/tag/v0.3.0";
   const latestRelease =
     "https://github.com/ucrem/election-open/releases/tag/v0.2.0";
   await expect(
@@ -74,6 +77,9 @@ test("the public changelog links to both GitHub releases in both languages", asy
   ).toBeVisible();
   const release = "https://github.com/ucrem/election-open/releases/tag/v0.1.0";
   const releaseLink = first.getByRole("link", { name: "Release su GitHub" });
+  await expect(
+    programs.getByRole("link", { name: "Release su GitHub" }),
+  ).toHaveAttribute("href", programsRelease);
   await expect(
     latest.getByRole("link", { name: "Release su GitHub" }),
   ).toHaveAttribute("href", latestRelease);
@@ -90,6 +96,9 @@ test("the public changelog links to both GitHub releases in both languages", asy
   await popup.close();
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/changelog\/$/);
+  await expect(
+    programs.getByRole("link", { name: "GitHub release" }),
+  ).toHaveAttribute("href", programsRelease);
   await expect(
     page.getByRole("heading", { name: "First public release" }),
   ).toBeVisible();
@@ -804,6 +813,31 @@ test("the dashboard only displays published data and keeps the preference draft 
   await expect(page.locator('a[href$="national-demo.json"]')).toHaveCount(0);
 });
 
+test("Azione links to its congress motion in the directory and methodology", async ({
+  page,
+}) => {
+  const source = "https://www.azione.it/mozione-nati-per-correre/";
+  await page.goto("/it/parties/#party=it-ir-51");
+  const drawer = page.getByRole("dialog", { name: "AZIONE" });
+  await expect(drawer.getByText("Centro", { exact: true })).toBeVisible();
+  await expect(
+    drawer.getByRole("link", {
+      name: "Mozione congressuale «Nati per Correre»",
+    }),
+  ).toHaveAttribute("href", source);
+  await expect(
+    drawer.getByRole("link", { name: "azione.it", exact: true }),
+  ).toHaveAttribute("href", "https://www.azione.it/");
+
+  await page.goto("/it/methodology/#political-orientation");
+  const rule = page.locator("#ballot-option-it-ir-51");
+  await expect(rule).toContainText("Centro");
+  await expect(rule.getByRole("link", { name: "AZIONE" })).toHaveAttribute(
+    "href",
+    source,
+  );
+});
+
 test("the party directory displays and filters the official register", async ({
   page,
 }) => {
@@ -815,8 +849,28 @@ test("the party directory displays and filters the official register", async ({
   await expect(page).toHaveURL(/\/it\/parties\/$/);
   const directory = page.getByRole("region", { name: "Partiti iscritti" });
   const cards = directory.locator(".party-directory-groups");
-  await expect(cards.getByRole("listitem")).toHaveCount(61);
+  const archive = directory.locator("#party-archive");
+  const archivedParty = archive.getByRole("button", {
+    name: /Dieci volte meglio/i,
+  });
+  await expect(cards.getByRole("listitem")).toHaveCount(50);
   await expect(directory.locator(".directory-party-mark img")).toHaveCount(61);
+  await expect(archive.locator("li")).toHaveCount(11);
+  await expect(archivedParty).toBeHidden();
+  await directory.getByRole("link", { name: "Archivio dei partiti" }).click();
+  await expect(archivedParty).toBeVisible();
+  await archivedParty.click();
+  const archivedDetails = page.getByRole("dialog", {
+    name: /Dieci volte meglio/i,
+  });
+  await expect(archivedDetails.getByText("Archivio dei partiti")).toBeVisible();
+  await expect(
+    archivedDetails.getByRole("link", { name: "Programmi e proposte" }),
+  ).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(archivedParty).toBeFocused();
+  await archive.locator("summary").click();
+  await page.goto("/it/parties/");
   const left = directory.getByRole("region", {
     name: "Sinistra e centrosinistra",
   });
@@ -830,11 +884,13 @@ test("the party directory displays and filters the official register", async ({
   await expect(right.getByRole("button").first()).toHaveAccessibleName(
     /Fratelli d'Italia/,
   );
-  await expect(centre.getByRole("button").first()).toHaveAccessibleName(
-    /Italia Viva/,
-  );
   await expect(
-    centre.getByRole("button", { name: /Südtiroler Volkspartei/ }),
+    centre.getByRole("button", { name: /^AZIONE\b/i }),
+  ).toBeVisible();
+  await expect(
+    directory
+      .getByRole("region", { name: "Orientamento da verificare" })
+      .getByRole("button", { name: /Südtiroler Volkspartei/ }),
   ).toBeVisible();
   await expect(
     directory
@@ -874,12 +930,8 @@ test("the party directory displays and filters the official register", async ({
   await pollFilter.uncheck();
   await search.fill("sudtiroler volkspartei");
   const svp = directory.getByRole("button", { name: "Südtiroler Volkspartei" });
-  await expect(
-    centre.getByRole("button", { name: /Südtiroler Volkspartei/ }),
-  ).toBeVisible();
-  expect((await centre.boundingBox())?.x).toBe(centreBox?.x);
-  await expect(svp).toHaveAttribute("data-alignment", "centre");
-  await expect(svp.getByText("Centro", { exact: true })).toBeVisible();
+  await expect(svp).toBeVisible();
+  await expect(svp).not.toHaveAttribute("data-alignment");
   await expect(svp.locator("img")).toHaveAttribute(
     "src",
     "/party-logos/svp.webp",
@@ -889,10 +941,10 @@ test("the party directory displays and filters the official register", async ({
   await expect(drawer.getByText("19/IR")).toBeVisible();
   await expect(drawer.getByText("Dieter Steger")).toBeVisible();
   await expect(drawer.getByText("Via Brennero 7/A")).toBeVisible();
-  await expect(drawer.getByText("Centro", { exact: true })).toBeVisible();
+  await expect(drawer.getByText("Collocazione non assegnata")).toBeVisible();
   await expect(
-    drawer.getByRole("link", { name: "Fonte dell’orientamento" }),
-  ).toHaveAttribute("href", "https://www.chesdata.eu/ches-europe/");
+    drawer.getByRole("link", { name: "svp.eu", exact: true }),
+  ).toHaveAttribute("href", "https://www.svp.eu/");
   await expect(
     drawer.getByRole("link", { name: "Statuto ufficiale (PDF)" }),
   ).toHaveAttribute("href", /^https:\/\/www\.parlamento\.it\//);
@@ -908,6 +960,9 @@ test("the party directory displays and filters the official register", async ({
   await directory.getByRole("button", { name: /Partito Democratico/ }).click();
   const pd = page.getByRole("dialog", { name: "Partito Democratico" });
   await expect(page).toHaveURL(/#party=it-ir-29$/);
+  await expect(
+    pd.getByRole("link", { name: "Programmi e proposte" }),
+  ).toHaveAttribute("href", "/it/programs/?party=it-ir-29");
   const information = pd.getByRole("region", {
     name: "Informazioni sul partito",
   });
@@ -917,6 +972,24 @@ test("the party directory displays and filters the official register", async ({
   ).toBeVisible();
   await expect(information.getByText("Elly Schlein")).toBeVisible();
   await expect(information.getByText("Segretaria nazionale")).toBeVisible();
+  await expect(
+    information.getByText("Centrosinistra", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    information.getByRole("link", {
+      name: "Manifesto dei valori del Partito Democratico",
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://partitodemocratico.it/manifesto-dei-valori/",
+  );
+  await expect(
+    information.getByRole("link", {
+      name: "partitodemocratico.it",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "https://partitodemocratico.it/");
+  await expect(pd.locator('a[href*="chesdata.eu"]')).toHaveCount(0);
   await expect(
     information.getByRole("link", { name: "Fonte della sede" }),
   ).toHaveAttribute("href", "https://partitodemocratico.it/statuto/");
@@ -930,6 +1003,25 @@ test("the party directory displays and filters the official register", async ({
   await expect(
     pd.getByRole("img", { name: /Andamento nei sondaggi/ }),
   ).toBeVisible();
+  const trend = partyPolling.get("it-ir-29")!.trend;
+  const trendControl = pd.getByRole("slider", {
+    name: "Andamento nei sondaggi",
+  });
+  await expect(trendControl).toHaveAttribute(
+    "aria-valuenow",
+    String(trend.length),
+  );
+  await trendControl.press("Home");
+  await expect(trendControl).toHaveAttribute("aria-valuenow", "1");
+  await expect(pd.locator(".party-trend-reading strong")).toHaveText(
+    percent(trend[0].share, "it-IT"),
+  );
+  await trendControl.press("ArrowRight");
+  await expect(trendControl).toHaveAttribute("aria-valuenow", "2");
+  await trendControl.press("End");
+  await expect(pd.locator(".party-trend-reading strong")).toHaveText(
+    percent(pdPoll.share, "it-IT"),
+  );
   await expect(
     pd.getByText(`Rilevazioni usate ${pdPoll.documents.length}`),
   ).toBeVisible();
@@ -978,10 +1070,20 @@ test("the party directory displays and filters the official register", async ({
   ).toHaveAttribute("href", /^https:\/\/www\.solidarieta-italia\.eu\//);
   await page.goto("/en/parties/#party=it-ir-45");
   const unresolved = page.getByRole("dialog");
+  await expect(unresolved.getByText("Party archive")).toBeVisible();
+  await expect(
+    unresolved.getByRole("link", { name: "Programs and proposals" }),
+  ).toHaveCount(0);
   await expect(
     unresolved.getByText("Leadership pending verification"),
   ).toBeVisible();
-  await expect(unresolved.getByText("Orientation unavailable")).toBeVisible();
+  await expect(unresolved.getByText("Alignment unassigned")).toBeVisible();
+  await expect(
+    unresolved.getByRole("link", { name: "Archived copy" }),
+  ).toHaveAttribute(
+    "href",
+    "https://web.archive.org/web/20220928/https://ppa-pensieroazione.com/",
+  );
   await expect(
     unresolved.getByRole("link", {
       name: "Headquarters in the registered statute",

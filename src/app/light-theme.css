@@ -13,6 +13,13 @@ html[data-theme="light"] {
   --light-positive: #1d644f;
   --light-negative: #943854;
 
+  .party-drawer {
+    --drawer-surface: var(--light-subtle);
+    --drawer-plot: var(--light-surface);
+    --drawer-positive: var(--light-positive);
+    --drawer-negative: var(--light-negative);
+  }
+
   :is(
     .site-header,
     .mobile-law-summary,
@@ -118,8 +125,6 @@ html[data-theme="light"] {
   :is(
     .party-directory-overview,
     .party-directory-toolbar,
-    .party-drawer-section,
-    .party-poll-trend,
     .methodology-source-list a,
     .methodology-example-table,
     .methodology-equation > div,

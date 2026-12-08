@@ -1,0 +1,3138 @@
+{
+  "1920260222": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 2637",
+      "date": "2026-07-29",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico&tipologia=leg&anno=2026&mese=07&giorno=29&view=filtered&idCommissione=0712&numero=0002",
+      "totals": {
+        "for": 33,
+        "against": 0,
+        "abstained": 4
+      },
+      "summary": {
+        "present": 37,
+        "voting": 33,
+        "majority": 17
+      },
+      "names": {
+        "for": [
+          "Amich",
+          "Amorese",
+          "Bagnasco",
+          "Berruto",
+          "Cangiano",
+          "Ciancitto",
+          "Ciani",
+          "Ciocchetti",
+          "Colombo",
+          "Di Maggio",
+          "Filippin",
+          "Gabellone",
+          "Giagoni",
+          "Girelli",
+          "Grippo",
+          "Lancellotta",
+          "Latini",
+          "Loizzo",
+          "Maccari",
+          "Maffioli",
+          "Maiorano",
+          "Malavasi",
+          "Manzi",
+          "Matteoni",
+          "Miele",
+          "Morgante",
+          "Perissa",
+          "Piccolotti",
+          "Pretto",
+          "Rosso",
+          "Tassinari",
+          "Vietri",
+          "Zanella"
+        ],
+        "abstained": ["Amato", "Caso", "Quartini", "Marianna Ricciardi"]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1997",
+      "date": "2026-11-11",
+      "stage": "showOfHands",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60368&tab=trattazioni_aula"
+    }
+  ],
+  "1920260158": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 2772",
+      "date": "2026-08-04",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico&tipologia=leg&anno=2026&mese=08&giorno=04&view=filtered&idCommissione=08&numero=0003",
+      "totals": {
+        "for": 25,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 25,
+        "voting": 25,
+        "majority": 13
+      },
+      "names": {
+        "for": [
+          "Coppo",
+          "Bof",
+          "Bonelli",
+          "Volpi",
+          "Centenaro",
+          "Cortelazzo",
+          "Curti",
+          "Evi",
+          "Ilaria Fontana",
+          "Amich",
+          "L'Abbate",
+          "Lampis",
+          "Manes",
+          "Mattia",
+          "Mazzetti",
+          "Milani",
+          "Montemagni",
+          "Morfino",
+          "Pizzimenti",
+          "Fabrizio Rossi",
+          "Rotelli",
+          "Ruffino",
+          "Semenzato",
+          "Simiani",
+          "Zinzi"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1311",
+      "date": "2026-01-28",
+      "stage": "showOfHands",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58705&tab=trattazioni_aula"
+    }
+  ],
+  "1920260101": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1858",
+      "date": "2026-04-29",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2026&mese=04&giorno=29&view=filtered&idCommissione=07&numero=0014&tipoSeduta=U1",
+      "totals": {
+        "for": 18,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 18,
+        "voting": 18,
+        "majority": 10
+      },
+      "names": {
+        "for": [
+          "Amato",
+          "Amorese",
+          "Berruto",
+          "Cangiano",
+          "Colombo",
+          "Dalla Chiesa",
+          "Latini",
+          "Maffioli",
+          "Manzi",
+          "Matteoni",
+          "Miele",
+          "Orfini",
+          "Orrico",
+          "Panizzut",
+          "Perissa",
+          "Roscani",
+          "Speranza",
+          "Tassinari"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1893",
+      "date": "2026-05-26",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60117&tab=trattazioni_commissione"
+    }
+  ],
+  "1920260099": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 813-B",
+      "date": "2026-05-13",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico&tipologia=leg&anno=2026&mese=05&giorno=13&view=filtered&idCommissione=12&numero=0004",
+      "totals": {
+        "for": 20,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 20,
+        "voting": 20,
+        "majority": 11
+      },
+      "names": {
+        "for": [
+          "Bagnasco",
+          "Cappellacci",
+          "Ciancitto",
+          "Ciani",
+          "Ciocchetti",
+          "Di Lauro",
+          "Filippin",
+          "Gabellone",
+          "Girelli",
+          "Lancellotta",
+          "Loizzo",
+          "Maccari",
+          "Malavasi",
+          "Morgante",
+          "Pretto",
+          "Quartini",
+          "Marianna Ricciardi",
+          "Rosso",
+          "Vietri",
+          "Zanella"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1531",
+      "date": "2026-01-28",
+      "stage": "showOfHands",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=59252&tab=trattazioni_aula"
+    }
+  ],
+  "1920250171": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 2668",
+      "date": "2025-11-12",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2025&mese=11&giorno=12&view=filtered&idCommissione=05&numero=0001&tipoSeduta=U1",
+      "totals": {
+        "for": 15,
+        "against": 0,
+        "abstained": 6
+      },
+      "summary": {
+        "present": 21,
+        "voting": 15,
+        "majority": 8
+      },
+      "names": {
+        "for": [
+          "Battistoni",
+          "De Bertoldi",
+          "De Palma",
+          "Frassini",
+          "Giorgianni",
+          "Lovecchio",
+          "Lucaselli",
+          "Mascaretti",
+          "Ottaviani",
+          "Padovani",
+          "Polo",
+          "Angelo Rossi",
+          "Steger",
+          "Trancassini",
+          "Tremaglia"
+        ],
+        "abstained": [
+          "Bonetti",
+          "Carmina",
+          "Guerra",
+          "Mangialavori",
+          "Roggiani",
+          "Torto"
+        ]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1639",
+      "date": "2025-10-15",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=59514&tab=trattazioni_commissione"
+    }
+  ],
+  "1920250059": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1979",
+      "date": "2025-02-26",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2025&mese=02&giorno=26&view=filtered&idCommissione=07&numero=0010&tipoSeduta=U1",
+      "totals": {
+        "for": 16,
+        "against": 0,
+        "abstained": 3
+      },
+      "summary": {
+        "present": 19,
+        "voting": 16,
+        "majority": 9
+      },
+      "names": {
+        "for": [
+          "Amorese",
+          "Berruto",
+          "Cangiano",
+          "Dalla Chiesa",
+          "Di Maggio",
+          "Iacono",
+          "Loizzo",
+          "Manzi",
+          "Matteoni",
+          "Messina",
+          "Mollicone",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Speranza",
+          "Tassinari"
+        ],
+        "abstained": ["Amato", "Caso", "Orrico"]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 597-B",
+      "date": "2025-04-08",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58939&tab=trattazioni_commissione",
+      "unanimous": true
+    }
+  ],
+  "1920250058": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1976",
+      "date": "2025-03-05",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2025&mese=03&giorno=05&view=filtered&idCommissione=09&numero=0001&tipoSeduta=U1",
+      "totals": {
+        "for": 24,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 24,
+        "voting": 24,
+        "majority": 13
+      },
+      "names": {
+        "for": [
+          "Amich",
+          "Baldelli",
+          "Barbagallo",
+          "Boscaini",
+          "Cangiano",
+          "Cantone",
+          "Caroppo",
+          "Casu",
+          "Cattaneo",
+          "Deidda",
+          "Fede",
+          "Frijia",
+          "Furgiuele",
+          "Ghio",
+          "Iaria",
+          "Longi",
+          "Maccanti",
+          "Marchetti",
+          "Panizzut",
+          "Pastorino",
+          "Raimondo",
+          "Ruspandini",
+          "Gaetana Russo",
+          "Sorte"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1414",
+      "date": "2025-04-02",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58967&tab=trattazioni_aula",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 143,
+        "voting": 142,
+        "majority": 71
+      }
+    }
+  ],
+  "1920250063": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 2145",
+      "date": "2025-03-20",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2025&mese=03&giorno=20&view=filtered&idCommissione=08&numero=0002&tipoSeduta=U1",
+      "totals": {
+        "for": 19,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 20,
+        "voting": 19,
+        "majority": 10
+      },
+      "names": {
+        "for": [
+          "Benvenuti Gostoli",
+          "Bof",
+          "Malaguti",
+          "Curti",
+          "Evi",
+          "Ghio",
+          "Iaia",
+          "L’Abbate",
+          "Zurzolo",
+          "Manes",
+          "Mattia",
+          "Milani",
+          "Fede",
+          "Pizzimenti",
+          "Rossi Fabrizio",
+          "Rotelli",
+          "Semenzato",
+          "Simiani",
+          "Coin"
+        ],
+        "abstained": ["Ruffino"]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 868",
+      "date": "2024-11-21",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57465&tab=trattazioni_aula",
+      "totals": {
+        "for": 114,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 116,
+        "voting": 115,
+        "majority": 58
+      }
+    }
+  ],
+  "1920250022": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 418-B",
+      "date": "2025-02-12",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2025&mese=02&giorno=12&view=filtered&idCommissione=07&numero=0009&tipoSeduta=P2",
+      "totals": {
+        "for": 9,
+        "against": 0,
+        "abstained": 5
+      },
+      "summary": {
+        "present": 14,
+        "voting": 9,
+        "majority": 5
+      },
+      "names": {
+        "for": [
+          "Amorese",
+          "Dalla Chiesa",
+          "Di Maggio",
+          "Matteoni",
+          "Mollicone",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Tassinari"
+        ],
+        "abstained": ["Amato", "Berruto", "Caso", "Manzi", "Piccolotti"]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 845",
+      "date": "2024-11-20",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57412&tab=trattazioni_aula",
+      "totals": {
+        "for": 80,
+        "against": 0,
+        "abstained": 47
+      },
+      "summary": {
+        "present": 128,
+        "voting": 127,
+        "majority": 41
+      }
+    }
+  ],
+  "1920250011": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 400",
+      "date": "2024-10-17",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=10&giorno=17&view=filtered&idCommissione=08&numero=0001&tipoSeduta=U1",
+      "totals": {
+        "for": 22,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 22,
+        "voting": 22,
+        "majority": 12
+      },
+      "names": {
+        "for": [
+          "Battistoni",
+          "Benvenuti Gostoli",
+          "Tenerini",
+          "Curti",
+          "Fossi",
+          "Ilaria Fontana",
+          "Polo",
+          "Iaia",
+          "L’Abbate",
+          "Lampis",
+          "Manes",
+          "Amich",
+          "Mazzetti",
+          "Milani",
+          "Montemagni",
+          "Pizzimenti",
+          "Fabrizio Rossi",
+          "Rotelli",
+          "Ruffino",
+          "Santillo",
+          "Simiani",
+          "Zinzi"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1275",
+      "date": "2025-01-22",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58619&tab=trattazioni_aula",
+      "totals": {
+        "for": 144,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 146,
+        "voting": 145,
+        "majority": 73
+      }
+    }
+  ],
+  "1920240165": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1980",
+      "date": "2024-10-17",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=10&giorno=17&view=filtered&idCommissione=07&numero=0006&tipoSeduta=U1",
+      "totals": {
+        "for": 21,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 21,
+        "voting": 21,
+        "majority": 12
+      },
+      "names": {
+        "for": [
+          "Amato",
+          "Amorese",
+          "Berruto",
+          "Cangiano",
+          "Caso",
+          "Dalla Chiesa",
+          "Di Maggio",
+          "Iacono",
+          "Manzi",
+          "Matteoni",
+          "Messina",
+          "Miele",
+          "Mollicone",
+          "Mulè",
+          "Cuperlo",
+          "Orrico",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Speranza",
+          "Battilocchio"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1021",
+      "date": "2024-07-16",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57951&tab=trattazioni_commissione"
+    }
+  ],
+  "1920240142": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1127",
+      "date": "2024-05-23",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=05&giorno=23&view=filtered&idCommissione=07&numero=0002&tipoSeduta=A1",
+      "totals": {
+        "for": 15,
+        "against": 0,
+        "abstained": 7
+      },
+      "summary": {
+        "present": 22,
+        "voting": 15,
+        "majority": 8
+      },
+      "names": {
+        "for": [
+          "Amorese",
+          "Testa",
+          "Marrocco",
+          "Di Maggio",
+          "Latini",
+          "Giagoni",
+          "Matteoni",
+          "Longi",
+          "Matone",
+          "Mollicone",
+          "Battilocchio",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Bagnasco"
+        ]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 1151",
+      "date": "2024-09-18",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58279&tab=trattazioni_aula",
+      "totals": {
+        "for": 75,
+        "against": 0,
+        "abstained": 50
+      },
+      "summary": {
+        "present": 126,
+        "voting": 125,
+        "majority": 38
+      }
+    }
+  ],
+  "1920240130": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1956",
+      "date": "2024-08-07",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=08&giorno=07&view=filtered&idCommissione=07&numero=0005&tipoSeduta=U1",
+      "totals": {
+        "for": 21,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 22,
+        "voting": 21,
+        "majority": 12
+      },
+      "names": {
+        "for": [
+          "Amato",
+          "Amich",
+          "Berruto",
+          "Cangiano",
+          "Caso",
+          "Russo",
+          "Di Maggio",
+          "Iacono",
+          "Latini",
+          "Loizzo",
+          "Manzi",
+          "Matteoni",
+          "Messina",
+          "Miele",
+          "Mollicone",
+          "Orfini",
+          "Orrico",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Tassinari"
+        ],
+        "abstained": ["Piccolotti"]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 785",
+      "date": "2024-07-03",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57267&tab=trattazioni_commissione"
+    }
+  ],
+  "1920240080": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1763",
+      "date": "2024-05-23",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=05&giorno=23&view=filtered&idCommissione=07&numero=0003&tipoSeduta=A2",
+      "totals": {
+        "for": 20,
+        "against": 0,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 22,
+        "voting": 20,
+        "majority": 11
+      },
+      "names": {
+        "for": [
+          "Amorese",
+          "Berruto",
+          "Testa",
+          "Marrocco",
+          "Di Maggio",
+          "Giachetti",
+          "Latini",
+          "Giagoni",
+          "Manzi",
+          "Matteoni",
+          "Longi",
+          "Matone",
+          "Mollicone",
+          "Battilocchio",
+          "Porta",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Bagnasco",
+          "Ghio"
+        ]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 805",
+      "date": "2024-03-05",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57320&tab=trattazioni_commissione"
+    }
+  ],
+  "1920240079": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1764",
+      "date": "2024-05-23",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2024&mese=05&giorno=23&view=filtered&idCommissione=07&numero=0004&tipoSeduta=A3",
+      "totals": {
+        "for": 20,
+        "against": 0,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 22,
+        "voting": 20,
+        "majority": 11
+      },
+      "names": {
+        "for": [
+          "Amorese",
+          "Berruto",
+          "Testa",
+          "Marrocco",
+          "Di Maggio",
+          "Giachetti",
+          "Latini",
+          "Giagoni",
+          "Manzi",
+          "Matteoni",
+          "Longi",
+          "Matone",
+          "Mollicone",
+          "Battilocchio",
+          "Porta",
+          "Perissa",
+          "Roscani",
+          "Sasso",
+          "Bagnasco",
+          "Ghio"
+        ]
+      }
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 238",
+      "date": "2024-03-05",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=55876&tab=trattazioni_commissione"
+    }
+  ],
+  "1920230223": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1550",
+      "date": "2023-12-20",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=commissioni&tipoDoc=stenografico_pdf&tipologia=leg&anno=2023&mese=12&giorno=20&view=filtered&idCommissione=07&numero=0001&tipoSeduta=U1",
+      "totals": {
+        "for": 22,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 22,
+        "voting": 22,
+        "majority": 12
+      },
+      "names": {
+        "for": [
+          "Amato",
+          "Amorese",
+          "Berruto",
+          "Cangiano",
+          "Caso",
+          "Dalla Chiesa",
+          "Di Maggio",
+          "Giachetti",
+          "Latini",
+          "Loizzo",
+          "Manzi",
+          "Matteoni",
+          "Messina",
+          "Miele",
+          "Mollicone",
+          "Orrico",
+          "Perissa",
+          "Piccolotti",
+          "Roscani",
+          "Sasso",
+          "Marrocco",
+          "Zingaretti"
+        ]
+      },
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 840",
+      "date": "2023-11-09",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57401&tab=trattazioni_commissione"
+    }
+  ],
+  "1920260175": [
+    {
+      "chamber": "chamber",
+      "act": "A.C. 1886",
+      "date": "2026-10-01",
+      "stage": "committee",
+      "source": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/html/2026/10/01/12/comunic.htm",
+      "unanimous": true
+    },
+    {
+      "chamber": "senate",
+      "act": "A.S. 737",
+      "date": "2024-05-14",
+      "stage": "committee",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57128&tab=trattazioni_commissione"
+    }
+  ],
+  "1920260159": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1878",
+      "date": "2026-06-09",
+      "stage": "showOfHands",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60071&tab=trattazioni_aula"
+    }
+  ],
+  "1920260213": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 2045",
+      "date": "2026-11-11",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60481&tab=votazioni",
+      "totals": {
+        "for": 72,
+        "against": 0,
+        "abstained": 49
+      },
+      "summary": {
+        "present": 122
+      }
+    }
+  ],
+  "1920260214": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 2035",
+      "date": "2026-11-04",
+      "stage": "final",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60453&tab=votazioni",
+      "totals": {
+        "for": 123,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 124
+      }
+    }
+  ],
+  "1920260206": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1953",
+      "date": "2026-10-27",
+      "stage": "final",
+      "source": "https://www.senato.it/service/PDF/PDFServer/BGT/1526418.pdf#page=96",
+      "totals": {
+        "for": 80,
+        "against": 51,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 132,
+        "voting": 131,
+        "majority": 66
+      }
+    }
+  ],
+  "1920260203": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1804",
+      "date": "2026-10-28",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-469-3.html",
+      "totals": {
+        "for": 75,
+        "against": 52,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 128,
+        "voting": 127,
+        "majority": 64
+      }
+    }
+  ],
+  "1920260187": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1903",
+      "date": "2026-10-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-465-19.html",
+      "totals": {
+        "for": 80,
+        "against": 46,
+        "abstained": 4
+      },
+      "summary": {
+        "present": 131,
+        "voting": 130,
+        "majority": 64
+      }
+    }
+  ],
+  "1920260221": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 2098",
+      "date": "2026-11-25",
+      "stage": "final",
+      "source": "https://www.senato.it/show-doc?id=1530068&leg=19&part=doc_dc-ressten_rs-ddltit_rdddddl2098ia%3A2-intervento_presidente&tipodoc=Resaula"
+    }
+  ],
+  "1920220175": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 311",
+      "date": "2022-11-16",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-8-69.html",
+      "totals": {
+        "for": 100,
+        "against": 5,
+        "abstained": 55
+      },
+      "summary": {
+        "present": 161,
+        "voting": 160,
+        "majority": 53
+      }
+    }
+  ],
+  "1920220196": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 299",
+      "date": "2022-11-30",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-13-14.html",
+      "totals": {
+        "for": 86,
+        "against": 28,
+        "abstained": 46
+      },
+      "summary": {
+        "present": 161,
+        "voting": 160,
+        "majority": 58
+      }
+    }
+  ],
+  "1920220197": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 442",
+      "date": "2022-12-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-24-2.html",
+      "totals": {
+        "for": 107,
+        "against": 69,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 178,
+        "voting": 177,
+        "majority": 89
+      }
+    }
+  ],
+  "1920220199": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 274",
+      "date": "2022-12-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-17-4.html",
+      "totals": {
+        "for": 92,
+        "against": 75,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 169,
+        "voting": 168,
+        "majority": 84
+      }
+    }
+  ],
+  "1920220204": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 393",
+      "date": "2022-12-14",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-18-41.html",
+      "totals": {
+        "for": 88,
+        "against": 62,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 151,
+        "voting": 150,
+        "majority": 76
+      }
+    }
+  ],
+  "1920230007": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 467",
+      "date": "2023-01-24",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-31-1.html",
+      "totals": {
+        "for": 146,
+        "against": 1,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 148,
+        "voting": 147,
+        "majority": 74
+      }
+    }
+  ],
+  "1920230008": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 389",
+      "date": "2023-01-11",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-27-4.html",
+      "totals": {
+        "for": 125,
+        "against": 28,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 156,
+        "voting": 155,
+        "majority": 77
+      }
+    }
+  ],
+  "1920230009": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 473",
+      "date": "2023-01-25",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-32-24.html",
+      "totals": {
+        "for": 85,
+        "against": 0,
+        "abstained": 55
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 43
+      }
+    }
+  ],
+  "1920230010": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 391",
+      "date": "2023-01-18",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-29-46.html",
+      "totals": {
+        "for": 75,
+        "against": 4,
+        "abstained": 60
+      },
+      "summary": {
+        "present": 140,
+        "voting": 139,
+        "majority": 40
+      }
+    }
+  ],
+  "1920230014": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 452",
+      "date": "2023-02-15",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-38-138.html",
+      "totals": {
+        "for": 88,
+        "against": 63,
+        "abstained": 3
+      },
+      "summary": {
+        "present": 155,
+        "voting": 154,
+        "majority": 76
+      }
+    }
+  ],
+  "1920230015": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 553",
+      "date": "2023-02-23",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-42-122.html",
+      "totals": {
+        "for": 84,
+        "against": 61,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 146,
+        "voting": 145,
+        "majority": 73
+      }
+    }
+  ],
+  "1920230017": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 455",
+      "date": "2023-02-22",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-41-81.html",
+      "totals": {
+        "for": 78,
+        "against": 57,
+        "abstained": 7
+      },
+      "summary": {
+        "present": 143,
+        "voting": 142,
+        "majority": 68
+      }
+    }
+  ],
+  "1920230033": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 506",
+      "date": "2023-03-08",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-47-4.html",
+      "totals": {
+        "for": 92,
+        "against": 0,
+        "abstained": 48
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 47
+      }
+    }
+  ],
+  "1920230041": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 564",
+      "date": "2023-04-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-56-228.html",
+      "totals": {
+        "for": 83,
+        "against": 57,
+        "abstained": 6
+      },
+      "summary": {
+        "present": 147,
+        "voting": 146,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230046": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 632",
+      "date": "2023-04-18",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-57-15.html",
+      "totals": {
+        "for": 143,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 144,
+        "voting": 143,
+        "majority": 72
+      }
+    }
+  ],
+  "1920230050": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 591",
+      "date": "2023-04-20",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-59-62.html",
+      "totals": {
+        "for": 92,
+        "against": 64,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 157,
+        "voting": 156,
+        "majority": 79
+      }
+    }
+  ],
+  "1920230052": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 605",
+      "date": "2023-04-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-60-22.html",
+      "totals": {
+        "for": 79,
+        "against": 0,
+        "abstained": 39
+      },
+      "summary": {
+        "present": 119,
+        "voting": 118,
+        "majority": 40
+      }
+    }
+  ],
+  "1920230053": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 536",
+      "date": "2023-05-02",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-63-41.html",
+      "totals": {
+        "for": 128,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 129,
+        "voting": 128,
+        "majority": 65
+      }
+    }
+  ],
+  "1920230058": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 705",
+      "date": "2023-05-24",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-71-141.html",
+      "totals": {
+        "for": 103,
+        "against": 49,
+        "abstained": 3
+      },
+      "summary": {
+        "present": 156,
+        "voting": 155,
+        "majority": 77
+      }
+    }
+  ],
+  "1920230068": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 660",
+      "date": "2023-05-31",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-74-154.html",
+      "totals": {
+        "for": 75,
+        "against": 46,
+        "abstained": 7
+      },
+      "summary": {
+        "present": 129,
+        "voting": 128,
+        "majority": 61
+      }
+    }
+  ],
+  "1920230076": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 331",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-24.html",
+      "totals": {
+        "for": 137,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 138,
+        "voting": 137,
+        "majority": 69
+      }
+    }
+  ],
+  "1920230077": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 332",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-29.html",
+      "totals": {
+        "for": 133,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 134,
+        "voting": 133,
+        "majority": 67
+      }
+    }
+  ],
+  "1920230078": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 329",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-13.html",
+      "totals": {
+        "for": 141,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230080": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 328",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-8.html",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230084": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 330",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-18.html",
+      "totals": {
+        "for": 136,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 137,
+        "voting": 136,
+        "majority": 69
+      }
+    }
+  ],
+  "1920230085": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 685",
+      "date": "2023-06-22",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-80-1.html",
+      "totals": {
+        "for": 96,
+        "against": 55,
+        "abstained": 10
+      },
+      "summary": {
+        "present": 162,
+        "voting": 161,
+        "majority": 76
+      }
+    }
+  ],
+  "1920230092": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 551",
+      "date": "2023-05-23",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-70-8.html",
+      "totals": {
+        "for": 158,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 159,
+        "voting": 158,
+        "majority": 80
+      }
+    }
+  ],
+  "1920230094": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 641",
+      "date": "2023-06-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-81-5.html",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230102": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 411",
+      "date": "2023-05-02",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-63-33.html",
+      "totals": {
+        "for": 114,
+        "against": 0,
+        "abstained": 35
+      },
+      "summary": {
+        "present": 150,
+        "voting": 149,
+        "majority": 58
+      }
+    }
+  ],
+  "1920230103": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 755",
+      "date": "2023-07-19",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-89-153.html",
+      "totals": {
+        "for": 79,
+        "against": 26,
+        "abstained": 27
+      },
+      "summary": {
+        "present": 133,
+        "voting": 132,
+        "majority": 53
+      }
+    }
+  ],
+  "1920230111": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 797",
+      "date": "2023-08-02",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-95-326.html",
+      "totals": {
+        "for": 110,
+        "against": 60,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 171,
+        "voting": 170,
+        "majority": 86
+      }
+    }
+  ],
+  "1920230122": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 377",
+      "date": "2023-05-03",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-64-7.html",
+      "totals": {
+        "for": 113,
+        "against": 0,
+        "abstained": 28
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 57
+      }
+    }
+  ],
+  "1920230126": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 741",
+      "date": "2023-09-06",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-98-11.html",
+      "totals": {
+        "for": 139,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 70
+      }
+    }
+  ],
+  "1920230127": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 826",
+      "date": "2023-08-03",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-96-29.html",
+      "totals": {
+        "for": 86,
+        "against": 47,
+        "abstained": 4
+      },
+      "summary": {
+        "present": 138,
+        "voting": 137,
+        "majority": 67
+      }
+    }
+  ],
+  "1920230128": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 791",
+      "date": "2023-07-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-92-9.html",
+      "totals": {
+        "for": 104,
+        "against": 0,
+        "abstained": 56
+      },
+      "summary": {
+        "present": 161,
+        "voting": 160,
+        "majority": 53
+      }
+    }
+  ],
+  "1920230129": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 792",
+      "date": "2023-07-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-92-10.html",
+      "totals": {
+        "for": 94,
+        "against": 66,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 161,
+        "voting": 160,
+        "majority": 81
+      }
+    }
+  ],
+  "1920230130": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 727",
+      "date": "2023-09-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-100-7.html",
+      "totals": {
+        "for": 141,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230138": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 340",
+      "date": "2023-02-21",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-40-3.html",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 3
+      },
+      "summary": {
+        "present": 144,
+        "voting": 143,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230155": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 870",
+      "date": "2023-10-18",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-115-44.html",
+      "totals": {
+        "for": 80,
+        "against": 60,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 71
+      }
+    }
+  ],
+  "1920230158": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 614",
+      "date": "2023-07-11",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-85-1.html",
+      "totals": {
+        "for": 157,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 158,
+        "voting": 157,
+        "majority": 79
+      }
+    }
+  ],
+  "1920230160": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 571",
+      "date": "2023-09-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-100-1.html",
+      "totals": {
+        "for": 134,
+        "against": 0,
+        "abstained": 30
+      },
+      "summary": {
+        "present": 165,
+        "voting": 164,
+        "majority": 68
+      }
+    }
+  ],
+  "1920230168": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 923",
+      "date": "2023-11-22",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-128-23.html",
+      "totals": {
+        "for": 157,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 158,
+        "voting": 157,
+        "majority": 79
+      }
+    }
+  ],
+  "1920230172": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 651",
+      "date": "2023-07-19",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-89-51.html",
+      "totals": {
+        "for": 93,
+        "against": 28,
+        "abstained": 33
+      },
+      "summary": {
+        "present": 155,
+        "voting": 154,
+        "majority": 61
+      }
+    }
+  ],
+  "1920230183": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 952",
+      "date": "2023-12-06",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-133-36.html",
+      "totals": {
+        "for": 79,
+        "against": 1,
+        "abstained": 61
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 41
+      }
+    }
+  ],
+  "1920230189": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 955",
+      "date": "2023-12-12",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-135-2.html",
+      "totals": {
+        "for": 117,
+        "against": 0,
+        "abstained": 23
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 59
+      }
+    }
+  ],
+  "1920230190": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 833",
+      "date": "2023-11-15",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-125-47.html",
+      "totals": {
+        "for": 77,
+        "against": 6,
+        "abstained": 44
+      },
+      "summary": {
+        "present": 128,
+        "voting": 127,
+        "majority": 42
+      }
+    }
+  ],
+  "1920230191": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 912",
+      "date": "2023-12-07",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-134-101.html",
+      "totals": {
+        "for": 87,
+        "against": 46,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 134,
+        "voting": 133,
+        "majority": 67
+      }
+    }
+  ],
+  "1920230193": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 851",
+      "date": "2023-12-05",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-132-6.html",
+      "totals": {
+        "for": 139,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 140,
+        "voting": 139,
+        "majority": 70
+      }
+    }
+  ],
+  "1920230197": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 865",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-16.html",
+      "totals": {
+        "for": 135,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 136,
+        "voting": 135,
+        "majority": 68
+      }
+    }
+  ],
+  "1920230199": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 872",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-31.html",
+      "totals": {
+        "for": 132,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 133,
+        "voting": 132,
+        "majority": 67
+      }
+    }
+  ],
+  "1920230201": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 825",
+      "date": "2023-11-09",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-123-2.html",
+      "totals": {
+        "for": 123,
+        "against": 0,
+        "abstained": 3
+      },
+      "summary": {
+        "present": 127,
+        "voting": 126,
+        "majority": 62
+      }
+    }
+  ],
+  "1920230206": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 958",
+      "date": "2023-12-20",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-139-149.html",
+      "totals": {
+        "for": 88,
+        "against": 63,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 153,
+        "voting": 152,
+        "majority": 76
+      }
+    }
+  ],
+  "1920230213": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 926",
+      "date": "2023-12-22",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-141-3.html",
+      "totals": {
+        "for": 109,
+        "against": 72,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 184,
+        "voting": 183,
+        "majority": 91
+      }
+    }
+  ],
+  "1920230214": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 795",
+      "date": "2023-11-15",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-125-1.html",
+      "totals": {
+        "for": 79,
+        "against": 57,
+        "abstained": 6
+      },
+      "summary": {
+        "present": 143,
+        "voting": 142,
+        "majority": 69
+      }
+    }
+  ],
+  "1920231001": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 13-B",
+      "date": "2023-05-17",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-68-3.html",
+      "totals": {
+        "for": 170,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 172,
+        "voting": 171,
+        "majority": 104
+      }
+    }
+  ],
+  "1920240002": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 936",
+      "date": "2023-12-19",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-138-79.html",
+      "totals": {
+        "for": 85,
+        "against": 51,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 137,
+        "voting": 136,
+        "majority": 69
+      }
+    }
+  ],
+  "1920240006": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 693",
+      "date": "2023-07-11",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-85-32.html",
+      "totals": {
+        "for": 85,
+        "against": 53,
+        "abstained": 5
+      },
+      "summary": {
+        "present": 144,
+        "voting": 143,
+        "majority": 70
+      }
+    }
+  ],
+  "1920240012": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 974",
+      "date": "2024-01-24",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-149-8.html",
+      "totals": {
+        "for": 113,
+        "against": 18,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 132,
+        "voting": 131,
+        "majority": 66
+      }
+    }
+  ],
+  "1920240014": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 995",
+      "date": "2024-02-15",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-159-1.html",
+      "totals": {
+        "for": 93,
+        "against": 61,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 155,
+        "voting": 154,
+        "majority": 78
+      }
+    }
+  ],
+  "1920240015": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 969",
+      "date": "2024-02-14",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-158-17.html",
+      "totals": {
+        "for": 93,
+        "against": 29,
+        "abstained": 25
+      },
+      "summary": {
+        "present": 148,
+        "voting": 147,
+        "majority": 62
+      }
+    }
+  ],
+  "1920240017": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1005",
+      "date": "2024-02-20",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-160-76.html",
+      "totals": {
+        "for": 81,
+        "against": 48,
+        "abstained": 4
+      },
+      "summary": {
+        "present": 134,
+        "voting": 133,
+        "majority": 65
+      }
+    }
+  ],
+  "1920240021": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 674-B",
+      "date": "2024-02-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-163-12.html",
+      "totals": {
+        "for": 80,
+        "against": 0,
+        "abstained": 47
+      },
+      "summary": {
+        "present": 128,
+        "voting": 127,
+        "majority": 41
+      }
+    }
+  ],
+  "1920240022": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 790",
+      "date": "2023-11-08",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-122-112.html",
+      "totals": {
+        "for": 94,
+        "against": 64,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 159,
+        "voting": 158,
+        "majority": 80
+      }
+    }
+  ],
+  "1920240025": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 905",
+      "date": "2024-02-28",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-164-8.html",
+      "totals": {
+        "for": 88,
+        "against": 0,
+        "abstained": 65
+      },
+      "summary": {
+        "present": 154,
+        "voting": 153,
+        "majority": 45
+      }
+    }
+  ],
+  "1920240028": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 986",
+      "date": "2024-03-05",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-166-93.html",
+      "totals": {
+        "for": 84,
+        "against": 27,
+        "abstained": 30
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 56
+      }
+    }
+  ],
+  "1920240030": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1056",
+      "date": "2024-03-12",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-167-42.html",
+      "totals": {
+        "for": 86,
+        "against": 49,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 136,
+        "voting": 135,
+        "majority": 68
+      }
+    }
+  ],
+  "1920240035": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 344",
+      "date": "2023-06-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-81-9.html",
+      "totals": {
+        "for": 138,
+        "against": 1,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 70
+      }
+    }
+  ],
+  "1920240036": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 931",
+      "date": "2024-02-28",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-164-23.html",
+      "totals": {
+        "for": 85,
+        "against": 37,
+        "abstained": 20
+      },
+      "summary": {
+        "present": 143,
+        "voting": 142,
+        "majority": 62
+      }
+    }
+  ],
+  "1920240037": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 715",
+      "date": "2023-06-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-81-19.html",
+      "totals": {
+        "for": 135,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 136,
+        "voting": 135,
+        "majority": 68
+      }
+    }
+  ],
+  "1920240038": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 997",
+      "date": "2024-03-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-168-42.html",
+      "totals": {
+        "for": 79,
+        "against": 39,
+        "abstained": 6
+      },
+      "summary": {
+        "present": 125,
+        "voting": 124,
+        "majority": 60
+      }
+    }
+  ],
+  "1920240042": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1014",
+      "date": "2024-03-20",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-171-52.html",
+      "totals": {
+        "for": 81,
+        "against": 20,
+        "abstained": 31
+      },
+      "summary": {
+        "present": 133,
+        "voting": 132,
+        "majority": 51
+      }
+    }
+  ],
+  "1920240051": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1057",
+      "date": "2024-03-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-173-21.html",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 71
+      }
+    }
+  ],
+  "1920240053": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1058",
+      "date": "2024-03-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-173-26.html",
+      "totals": {
+        "for": 144,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 145,
+        "voting": 144,
+        "majority": 73
+      }
+    }
+  ],
+  "1920240054": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 987",
+      "date": "2024-03-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-173-11.html",
+      "totals": {
+        "for": 140,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 71
+      }
+    }
+  ],
+  "1920240055": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 788",
+      "date": "2024-04-09",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-176-16.html",
+      "totals": {
+        "for": 129,
+        "against": 0,
+        "abstained": 5
+      },
+      "summary": {
+        "present": 135,
+        "voting": 134,
+        "majority": 65
+      }
+    }
+  ],
+  "1920240059": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1010",
+      "date": "2024-04-10",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-177-59.html",
+      "totals": {
+        "for": 78,
+        "against": 4,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 93,
+        "voting": 83,
+        "majority": 42
+      }
+    }
+  ],
+  "1920240065": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 967",
+      "date": "2024-02-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-163-5.html",
+      "totals": {
+        "for": 145,
+        "against": 1,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 147,
+        "voting": 146,
+        "majority": 74
+      }
+    }
+  ],
+  "1920240066": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 968",
+      "date": "2024-02-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-163-10.html",
+      "totals": {
+        "for": 135,
+        "against": 1,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 137,
+        "voting": 136,
+        "majority": 69
+      }
+    }
+  ],
+  "1920240068": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1059",
+      "date": "2024-04-30",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-184-5.html",
+      "totals": {
+        "for": 122,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 123,
+        "voting": 122,
+        "majority": 62
+      }
+    }
+  ],
+  "1920240070": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 866",
+      "date": "2024-02-22",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-162-19.html",
+      "totals": {
+        "for": 124,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 125,
+        "voting": 124,
+        "majority": 63
+      }
+    }
+  ],
+  "1920240114": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 808",
+      "date": "2024-02-13",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-157-11.html",
+      "totals": {
+        "for": 104,
+        "against": 56,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 161,
+        "voting": 160,
+        "majority": 81
+      }
+    }
+  ],
+  "1920240121": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 924",
+      "date": "2024-01-31",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-152-41.html",
+      "totals": {
+        "for": 101,
+        "against": 41,
+        "abstained": 5
+      },
+      "summary": {
+        "present": 148,
+        "voting": 147,
+        "majority": 72
+      }
+    }
+  ],
+  "1920240148": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 694",
+      "date": "2023-09-06",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-98-6.html",
+      "totals": {
+        "for": 139,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 141,
+        "voting": 140,
+        "majority": 70
+      }
+    }
+  ],
+  "1920240149": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 676",
+      "date": "2023-06-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-81-14.html",
+      "totals": {
+        "for": 138,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 139,
+        "voting": 138,
+        "majority": 70
+      }
+    }
+  ],
+  "1920240169": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 824",
+      "date": "2024-10-16",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-232-24.html",
+      "totals": {
+        "for": 84,
+        "against": 58,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 143,
+        "voting": 142,
+        "majority": 72
+      }
+    }
+  ],
+  "1920240183": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1042",
+      "date": "2024-04-30",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-184-11.html",
+      "totals": {
+        "for": 123,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 124,
+        "voting": 123,
+        "majority": 62
+      }
+    }
+  ],
+  "1920250049": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 226",
+      "date": "2023-07-12",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-86-32.html",
+      "totals": {
+        "for": 133,
+        "against": 0,
+        "abstained": 4
+      },
+      "summary": {
+        "present": 138,
+        "voting": 137,
+        "majority": 67
+      }
+    }
+  ],
+  "1920250137": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 684",
+      "date": "2023-09-06",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-98-17.html",
+      "totals": {
+        "for": 143,
+        "against": 1,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 145,
+        "voting": 144,
+        "majority": 73
+      }
+    }
+  ],
+  "1920250155": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 861",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-36.html",
+      "totals": {
+        "for": 132,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 133,
+        "voting": 132,
+        "majority": 67
+      }
+    }
+  ],
+  "1920250158": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 860",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-21.html",
+      "totals": {
+        "for": 136,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 137,
+        "voting": 136,
+        "majority": 69
+      }
+    }
+  ],
+  "1920250161": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 998",
+      "date": "2024-03-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-173-16.html",
+      "totals": {
+        "for": 143,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 145,
+        "voting": 144,
+        "majority": 72
+      }
+    }
+  ],
+  "1920250162": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 982",
+      "date": "2024-03-26",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-173-5.html",
+      "totals": {
+        "for": 137,
+        "against": 0,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 139,
+        "voting": 138,
+        "majority": 69
+      }
+    }
+  ],
+  "1920250163": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 782",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-5.html",
+      "totals": {
+        "for": 141,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 142,
+        "voting": 141,
+        "majority": 71
+      }
+    }
+  ],
+  "1920250166": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 862",
+      "date": "2023-11-29",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-130-26.html",
+      "totals": {
+        "for": 137,
+        "against": 0,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 138,
+        "voting": 137,
+        "majority": 69
+      }
+    }
+  ],
+  "1920260016": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 316",
+      "date": "2024-03-27",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-174-1.html",
+      "totals": {
+        "for": 87,
+        "against": 0,
+        "abstained": 56
+      },
+      "summary": {
+        "present": 144,
+        "voting": 143,
+        "majority": 44
+      }
+    }
+  ],
+  "1920230006": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 345",
+      "date": "2022-12-21",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56123&tab=datiGenerali"
+    }
+  ],
+  "1920230012": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 93",
+      "date": "2022-11-24",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=55268&tab=datiGenerali"
+    }
+  ],
+  "1920230021": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 462",
+      "date": "2023-03-01",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56414&tab=datiGenerali"
+    }
+  ],
+  "1920230022": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 531",
+      "date": "2023-03-01",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56575&tab=datiGenerali"
+    }
+  ],
+  "1920230023": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 555",
+      "date": "2023-03-08",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56654&tab=datiGenerali"
+    }
+  ],
+  "1920230037": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 494",
+      "date": "2023-03-22",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56496&tab=datiGenerali"
+    }
+  ],
+  "1920230038": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 636",
+      "date": "2023-04-05",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56911&tab=datiGenerali"
+    }
+  ],
+  "1920230049": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 495",
+      "date": "2023-03-22",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56499&tab=datiGenerali"
+    }
+  ],
+  "1920230056": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 714",
+      "date": "2023-05-25",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57078&tab=datiGenerali"
+    }
+  ],
+  "1920230060": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 592",
+      "date": "2023-05-17",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56778&tab=datiGenerali"
+    }
+  ],
+  "1920230062": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 639",
+      "date": "2023-05-09",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56915&tab=datiGenerali"
+    }
+  ],
+  "1920230063": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 640",
+      "date": "2023-05-09",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56916&tab=datiGenerali"
+    }
+  ],
+  "1920230074": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 747",
+      "date": "2023-06-20",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57156&tab=datiGenerali"
+    }
+  ],
+  "1920230083": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 108",
+      "date": "2023-02-01",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=55286&tab=datiGenerali"
+    }
+  ],
+  "1920230087": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 774",
+      "date": "2023-06-28",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57217&tab=datiGenerali"
+    }
+  ],
+  "1920230093": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 621",
+      "date": "2023-07-12",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56857&tab=datiGenerali"
+    }
+  ],
+  "1920230095": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 803",
+      "date": "2023-07-20",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57317&tab=datiGenerali"
+    }
+  ],
+  "1920230100": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 819",
+      "date": "2023-07-27",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57351&tab=datiGenerali"
+    }
+  ],
+  "1920230112": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 829",
+      "date": "2023-08-03",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57381&tab=datiGenerali"
+    }
+  ],
+  "1920230117": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 453",
+      "date": "2023-03-22",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56388&tab=datiGenerali"
+    }
+  ],
+  "1920230136": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 854",
+      "date": "2023-09-28",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57434&tab=datiGenerali"
+    }
+  ],
+  "1920230137": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 897",
+      "date": "2023-10-04",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57538&tab=datiGenerali"
+    }
+  ],
+  "1920230139": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 454",
+      "date": "2023-03-22",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56389&tab=datiGenerali"
+    }
+  ],
+  "1920230141": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 541",
+      "date": "2023-03-22",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56596&tab=datiGenerali"
+    }
+  ],
+  "1920230159": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 878",
+      "date": "2023-10-27",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57495&tab=datiGenerali"
+    }
+  ],
+  "1920230162": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 927",
+      "date": "2023-11-09",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57659&tab=datiGenerali"
+    }
+  ],
+  "1920230169": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 937",
+      "date": "2023-11-21",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57696&tab=datiGenerali"
+    }
+  ],
+  "1920230170": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 899",
+      "date": "2023-11-16",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57544&tab=datiGenerali"
+    }
+  ],
+  "1920230176": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 951",
+      "date": "2023-11-30",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57739&tab=datiGenerali"
+    }
+  ],
+  "1920230202": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 622",
+      "date": "2023-11-09",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56858&tab=datiGenerali"
+    }
+  ],
+  "1920240011": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 996",
+      "date": "2024-01-31",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57888&tab=datiGenerali"
+    }
+  ],
+  "1920240016": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 317",
+      "date": "2023-10-03",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56050&tab=datiGenerali"
+    }
+  ],
+  "1920240018": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1027",
+      "date": "2024-02-21",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57977&tab=datiGenerali"
+    }
+  ],
+  "1920240027": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 170",
+      "date": "2023-07-12",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=55351&tab=datiGenerali"
+    }
+  ],
+  "1920240056": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 1110",
+      "date": "2024-04-23",
+      "stage": "reading",
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58173&tab=datiGenerali"
+    }
+  ],
+  "1920250047": [
+    {
+      "chamber": "senate",
+      "act": "A.S. 932",
+      "date": "2024-10-09",
+      "stage": "final",
+      "source": "https://dati.senato.it/votazione/19-229-26.html",
+      "totals": {
+        "for": 83,
+        "against": 49,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 134,
+        "voting": 133,
+        "majority": 67
+      }
+    }
+  ]
+}
