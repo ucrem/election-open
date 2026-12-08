@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allowIndexing, siteOrigin } from "@/lib/seo";
+import { allowIndexing, siteOrigin } from "@/lib/indexing";
 
 export const dynamic = "force-static";
 

@@ -67,7 +67,7 @@ export default async function PartiesPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="parties/" />
+      <SiteHeader locale={locale} page="parties" />
       <main id="content" className="page-shell">
         <PartyDirectory
           locale={locale}

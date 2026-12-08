@@ -105,7 +105,7 @@ export default async function ChangelogPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="changelog/" />
+      <SiteHeader locale={locale} page="changelog" />
       <main id="content" className="page-shell methodology-page">
         <header className="methodology-hero">
           <div>

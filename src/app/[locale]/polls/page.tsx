@@ -15,6 +15,7 @@ import { PollArchive } from "@/components/poll-archive";
 import { PollChangeChart, PollCoverageChart } from "@/components/poll-insights";
 import { PollTrendComparison } from "@/components/poll-trend-comparison";
 import { PollsterComparison } from "@/components/pollster-comparison";
+import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
@@ -32,6 +33,7 @@ import {
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
+import { datasetSchema } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -180,7 +182,23 @@ export default async function PollsPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="polls/" />
+      <SiteHeader locale={locale} page="polls" />
+      <JsonLd
+        value={datasetSchema({
+          locale,
+          page: "polls",
+          name:
+            locale === "it"
+              ? "Archivio dei sondaggi politici nazionali italiani"
+              : "Archive of Italian national political polls",
+          description:
+            locale === "it"
+              ? "Rilevazioni sulle intenzioni di voto in Italia con istituto, date, campione, risultati e riferimenti ai documenti pubblicati."
+              : "Surveys of voting intentions in Italy with polling firm, dates, sample, results and references to the published records.",
+          download: nationalPollingHistoryPath,
+          source: nationalPolling.sourceUrl,
+        })}
+      />
       <main id="content" className="page-shell polling-page">
         <header className="polling-page-heading italy-banner">
           <div>

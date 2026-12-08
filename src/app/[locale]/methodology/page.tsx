@@ -121,7 +121,7 @@ export default async function MethodologyPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="methodology/" />
+      <SiteHeader locale={locale} page="methodology" />
       <main id="content" className="page-shell methodology-page">
         <header className="methodology-hero">
           <div>

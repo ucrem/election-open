@@ -25,9 +25,10 @@ function isLoopback(hostname: string) {
 
 export function runsWithDatabase() {
   return (
-    process.env.ELECTIONOPEN_RUNTIME === "1" ||
-    (process.env.VERCEL_ENV === "production" &&
-      process.env.ELECTIONOPEN_BUILD_STATIC !== "1")
+    process.env.VERCEL_ENV !== "preview" &&
+    (process.env.ELECTIONOPEN_RUNTIME === "1" ||
+      (process.env.VERCEL_ENV === "production" &&
+        process.env.ELECTIONOPEN_BUILD_STATIC !== "1"))
   );
 }
 

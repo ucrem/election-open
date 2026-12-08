@@ -4,27 +4,19 @@ import {
   ElectionLawSummary,
 } from "@/components/election-law-card";
 import { ElectionMap } from "@/components/election-map";
+import { JsonLd } from "@/components/json-ld";
 import { PartyCards } from "@/components/party-cards";
 import { PartyPollSources } from "@/components/party-poll-sources";
 import { PoliticalOrientation } from "@/components/political-orientation";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate } from "@/lib/date-format";
-import { locales, messages, type Locale } from "@/lib/messages";
+import { messages, type Locale } from "@/lib/messages";
 import {
   municipalProjection,
   projectionLabel,
 } from "@/lib/municipal-projection";
 import { sitePolling } from "@/lib/site-polling";
-import { siteOrigin } from "@/lib/seo";
-
-const websiteSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": new URL("/#website", siteOrigin).href,
-  name: "ElectionOpen",
-  url: new URL("/", siteOrigin).href,
-  inLanguage: locales,
-}).replace(/</g, "\\u003c");
+import { websiteSchema } from "@/lib/structured-data";
 
 const simulatorColors: Record<string, string> = {
   "it-ir-04": "#86b6ff",
@@ -51,10 +43,7 @@ export async function Dashboard({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: websiteSchema }}
-      />
+      <JsonLd value={websiteSchema} />
       <SiteHeader locale={locale} />
       <main id="content" className="page-shell">
         <section id="overview" aria-labelledby="page-title">

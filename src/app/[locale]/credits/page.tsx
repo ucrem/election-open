@@ -184,7 +184,7 @@ export default async function CreditsPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader locale={locale} page="credits/" />
+      <SiteHeader locale={locale} page="credits" />
       <main id="content" className="page-shell methodology-page">
         <header className="methodology-hero">
           <div>

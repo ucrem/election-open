@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
+import { allowIndexing, productionAlias, siteOrigin } from "./src/lib/indexing";
 
 export default function config(phase: string): NextConfig {
   const adminEnabled =
@@ -15,6 +16,53 @@ export default function config(phase: string): NextConfig {
     trailingSlash: true,
     images: { unoptimized: true },
     ...(adminEnabled && {
+      async redirects() {
+        const fromAlias = {
+          has: [
+            {
+              type: "host" as const,
+              value: productionAlias.replaceAll(".", "\\."),
+            },
+          ],
+          permanent: true,
+        };
+        return [
+          ...(siteOrigin.hostname === productionAlias
+            ? []
+            : [
+                {
+                  ...fromAlias,
+                  source: "/",
+                  destination: `${siteOrigin.origin}/it/`,
+                },
+                {
+                  ...fromAlias,
+                  source: "/:path*/",
+                  destination: `${siteOrigin.origin}/:path*/`,
+                },
+                {
+                  ...fromAlias,
+                  source: "/:path*",
+                  destination: `${siteOrigin.origin}/:path*`,
+                },
+              ]),
+          { source: "/", destination: "/it/", permanent: true },
+        ];
+      },
+      async headers() {
+        const paths = allowIndexing
+          ? [
+              "/admin/:path*",
+              "/data/v1/:path*",
+              "/sondaggi/:path*",
+              "/program-data/",
+            ]
+          : ["/:path*"];
+        return paths.map((source) => ({
+          source,
+          headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        }));
+      },
       async rewrites() {
         return {
           beforeFiles: [
