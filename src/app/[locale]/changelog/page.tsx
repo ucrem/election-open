@@ -9,6 +9,7 @@ import { isLocale, messages } from "@/lib/messages";
 import { pageMetadata } from "@/lib/seo";
 
 const releases = [
+  { version: "v0.3.1", date: "2026-12-08" },
   { version: "v0.3.0", date: "2026-12-08" },
   { version: "v0.2.1", date: "2026-12-07" },
   { version: "v0.2.0", date: "2026-12-07" },
@@ -17,6 +18,13 @@ const releases = [
 
 const content = {
   it: {
+    seoHeading: "Indicizzazione e fonti più accessibili",
+    seoChanges: [
+      "Reindirizzamenti permanenti verso gli indirizzi ufficiali e protezione delle anteprime dall’indicizzazione.",
+      "Titoli bilingui più specifici e dati strutturati per le pagine e i dataset pubblici.",
+      "Data dell’ultima verifica in Programmi e collegamento ai documenti depositati nel 2022.",
+      "Aggiornato il controllo automatico delle fonti dei programmi del PD e di +Europa.",
+    ],
     programsHeading: "Programmi elettorali e impegni del Governo",
     programsChanges: [
       "Catalogo con proposte di partiti e coalizioni, archivio 2022 e confronto per tema.",
@@ -50,6 +58,13 @@ const content = {
     releaseLink: "Release su GitHub",
   },
   en: {
+    seoHeading: "Search indexing and easier access to sources",
+    seoChanges: [
+      "Permanent redirects to the canonical addresses and indexing protection for previews.",
+      "More specific bilingual titles and structured data for public pages and datasets.",
+      "The Programs page shows the latest verification date and links to the official 2022 filings.",
+      "Updated automated source checks for the PD and +Europa program catalog.",
+    ],
     programsHeading: "Election programs and government commitments",
     programsChanges: [
       "Catalog of party and coalition proposals, 2022 archive and topic comparison.",
@@ -97,6 +112,7 @@ export default async function ChangelogPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const copy = content[locale];
   const entries = {
+    "v0.3.1": { heading: copy.seoHeading, changes: copy.seoChanges },
     "v0.3.0": { heading: copy.programsHeading, changes: copy.programsChanges },
     "v0.2.1": { heading: copy.adminHeading, changes: copy.adminChanges },
     "v0.2.0": { heading: copy.latestHeading, changes: copy.latestChanges },
