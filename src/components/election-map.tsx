@@ -9,14 +9,14 @@ import { electoralLists } from "@/lib/electoral-lists";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
-  municipalProjection,
+  type MunicipalProjection,
   projectionLabel,
   readMunicipalMap,
   type MunicipalArea,
   type MunicipalMapData,
-} from "@/lib/municipal-projection";
+} from "@/lib/municipal-projection-client";
 import { partyProfiles } from "@/lib/party-profiles";
-import { territorialPolling } from "@/lib/territorial-polling";
+import type { territorialPolling as territorialPollingData } from "@/lib/territorial-polling";
 
 type Level = MapLevel | "municipalities";
 type View = "mapProjection" | "mapObserved" | "mapHistorical";
@@ -42,9 +42,13 @@ function searchKey(name: string) {
 export function ElectionMap({
   locale,
   text,
+  municipalProjection,
+  territorialPolling,
 }: {
   locale: Locale;
   text: Messages;
+  municipalProjection: MunicipalProjection;
+  territorialPolling: typeof territorialPollingData;
 }) {
   const unavailablePattern = useId();
   const [view, setView] = useState<View>("mapProjection");
@@ -128,7 +132,15 @@ export function ElectionMap({
           : undefined,
       };
     });
-  }, [level, municipalData, observed, projected, text]);
+  }, [
+    level,
+    municipalData,
+    municipalProjection,
+    observed,
+    projected,
+    territorialPolling,
+    text,
+  ]);
 
   const selected = areas.find((area) => area.id === selectedId);
   const poll = selected?.poll;

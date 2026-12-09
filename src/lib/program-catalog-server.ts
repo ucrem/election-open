@@ -10,13 +10,12 @@ import {
   databaseSecret,
   runsWithDatabase,
 } from "@/lib/admin-session";
-import { hasDocumentedPartyActivity } from "@/lib/party-activity";
+import { publicCatalog } from "./program-public-catalog";
+import { activePublication } from "./site-publication";
 import {
-  programActorKey,
   programCatalogSchema,
   programRevisionSchema,
   programSignalSchema,
-  type ProgramCatalog,
 } from "@/lib/program-catalog";
 
 export function programDatabase() {
@@ -33,17 +32,6 @@ export function programDatabase() {
   });
 }
 
-function publicCatalog(catalog: ProgramCatalog): ProgramCatalog {
-  return {
-    ...catalog,
-    records: catalog.records.filter(
-      (record) =>
-        record.scope !== "party" ||
-        hasDocumentedPartyActivity(programActorKey(record)),
-    ),
-  };
-}
-
 export const readProgramCatalog = cache(async () => {
   const useDatabase =
     process.env.VERCEL_ENV !== "preview" &&
@@ -53,6 +41,8 @@ export const readProgramCatalog = cache(async () => {
         databaseSecret()));
   if (!useDatabase) return publicCatalog(programCatalogSchema.parse(snapshot));
   await connection();
+  const publication = await activePublication();
+  if (publication) return publication.programs;
   const { data, error } = await programDatabase().rpc("program_catalog");
   if (error)
     throw new Error("Could not load the program catalog", { cause: error });

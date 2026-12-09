@@ -1,13 +1,9 @@
 import { sitePolling } from "@/lib/site-polling";
+import { publicationDocument } from "@/lib/site-publication";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { current } = await sitePolling();
-  return Response.json(current, {
-    headers: {
-      "Cache-Control": "no-store",
-      "Content-Disposition": 'attachment; filename="national-polls.json"',
-    },
-  });
+  const { current, publicationId } = await sitePolling();
+  return publicationDocument(current, "national-polls.json", publicationId);
 }

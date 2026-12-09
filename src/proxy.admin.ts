@@ -2,17 +2,22 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { adminConnection, adminCookieOptions } from "@/lib/admin-session";
 import publicationPauses from "../data/it/publication-pauses.json";
+import {
+  pauseClock,
+  previewWindows,
+  publicationPaused,
+} from "./lib/publication-policy.mjs";
+
+const pauses = previewWindows(publicationPauses, process.env);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!/^\/admin(?:\/|$)/.test(pathname)) {
-    const now = Date.now();
-    const paused =
-      process.env.ELECTIONOPEN_PAUSE_PUBLIC === "1" ||
-      (publicationPauses as { startsAt: string; endsAt: string }[]).some(
-        ({ startsAt, endsAt }) =>
-          Date.parse(startsAt) <= now && now < Date.parse(endsAt),
-      );
+    const paused = publicationPaused(
+      pauses,
+      process.env.ELECTIONOPEN_PAUSE_PUBLIC === "1",
+      pauseClock(process.env),
+    );
     if (!paused) return NextResponse.next();
     const english = /^\/en(?:\/|$)/.test(pathname);
     const title = english
@@ -24,7 +29,8 @@ export async function proxy(request: NextRequest) {
         status: 503,
         headers: {
           "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store",
+          "Cache-Control": "private, no-store, max-age=0",
+          "X-Robots-Tag": "noindex, nofollow",
         },
       },
     );
@@ -60,6 +66,8 @@ export const config = {
     "/data/:path*",
     "/sondaggi/:path*",
     "/sitemap.xml",
+    "/program-data/:path*",
+    "/publication/:path*",
     "/admin/:path*",
   ],
 };

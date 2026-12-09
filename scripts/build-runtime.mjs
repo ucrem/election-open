@@ -1,5 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
+import { publicationJson } from "../src/lib/publication-manifest.mjs";
 
 if (process.env.VERCEL_ENV === "production") {
   const {
@@ -40,20 +42,44 @@ if (process.env.VERCEL_ENV === "production") {
       redirect: "error",
       signal: AbortSignal.timeout(10_000),
     });
-  const [pollResponse, programResponse, approvalResponse] = await Promise.all([
-    loadData("site_polling_data"),
-    loadData("program_catalog"),
-    loadData("export_poll_source_approvals"),
-  ]);
-  if (!pollResponse.ok || !programResponse.ok || !approvalResponse.ok)
+  const [pollResponse, programResponse, approvalResponse, activeResponse] =
+    await Promise.all([
+      loadData("site_polling_data"),
+      loadData("program_catalog"),
+      loadData("export_poll_source_approvals"),
+      loadData("read_site_publication"),
+    ]);
+  if (
+    !pollResponse.ok ||
+    !programResponse.ok ||
+    !approvalResponse.ok ||
+    !activeResponse.ok
+  )
     throw new Error(
       "Apply the production Supabase migrations before deploying ElectionOpen.",
     );
-  const [published, programs, sourceApprovals] = await Promise.all([
+  const [published, programs, sourceApprovals, active] = await Promise.all([
     pollResponse.json(),
     programResponse.json(),
     approvalResponse.json(),
+    activeResponse.json(),
   ]);
+  if (active) {
+    const assets = JSON.parse(
+      await readFile(
+        new URL("../data/it/publication-static-assets.json", import.meta.url),
+        "utf8",
+      ),
+    );
+    const activeAssets = Object.fromEntries(
+      Object.keys(assets).map((name) => [name, active.manifest.sha256[name]]),
+    );
+    if (publicationJson(assets) !== publicationJson(activeAssets)) {
+      throw new Error(
+        "This build changes the static assets of the active publication. Stage a matching release before switching the production deployment.",
+      );
+    }
+  }
   if (!published?.current?.polls?.length || !published?.history?.polls?.length)
     throw new Error(
       "Seed the production polling archive before deploying ElectionOpen.",

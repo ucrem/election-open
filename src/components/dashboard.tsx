@@ -1,3 +1,4 @@
+import { territorialPolling } from "@/lib/territorial-polling";
 import { ElectionExplorer } from "@/components/election-explorer";
 import {
   ElectionLawCard,
@@ -36,6 +37,7 @@ export async function Dashboard({ locale }: { locale: Locale }) {
   const regionalLocale = text.snapshotDateFormat;
   const {
     analytics: { latest: latestPollDate },
+    publicationId,
   } = await sitePolling();
   const date = formatDate(regionalLocale, latestPollDate, {
     dateStyle: "long",
@@ -45,7 +47,11 @@ export async function Dashboard({ locale }: { locale: Locale }) {
     <>
       <JsonLd value={websiteSchema} />
       <SiteHeader locale={locale} />
-      <main id="content" className="page-shell">
+      <main
+        id="content"
+        className="page-shell"
+        data-publication-id={publicationId}
+      >
         <section id="overview" aria-labelledby="page-title">
           <div className="election-page-head">
             <div className="election-title">
@@ -63,7 +69,12 @@ export async function Dashboard({ locale }: { locale: Locale }) {
           <div className="election-explorer">
             <PartyCards locale={locale} text={text} />
             <div className="map-column">
-              <ElectionMap locale={locale} text={text} />
+              <ElectionMap
+                locale={locale}
+                text={text}
+                municipalProjection={municipalProjection}
+                territorialPolling={territorialPolling}
+              />
               <PoliticalOrientation locale={locale} text={text} />
             </div>
             <div className="seat-rail">
