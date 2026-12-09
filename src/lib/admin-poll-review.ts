@@ -14,6 +14,7 @@ import {
 } from "@/lib/admin-poll-sources";
 import { adminConnection, localAdminEnvironment } from "@/lib/admin-session";
 import { pollingSchema, surveySchema } from "@/lib/party-polling";
+import { applyPollRectifications } from "@/lib/poll-rectifications";
 import { pollCommissioner, pollText } from "@/lib/poll-text";
 
 export { pollDatabase, pollReviewEnabled } from "@/lib/admin-poll-database";
@@ -358,7 +359,7 @@ export async function adminPollData({
     sourceLinks: includeSourceLinks
       ? await adminDepositSources(deposits.keys())
       : [],
-    archive: { ...history, retrievedOn, polls },
+    archive: { ...history, retrievedOn, polls: applyPollRectifications(polls) },
     scenarioArchive,
   };
 }

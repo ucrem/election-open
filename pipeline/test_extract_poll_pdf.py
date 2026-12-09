@@ -1,6 +1,6 @@
 import pytest
 
-from pipeline.extract_poll_pdf import classify_pages, extract_pages, extract_pdf
+from pipeline.extract_poll_pdf import classify_pages, extract_pages, extract_pdf, report_metadata
 
 
 HEADER = """Realizzatore:
@@ -175,3 +175,24 @@ def test_unreadable_pdf_does_not_invent_a_page_or_a_vote():
     assert result["status"] == "incomplete"
     assert result["sourcePage"] is None
     assert result["results"] == []
+
+
+def test_fieldwork_dates_are_independent_and_missing_end_fails_closed():
+    assert report_metadata(HEADER)["fieldworkEnd"] == "2026-08-12"
+    assert report_metadata(HEADER.replace("12-08-2026", "")) is None
+    assert report_metadata(HEADER.replace("12-08-2026", "32-08-2026")) is None
+    assert report_metadata(HEADER.replace("12-08-2026", "09-08-2026")) is None
+    assert report_metadata(HEADER.replace("12-08-2026", "12-08-2026\na Data Realizzazione:\n13-08-2026")) is None
+
+
+def test_swg_national_list_wording_is_not_a_coalition_ballot():
+    question = "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?"
+    pdf = f"{HEADER.replace('Only Numbers', 'SWG S.p.A.')}\nDomanda:\n{question}\nRisposta:\n{RESULTS}"
+    assert classify_pages([pdf]) == "standard"
+    assert extract_pages([pdf])["averagePolicy"] == "requires-review"
+
+
+def test_official_note_with_swapped_sample_and_representativeness():
+    header = HEADER.replace("1.000 interviste valide", "Campione rappresentativo; margine ±3%")
+    header += "\nRappresentatività del campione:\nConsistenza numerica campione intervistati: 1200 intervistati, 4308 non rispondenti"
+    assert report_metadata(header)["sampleSize"] == 1200

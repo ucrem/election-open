@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "verifiedOn": "2026-12-09",
+  "corrections": [
+    {
+      "documentId": 13730,
+      "field": "fieldworkEnd",
+      "previousValue": "2025-12-03",
+      "value": "2025-12-08",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13730,
+        "pdfSha256": "cb6e099cc14de9d281a04dca66f2ad3a5f1b19db2c3beb4a2009626fc025c808",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2025-12-23",
+        "correctedLastEligibleDate": "2025-12-28"
+      }
+    },
+    {
+      "documentId": 13733,
+      "field": "fieldworkEnd",
+      "previousValue": "2025-12-04",
+      "value": "2025-12-05",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13733,
+        "pdfSha256": "68da2a847869f9f13f3c4e41c2e78c5914a28d7e5734188a07fce30a61fcdd75",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2025-12-24",
+        "correctedLastEligibleDate": "2025-12-25"
+      }
+    },
+    {
+      "documentId": 13746,
+      "field": "fieldworkEnd",
+      "previousValue": "2025-12-10",
+      "value": "2025-12-15",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13746,
+        "pdfSha256": "0da0c05d158864957d8dee708b11cfd2d98bcecb9e3850a0eda0cb3e328d947e",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2025-12-30",
+        "correctedLastEligibleDate": "2026-01-04"
+      }
+    },
+    {
+      "documentId": 13763,
+      "field": "fieldworkEnd",
+      "previousValue": "2025-12-17",
+      "value": "2025-12-22",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13763,
+        "pdfSha256": "ea83275df2d5edd3dcfc793e72d0953a0af255af6a9baf66c816fdd876721f20",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-01-06",
+        "correctedLastEligibleDate": "2026-01-11"
+      }
+    },
+    {
+      "documentId": 13764,
+      "field": "fieldworkEnd",
+      "previousValue": "2025-12-18",
+      "value": "2025-12-19",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13764,
+        "pdfSha256": "3d0b94691d071e98f6e61bb12bfdedc9d6cdb7c6a84e36005d18633bfd5644d8",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-01-07",
+        "correctedLastEligibleDate": "2026-01-08"
+      }
+    },
+    {
+      "documentId": 13782,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-01-07",
+      "value": "2026-01-12",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13782,
+        "pdfSha256": "31cda04d2d2b6f8c8f84ad0045b75ea2bcfb926196befbd26e083f5f5049db7c",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-01-27",
+        "correctedLastEligibleDate": "2026-02-01"
+      }
+    },
+    {
+      "documentId": 13813,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-01-19",
+      "value": "2026-01-20",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13813,
+        "pdfSha256": "cdd8e6260bc14d53fadae87f42ed1317c10bde6cf29915dabeac22d557889b57",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-02-08",
+        "correctedLastEligibleDate": "2026-02-09"
+      }
+    },
+    {
+      "documentId": 13825,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-01-21",
+      "value": "2026-01-26",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13825,
+        "pdfSha256": "9602f92f0bdd76e0fc98627cae75a9bad280de37536a20b32b48da93b16d2bd4",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-02-10",
+        "correctedLastEligibleDate": "2026-02-15"
+      }
+    },
+    {
+      "documentId": 13857,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-02-04",
+      "value": "2026-02-09",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13857,
+        "pdfSha256": "38533d6d1f2244bf1996a25294b04d2885e1c5924bb71b76047a3e93df51d877",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-02-24",
+        "correctedLastEligibleDate": "2026-03-01"
+      }
+    },
+    {
+      "documentId": 13859,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-02-06",
+      "value": "2026-02-09",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13859,
+        "pdfSha256": "da535808fa481d95200d4cb9866ae550600fe2437d5f9be0ca2bd7700d7a9564",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-02-26",
+        "correctedLastEligibleDate": "2026-03-01"
+      }
+    },
+    {
+      "documentId": 13874,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-02-11",
+      "value": "2026-02-16",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13874,
+        "pdfSha256": "e6b145758ece3fe1de414aea97ac47d8728ffb420767287ca4384e021942e299",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-03-03",
+        "correctedLastEligibleDate": "2026-03-08"
+      }
+    },
+    {
+      "documentId": 13891,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-02-18",
+      "value": "2026-02-23",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13891,
+        "pdfSha256": "c7fde75258671b4422f580989d44ad85176c40e03ba937bf525caa82700537d7",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-03-10",
+        "correctedLastEligibleDate": "2026-03-15"
+      }
+    },
+    {
+      "documentId": 13906,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-02-24",
+      "value": "2026-02-25",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13906,
+        "pdfSha256": "d011580527d8cfe880cef51e8e6aa37d1d8bbe257ec2c5c6b468411154458b45",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-03-16",
+        "correctedLastEligibleDate": "2026-03-17"
+      }
+    },
+    {
+      "documentId": 13935,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-03-04",
+      "value": "2026-03-09",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13935,
+        "pdfSha256": "05be3fbc25b139d9ac8dc39faf29a4a61ff0640fdf39ec22e59da3ea15b50a19",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-03-24",
+        "correctedLastEligibleDate": "2026-03-29"
+      }
+    },
+    {
+      "documentId": 13942,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-03-11",
+      "value": "2026-03-16",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13942,
+        "pdfSha256": "ab4c9d72f3b5cc01981176b65e688fb1a0ae9976151823f93df45c7743111d5d",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-03-31",
+        "correctedLastEligibleDate": "2026-04-05"
+      }
+    },
+    {
+      "documentId": 13946,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-03-18",
+      "value": "2026-03-23",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13946,
+        "pdfSha256": "fa443258fbb6b996aea35d4d6145d62f485754d7391ae1801ce095b3a046d54b",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-04-07",
+        "correctedLastEligibleDate": "2026-04-12"
+      }
+    },
+    {
+      "documentId": 13958,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-03-25",
+      "value": "2026-03-30",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13958,
+        "pdfSha256": "293dd5f8b479962944631870103ca76962e48694f870938e216e84b1d335ad68",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-04-14",
+        "correctedLastEligibleDate": "2026-04-19"
+      }
+    },
+    {
+      "documentId": 13988,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-04-08",
+      "value": "2026-04-13",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 13988,
+        "pdfSha256": "e478826a31d732e2e882c255f1b0aa1fe7547a5f8cbc078bc4991c5bfb5412aa",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-04-28",
+        "correctedLastEligibleDate": "2026-05-03"
+      }
+    },
+    {
+      "documentId": 14003,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-04-15",
+      "value": "2026-04-20",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14003,
+        "pdfSha256": "6f637b7cd5c93af0de081749e405dae68aa74f7a1d5df5a50800793c44cba5f4",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-05-05",
+        "correctedLastEligibleDate": "2026-05-10"
+      }
+    },
+    {
+      "documentId": 14022,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-04-22",
+      "value": "2026-04-27",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14022,
+        "pdfSha256": "2f9affe053e2822164b982718845ac4bd5fcde260d6cbe6b08de3aab93666531",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-05-12",
+        "correctedLastEligibleDate": "2026-05-17"
+      }
+    },
+    {
+      "documentId": 14026,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-04-27",
+      "value": "2026-04-28",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14026,
+        "pdfSha256": "fe2174f4e8247c5105ffc4ddfbc22e5d866e722562dccf2e17725b5e30988bcd",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-05-17",
+        "correctedLastEligibleDate": "2026-05-18"
+      }
+    },
+    {
+      "documentId": 14056,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-05-06",
+      "value": "2026-05-11",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14056,
+        "pdfSha256": "f4198704da1d6e97847c2061cc4e75f6ed7d00537793e37d1cdf63f6ea7929a1",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-05-26",
+        "correctedLastEligibleDate": "2026-05-31"
+      }
+    },
+    {
+      "documentId": 14071,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-05-13",
+      "value": "2026-05-18",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14071,
+        "pdfSha256": "06082252b23427e77b410193faef553ca96070d358f26b1508551624f17e5f21",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-06-02",
+        "correctedLastEligibleDate": "2026-06-07"
+      }
+    },
+    {
+      "documentId": 14081,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-05-20",
+      "value": "2026-05-25",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14081,
+        "pdfSha256": "1bffc6a56dde4131b1ac33b69283c7f93fe4452a0edf7dbcd083ef5315edb3a4",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-06-09",
+        "correctedLastEligibleDate": "2026-06-14"
+      }
+    },
+    {
+      "documentId": 14091,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-05-26",
+      "value": "2026-05-27",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14091,
+        "pdfSha256": "23c4dae6ff91f7dd4390cd1a26d146be4d9ba33d66c8c8bbf21da555af64257a",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-06-15",
+        "correctedLastEligibleDate": "2026-06-16"
+      }
+    },
+    {
+      "documentId": 14120,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-06-03",
+      "value": "2026-06-08",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14120,
+        "pdfSha256": "a1254493645c7d3f1cda3453db4cc652bebae5ae7cbfd41eb103618d5cf64e8c",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-06-23",
+        "correctedLastEligibleDate": "2026-06-28"
+      }
+    },
+    {
+      "documentId": 14142,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-06-10",
+      "value": "2026-06-15",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14142,
+        "pdfSha256": "d79708aa1ee5bd67611715dfa14990fed7adb938d122364dbb9dcb911b7c1acf",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-06-30",
+        "correctedLastEligibleDate": "2026-07-05"
+      }
+    },
+    {
+      "documentId": 14151,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-06-16",
+      "value": "2026-06-17",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14151,
+        "pdfSha256": "fb5e8cf8c5e06c3df765fa8393c56ec2f5ea70fbfc476ccc1c36946949e3ec83",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-07-06",
+        "correctedLastEligibleDate": "2026-07-07"
+      }
+    },
+    {
+      "documentId": 14162,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-06-17",
+      "value": "2026-06-22",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14162,
+        "pdfSha256": "cbfcdd28b5327892b774d3416d0a7b0ac231024d3864d26f26020daea4bcb1db",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-07-07",
+        "correctedLastEligibleDate": "2026-07-12"
+      }
+    },
+    {
+      "documentId": 14174,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-06-24",
+      "value": "2026-06-29",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14174,
+        "pdfSha256": "ca9ba2023e20a351144dd70f653fd57e9d207a65188c6310cdfb95cffed233fb",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-07-14",
+        "correctedLastEligibleDate": "2026-07-19"
+      }
+    },
+    {
+      "documentId": 14194,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-01",
+      "value": "2026-07-06",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14194,
+        "pdfSha256": "bcb9642da9a44008413755269a5b4d48c0ba6fa4e72c23eef174170c658069a8",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-07-21",
+        "correctedLastEligibleDate": "2026-07-26"
+      }
+    },
+    {
+      "documentId": 14202,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-08",
+      "value": "2026-07-13",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14202,
+        "pdfSha256": "5ed6a5e0aa879ba742d96836e6506b1cf5381b93206cebece43a3546dfc42d9d",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-07-28",
+        "correctedLastEligibleDate": "2026-08-02"
+      }
+    },
+    {
+      "documentId": 14213,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-15",
+      "value": "2026-07-20",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14213,
+        "pdfSha256": "3200a18e888a320258e86219e691b9dfd8152bbaffa43cce124db29573da0f90",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-08-04",
+        "correctedLastEligibleDate": "2026-08-09"
+      }
+    },
+    {
+      "documentId": 14218,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-21",
+      "value": "2026-07-22",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14218,
+        "pdfSha256": "3a7370a75c806dac8d31088fd9bb099004e8261ef3cd044429a4d400344e3422",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-08-10",
+        "correctedLastEligibleDate": "2026-08-11"
+      }
+    },
+    {
+      "documentId": 14225,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-22",
+      "value": "2026-07-27",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14225,
+        "pdfSha256": "9042cff8e9153f96c5a8fe9afc2a11df5fec866ea7e6b97a952721d961f43cbf",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-08-11",
+        "correctedLastEligibleDate": "2026-08-16"
+      }
+    },
+    {
+      "documentId": 14243,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-07-29",
+      "value": "2026-08-03",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14243,
+        "pdfSha256": "5f03d2c35328b7e69a293d04b593efbf3006be3222f52bd2d7ee7a94bf9a102e",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-08-18",
+        "correctedLastEligibleDate": "2026-08-23"
+      }
+    },
+    {
+      "documentId": 14260,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-08-26",
+      "value": "2026-08-31",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14260,
+        "pdfSha256": "b642986956342ddf42c3b590414c5eb2fe075f43d70f3c1d2b6f19e45dd3cc6b",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-09-15",
+        "correctedLastEligibleDate": "2026-09-20"
+      }
+    },
+    {
+      "documentId": 14274,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-09-02",
+      "value": "2026-09-07",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14274,
+        "pdfSha256": "2bfae8e73d1d7d2a8ee60eb948106d5ead6655d51f7973e75ff7ddf801981314",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-09-22",
+        "correctedLastEligibleDate": "2026-09-27"
+      }
+    },
+    {
+      "documentId": 14290,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-09-09",
+      "value": "2026-09-14",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14290,
+        "pdfSha256": "ca48518eb8cff201db6cc655236e072b284dca8283cbef56a3868a8fc0df6aab",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-09-29",
+        "correctedLastEligibleDate": "2026-10-04"
+      }
+    },
+    {
+      "documentId": 14307,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-09-18",
+      "value": "2026-09-22",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14307,
+        "pdfSha256": "ca2a536be6db880a04d7abb4523acdd944016ce3b3a6d4a81e199e576e09ed20",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-10-08",
+        "correctedLastEligibleDate": "2026-10-12"
+      }
+    },
+    {
+      "documentId": 14314,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-09-23",
+      "value": "2026-09-28",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14314,
+        "pdfSha256": "1b3c6fbbcdfd0e2f6325df5250bb138ede6dbde23f7d41aba46d754b6a546fa0",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-10-13",
+        "correctedLastEligibleDate": "2026-10-18"
+      }
+    },
+    {
+      "documentId": 14335,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-10-05",
+      "value": "2026-10-06",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14335,
+        "pdfSha256": "a2bc850cdd96bd3fc070c43896bfb70dda82e0045a9a1c4ea59b3b0d38d527ca",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-10-25",
+        "correctedLastEligibleDate": "2026-10-26"
+      }
+    },
+    {
+      "documentId": 14346,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-10-07",
+      "value": "2026-10-12",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14346,
+        "pdfSha256": "ad024db9e6ddc2fab388abf80ca7f177416740f4d997ba8fa6ba72da7937ddbf",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-10-27",
+        "correctedLastEligibleDate": "2026-11-01"
+      }
+    },
+    {
+      "documentId": 14379,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-10-21",
+      "value": "2026-10-26",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14379,
+        "pdfSha256": "076744a39504cfe0408e94f23d7789f510d1678ead335a17f4dff66e07e6e0c3",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-11-10",
+        "correctedLastEligibleDate": "2026-11-15"
+      }
+    },
+    {
+      "documentId": 14388,
+      "field": "fieldworkEnd",
+      "previousValue": "2026-10-27",
+      "value": "2026-10-28",
+      "source": {
+        "url": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+        "documentId": 14388,
+        "pdfSha256": "07a0bfa12328be3fb9d2a4e8f2cfc9ff35214c6bd3b3a878a2e3a4829c2692e2",
+        "locator": "Dati sondaggio · a Data Realizzazione"
+      },
+      "reason": "La data di fine campo era una copia della data di inizio. Ripristinata la data finale del deposito.",
+      "impact": {
+        "previousLastEligibleDate": "2026-11-16",
+        "correctedLastEligibleDate": "2026-11-17"
+      }
+    }
+  ]
+}

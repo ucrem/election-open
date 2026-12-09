@@ -50,3 +50,11 @@ def test_projection_waits_for_a_comparable_ballot_and_can_fit_zero_vote_groups()
     assert national_targets(snapshot) is None
     projected = fit_projection(np.array([[7.0, 3.0], [1.0, 9.0]]), np.array([100, 300]), np.array([1.0, 0.0]))
     np.testing.assert_array_equal(projected, [[100, 0], [300, 0]])
+
+
+def test_centre_of_calenda_is_a_dated_projection_group_without_a_party_id():
+    from pipeline.build_municipal_projection import poll_group
+
+    row = {"label": "Il Centro di Calenda", "share": 3}
+    assert poll_group(row, "2026-11-30") == "other"
+    assert poll_group(row, "2026-12-01") == "centre-lists"
