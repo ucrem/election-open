@@ -52,12 +52,7 @@
           "Vietri",
           "Zanella"
         ],
-        "abstained": [
-          "Amato",
-          "Caso",
-          "Quartini",
-          "Marianna Ricciardi"
-        ]
+        "abstained": ["Amato", "Caso", "Quartini", "Marianna Ricciardi"]
       }
     },
     {
@@ -313,11 +308,7 @@
           "Speranza",
           "Tassinari"
         ],
-        "abstained": [
-          "Amato",
-          "Caso",
-          "Orrico"
-        ]
+        "abstained": ["Amato", "Caso", "Orrico"]
       }
     },
     {
@@ -433,9 +424,7 @@
           "Simiani",
           "Coin"
         ],
-        "abstained": [
-          "Ruffino"
-        ]
+        "abstained": ["Ruffino"]
       }
     },
     {
@@ -485,13 +474,7 @@
           "Sasso",
           "Tassinari"
         ],
-        "abstained": [
-          "Amato",
-          "Berruto",
-          "Caso",
-          "Manzi",
-          "Piccolotti"
-        ]
+        "abstained": ["Amato", "Berruto", "Caso", "Manzi", "Piccolotti"]
       }
     },
     {
@@ -723,9 +706,7 @@
           "Sasso",
           "Tassinari"
         ],
-        "abstained": [
-          "Piccolotti"
-        ]
+        "abstained": ["Piccolotti"]
       }
     },
     {

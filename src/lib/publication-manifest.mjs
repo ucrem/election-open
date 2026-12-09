@@ -39,6 +39,16 @@ export function publicationJson(data) {
   );
 }
 
+export function staticPublicationBundleId(hashes) {
+  return sha256(
+    publicationJson(
+      Object.fromEntries(
+        publicationStaticAssets.map((filename) => [filename, hashes[filename]]),
+      ),
+    ),
+  );
+}
+
 export function manifestContentsAgree(manifest, documents) {
   const content = { ...manifest };
   for (const field of [
@@ -136,6 +146,7 @@ export function publicationManifest({
   const output = {
     schemaVersion: 1,
     country: "IT",
+    staticBundleId: staticPublicationBundleId(hashes),
     snapshotRetrievedOn: current.retrievedOn,
     latestPollPublishedAt: cutoff,
     historicalCutoff,

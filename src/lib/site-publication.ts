@@ -21,6 +21,7 @@ import {
   publicationJson,
   publicationManifest,
   sha256,
+  staticPublicationBundleId,
 } from "./publication-manifest.mjs";
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
@@ -41,6 +42,7 @@ const manifestSchema = z.looseObject({
   schemaVersion: z.literal(1),
   country: z.literal("IT"),
   publicationId: digest,
+  staticBundleId: digest,
   generatedAt: z.iso.datetime(),
   builtAt: z.iso.datetime(),
   commit: z.string().nullable(),
@@ -112,6 +114,7 @@ function restore(payload: Payload): SiteDocuments {
 
 export async function readStoredPublication(id?: string, historical = false) {
   const { data, error } = await pollDatabase().rpc("read_site_publication", {
+    p_bundle_id: staticPublicationBundleId(staticHashes),
     p_publication_id: id ?? null,
   });
   if (error)

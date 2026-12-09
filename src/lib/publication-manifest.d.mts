@@ -6,6 +6,9 @@ export const publicationDocuments: readonly [
 ];
 export function sha256(bytes: string | Uint8Array): string;
 export function publicationJson(data: unknown): string;
+export function staticPublicationBundleId(
+  hashes: Record<string, string>,
+): string;
 export function manifestContentsAgree(
   manifest: ReturnType<typeof publicationManifest>,
   documents: Record<string, unknown>,
@@ -25,6 +28,7 @@ export function publicationManifest(args: {
   schemaVersion: number;
   country: string;
   publicationId: string;
+  staticBundleId: string;
   generatedAt: string;
   builtAt: string;
   commit: string | null;

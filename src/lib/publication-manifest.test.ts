@@ -32,6 +32,18 @@ it("canonicalizes objects and keeps artifact identity stable across rebuilds", (
     publicationManifest({ ...inputs, generatedAt: "later" }).publicationId,
   );
   expect(first.projectionInput.documentIds).toEqual(projection.polls);
+  expect(
+    publicationManifest({
+      ...inputs,
+      hashes: { ...inputs.hashes, "programs.json": "2".repeat(64) },
+    }).staticBundleId,
+  ).toBe(first.staticBundleId);
+  expect(
+    publicationManifest({
+      ...inputs,
+      hashes: { ...inputs.hashes, "party-details.json": "2".repeat(64) },
+    }).staticBundleId,
+  ).not.toBe(first.staticBundleId);
   expect(first.dependencies.simulator).toContain(
     "municipal-projection-summary.json",
   );

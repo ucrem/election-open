@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
-import { publicationJson } from "../src/lib/publication-manifest.mjs";
+import { staticPublicationBundleId } from "../src/lib/publication-manifest.mjs";
 
 if (process.env.VERCEL_ENV === "production") {
   const {
@@ -28,7 +28,13 @@ if (process.env.VERCEL_ENV === "production") {
     throw new Error(
       "Vercel Production requires the hosted Supabase project URL.",
     );
-  const loadData = (rpc) =>
+  const staticAssets = JSON.parse(
+    await readFile(
+      new URL("../data/it/publication-static-assets.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const loadData = (rpc, args = {}) =>
     fetch(new URL(`/rest/v1/rpc/${rpc}`, target), {
       method: "POST",
       headers: {
@@ -38,7 +44,7 @@ if (process.env.VERCEL_ENV === "production") {
         }),
         "Content-Type": "application/json",
       },
-      body: "{}",
+      body: JSON.stringify(args),
       redirect: "error",
       signal: AbortSignal.timeout(10_000),
     });
@@ -47,7 +53,9 @@ if (process.env.VERCEL_ENV === "production") {
       loadData("site_polling_data"),
       loadData("program_catalog"),
       loadData("export_poll_source_approvals"),
-      loadData("read_site_publication"),
+      loadData("site_publication_ready", {
+        p_bundle_id: staticPublicationBundleId(staticAssets),
+      }),
     ]);
   if (
     !pollResponse.ok ||
@@ -58,27 +66,16 @@ if (process.env.VERCEL_ENV === "production") {
     throw new Error(
       "Apply the production Supabase migrations before deploying ElectionOpen.",
     );
-  const [published, programs, sourceApprovals, active] = await Promise.all([
+  const [published, programs, sourceApprovals, compatible] = await Promise.all([
     pollResponse.json(),
     programResponse.json(),
     approvalResponse.json(),
     activeResponse.json(),
   ]);
-  if (active) {
-    const assets = JSON.parse(
-      await readFile(
-        new URL("../data/it/publication-static-assets.json", import.meta.url),
-        "utf8",
-      ),
+  if (compatible !== true) {
+    throw new Error(
+      "Stage a validated publication for this static bundle before switching the production deployment.",
     );
-    const activeAssets = Object.fromEntries(
-      Object.keys(assets).map((name) => [name, active.manifest.sha256[name]]),
-    );
-    if (publicationJson(assets) !== publicationJson(activeAssets)) {
-      throw new Error(
-        "This build changes the static assets of the active publication. Stage a matching release before switching the production deployment.",
-      );
-    }
   }
   if (!published?.current?.polls?.length || !published?.history?.polls?.length)
     throw new Error(
