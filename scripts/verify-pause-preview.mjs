@@ -29,6 +29,8 @@ const paths = [
   "/data/v1/it/publication.json",
   "/data/v1/it/municipal-projection.json.gz",
   "/data/v1/it/territorial-polls.json",
+  "/data/v1/it/poll-rectifications.json",
+  "/data/v1/it/poll-source-metadata.json",
   "/sitemap.xml",
 ];
 
@@ -40,7 +42,7 @@ async function portForPreview() {
   return port;
 }
 
-async function start(clock, paused) {
+async function start(clock, paused, emergency = false) {
   const port = await portForPreview();
   const base = `http://127.0.0.1:${port}`;
   const child = spawn(
@@ -51,7 +53,7 @@ async function start(clock, paused) {
         ...process.env,
         VERCEL_ENV: "preview",
         ELECTIONOPEN_RUNTIME: "1",
-        ELECTIONOPEN_PAUSE_PUBLIC: "0",
+        ELECTIONOPEN_PAUSE_PUBLIC: emergency ? "1" : "0",
         ELECTIONOPEN_PREVIEW_PAUSE_CLOCK: clock,
         ELECTIONOPEN_PREVIEW_PAUSE_WINDOW: JSON.stringify(window),
       },
@@ -85,6 +87,12 @@ async function start(clock, paused) {
         await probe.arrayBuffer();
       }
     }
+    const archived = await fetch(
+      `${base}/publication/it/${"0".repeat(64)}/national-polls.json`,
+    );
+    assert.equal(archived.status, paused ? 503 : 404);
+    assert.match(archived.headers.get("cache-control"), /no-store/);
+    await archived.arrayBuffer();
     const root = await fetch(base + "/", { redirect: "follow" });
     assert.equal(root.status, paused ? 503 : 200);
     await root.arrayBuffer();
@@ -103,6 +111,7 @@ async function start(clock, paused) {
 await start("2027-03-26T23:59:59+01:00", false);
 await start(window.startsAt, true);
 await start(window.endsAt, false);
+await start(window.endsAt, true, true);
 console.log(
-  "Preview routes, aliases, downloads, redirects and RSC passed before, during and after the simulated pause.",
+  "Preview routes, aliases, downloads, redirects and RSC passed across the scheduled window and emergency pause.",
 );

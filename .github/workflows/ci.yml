@@ -75,6 +75,12 @@ jobs:
         if: steps.publication.outputs.status == 'active'
         env:
           ELECTIONOPEN_INDEXABLE: "1"
+      - run: pnpm build
+        if: steps.publication.outputs.status == 'active'
+        env:
+          ELECTIONOPEN_PAUSE_PUBLIC: "1"
+      - run: node scripts/build-public.mjs --assert-paused-output
+        if: steps.publication.outputs.status == 'active'
       - run: pnpm build:runtime
         env:
           VERCEL_ENV: preview
