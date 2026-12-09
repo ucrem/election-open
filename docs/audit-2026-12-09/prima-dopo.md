@@ -73,8 +73,11 @@ pnpm test:e2e
 $env:VERCEL_ENV = 'preview'
 pnpm build:runtime
 node scripts/verify-pause-preview.mjs
+Remove-Item Env:VERCEL_ENV
+pnpm build:runtime
+node scripts/verify-publication-runtime.mjs
 ```
 
 Per replicare il confronto con l’HTML originale, aggiungere `--polls-html <file>` alla prima riga. L’audit iniziale riproduce 63 punti e 765 valori del grafico pubblico, con scarti inferiori a 10⁻¹⁰ pp. Il comando produce `before.json` e `after.json`. Il gate qualità del repository controlla gli snapshot statici separatamente (65 rilevazioni) e registra sei avvisi su quote non espresse e copertura temporale. Il file [riscontro-rilevazioni.csv](riscontro-rilevazioni.csv) conserva il riscontro per singola onda.
 
-La migrazione è stata provata con PGlite e fixture SQL, inclusi CAS, rifiuto delle scritture anonime e rollback. I test pgTAP restano da eseguire su Supabase di collaudo. La verifica di finestre e cache usa un calendario fittizio. Il matching riga per riga delle fonti visuali o inaccessibili, Europee 2024 e regionali per un nuovo modello, l’accuratezza a risultato elettorale e gli atti d’attuazione per tutte le schede restano aperti. Il piano degli interventi successivi è nella [roadmap funzionale](roadmap.md).
+La migrazione è stata provata con PGlite e 13 asserzioni SQL, inclusi CAS, staging di un bundle isolato, rifiuto delle scritture anonime e rollback. Lo smoke runtime usa una fixture RPC per confrontare byte, ID e checksum dei download V1 e versionati. I test pgTAP restano da eseguire su Supabase di collaudo. La verifica di finestre e cache usa un calendario fittizio. Il matching riga per riga delle fonti visuali o inaccessibili, Europee 2024 e regionali per un nuovo modello, l’accuratezza a risultato elettorale e gli atti d’attuazione per tutte le schede restano aperti. Il piano degli interventi successivi è nella [roadmap funzionale](roadmap.md).

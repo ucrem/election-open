@@ -85,3 +85,7 @@ jobs:
         env:
           ELECTIONOPEN_TEST_RUNTIME: "1"
           ELECTIONOPEN_INDEXABLE: "1"
+      - run: pnpm build:runtime
+        if: steps.publication.outputs.status == 'active'
+      - run: node scripts/verify-publication-runtime.mjs
+        if: steps.publication.outputs.status == 'active'

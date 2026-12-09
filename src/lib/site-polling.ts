@@ -49,7 +49,10 @@ export const sitePolling = cache(async () => {
   const publication = await activePublication();
   if (publication) {
     return {
-      ...calculationInputs(publication.current, publication.history, []),
+      analytics: calculationInputs(publication.current, publication.history, [])
+        .analytics,
+      current: publication.current,
+      history: publication.history,
       publicationId: publication.manifest.publicationId,
       localIds: [],
     };
