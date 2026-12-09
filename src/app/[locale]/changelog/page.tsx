@@ -29,6 +29,7 @@ const content = {
       "Il manifest pubblico identifica lo snapshot attivo e riporta i checksum dei dataset. I download di sondaggi e programmi restano consultabili per versione.",
       "Le schede di M5S, +Europa e Alternativa Popolare distinguono orientamento, rapporti di coalizione, gruppo parlamentare e appartenenza alla maggioranza.",
       "Il dataset parlamentare comprende 638 eventi di voto, incluse le letture aggiunte per le leggi 180/2026 e 80/2025.",
+      "La Home mette in apertura la media dei voti di lista per coalizione. Il quesito diretto del singolo sondaggio compare nella scheda della legge elettorale.",
     ],
     seoHeading: "Indicizzazione e fonti più accessibili",
     seoChanges: [
@@ -80,6 +81,7 @@ const content = {
       "The public manifest identifies the active snapshot and lists dataset checksums. Polling and program downloads remain available by version.",
       "The M5S, +Europa and Alternativa Popolare profiles distinguish political orientation, coalition relationships, parliamentary groups and government majority membership.",
       "The parliamentary dataset covers 638 voting events, including newly recorded votes on laws 180/2026 and 80/2025.",
+      "The home page leads with the coalition average based on party-list votes. The direct question from one poll is shown in the electoral law panel.",
     ],
     seoHeading: "Search indexing and easier access to sources",
     seoChanges: [

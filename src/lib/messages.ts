@@ -197,12 +197,21 @@ const en = {
   demoPollsTitle: "Demo polls",
   demoNotice: "The demonstration polling charts use fictional data.",
   updated: "Latest national poll included in the average",
+  coalitionAverage: {
+    title: "Coalition polling average",
+    coverage:
+      "Party-list totals across {count} pollsters, weighted by sample size.",
+    unavailable:
+      "Coalition composition verified for {reviewed} of {count} pollsters in the current average.",
+    method:
+      "For each pollster’s latest poll in the 21-day window, party-list shares are added using the coalition composition documented for that poll. Those totals are weighted by the declared sample size. The average is available when every poll in the cohort has a verified composition. A direct coalition question is reported separately in the electoral law panel.",
+  },
   politicalOrientation: {
     title: "Voting intention by political orientation",
-    description: "Shares among respondents who expressed a voting intention.",
+    description: "Party-list votes grouped by political orientation.",
     coverage: "Latest poll from each of {count} pollsters",
     unclassifiedNote:
-      "Unclassified includes residual categories and joint lists without a documented orientation.",
+      "Unclassified includes residual categories and parties or lists without an assigned orientation.",
     insufficient:
       "At least two comparable pollsters are needed for this breakdown.",
     left: "Left and centre-left",
@@ -234,7 +243,6 @@ const en = {
     noPoll:
       "No national coalition question is available from the last 21 days of fieldwork.",
     comparison: "Direct coalition question in one national poll",
-    summaryLink: "View electoral scenario",
     leadOver: "points ahead of",
     other: "Other",
     total: "Total",
@@ -522,12 +530,21 @@ const it: typeof en = {
   demoPollsTitle: "Sondaggi dimostrativi",
   demoNotice: "I grafici dimostrativi dei sondaggi usano dati fittizi.",
   updated: "Ultimo sondaggio nazionale incluso nella media",
+  coalitionAverage: {
+    title: "Media dei sondaggi per coalizione",
+    coverage:
+      "Somma dei voti di lista su {count} istituti, ponderata per campione.",
+    unavailable:
+      "Composizione delle coalizioni verificata per {reviewed} dei {count} istituti della media corrente.",
+    method:
+      "Per l’ultima rilevazione di ciascun istituto nella finestra di 21 giorni, sommiamo i voti di lista secondo la composizione delle coalizioni documentata per quel sondaggio. I totali sono ponderati per il campione dichiarato. La media è disponibile quando la composizione è verificata per tutte le rilevazioni della coorte. Il quesito diretto sulle coalizioni è riportato nella scheda della legge elettorale.",
+  },
   politicalOrientation: {
     title: "Intenzioni di voto per orientamento politico",
-    description: "Quote tra chi ha espresso un’intenzione di voto.",
+    description: "Voti di lista raggruppati per orientamento politico.",
     coverage: "Ultima rilevazione di ciascuno dei {count} istituti",
     unclassifiedNote:
-      "Non attribuito comprende le voci residuali e le liste congiunte senza orientamento documentato.",
+      "Non attribuito comprende le voci residuali e i partiti o le liste senza orientamento assegnato.",
     insufficient:
       "Per questo indicatore servono almeno due istituti confrontabili.",
     left: "Sinistra e centrosinistra",
@@ -560,7 +577,6 @@ const it: typeof en = {
     noPoll:
       "Non è disponibile un quesito nazionale sulle coalizioni con rilevazione conclusa negli ultimi 21 giorni.",
     comparison: "Quesito diretto sulle coalizioni in un sondaggio nazionale",
-    summaryLink: "Apri lo scenario elettorale",
     leadOver: "punti di vantaggio su",
     other: "Altri",
     total: "Totale",
