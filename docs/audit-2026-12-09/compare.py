@@ -20,7 +20,7 @@ def run_audit(data, html=None):
     return json.loads(subprocess.check_output(command))
 
 
-def compare(before_path, output, polls_html=None):
+def compare(before_path, output, polls_html=None, after_polls_html=None):
     before = run_audit(before_path, polls_html)
     corrections = load(PUBLIC / "poll-rectifications.json")["corrections"]
     with tempfile.TemporaryDirectory() as work:
@@ -38,7 +38,7 @@ def compare(before_path, output, polls_html=None):
             path.write_text(json.dumps(payload), encoding="utf-8")
         for filename in ["party-details.json", "program-parliamentary-votes.json"]:
             shutil.copyfile(PUBLIC / filename, after_path / filename)
-        after = run_audit(after_path)
+        after = run_audit(after_path, after_polls_html)
     output.mkdir(parents=True, exist_ok=True)
     for name, result in (("before", before), ("after", after)):
         (output / f"{name}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -58,5 +58,6 @@ if __name__ == "__main__":
     parser.add_argument("before", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--polls-html", type=Path)
+    parser.add_argument("--after-polls-html", type=Path)
     args = parser.parse_args()
-    compare(args.before, args.output, args.polls_html)
+    compare(args.before, args.output, args.polls_html, args.after_polls_html)
