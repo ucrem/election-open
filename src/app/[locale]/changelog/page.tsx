@@ -19,12 +19,16 @@ const releases = [
 
 const content = {
   it: {
-    pollingSourcesHeading: "Sondaggi dalle fonti e depositi ufficiali",
+    pollingSourcesHeading: "Sondaggi, rettifiche e dati versionati",
     pollingSourcesChanges: [
       "Le rilevazioni validate da istituti ed editori entrano nelle medie e nei grafici alla pubblicazione su ElectionOpen. Il deposito della Presidenza viene collegato quando è disponibile.",
       "Nell’area riservata, Fonti riunisce Rilevazioni e Depositi. La tabella mostra lo stato della validazione e apre le percentuali e i PDF nei dettagli.",
       "Recupero dei depositi con campioni descritti come aventi diritto al voto e possibilità di revocare una validazione con motivazione.",
       "Metodologia aggiornata e date distinte per le medie nazionali e la proiezione usata da mappa e simulatore.",
+      "Rettificate le date di fine campo di 45 rilevazioni e ricalcolato il grafico storico. Il registro pubblico documenta le date precedenti e quelle corrette.",
+      "Il manifest pubblico identifica lo snapshot attivo e riporta i checksum dei dataset. I download di sondaggi e programmi restano consultabili per versione.",
+      "Le schede di M5S, +Europa e Alternativa Popolare distinguono orientamento, rapporti di coalizione, gruppo parlamentare e appartenenza alla maggioranza.",
+      "Il dataset parlamentare comprende 638 eventi di voto, incluse le letture aggiunte per le leggi 180/2026 e 80/2025.",
     ],
     seoHeading: "Indicizzazione e fonti più accessibili",
     seoChanges: [
@@ -66,12 +70,16 @@ const content = {
     releaseLink: "Release su GitHub",
   },
   en: {
-    pollingSourcesHeading: "Direct polling sources and official filings",
+    pollingSourcesHeading: "Polling, corrections and versioned data",
     pollingSourcesChanges: [
       "Approved surveys from pollsters and publishers enter the averages and charts when published on ElectionOpen. The government filing is linked when available.",
       "The admin Sources section brings surveys and filings together. The tables show review status and open vote shares and PDFs in the detail panel.",
       "Import support for filings whose samples are described as eligible voters, plus the option to revoke an approval and record a reason.",
       "Updated methodology and separate dates for national averages and the projection used by the map and seat simulator.",
+      "Corrected the fieldwork end dates for 45 polls and recalculated the historical chart. The public corrections ledger records the previous and corrected dates.",
+      "The public manifest identifies the active snapshot and lists dataset checksums. Polling and program downloads remain available by version.",
+      "The M5S, +Europa and Alternativa Popolare profiles distinguish political orientation, coalition relationships, parliamentary groups and government majority membership.",
+      "The parliamentary dataset covers 638 voting events, including newly recorded votes on laws 180/2026 and 80/2025.",
     ],
     seoHeading: "Search indexing and easier access to sources",
     seoChanges: [
