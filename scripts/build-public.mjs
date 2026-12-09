@@ -91,7 +91,7 @@ async function buildPauseNotice() {
   }
   await rm(out, { recursive: true, force: true });
   function notice(locale, title, description, alternate) {
-    return `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} Ã‚Â· ElectionOpen</title><main><h1>${title}</h1><p>${description}</p><a href="/${alternate}/" hreflang="${alternate}">${alternate === "en" ? "English" : "Italiano"}</a></main></html>\n`;
+    return `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} Â· ElectionOpen</title><main><h1>${title}</h1><p>${description}</p><a href="/${alternate}/" hreflang="${alternate}">${alternate === "en" ? "English" : "Italiano"}</a></main></html>\n`;
   }
   const italian = notice(
     "it",
@@ -102,7 +102,7 @@ async function buildPauseNotice() {
   const english = notice(
     "en",
     "Poll publication paused",
-    "ElectionOpenÃ¢â‚¬â„¢s polling pages and data are temporarily unavailable.",
+    "ElectionOpenâ€™s polling pages and data are temporarily unavailable.",
     "it",
   );
   await Promise.all([

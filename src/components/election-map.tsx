@@ -204,7 +204,7 @@ export function ElectionMap({
                 : text.mapHistoricalDescription}
             {!observed && (
               <>
-                {projected ? " " : " Â· "}
+                {projected ? " " : " · "}
                 <time
                   dateTime={
                     projected
@@ -222,8 +222,8 @@ export function ElectionMap({
                 </time>
               </>
             )}
-            {ready && (!observed || coverage > 0) && ` Â· ${municipalCoverage}`}
-            {" Â· "}
+            {ready && (!observed || coverage > 0) && ` · ${municipalCoverage}`}
+            {" · "}
             <a
               className="law-link"
               href={methodologyHref(
@@ -303,7 +303,7 @@ export function ElectionMap({
           <small className="map-credit">
             {projected && (
               <>
-                <a href="#party-polls">{text.partyPollSources}</a> Â·{" "}
+                <a href="#party-polls">{text.partyPollSources}</a> ·{" "}
               </>
             )}
             {!observed && (
@@ -311,7 +311,7 @@ export function ElectionMap({
                 <OutboundLink href={municipalProjection.baselineCatalog}>
                   {text.mapResultsSource}
                 </OutboundLink>{" "}
-                Â·{" "}
+                ·{" "}
               </>
             )}
             <OutboundLink href={geographySource}>
@@ -322,7 +322,7 @@ export function ElectionMap({
                 })}
               </time>
             </OutboundLink>{" "}
-            Â· <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
+            · <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
           </small>
         </div>
       </header>
@@ -338,7 +338,7 @@ export function ElectionMap({
               } as CSSProperties
             }
             role="img"
-            aria-label={`${text.country} Â· ${text[level]}`}
+            aria-label={`${text.country} · ${text[level]}`}
             onClick={(event) => {
               const target = event.target;
               if (target instanceof SVGPathElement && target.dataset.area) {
@@ -377,8 +377,8 @@ export function ElectionMap({
                 >
                   <title>
                     {area.leader
-                      ? `${area.name} Â· ${area.leader.name} Â· ${format.format(area.leader.share / 100)}${area.poll ? ` Â· ${area.poll.fieldworkEnd}` : ""}`
-                      : `${area.name} Â· ${noData}`}
+                      ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
+                      : `${area.name} · ${noData}`}
                   </title>
                 </path>
               ))}
@@ -469,7 +469,7 @@ export function ElectionMap({
                     >
                       {area.name}
                       {"provinceId" in area &&
-                        ` Â· ${provinces.get(area.provinceId)}`}
+                        ` · ${provinces.get(area.provinceId)}`}
                     </button>
                   </li>
                 ))}
@@ -488,36 +488,36 @@ export function ElectionMap({
                   data-alignment={selected.alignment}
                 />
               )}
-              {municipal && `${selected.name} Â· `}
+              {municipal && `${selected.name} · `}
               {selected.leader
-                ? `${selected.leader.name} Â· ${format.format(selected.leader.share / 100)}`
+                ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)}`
                 : noData}
             </p>
           )}
           {poll && (
             <>
               <p className="map-poll-details">
-                {poll.pollster} Â· {text.partyPollCommissioner}{" "}
-                {poll.commissioner} Â·{" "}
+                {poll.pollster} · {text.partyPollCommissioner}{" "}
+                {poll.commissioner} ·{" "}
                 {fieldworkFormat.formatRange(
                   new Date(poll.fieldworkStart),
                   new Date(poll.fieldworkEnd),
                 )}{" "}
-                Â· {sizeFormat.format(poll.sampleSize)} {text.mapInterviews}
+                · {sizeFormat.format(poll.sampleSize)} {text.mapInterviews}
                 {poll.scenario === "unified-centrist-list" &&
-                  ` Â· ${text.mapCentristScenario}`}
+                  ` · ${text.mapCentristScenario}`}
               </p>
               <p className="map-credit">
                 {text.mapPollSources}{" "}
                 {poll.sources.map(({ publisher, url }, index) => (
                   <span key={url}>
-                    {index > 0 && " Â· "}
+                    {index > 0 && " · "}
                     <OutboundLink href={url}>{publisher}</OutboundLink>
                   </span>
                 ))}
                 {poll.archive && (
                   <>
-                    {" Â· "}
+                    {" · "}
                     <OutboundLink href="https://www.sondaggipoliticoelettorali.it/">
                       {text.partyPollDocument} {poll.archive.documentId}
                     </OutboundLink>
