@@ -182,6 +182,13 @@ export function ElectionMap({
   const municipalCoverage = ready
     ? `${sizeFormat.format(coverage)}/${sizeFormat.format(areas.length)} ${text.mapAreasCovered}`
     : "";
+  const localDates = observed
+    ? areas
+        .flatMap(({ poll }) =>
+          poll ? [poll.fieldworkStart, poll.fieldworkEnd] : [],
+        )
+        .sort()
+    : [];
   const projectedShares = selected?.shares
     ?.map((share, index) => ({
       share,
@@ -223,6 +230,18 @@ export function ElectionMap({
               </>
             )}
             {ready && (!observed || coverage > 0) && ` · ${municipalCoverage}`}
+            {localDates.length > 0 && (
+              <>
+                {" · "}
+                {text.localPollVintage}{" "}
+                {fieldworkFormat.formatRange(
+                  new Date(localDates[0]),
+                  new Date(localDates[localDates.length - 1]),
+                )}
+                {". "}
+                {text.localPollComparison}
+              </>
+            )}
             {" · "}
             <a
               className="law-link"

@@ -49,6 +49,7 @@ jobs:
       - run: node scripts/publication-static-assets.mjs --check
       - run: python -m pipeline.build --check
       - run: python -m pipeline.program_catalog --check
+      - run: python -m pipeline.program_parliamentary_votes --check
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint

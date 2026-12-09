@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "checkedOn": "2026-12-09",
+  "parties": {
+    "it-ir-03": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "verified",
+        "kind": "political-cooperation",
+        "observedOn": "2026-10-30",
+        "value": "Intesa politica con il centrodestra",
+        "source": "https://www.alternativapopolare.it/alternativa-popolare-centrodestra-avanti-insieme/"
+      },
+      "group": {
+        "status": "unknown"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    },
+    "it-ir-47": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "verified",
+        "kind": "political-cooperation",
+        "observedOn": "2026-11-07",
+        "value": "Tavolo per il programma comune del centrosinistra",
+        "source": "https://www.piueuropa.eu/centrosinistra_avviato_il_tavolo_per_il_programma_comune_obiettivo_concludere_entro_novembre"
+      },
+      "group": {
+        "status": "verified",
+        "kind": "mixed-group-component",
+        "chamber": "chamber",
+        "legislature": 19,
+        "observedOn": "2026-12-09",
+        "value": "+Europa – Stati Uniti d’Europa",
+        "source": "https://www.camera.it/Leg19/46"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    },
+    "it-ir-63": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "verified",
+        "kind": "political-cooperation",
+        "observedOn": "2026-11-07",
+        "value": "Tavolo per il programma comune del centrosinistra",
+        "source": "https://www.piueuropa.eu/centrosinistra_avviato_il_tavolo_per_il_programma_comune_obiettivo_concludere_entro_novembre"
+      },
+      "group": {
+        "status": "verified",
+        "kind": "parliamentary-group",
+        "chamber": "chamber",
+        "legislature": 19,
+        "observedOn": "2026-12-09",
+        "value": "Movimento 5 Stelle",
+        "source": "https://www.camera.it/Leg19/46"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    }
+  }
+}

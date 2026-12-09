@@ -9,8 +9,10 @@ export const publicationStaticAssets = [
   "party-activity.json",
   "party-details.json",
   "party-register.json",
+  "party-relationships.json",
   "poll-rectifications.json",
   "poll-source-metadata.json",
+  "program-evidence.json",
   "program-parliamentary-votes.json",
   "territorial-polls.json",
 ];
@@ -34,6 +36,26 @@ export function publicationJson(data) {
             .map((key) => [key, value[key]]),
         )
       : value,
+  );
+}
+
+export function manifestContentsAgree(manifest, documents) {
+  const content = { ...manifest };
+  for (const field of [
+    "publicationId",
+    "generatedAt",
+    "builtAt",
+    "commit",
+    "mode",
+  ]) {
+    delete content[field];
+  }
+  return (
+    sha256(publicationJson(content)) === manifest.publicationId &&
+    Object.entries(documents).every(
+      ([filename, data]) =>
+        sha256(publicationJson(data)) === manifest.sha256[filename],
+    )
   );
 }
 
@@ -91,8 +113,14 @@ export function publicationManifest({
     ],
     observedTerritories: ["territorial-polls.json", "boundaries-2026.json"],
     simulator: ["municipal-projection-summary.json"],
+    parties: [
+      "party-details.json",
+      "party-register.json",
+      "party-relationships.json",
+    ],
     programs: [
       "programs.json",
+      "program-evidence.json",
       "program-parliamentary-votes.json",
       "party-activity.json",
       "party-register.json",

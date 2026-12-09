@@ -5,10 +5,12 @@
   "municipal-projection.json.gz": "4016726b69c51647d266e3500b062919d4b1020ba36019125c5123814ad3b90c",
   "municipal-projection-summary.json": "a10c6872183c10d4d88177351e8096d46f0727f9b1eae494b0e7b47b79986c4c",
   "party-activity.json": "b00e6db55c28cb8a25ab52384d4d82939830b52fb8151ac36eefe670968dc052",
-  "party-details.json": "fd15d585eae713aeccc38a734a230e2ff1f5d4eca3b987125460c4e20f761688",
+  "party-details.json": "3e7abdd59c293e9628c2e308bddd669b9b51dccd8e87cf1e396b59698862a1eb",
   "party-register.json": "bddf1e91ddd6a1ce05df0546bac2304b7cada0daf7f45fa370e986e438ec451c",
+  "party-relationships.json": "460773f8b30beb95b91171ecdf9bb46adfd77079325c6d49eebf3b1add395d06",
   "poll-rectifications.json": "7ae45f7b403f0ff003fe6a3d99aa864f088121e7f8a3627cca1aacc1e40bab30",
-  "poll-source-metadata.json": "8c860b25a92d0b284e483b1df8d7e500697e0f8700ee4296fa880f5ca5e7ca54",
-  "program-parliamentary-votes.json": "37bd62202cba6852bad47ed2b084fd4bac2a83a66b12c3f7826aada15200c1e9",
+  "poll-source-metadata.json": "010128a6cd4246fdd8ac213a6f592f955a09ecd6c4213911a4143860322d4c5b",
+  "program-evidence.json": "b66489ca619e346992dd88ecda3e2de7ee249d786cd8e2a60ecff9f394fabb48",
+  "program-parliamentary-votes.json": "b7b8c47441a21f248b8427b9a09ec5ec1994b7ca97c08b6e3b03c5b3ec28d7e8",
   "territorial-polls.json": "3dbd5948ba480f62516554a46478ae462fa0d43c3139a6b275191764b4c941d6"
 }

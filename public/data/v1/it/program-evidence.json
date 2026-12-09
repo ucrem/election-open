@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "country": "IT",
+  "checkedOn": "2026-12-09",
+  "records": {
+    "gov-impegno-decreti-sicurezza": {
+      "relatedLawIds": [
+        1920250080
+      ],
+      "legislativeStage": "in-force",
+      "objectiveStatus": "unverified",
+      "source": "https://www.gazzettaufficiale.it/eli/id/2025/06/09/25G00088/sg"
+    }
+  }
+}

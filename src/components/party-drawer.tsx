@@ -94,8 +94,14 @@ export function PartyDrawer({
   );
   const regionalLocale = text.snapshotDateFormat;
   const poll = party.poll;
-  const { websiteUrl, websiteArchiveUrl, office, leadership, alignment } =
-    party.details;
+  const {
+    websiteUrl,
+    websiteArchiveUrl,
+    office,
+    leadership,
+    alignment,
+    relationships,
+  } = party.details;
   const previous = poll?.trend.at(-2);
   const change =
     poll && previous
@@ -201,6 +207,31 @@ export function PartyDrawer({
               )}
             </dd>
           </div>
+          {(["coalition", "group", "majority"] as const).map((dimension) => {
+            const fact = relationships?.[dimension];
+            return (
+              <div key={dimension}>
+                <dt>{text.partyRelationships[dimension]}</dt>
+                <dd>
+                  {fact?.status === "verified" ? (
+                    <>
+                      <OutboundLink className="law-link" href={fact.source}>
+                        {fact.value}
+                      </OutboundLink>
+                      {" · "}
+                      <time dateTime={fact.observedOn}>
+                        {formatDate(regionalLocale, fact.observedOn, {
+                          dateStyle: "medium",
+                        })}
+                      </time>
+                    </>
+                  ) : (
+                    text.partyRelationshipUnknown
+                  )}
+                </dd>
+              </div>
+            );
+          })}
           <div>
             <dt>{text.partyWebsite}</dt>
             <dd>

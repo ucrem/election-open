@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
 import type { Locale } from "@/lib/messages";
+import programEvidence from "../../public/data/v1/it/program-evidence.json";
 import {
   approvedLawIndex,
   parliamentaryVotePath,
@@ -11,6 +12,27 @@ import {
   type ParliamentaryVoteIndex,
   type ProgramVoteMeasure,
 } from "@/lib/program-votes";
+
+function mergeMeasureVotes(
+  measure: Extract<ProgramVoteMeasure, { kind: "parliamentary" }>,
+  archive: ParliamentaryVote[] = [],
+) {
+  const values = new Map(
+    archive.map((vote) => [
+      `${vote.chamber}|${vote.date}|${vote.stage}|${vote.act}`,
+      vote,
+    ]),
+  );
+  for (const vote of measure.votes) {
+    const key = `${vote.chamber}|${vote.date}|${vote.stage}|${vote.act}`;
+    const verified = values.get(key);
+    values.set(
+      key,
+      verified?.scrutiny === "secret" ? verified : { ...vote, ...verified },
+    );
+  }
+  return [...values.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
 
 export const programVotesCopy = {
   it: {
@@ -45,6 +67,11 @@ export const programVotesCopy = {
     committee: "Voto finale in commissione",
     reading: "Esito della lettura",
     confidence: "Voto di fiducia sull’articolo unico",
+    session: "Seduta",
+    readingNumber: "Lettura",
+    secretVote: "Scrutinio segreto",
+    objectiveUnverified: "Esito dell’obiettivo da verificare",
+    inForce: "Atto in vigore",
     approved: "Approvato",
     unanimous: "Approvato all’unanimità",
     outcomeOnly: "In questa scheda è disponibile l’esito del voto.",
@@ -108,6 +135,11 @@ export const programVotesCopy = {
     committee: "Final vote in committee",
     reading: "Outcome of this reading",
     confidence: "Confidence vote on the sole article",
+    session: "Sitting",
+    readingNumber: "Reading",
+    secretVote: "Secret ballot",
+    objectiveUnverified: "Objective outcome unverified",
+    inForce: "Act in force",
     approved: "Approved",
     unanimous: "Approved unanimously",
     outcomeOnly: "This entry contains the overall outcome.",
@@ -243,6 +275,9 @@ function VoteResult({
       <p className="program-vote-meta">
         {vote.act} · {copy[vote.stage]} ·{" "}
         <VoteDate date={vote.date} locale={locale} />
+        {vote.reading && ` · ${copy.readingNumber} ${vote.reading}`}
+        {vote.session && ` · ${copy.session} ${vote.session}`}
+        {vote.scrutiny === "secret" && ` · ${copy.secretVote}`}
       </p>
       <strong className="program-vote-outcome">
         {vote.unanimous ? copy.unanimous : copy[vote.outcome]}
@@ -563,22 +598,30 @@ export function ProgramVotes({
                         </>
                       )}
                     </p>
+                    {measure.kind === "parliamentary" &&
+                      programEvidence.records[
+                        "gov-impegno-decreti-sicurezza"
+                      ].relatedLawIds.includes(measure.lawId) && (
+                        <p>
+                          <OutboundLink
+                            href={
+                              programEvidence.records[
+                                "gov-impegno-decreti-sicurezza"
+                              ].source
+                            }
+                          >
+                            {copy.inForce}
+                          </OutboundLink>
+                          {" · "}
+                          {copy.objectiveUnverified}
+                        </p>
+                      )}
                     {measure.kind === "parliamentary" ? (
                       <VoteResults
-                        votes={measure.votes.map((vote) => {
-                          const related = voteIndex?.[measure.lawId]?.find(
-                            (item) =>
-                              item.chamber === vote.chamber &&
-                              item.date === vote.date &&
-                              item.stage === vote.stage &&
-                              item.act === vote.act,
-                          );
-                          return {
-                            ...related,
-                            ...vote,
-                            groups: vote.groups ?? related?.groups,
-                          };
-                        })}
+                        votes={mergeMeasureVotes(
+                          measure,
+                          voteIndex?.[measure.lawId],
+                        )}
                         locale={locale}
                         people={people}
                         expanded={Boolean(selection)}

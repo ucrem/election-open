@@ -1,6 +1,7 @@
 """Compare archive entries by survey content and retain disputed editions for review."""
 
 import json
+from hashlib import sha256
 
 from pipeline.build_camera_2022 import ROOT, normalize
 
@@ -48,12 +49,17 @@ def edition_content(poll):
         "commissioner": normalize(poll["commissioner"]),
         "publishedAt": poll["publishedAt"],
         "sampleSize": poll["sampleSize"],
-        "mode": set(normalize(mode) for mode in poll["mode"].split("/")),
+        "mode": sorted({normalize(mode) for mode in poll["mode"].split("/")}),
         "nonExpressedShare": poll["nonExpressedShare"],
         "nonExpressedBase": poll.get("nonExpressedBase"),
         "partyBallot": party_ballot(poll),
         "coalitionBallot": sorted((row["id"], row["share"]) for row in coalition),
     }
+
+
+def edition_sha256(poll):
+    encoded = json.dumps(edition_content(poll), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def record_conflict(findings, original, candidate, reason, changed):
@@ -64,6 +70,8 @@ def record_conflict(findings, original, candidate, reason, changed):
             "candidateDocumentId": candidate["documentId"],
             "knownPdfSha256": original["pdfSha256"],
             "candidatePdfSha256": candidate["pdfSha256"],
+            "knownEditionSha256": edition_sha256(original),
+            "candidateEditionSha256": edition_sha256(candidate),
             "fieldsChanged": changed,
             "reason": reason,
         })

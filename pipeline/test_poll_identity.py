@@ -2,7 +2,7 @@ from copy import deepcopy
 import json
 
 from pipeline.build_camera_2022 import DATA
-from pipeline.poll_identity import new_editions
+from pipeline.poll_identity import edition_sha256, new_editions
 
 
 def original_poll():
@@ -11,7 +11,8 @@ def original_poll():
 
 def test_existing_deposit_with_a_regenerated_pdf_is_unchanged(capsys):
     original = original_poll()
-    candidate = {**original, "pdfSha256": "f" * 64}
+    candidate = {**original, "pdfSha256": "f" * 64, "results": list(reversed(original["results"]))}
+    assert edition_sha256(original) == edition_sha256(candidate)
     assert list(new_editions([original], [candidate])) == []
     assert capsys.readouterr().out == ""
 
@@ -20,6 +21,7 @@ def test_correction_keeps_previous_edition_for_review(capsys):
     original = original_poll()
     candidate = deepcopy(original)
     candidate["results"][0]["share"] += 0.1
+    assert edition_sha256(original) != edition_sha256(candidate)
     assert list(new_editions([original], [candidate])) == []
     assert "content of an existing deposit changed" in capsys.readouterr().out
 

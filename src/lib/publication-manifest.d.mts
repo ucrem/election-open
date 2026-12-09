@@ -6,6 +6,10 @@ export const publicationDocuments: readonly [
 ];
 export function sha256(bytes: string | Uint8Array): string;
 export function publicationJson(data: unknown): string;
+export function manifestContentsAgree(
+  manifest: ReturnType<typeof publicationManifest>,
+  documents: Record<string, unknown>,
+): boolean;
 export function publicationManifest(args: {
   current: {
     retrievedOn: string;

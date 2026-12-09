@@ -181,21 +181,41 @@ def add_nominal_votes(selected, cache, roll_calls):
     return [names[person] for person in people]
 
 
+def event_key(vote):
+    return vote["chamber"], vote["date"], vote["stage"], vote["act"]
+
+
 def merge_confirmed(index, records, people, confirmations):
     laws = {str(law["id"]): law for law in index["laws"]}
     person_ids = {name.casefold(): position for position, name in enumerate(people)}
+    reviewed_ids = set()
     for law_id, evidence in confirmations.items():
         law = laws[law_id]
-        existing = {vote["chamber"]: vote for vote in records.get(law["id"], [])}
+        existing = {event_key(vote): vote for vote in records.get(law["id"], [])}
         for confirmed in evidence:
             vote = {key: value for key, value in confirmed.items() if key != "names"}
             if not index["governmentStart"] <= vote["date"] <= law["date"]:
                 raise ValueError(f"Confirmed vote outside the legislative period: {law_id}")
+            event_id = vote.get("eventId")
+            if event_id:
+                tally = vote["totals"]
+                summary = vote["summary"]
+                voting = tally["for"] + tally["against"]
+                if vote["chamber"] == "senate":
+                    voting += tally["abstained"]
+                if (
+                    event_id in reviewed_ids or not vote["reading"] or not vote["session"]
+                    or voting != summary["voting"] or sum(tally.values()) > summary["present"]
+                    or not 0 < summary["majority"] <= tally["for"]
+                ):
+                    raise ValueError(f"Invalid confirmed totals or identifier: {event_id}")
+                reviewed_ids.add(event_id)
             vote["outcome"] = "approved"
             chamber = vote["chamber"]
-            current = existing.get(chamber)
-            if current and current["date"] == vote["date"] and current["stage"] == vote["stage"]:
-                if current["act"] != vote["act"] or any(
+            key = event_key(vote)
+            current = existing.get(key)
+            if current:
+                if any(
                     current.get("totals", {}).get(position) != total
                     for position, total in vote.get("totals", {}).items()
                 ):
@@ -203,10 +223,11 @@ def merge_confirmed(index, records, people, confirmations):
                 vote = {**current, **vote}
                 if "summary" in confirmed:
                     vote["summary"] = {**current.get("summary", {}), **confirmed["summary"]}
-            elif current and (current["date"] > vote["date"] or (
-                current["date"] == vote["date"] and vote["stage"] == "reading"
-            )):
-                continue
+            if vote.get("scrutiny") == "secret":
+                if "names" in confirmed or "groups" in confirmed:
+                    raise ValueError(f"Nominal or group ballots on secret vote: {law_id}, {key}")
+                vote.pop("individualVotes", None)
+                vote.pop("groups", None)
 
             if "names" in confirmed:
                 individual = {}
@@ -222,8 +243,10 @@ def merge_confirmed(index, records, people, confirmations):
                             people.append(name)
                         individual[position].append(person_id)
                 vote["individualVotes"] = {**vote.get("individualVotes", {}), **individual}
-            existing[chamber] = vote
-        records[law["id"]] = [existing[key] for key in ("chamber", "senate") if key in existing]
+            existing[key] = vote
+        records[law["id"]] = list(existing.values())
+        if any("reading" in vote for vote in evidence):
+            records[law["id"]].sort(key=lambda vote: event_key(vote)[1:] + (vote["chamber"],))
 
 
 def main(cache):
@@ -262,30 +285,52 @@ def main(cache):
 
     people = add_nominal_votes(selected, cache, roll_calls)
     merge_confirmed(index, records, people, confirmations)
-    lines = [f"    {json.dumps(str(law))}: {json.dumps(votes, ensure_ascii=False, separators=(',', ':'))}"
-             for law, votes in records.items()]
     sources = {
         "camera": {"url": CAMERA, "reuse": "https://creativecommons.org/licenses/by-sa/4.0/"},
         "senate": {"url": "https://dati.senato.it/sito/home", "reuse": "https://creativecommons.org/licenses/by/3.0/"},
         "rollCalls": {"url": MIRROR, "derived": "Nominal votes and group aggregations"},
     }
+    write_index(sources, "https://creativecommons.org/licenses/by-sa/4.0/", people, records)
+
+
+def write_index(sources, reuse, people, records, check=False):
+    lines = [f"    {json.dumps(str(law))}: {json.dumps(votes, ensure_ascii=False, separators=(',', ':'))}"
+             for law, votes in records.items()]
+    content = ('{\n  "sources": ' + json.dumps(sources) + ',\n'
+               + '  "reuse": ' + json.dumps(reuse) + ',\n'
+               + '  "people": ' + json.dumps(people, ensure_ascii=False) + ',\n  "records": {\n'
+               + ",\n".join(lines) + "\n  }\n}\n")
+    if check:
+        if OUTPUT.read_text(encoding="utf-8") != content:
+            raise ValueError("Parliamentary index differs from the checked-in source confirmations")
+        return
     with TemporaryDirectory(dir=OUTPUT.parent) as temp:
         temporary = Path(temp) / OUTPUT.name
-        with temporary.open("w", encoding="utf-8", newline="\n") as output:
-            output.write('{\n  "sources": ' + json.dumps(sources) + ',\n')
-            output.write('  "reuse": "https://creativecommons.org/licenses/by-sa/4.0/",\n')
-            output.write('  "people": ' + json.dumps(people, ensure_ascii=False) + ',\n  "records": {\n')
-            output.write(",\n".join(lines) + "\n  }\n}\n")
+        temporary.write_text(content, encoding="utf-8", newline="\n")
         temporary.replace(OUTPUT)
     published = [vote for votes in records.values() for vote in votes]
     print(f"{len(records)} laws, {Counter(vote['chamber'] for vote in published)}, "
           f"{sum('individualVotes' in vote for vote in published)} roll calls with published names")
 
 
+def apply_confirmations(check=False):
+    index = json.loads(INDEX.read_text(encoding="utf-8"))
+    confirmations = json.loads(CONFIRMED.read_text(encoding="utf-8"))
+    snapshot = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    records = {int(law): votes for law, votes in snapshot["records"].items()}
+    merge_confirmed(index, records, snapshot["people"], confirmations)
+    write_index(snapshot["sources"], snapshot["reuse"], snapshot["people"], records, check)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, help="Use and retain source responses under this directory")
+    parser.add_argument("--apply-confirmations", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Verify offline that all confirmed events are published")
     args = parser.parse_args()
-    if args.cache:
-        args.cache.mkdir(parents=True, exist_ok=True)
-    main(args.cache)
+    if args.apply_confirmations or args.check:
+        apply_confirmations(args.check)
+    else:
+        if args.cache:
+            args.cache.mkdir(parents=True, exist_ok=True)
+        main(args.cache)

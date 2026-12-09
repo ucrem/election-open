@@ -20,6 +20,10 @@ export type ParliamentaryVote = {
   chamber: "chamber" | "senate";
   stage: "final" | "confidence" | "showOfHands" | "committee" | "reading";
   act: string;
+  eventId?: string;
+  session?: number;
+  reading?: number;
+  scrutiny?: "secret" | "nominal";
   date: string;
   outcome: "approved" | "rejected";
   totals?: VoteCount;
