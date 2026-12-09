@@ -1,4 +1,4 @@
-import { ArrowDown, Scale } from "lucide-react";
+import { Scale } from "lucide-react";
 import { cache } from "react";
 import { CurrentCoalitionScenario } from "@/components/current-coalition-scenario";
 import { OutboundLink } from "@/components/outbound-link";
@@ -83,44 +83,6 @@ function coalitionVoteLabels(text: Messages) {
     share: (hundredths: number) =>
       percent.format(hundredths / ballotHundredths),
   };
-}
-
-export async function ElectionLawSummary({ text }: { text: Messages }) {
-  const { latestCoalitionPoll, leader, validThrough } =
-    await coalitionContext();
-  if (!latestCoalitionPoll || !leader) return null;
-
-  const copy = text.electionLaw;
-  const { name, share } = coalitionVoteLabels(text);
-  return (
-    <CurrentCoalitionScenario lastDay={validThrough}>
-      <aside className="mobile-law-summary" aria-label={copy.comparison}>
-        <div>
-          <p>{copy.leading}</p>
-          <strong>
-            {name(leader)} · {share(leader.shareInHundredths)}
-          </strong>
-          <p>
-            {latestCoalitionPoll.pollster} {copy.pollSource}{" "}
-            {latestCoalitionPoll.commissioner} ·{" "}
-            <time dateTime={latestCoalitionPoll.publishedAt}>
-              {formatDate(
-                text.snapshotDateFormat,
-                latestCoalitionPoll.publishedAt,
-                {
-                  dateStyle: "medium",
-                },
-              )}
-            </time>
-          </p>
-        </div>
-        <a href="#election-law" className="law-link">
-          {copy.summaryLink}
-          <ArrowDown size={14} aria-hidden="true" />
-        </a>
-      </aside>
-    </CurrentCoalitionScenario>
-  );
 }
 
 export async function ElectionLawCard({

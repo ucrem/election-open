@@ -1,9 +1,7 @@
+import { coalitionAverage } from "@/lib/coalition-average";
 import { territorialPolling } from "@/lib/territorial-polling";
 import { ElectionExplorer } from "@/components/election-explorer";
-import {
-  ElectionLawCard,
-  ElectionLawSummary,
-} from "@/components/election-law-card";
+import { ElectionLawCard } from "@/components/election-law-card";
 import { ElectionMap } from "@/components/election-map";
 import { JsonLd } from "@/components/json-ld";
 import { PartyCards } from "@/components/party-cards";
@@ -12,6 +10,7 @@ import { PoliticalOrientation } from "@/components/political-orientation";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate } from "@/lib/date-format";
 import { messages, type Locale } from "@/lib/messages";
+import { methodologyHref } from "@/lib/methodology";
 import {
   municipalProjection,
   projectionLabel,
@@ -36,11 +35,18 @@ export async function Dashboard({ locale }: { locale: Locale }) {
   const text = messages[locale];
   const regionalLocale = text.snapshotDateFormat;
   const {
-    analytics: { latest: latestPollDate },
+    analytics: { latest: latestPollDate, currentPolls },
     publicationId,
   } = await sitePolling();
   const date = formatDate(regionalLocale, latestPollDate, {
     dateStyle: "long",
+  });
+  const average = coalitionAverage(currentPolls, latestPollDate);
+  const coalitionCopy = text.coalitionAverage;
+  const percentage = new Intl.NumberFormat(regionalLocale, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
   });
 
   return (
@@ -65,7 +71,50 @@ export async function Dashboard({ locale }: { locale: Locale }) {
               </p>
             </div>
           </div>
-          <ElectionLawSummary text={text} />
+          <section
+            className="coalition-summary"
+            aria-labelledby="coalition-average-title"
+          >
+            <div>
+              <h2 id="coalition-average-title">{coalitionCopy.title}</h2>
+              {average.shares ? (
+                <>
+                  <dl>
+                    <div>
+                      <dt>{text.partyAlignment["centre-left"]}</dt>
+                      <dd>
+                        {percentage.format(average.shares.centreLeft / 100)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{text.partyAlignment["centre-right"]}</dt>
+                      <dd>
+                        {percentage.format(average.shares.centreRight / 100)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p>
+                    {coalitionCopy.coverage.replace(
+                      "{count}",
+                      String(average.selectedCount),
+                    )}
+                  </p>
+                </>
+              ) : (
+                <p>
+                  {coalitionCopy.unavailable
+                    .replace("{reviewed}", String(average.sources.length))
+                    .replace("{count}", String(average.selectedCount))}
+                </p>
+              )}
+            </div>
+            <a
+              href={methodologyHref(locale, "coalition-average")}
+              className="law-link"
+            >
+              {text.methodology}
+            </a>
+          </section>
           <div className="election-explorer">
             <PartyCards locale={locale} text={text} />
             <div className="map-column">

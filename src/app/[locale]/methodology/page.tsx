@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
+import { coalitionAverage } from "@/lib/coalition-average";
 import { datasetPath } from "@/lib/dataset";
 import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
@@ -65,10 +66,11 @@ export default async function MethodologyPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const {
     current: nationalPolling,
-    analytics: { averages: partyPolling },
+    analytics: { averages: partyPolling, currentPolls, latest },
   } = await sitePolling();
   const text = messages[locale];
   const copy = methodologyContent[locale];
+  const coalitionSources = coalitionAverage(currentPolls, latest).sources;
   const number = new Intl.NumberFormat(text.snapshotDateFormat, {
     useGrouping: "always",
     maximumFractionDigits: 2,
@@ -321,6 +323,23 @@ export default async function MethodologyPage({ params }: Props) {
               )}
               <p>{copy.averageLimits}</p>
               <p>{copy.unexpressedAverage}</p>
+              <section id="coalition-average" className="methodology-detail">
+                <h3>{text.coalitionAverage.title}</h3>
+                <p>{text.coalitionAverage.method}</p>
+                {coalitionSources.length > 0 && (
+                  <p className="methodology-detail-links">
+                    {coalitionSources.map(({ pollster, source }) => (
+                      <OutboundLink
+                        className="law-link"
+                        href={source}
+                        key={source}
+                      >
+                        {pollster}
+                      </OutboundLink>
+                    ))}
+                  </p>
+                )}
+              </section>
               <section
                 id="political-orientation"
                 className="methodology-detail"

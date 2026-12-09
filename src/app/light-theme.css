@@ -22,7 +22,7 @@ html[data-theme="light"] {
 
   :is(
     .site-header,
-    .mobile-law-summary,
+    .coalition-summary,
     .party-empty,
     .party-drawer,
     .party-drawer-header,

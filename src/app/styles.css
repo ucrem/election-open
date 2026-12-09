@@ -126,19 +126,31 @@ section[id] {
 .page-context time {
   @apply ml-1.5 font-semibold text-ink;
 }
-.mobile-law-summary {
+.coalition-summary {
   @apply mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-outline bg-[#101d2a] px-4 py-2.5;
 }
-.mobile-law-summary > div {
+.coalition-summary > div {
   @apply grid gap-0.5;
 }
-.mobile-law-summary p {
+.coalition-summary p {
   @apply text-xs text-muted;
 }
-.mobile-law-summary strong {
-  @apply text-sm font-semibold tabular-nums;
+.coalition-summary h2 {
+  @apply text-sm font-semibold;
 }
-.mobile-law-summary a {
+.coalition-summary dl {
+  @apply flex flex-wrap gap-x-5 gap-y-1;
+}
+.coalition-summary dl > div {
+  @apply flex items-baseline gap-1.5;
+}
+.coalition-summary dt {
+  @apply text-sm text-muted;
+}
+.coalition-summary dd {
+  @apply text-base font-semibold tabular-nums;
+}
+.coalition-summary a {
   @apply inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-accent;
 }
 .demo-chip {
@@ -170,9 +182,6 @@ section[id] {
   }
 }
 @media (min-width: 70rem) {
-  .mobile-law-summary {
-    @apply hidden;
-  }
   .election-explorer {
     grid-template-columns: minmax(13rem, 0.82fr) minmax(0, 2.45fr) minmax(
         17rem,

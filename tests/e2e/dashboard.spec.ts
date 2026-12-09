@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { createHash } from "node:crypto";
 import municipalMap from "../../public/data/v1/it/municipal-projection.json";
 import { formatDate } from "../../src/lib/date-format";
-import { ballotLeader, governabilityWinner } from "../../src/lib/governability";
+import { governabilityWinner } from "../../src/lib/governability";
 import { messages } from "../../src/lib/messages";
 import {
   municipalProjection,
@@ -1149,9 +1149,13 @@ test("the public coalition scenario labels the direct poll and expires with its 
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/en/#simulator");
-  const summary = page.getByRole("complementary", {
-    name: messages.en.electionLaw.comparison,
+  const summary = page.getByRole("region", {
+    name: messages.en.coalitionAverage.title,
   });
+  await expect(summary).toBeVisible();
+  await expect(
+    summary.getByRole("link", { name: messages.en.methodology }),
+  ).toHaveAttribute("href", "/en/methodology/#coalition-average");
   const law = page.getByRole("region", { name: "Electoral law 180/2026" });
   const survey = selectCoalitionPoll(
     nationalPolling.polls,
@@ -1159,11 +1163,9 @@ test("the public coalition scenario labels the direct poll and expires with its 
   );
   if (!survey) {
     await expect(law.getByText(messages.en.electionLaw.noPoll)).toBeVisible();
-    await expect(summary).toHaveCount(0);
     return;
   }
   const ballot = survey.coalitionBallot!;
-  const leader = ballotLeader(ballot.results);
   const rankings = ballot.results.toSorted((a, b) => b.share - a.share);
   const shares = allocateSeats(
     rankings.map(({ share }) => share),
@@ -1175,16 +1177,7 @@ test("the public coalition scenario labels the direct poll and expires with its 
     other: "Other",
   };
   const source = `${survey.pollster} for ${survey.commissioner}`;
-  if (leader) {
-    await expect(summary).toContainText(
-      `${names[leader.id] ?? leader.label} · ${percent(shares[0] / 100, "en-GB", 2)}`,
-    );
-    await expect(summary).toContainText(source);
-    await summary
-      .getByRole("link", { name: "View electoral scenario" })
-      .click();
-    await expect(page).toHaveURL(/#election-law$/);
-  }
+  await expect(summary).not.toContainText(source);
   const comparison = law.locator(".law-comparison");
   await expect(comparison.locator(".law-threshold")).toContainText("42%");
   for (const [index, result] of rankings.entries()) {
@@ -1232,7 +1225,7 @@ test("the public coalition scenario labels the direct poll and expires with its 
   );
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(law.getByText(messages.en.electionLaw.noPoll)).toBeVisible();
-  await expect(summary).toHaveCount(0);
+  await expect(summary).toBeVisible();
 });
 
 test("the exported simulator starts from the national polls and can reset", async ({

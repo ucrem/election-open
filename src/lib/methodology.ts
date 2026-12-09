@@ -16,6 +16,7 @@ type MethodologySection =
   | "map-results"
   | "seat-simulator"
   | "coalition-scenario"
+  | "coalition-average"
   | "political-orientation"
   | `ballot-option-${string}`
   | "demo";
