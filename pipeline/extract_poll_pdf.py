@@ -64,9 +64,9 @@ def is_party_question(question):
         "INTENZIONIDIVOTOPERLISTA", "INTENZIONIDIVOTOALLEPOLITICHE",
     } or (
         any(target in key for target in (
-            "ELEZIONIPOLITICHE", "CAMERADEIDEPUTATI", "PARLAMENTOITALIANO", "SESITORNASSEAVOTAREABREVE",
+            "ELEZIONIPOLITICHE", "ELEZIONINAZIONALI", "CAMERADEIDEPUTATI", "PARLAMENTOITALIANO", "SESITORNASSEAVOTAREABREVE",
         ))
-        and any(option in key for option in ("QUALEPARTITO", "QUALELISTA", "QUALETRAQUESTELISTEOPARTITI"))
+        and any(option in key for option in ("QUALEPARTITO", "QUALELISTA", "QUALETRAQUESTELISTEOPARTITI", "QUALEDEISEGUENTIPARTITI"))
         and "VOT" in key
     )
 
@@ -322,18 +322,29 @@ def read_rows(lines, *, attachment=False):
 
 
 def field(text, label):
-    match = re.search(rf"^{label}:\s*(.*(?:\n(?![^:\n]+:).*)*)", text, re.I | re.M)
-    return " ".join(match[1].split()) if match else ""
+    # Capture the heading independently of its value. A blank heading must not
+    # consume the next field, and ambiguous repeated headings need review.
+    pattern = rf"^{re.escape(label)}:[ \t]*([^\n]*(?:\n(?![^:\n]+:)[^\n]*)*)"
+    matches = re.findall(pattern, text, re.I | re.M)
+    return " ".join(matches[0].split()) if len(matches) == 1 else ""
 
 
 def report_metadata(header):
     sample = field(header, "Consistenza numerica campione intervistati")
-    sample_count = re.search(
+    sample_pattern = re.compile(
         r"\b(?:totale\s+)?interviste\s*(?:valide\s*)?:\s*([\d.]+)\b|"
         r"\b([\d.]+)\s+(?:interviste|intervistati|casi)\b",
-        sample,
         re.I,
     )
+    sample_count = sample_pattern.search(sample)
+    if not sample_count:
+        swapped = re.search(
+            r"^Rappresentatività del campione:[ \t]*\n?"
+            r"Consistenza numerica campione intervistati:[ \t]*([^\n]+)",
+            header, re.I | re.M,
+        )
+        if swapped:
+            sample_count = sample_pattern.search(swapped[1])
     dates = []
     for label in ("da Data Realizzazione", "a Data Realizzazione", "Data Pubblicazione"):
         match = re.fullmatch(DATE, field(header, label))

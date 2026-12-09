@@ -235,7 +235,9 @@ def source_transcriptions(channel, reports):
 
 
 def main():
+    from pipeline.acquisition_status import write_acquisition_status
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--status-report")
     parser.add_argument("--record", action="store_true", help="Save observations in the configured Supabase project.")
     parser.add_argument("--channel", choices=CHANNELS, nargs="+", help="Check only these configured channels")
     args = parser.parse_args()
@@ -250,6 +252,7 @@ def main():
     if args.record:
         rpc("configure_poll_source_series", {"p_series": list(SERIES.values())})
     specialized = {"la7": la7_reports, "swg": swg_reports}
+    errors = review = 0
     with ThreadPoolExecutor(max_workers=10) as pool:
         checks = {}
         for channel in channel_ids:
@@ -261,6 +264,8 @@ def main():
         for future in as_completed(checks):
             channel = checks[future]
             reports, error = future.result()
+            errors += bool(error)
+            review += len(reports)
             if channel == "la7":
                 reports = [report for report in reports if report["surveyDate"] != PILOT["surveyDate"]]
                 reports.append(PILOT)
@@ -273,6 +278,7 @@ def main():
                     "p_error": error,
                 })
             print(f"{channel}: {[(row['surveyDate'], len(row.get('results', []))) for row in reports]}", flush=True)
+    write_acquisition_status(args.status_report, complete=not errors, errors=errors, new=None, review=review)
 
 
 if __name__ == "__main__":

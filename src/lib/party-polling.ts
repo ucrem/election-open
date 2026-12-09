@@ -9,6 +9,7 @@ import {
 } from "./electoral-lists";
 import { pollCommissioner, pollText } from "./poll-text";
 import { partyRegister } from "./party-register";
+import { applyPollRectifications } from "./poll-rectifications";
 
 const percent = z.number().min(0).max(100);
 export const pollAveragePolicySchema = z.enum([
@@ -182,7 +183,11 @@ export function latestPollsAt<Poll extends Survey>(
   const aliases: Record<string, string> = pollsterAliases;
   const byPollster = new Map<string, Poll>();
   for (const poll of polls.toSorted(compareFieldwork)) {
-    if (poll.publishedAt <= asOf && firstDay <= poll.fieldworkEnd) {
+    if (
+      poll.publishedAt <= asOf &&
+      firstDay <= poll.fieldworkEnd &&
+      poll.fieldworkEnd <= asOf
+    ) {
       const label = normalizeLabel(poll.pollster);
       byPollster.set(aliases[label] ?? label, poll);
     }
@@ -437,8 +442,15 @@ export function calculationInputs(
   });
   const qualifies = (poll: Survey) =>
     !poll.averagePolicy || poll.averagePolicy === "eligible";
-  const latest = [...current.polls, ...newPolls.filter(qualifies)];
-  const all = [...history.polls, ...current.polls, ...newPolls];
+  const latest = applyPollRectifications([
+    ...current.polls.filter(qualifies),
+    ...newPolls.filter(qualifies),
+  ]);
+  const all = applyPollRectifications([
+    ...history.polls,
+    ...current.polls,
+    ...newPolls,
+  ]);
   const archive = Array.from(
     new Map(all.map((poll) => [poll.documentId, poll])).values(),
   );

@@ -15,6 +15,7 @@ from pipeline.data_quality import (
     QualityReport, canonical_label, iso_date, percent, positive_integer, valid_total,
 )
 from pipeline.poll_identity import option_key, pollster_key
+from pipeline.poll_provenance import verify_poll_provenance
 
 BALLOT_TOLERANCE = 0.21
 PROJECTED_TOLERANCE = 0.00051
@@ -247,7 +248,10 @@ def audit(data, as_of, source_log=None, source_status="unchecked", previous=None
         details = load("party-details")["parties"]
         report.require(bool(ids) and len(ids) == len(registry) and set(details) <= ids, "party-register", "registry", "Duplicate IDs or orphan party metadata")
         current = load("national-polls")
-        verify_polls(report, [current, load("national-polls-history")], ids)
+        history = load("national-polls-history")
+        verify_polls(report, [current, history], ids)
+        if data == DATA or (data / "poll-rectifications.json").exists():
+            verify_poll_provenance(report, load("poll-rectifications"), load("poll-source-metadata"), history, current)
         if previous is not None:
             previous_polls = json.loads(previous.read_bytes())["polls"]
             candidate = {poll["documentId"]: poll for poll in current["polls"]}

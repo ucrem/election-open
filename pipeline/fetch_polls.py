@@ -633,6 +633,7 @@ def scan(known_ids, today, since, pages, review=None, archive_author=None):
 
 
 def main():
+    from pipeline.acquisition_status import write_acquisition_status
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=int, default=5)
     parser.add_argument("--since", type=date.fromisoformat)
@@ -640,6 +641,7 @@ def main():
     parser.add_argument("--sources-only", action="store_true", help="Look for official deposits for monitored source series")
     parser.add_argument("--source-series", choices=SERIES)
     parser.add_argument("--source-date", type=date.fromisoformat)
+    parser.add_argument("--status-report")
     parser.add_argument("--revision-report", type=Path, help="Record suspected archive revisions without publishing them")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--dry-run", action="store_true")
@@ -694,6 +696,11 @@ def main():
         if not review.complete:
             print(f"The official archive check was partial ({len(review.unavailable)} unavailable deposits).")
         print(f"{len(review.deposits)} official reports downloaded for local review")
+        write_acquisition_status(
+            args.status_report, complete=review.complete, errors=len(review.unavailable),
+            new=len(review.deposits.keys() - known_ids),
+            review=len(review.deposits),
+        )
         return
     try:
         candidates = list(scan(set(), today, since, args.pages))

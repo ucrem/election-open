@@ -19,6 +19,7 @@ from pipeline.build_camera_2022 import (
     DATA,
     ELECTION_CATALOG,
     ELECTION_SOURCE,
+    ROOT,
     decode_istat_name,
     import_votes,
     normalize,
@@ -29,6 +30,7 @@ OUTPUT = DATA / "municipal-projection.json"
 COMPRESSED = DATA / "municipal-projection.json.gz"
 SUMMARY = DATA / "municipal-projection-summary.json"
 MUNICIPALITIES = "Com01012026_g/Com01012026_g_WGS84"
+PROJECTION_OPTIONS = json.loads((ROOT / "data/it/projection-groups.json").read_bytes())["centre-lists"]
 WINDOW_DAYS = 21
 GEOMETRY_SCALE = 4
 OTHER = "other"
@@ -60,7 +62,10 @@ def poll_group(result, fieldwork_end=None):
         return ALLIANCE
     if party in {"it-ir-51", "it-ir-52"} or (
         "AZIONE" in label and "CENTRO" in label
-    ) or "ITALIAVIVA" in label:
+    ) or "ITALIAVIVA" in label or any(
+        label == normalize(entry["label"]) and fieldwork_end and fieldwork_end >= entry["validFrom"]
+        for entry in PROJECTION_OPTIONS
+    ):
         return CENTRE
     return OTHER
 

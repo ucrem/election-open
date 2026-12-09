@@ -16,7 +16,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2025-12-03",
-      "fieldworkEnd": "2025-12-03",
+      "fieldworkEnd": "2025-12-08",
       "publishedAt": "2025-12-08",
       "nonExpressedShare": 33.0,
       "results": [
@@ -85,7 +85,7 @@
       "sampleSize": 805,
       "questionType": "party-vote",
       "fieldworkStart": "2025-12-04",
-      "fieldworkEnd": "2025-12-04",
+      "fieldworkEnd": "2025-12-05",
       "publishedAt": "2025-12-10",
       "nonExpressedShare": 39.6,
       "results": [
@@ -154,7 +154,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2025-12-10",
-      "fieldworkEnd": "2025-12-10",
+      "fieldworkEnd": "2025-12-15",
       "publishedAt": "2025-12-15",
       "nonExpressedShare": 35.0,
       "results": [
@@ -223,7 +223,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2025-12-17",
-      "fieldworkEnd": "2025-12-17",
+      "fieldworkEnd": "2025-12-22",
       "publishedAt": "2025-12-22",
       "nonExpressedShare": 33.0,
       "results": [
@@ -292,7 +292,7 @@
       "sampleSize": 1201,
       "questionType": "party-vote",
       "fieldworkStart": "2025-12-18",
-      "fieldworkEnd": "2025-12-18",
+      "fieldworkEnd": "2025-12-19",
       "publishedAt": "2025-12-23",
       "nonExpressedShare": 37.3,
       "results": [
@@ -361,7 +361,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-01-07",
-      "fieldworkEnd": "2026-01-07",
+      "fieldworkEnd": "2026-01-12",
       "publishedAt": "2026-01-12",
       "nonExpressedShare": 32.0,
       "results": [
@@ -430,7 +430,7 @@
       "sampleSize": 804,
       "questionType": "party-vote",
       "fieldworkStart": "2026-01-19",
-      "fieldworkEnd": "2026-01-19",
+      "fieldworkEnd": "2026-01-20",
       "publishedAt": "2026-01-22",
       "nonExpressedShare": 34.5,
       "results": [
@@ -499,7 +499,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-01-21",
-      "fieldworkEnd": "2026-01-21",
+      "fieldworkEnd": "2026-01-26",
       "publishedAt": "2026-01-26",
       "nonExpressedShare": 32.0,
       "results": [
@@ -568,7 +568,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-02-04",
-      "fieldworkEnd": "2026-02-04",
+      "fieldworkEnd": "2026-02-09",
       "publishedAt": "2026-02-09",
       "nonExpressedShare": 28.0,
       "results": [
@@ -642,7 +642,7 @@
       "sampleSize": 815,
       "questionType": "party-vote",
       "fieldworkStart": "2026-02-06",
-      "fieldworkEnd": "2026-02-06",
+      "fieldworkEnd": "2026-02-09",
       "publishedAt": "2026-02-11",
       "nonExpressedShare": 35.3,
       "results": [
@@ -716,7 +716,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-02-11",
-      "fieldworkEnd": "2026-02-11",
+      "fieldworkEnd": "2026-02-16",
       "publishedAt": "2026-02-16",
       "nonExpressedShare": 28.0,
       "results": [
@@ -790,7 +790,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-02-18",
-      "fieldworkEnd": "2026-02-18",
+      "fieldworkEnd": "2026-02-23",
       "publishedAt": "2026-02-23",
       "nonExpressedShare": 27.0,
       "results": [
@@ -864,7 +864,7 @@
       "sampleSize": 809,
       "questionType": "party-vote",
       "fieldworkStart": "2026-02-24",
-      "fieldworkEnd": "2026-02-24",
+      "fieldworkEnd": "2026-02-25",
       "publishedAt": "2026-02-27",
       "nonExpressedShare": 33.9,
       "results": [
@@ -938,7 +938,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-03-04",
-      "fieldworkEnd": "2026-03-04",
+      "fieldworkEnd": "2026-03-09",
       "publishedAt": "2026-03-09",
       "nonExpressedShare": 30.0,
       "results": [
@@ -1012,7 +1012,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-03-11",
-      "fieldworkEnd": "2026-03-11",
+      "fieldworkEnd": "2026-03-16",
       "publishedAt": "2026-03-16",
       "nonExpressedShare": 30.0,
       "results": [
@@ -1086,7 +1086,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-03-18",
-      "fieldworkEnd": "2026-03-18",
+      "fieldworkEnd": "2026-03-23",
       "publishedAt": "2026-03-23",
       "nonExpressedShare": 29.0,
       "results": [
@@ -1160,7 +1160,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-03-25",
-      "fieldworkEnd": "2026-03-25",
+      "fieldworkEnd": "2026-03-30",
       "publishedAt": "2026-03-30",
       "nonExpressedShare": 29.0,
       "results": [
@@ -1234,7 +1234,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-04-08",
-      "fieldworkEnd": "2026-04-08",
+      "fieldworkEnd": "2026-04-13",
       "publishedAt": "2026-04-13",
       "nonExpressedShare": 28.0,
       "results": [
@@ -1308,7 +1308,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-04-15",
-      "fieldworkEnd": "2026-04-15",
+      "fieldworkEnd": "2026-04-20",
       "publishedAt": "2026-04-20",
       "nonExpressedShare": 29.0,
       "results": [
@@ -1382,7 +1382,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-04-22",
-      "fieldworkEnd": "2026-04-22",
+      "fieldworkEnd": "2026-04-27",
       "publishedAt": "2026-04-27",
       "nonExpressedShare": 29.0,
       "results": [
@@ -1456,7 +1456,7 @@
       "sampleSize": 813,
       "questionType": "party-vote",
       "fieldworkStart": "2026-04-27",
-      "fieldworkEnd": "2026-04-27",
+      "fieldworkEnd": "2026-04-28",
       "publishedAt": "2026-04-30",
       "nonExpressedShare": 34.3,
       "results": [
@@ -1535,7 +1535,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-05-06",
-      "fieldworkEnd": "2026-05-06",
+      "fieldworkEnd": "2026-05-11",
       "publishedAt": "2026-05-11",
       "nonExpressedShare": 27.0,
       "results": [
@@ -1609,7 +1609,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-05-13",
-      "fieldworkEnd": "2026-05-13",
+      "fieldworkEnd": "2026-05-18",
       "publishedAt": "2026-05-18",
       "nonExpressedShare": 27.0,
       "results": [
@@ -1683,7 +1683,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-05-20",
-      "fieldworkEnd": "2026-05-20",
+      "fieldworkEnd": "2026-05-25",
       "publishedAt": "2026-05-25",
       "nonExpressedShare": 29.0,
       "results": [
@@ -1757,7 +1757,7 @@
       "sampleSize": 815,
       "questionType": "party-vote",
       "fieldworkStart": "2026-05-26",
-      "fieldworkEnd": "2026-05-26",
+      "fieldworkEnd": "2026-05-27",
       "publishedAt": "2026-05-29",
       "nonExpressedShare": 33.0,
       "results": [
@@ -1840,7 +1840,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-06-03",
-      "fieldworkEnd": "2026-06-03",
+      "fieldworkEnd": "2026-06-08",
       "publishedAt": "2026-06-08",
       "nonExpressedShare": 28.0,
       "results": [
@@ -1918,7 +1918,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-06-10",
-      "fieldworkEnd": "2026-06-10",
+      "fieldworkEnd": "2026-06-15",
       "publishedAt": "2026-06-15",
       "nonExpressedShare": 27.0,
       "results": [
@@ -1996,7 +1996,7 @@
       "sampleSize": 825,
       "questionType": "party-vote",
       "fieldworkStart": "2026-06-16",
-      "fieldworkEnd": "2026-06-16",
+      "fieldworkEnd": "2026-06-17",
       "publishedAt": "2026-06-18",
       "nonExpressedShare": 32.3,
       "results": [
@@ -2079,7 +2079,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-06-17",
-      "fieldworkEnd": "2026-06-17",
+      "fieldworkEnd": "2026-06-22",
       "publishedAt": "2026-06-22",
       "nonExpressedShare": 27.0,
       "results": [
@@ -2157,7 +2157,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-06-24",
-      "fieldworkEnd": "2026-06-24",
+      "fieldworkEnd": "2026-06-29",
       "publishedAt": "2026-06-29",
       "nonExpressedShare": 28.0,
       "results": [
@@ -2241,7 +2241,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-01",
-      "fieldworkEnd": "2026-07-01",
+      "fieldworkEnd": "2026-07-06",
       "publishedAt": "2026-07-06",
       "nonExpressedShare": 27.0,
       "results": [
@@ -2325,7 +2325,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-08",
-      "fieldworkEnd": "2026-07-08",
+      "fieldworkEnd": "2026-07-13",
       "publishedAt": "2026-07-13",
       "nonExpressedShare": 27.0,
       "results": [
@@ -2404,7 +2404,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-15",
-      "fieldworkEnd": "2026-07-15",
+      "fieldworkEnd": "2026-07-20",
       "publishedAt": "2026-07-20",
       "nonExpressedShare": 26.0,
       "results": [
@@ -2483,7 +2483,7 @@
       "sampleSize": 810,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-21",
-      "fieldworkEnd": "2026-07-21",
+      "fieldworkEnd": "2026-07-22",
       "publishedAt": "2026-07-24",
       "nonExpressedShare": 38.0,
       "results": [
@@ -2566,7 +2566,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-22",
-      "fieldworkEnd": "2026-07-22",
+      "fieldworkEnd": "2026-07-27",
       "publishedAt": "2026-07-27",
       "nonExpressedShare": 27.0,
       "results": [
@@ -2649,7 +2649,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-07-29",
-      "fieldworkEnd": "2026-07-29",
+      "fieldworkEnd": "2026-08-03",
       "publishedAt": "2026-08-03",
       "nonExpressedShare": 30.0,
       "results": [
@@ -2732,7 +2732,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-08-26",
-      "fieldworkEnd": "2026-08-26",
+      "fieldworkEnd": "2026-08-31",
       "publishedAt": "2026-08-31",
       "nonExpressedShare": 27.0,
       "results": [
@@ -2810,7 +2810,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-09-02",
-      "fieldworkEnd": "2026-09-02",
+      "fieldworkEnd": "2026-09-07",
       "publishedAt": "2026-09-07",
       "nonExpressedShare": 29.0,
       "results": [
@@ -2889,7 +2889,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-09-09",
-      "fieldworkEnd": "2026-09-09",
+      "fieldworkEnd": "2026-09-14",
       "publishedAt": "2026-09-14",
       "nonExpressedShare": 28.0,
       "results": [
@@ -2968,7 +2968,7 @@
       "sampleSize": 810,
       "questionType": "party-vote",
       "fieldworkStart": "2026-09-18",
-      "fieldworkEnd": "2026-09-18",
+      "fieldworkEnd": "2026-09-22",
       "publishedAt": "2026-09-24",
       "nonExpressedShare": 34.1,
       "results": [
@@ -3051,7 +3051,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-09-23",
-      "fieldworkEnd": "2026-09-23",
+      "fieldworkEnd": "2026-09-28",
       "publishedAt": "2026-09-28",
       "nonExpressedShare": 26.0,
       "results": [
@@ -3130,7 +3130,7 @@
       "sampleSize": 805,
       "questionType": "party-vote",
       "fieldworkStart": "2026-10-05",
-      "fieldworkEnd": "2026-10-05",
+      "fieldworkEnd": "2026-10-06",
       "publishedAt": "2026-10-08",
       "nonExpressedShare": 35.1,
       "results": [
@@ -3213,7 +3213,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote",
       "fieldworkStart": "2026-10-07",
-      "fieldworkEnd": "2026-10-07",
+      "fieldworkEnd": "2026-10-12",
       "publishedAt": "2026-10-12",
       "nonExpressedShare": 28.0,
       "results": [
@@ -3292,7 +3292,7 @@
       "sampleSize": 1200,
       "questionType": "party-vote-in-coalition-scenario",
       "fieldworkStart": "2026-10-21",
-      "fieldworkEnd": "2026-10-21",
+      "fieldworkEnd": "2026-10-26",
       "publishedAt": "2026-10-26",
       "nonExpressedShare": 30.0,
       "results": [
@@ -3378,7 +3378,7 @@
       "sampleSize": 810,
       "questionType": "party-vote",
       "fieldworkStart": "2026-10-27",
-      "fieldworkEnd": "2026-10-27",
+      "fieldworkEnd": "2026-10-28",
       "publishedAt": "2026-10-30",
       "nonExpressedShare": 33.9,
       "results": [
