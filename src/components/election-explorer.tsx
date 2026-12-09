@@ -50,6 +50,8 @@ export function ElectionExplorer({ locale, pollDate, lists, text }: Props) {
   return (
     <section
       id="simulator"
+      data-seat-model="simplified-national"
+      data-projection-as-of={pollDate}
       className="seat-panel"
       aria-labelledby="simulator-title"
     >

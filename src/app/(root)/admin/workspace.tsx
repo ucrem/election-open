@@ -207,6 +207,8 @@ const headings = {
   { title: string; description: string }
 >;
 
+import { PublicationControls } from "./publication-controls";
+
 export async function AdminWorkspace({
   section,
   sourcesView,
@@ -273,6 +275,7 @@ export async function AdminWorkspace({
             <p>{heading.description}</p>
           </header>
         )}
+        {section === "fonti" && pollReviewEnabled() && <PublicationControls />}
         {section === "fonti" && (
           <nav className="admin-source-views" aria-label="Viste di Fonti">
             <Link

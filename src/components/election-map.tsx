@@ -9,14 +9,14 @@ import { electoralLists } from "@/lib/electoral-lists";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
-  municipalProjection,
+  type MunicipalProjection,
   projectionLabel,
   readMunicipalMap,
   type MunicipalArea,
   type MunicipalMapData,
-} from "@/lib/municipal-projection";
+} from "@/lib/municipal-projection-client";
 import { partyProfiles } from "@/lib/party-profiles";
-import { territorialPolling } from "@/lib/territorial-polling";
+import type { territorialPolling as territorialPollingData } from "@/lib/territorial-polling";
 
 type Level = MapLevel | "municipalities";
 type View = "mapProjection" | "mapObserved" | "mapHistorical";
@@ -42,9 +42,13 @@ function searchKey(name: string) {
 export function ElectionMap({
   locale,
   text,
+  municipalProjection,
+  territorialPolling,
 }: {
   locale: Locale;
   text: Messages;
+  municipalProjection: MunicipalProjection;
+  territorialPolling: typeof territorialPollingData;
 }) {
   const unavailablePattern = useId();
   const [view, setView] = useState<View>("mapProjection");
@@ -128,7 +132,15 @@ export function ElectionMap({
           : undefined,
       };
     });
-  }, [level, municipalData, observed, projected, text]);
+  }, [
+    level,
+    municipalData,
+    municipalProjection,
+    observed,
+    projected,
+    territorialPolling,
+    text,
+  ]);
 
   const selected = areas.find((area) => area.id === selectedId);
   const poll = selected?.poll;
@@ -192,7 +204,7 @@ export function ElectionMap({
                 : text.mapHistoricalDescription}
             {!observed && (
               <>
-                {projected ? " " : " · "}
+                {projected ? " " : " Â· "}
                 <time
                   dateTime={
                     projected
@@ -210,8 +222,8 @@ export function ElectionMap({
                 </time>
               </>
             )}
-            {ready && (!observed || coverage > 0) && ` · ${municipalCoverage}`}
-            {" · "}
+            {ready && (!observed || coverage > 0) && ` Â· ${municipalCoverage}`}
+            {" Â· "}
             <a
               className="law-link"
               href={methodologyHref(
@@ -291,7 +303,7 @@ export function ElectionMap({
           <small className="map-credit">
             {projected && (
               <>
-                <a href="#party-polls">{text.partyPollSources}</a> ·{" "}
+                <a href="#party-polls">{text.partyPollSources}</a> Â·{" "}
               </>
             )}
             {!observed && (
@@ -299,7 +311,7 @@ export function ElectionMap({
                 <OutboundLink href={municipalProjection.baselineCatalog}>
                   {text.mapResultsSource}
                 </OutboundLink>{" "}
-                ·{" "}
+                Â·{" "}
               </>
             )}
             <OutboundLink href={geographySource}>
@@ -310,7 +322,7 @@ export function ElectionMap({
                 })}
               </time>
             </OutboundLink>{" "}
-            · <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
+            Â· <OutboundLink href={geography.license}>CC BY 4.0</OutboundLink>
           </small>
         </div>
       </header>
@@ -326,7 +338,7 @@ export function ElectionMap({
               } as CSSProperties
             }
             role="img"
-            aria-label={`${text.country} · ${text[level]}`}
+            aria-label={`${text.country} Â· ${text[level]}`}
             onClick={(event) => {
               const target = event.target;
               if (target instanceof SVGPathElement && target.dataset.area) {
@@ -365,8 +377,8 @@ export function ElectionMap({
                 >
                   <title>
                     {area.leader
-                      ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
-                      : `${area.name} · ${noData}`}
+                      ? `${area.name} Â· ${area.leader.name} Â· ${format.format(area.leader.share / 100)}${area.poll ? ` Â· ${area.poll.fieldworkEnd}` : ""}`
+                      : `${area.name} Â· ${noData}`}
                   </title>
                 </path>
               ))}
@@ -457,7 +469,7 @@ export function ElectionMap({
                     >
                       {area.name}
                       {"provinceId" in area &&
-                        ` · ${provinces.get(area.provinceId)}`}
+                        ` Â· ${provinces.get(area.provinceId)}`}
                     </button>
                   </li>
                 ))}
@@ -476,36 +488,36 @@ export function ElectionMap({
                   data-alignment={selected.alignment}
                 />
               )}
-              {municipal && `${selected.name} · `}
+              {municipal && `${selected.name} Â· `}
               {selected.leader
-                ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)}`
+                ? `${selected.leader.name} Â· ${format.format(selected.leader.share / 100)}`
                 : noData}
             </p>
           )}
           {poll && (
             <>
               <p className="map-poll-details">
-                {poll.pollster} · {text.partyPollCommissioner}{" "}
-                {poll.commissioner} ·{" "}
+                {poll.pollster} Â· {text.partyPollCommissioner}{" "}
+                {poll.commissioner} Â·{" "}
                 {fieldworkFormat.formatRange(
                   new Date(poll.fieldworkStart),
                   new Date(poll.fieldworkEnd),
                 )}{" "}
-                · {sizeFormat.format(poll.sampleSize)} {text.mapInterviews}
+                Â· {sizeFormat.format(poll.sampleSize)} {text.mapInterviews}
                 {poll.scenario === "unified-centrist-list" &&
-                  ` · ${text.mapCentristScenario}`}
+                  ` Â· ${text.mapCentristScenario}`}
               </p>
               <p className="map-credit">
                 {text.mapPollSources}{" "}
                 {poll.sources.map(({ publisher, url }, index) => (
                   <span key={url}>
-                    {index > 0 && " · "}
+                    {index > 0 && " Â· "}
                     <OutboundLink href={url}>{publisher}</OutboundLink>
                   </span>
                 ))}
                 {poll.archive && (
                   <>
-                    {" · "}
+                    {" Â· "}
                     <OutboundLink href="https://www.sondaggipoliticoelettorali.it/">
                       {text.partyPollDocument} {poll.archive.documentId}
                     </OutboundLink>

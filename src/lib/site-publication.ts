@@ -1,0 +1,201 @@
+import "server-only";
+
+import { connection } from "next/server";
+import { cache } from "react";
+import { z } from "zod";
+import staticHashes from "../../data/it/publication-static-assets.json";
+import projection from "../../public/data/v1/it/municipal-projection-summary.json";
+import { pollDatabase } from "./admin-poll-database";
+import { runsWithDatabase } from "./admin-session";
+import {
+  calculationInputs,
+  pollingSchema,
+  sourceSurveySchema,
+  surveySchema,
+  type PollingSnapshot,
+} from "./party-polling";
+import { programCatalogSchema, type ProgramCatalog } from "./program-catalog";
+import { publicCatalog } from "./program-public-catalog";
+import {
+  publicationJson,
+  publicationManifest,
+  sha256,
+} from "./publication-manifest.mjs";
+
+const digest = z.string().regex(/^[a-f0-9]{64}$/);
+export const publicationIdSchema = digest;
+export const pollingCandidateSchema = z.strictObject({
+  current: pollingSchema,
+  history: pollingSchema,
+  additions: z.array(surveySchema),
+  sources: z.array(sourceSurveySchema),
+});
+const payloadSchema = z.strictObject({
+  currentIds: z.array(z.number().int()).min(1),
+  currentRetrievedOn: z.iso.date(),
+  history: pollingSchema,
+  programs: programCatalogSchema,
+});
+const manifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  country: z.literal("IT"),
+  publicationId: digest,
+  generatedAt: z.iso.datetime(),
+  commit: z.string().nullable(),
+  sha256: z.record(z.string(), digest),
+});
+const storedSchema = z.strictObject({
+  manifest: manifestSchema,
+  payload: payloadSchema,
+});
+
+type Payload = z.infer<typeof payloadSchema>;
+export type SiteDocuments = {
+  current: PollingSnapshot;
+  history: PollingSnapshot;
+  programs: ProgramCatalog;
+};
+
+const commit = () =>
+  process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GITHUB_SHA ?? null;
+
+export function describePublication(
+  documents: SiteDocuments,
+  mode: Parameters<typeof publicationManifest>[0]["mode"],
+  generatedAt = new Date().toISOString(),
+  gitCommit = commit(),
+) {
+  return publicationManifest({
+    ...documents,
+    projection,
+    generatedAt,
+    commit: gitCommit,
+    mode,
+    hashes: {
+      ...staticHashes,
+      "national-polls.json": sha256(publicationJson(documents.current)),
+      "national-polls-history.json": sha256(publicationJson(documents.history)),
+      "programs.json": sha256(publicationJson(documents.programs)),
+    },
+  });
+}
+
+function restore(payload: Payload): SiteDocuments {
+  const polls = new Map(
+    payload.history.polls.map((poll) => [poll.documentId, poll]),
+  );
+  if (new Set(payload.currentIds).size !== payload.currentIds.length) {
+    throw new Error("Repeated document in publication membership");
+  }
+  return {
+    current: pollingSchema.parse({
+      ...payload.history,
+      retrievedOn: payload.currentRetrievedOn,
+      polls: payload.currentIds.map((id) => polls.get(id)),
+    }),
+    history: payload.history,
+    programs: payload.programs,
+  };
+}
+
+export async function readStoredPublication(id?: string) {
+  const { data, error } = await pollDatabase().rpc("read_site_publication", {
+    p_publication_id: id ?? null,
+  });
+  if (error)
+    throw new Error("Could not read the public snapshot", { cause: error });
+  if (data === null) return null;
+  const { manifest: stored, payload } = storedSchema.parse(data);
+  const documents = restore(payload);
+  const manifest = describePublication(
+    documents,
+    "active",
+    stored.generatedAt,
+    stored.commit,
+  );
+  if (manifest.publicationId !== stored.publicationId) {
+    throw new Error(
+      "Publication data or deployed artifacts differ from the active manifest",
+    );
+  }
+  return { manifest, payload, ...documents };
+}
+
+export const activePublication = cache(async () => {
+  if (!runsWithDatabase()) return null;
+  await connection();
+  return readStoredPublication();
+});
+
+export async function preparePublication() {
+  const { data, error } = await pollDatabase().rpc(
+    "site_publication_candidate",
+  );
+  if (error)
+    throw new Error("Could not load a publication candidate", { cause: error });
+  const candidate = z
+    .strictObject({
+      polling: pollingCandidateSchema,
+      programs: programCatalogSchema,
+    })
+    .parse(data);
+  const { current, history, additions, sources } = candidate.polling;
+  const input = calculationInputs(current, history, [...additions, ...sources]);
+  const documents = {
+    current: input.current,
+    history: input.history,
+    programs: publicCatalog(candidate.programs),
+  };
+  if (!documents.programs.records.length)
+    throw new Error("The program catalog is empty");
+  const payload = {
+    currentIds: documents.current.polls.map(({ documentId }) => documentId),
+    currentRetrievedOn: documents.current.retrievedOn,
+    history: documents.history,
+    programs: documents.programs,
+  };
+  const manifest = describePublication(documents, "candidate");
+  if (
+    describePublication(restore(payload), "candidate").publicationId !==
+    manifest.publicationId
+  ) {
+    throw new Error("The publication candidate cannot be restored exactly");
+  }
+  return { manifest, payload };
+}
+
+export async function activatePublication(
+  expected: string | null,
+  prepared: {
+    manifest: ReturnType<typeof describePublication>;
+    payload: Payload;
+  },
+) {
+  const { data, error } = await pollDatabase().rpc(
+    "activate_site_publication",
+    {
+      p_expected: expected,
+      p_manifest: prepared.manifest,
+      p_payload: prepared.payload,
+    },
+  );
+  if (error)
+    throw new Error("Could not activate the public snapshot", { cause: error });
+  return data === true;
+}
+
+export function publicationDocument(
+  value: unknown,
+  filename: string,
+  publicationId?: string,
+) {
+  const body = publicationJson(value);
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "private, no-store",
+      ...(publicationId ? { "X-ElectionOpen-Publication": publicationId } : {}),
+    },
+  });
+}

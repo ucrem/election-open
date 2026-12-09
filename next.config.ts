@@ -56,6 +56,7 @@ export default function config(phase: string): NextConfig {
               "/data/v1/:path*",
               "/sondaggi/:path*",
               "/program-data/",
+              "/publication/:path*",
             ]
           : ["/:path*"];
         return paths.map((source) => ({
@@ -66,6 +67,10 @@ export default function config(phase: string): NextConfig {
       async rewrites() {
         return {
           beforeFiles: [
+            {
+              source: "/data/v1/it/publication.json",
+              destination: "/publication/it/",
+            },
             {
               source: "/data/v1/it/national-polls.json",
               destination: "/sondaggi/correnti/",

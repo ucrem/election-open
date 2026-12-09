@@ -1,72 +1,8 @@
 import summary from "../../public/data/v1/it/municipal-projection-summary.json";
-import { electoralLists } from "./electoral-lists";
-import type { Messages } from "./messages";
-import { partyProfiles } from "./party-profiles";
+import type { MunicipalProjection } from "./municipal-projection-client";
 
-type HistoricalResult = { id: string | null; name: string; share: number };
-type ProjectedResult = { id: string; share: number; shares: number[] };
-
-type AreaResults = {
-  projected?: ProjectedResult;
-  historical?: HistoricalResult;
-};
-
-export type MunicipalArea = AreaResults & {
-  id: number;
-  name: string;
-  path: string;
-  center: [number, number];
-  provinceId: number;
-};
-
-export type MunicipalMapData = {
-  width: number;
-  height: number;
-  municipalities: MunicipalArea[];
-};
-
-export const municipalProjection: {
-  asOf: string;
-  baselineDate: string;
-  baselineCatalog: string;
-  groups: string[];
-  targets: number[];
-  municipalityCount: number;
-  projectedMunicipalityCount: number;
-  regions: Partial<Record<number, AreaResults>>;
-  provinces: Partial<Record<number, AreaResults>>;
-} = summary;
-
-export const municipalMapPath = "/data/v1/it/municipal-projection.json";
-
-export async function readMunicipalMap(): Promise<MunicipalMapData> {
-  if (typeof DecompressionStream !== "undefined") {
-    const response = await fetch(`${municipalMapPath}.gz`).catch(
-      () => undefined,
-    );
-    if (response?.ok && response.body) {
-      try {
-        const content = response.body.pipeThrough(
-          new DecompressionStream("gzip"),
-        );
-        return await new Response(content).json();
-      } catch {
-        // The plain JSON remains usable on static hosts that transform the asset.
-      }
-    }
-  }
-  const response = await fetch(municipalMapPath);
-  if (!response.ok) throw new Error("Missing municipal projection");
-  return response.json();
-}
-
-export function projectionLabel(id: string, text: Messages) {
-  const labels: Record<string, string> = {
-    "centre-lists": text.projectionCentreLists,
-    "it-ir-47": "+Europa",
-    other: text.projectionOther,
-  };
-  return (
-    partyProfiles[id]?.name ?? electoralLists[id]?.name ?? labels[id] ?? id
-  );
-}
+export const municipalProjection: MunicipalProjection = summary;
+export {
+  municipalMapPath,
+  projectionLabel,
+} from "./municipal-projection-client";

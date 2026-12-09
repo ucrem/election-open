@@ -2,7 +2,6 @@ import "server-only";
 
 import { connection } from "next/server";
 import { cache } from "react";
-import { z } from "zod";
 import {
   localPollingData,
   pollDatabase,
@@ -14,17 +13,9 @@ import {
   calculationInputs,
   nationalHistory,
   nationalPolling,
-  pollingSchema,
-  sourceSurveySchema,
-  surveySchema,
 } from "@/lib/party-polling";
 
-const databaseSchema = z.strictObject({
-  current: pollingSchema,
-  history: pollingSchema,
-  additions: z.array(surveySchema),
-  sources: z.array(sourceSurveySchema),
-});
+import { activePublication, pollingCandidateSchema } from "./site-publication";
 
 export const sitePolling = cache(async () => {
   if (!runsWithDatabase()) {
@@ -42,6 +33,7 @@ export const sitePolling = cache(async () => {
         ...additions,
         ...sources,
       ]),
+      publicationId: undefined,
       localIds: additions
         .filter(
           ({ documentId }) =>
@@ -54,12 +46,22 @@ export const sitePolling = cache(async () => {
   }
 
   await connection();
+  const publication = await activePublication();
+  if (publication) {
+    return {
+      ...calculationInputs(publication.current, publication.history, []),
+      publicationId: publication.manifest.publicationId,
+      localIds: [],
+    };
+  }
   const { data, error } = await pollDatabase().rpc("site_polling_data");
   if (error)
     throw new Error("Could not load published polls", { cause: error });
-  const { current, history, additions, sources } = databaseSchema.parse(data);
+  const { current, history, additions, sources } =
+    pollingCandidateSchema.parse(data);
   return {
     ...calculationInputs(current, history, [...additions, ...sources]),
+    publicationId: undefined,
     localIds: [],
   };
 });

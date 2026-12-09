@@ -46,6 +46,7 @@ jobs:
           path: ${{ runner.temp }}/data-quality/
           retention-days: 7
       - run: python -m pytest -q
+      - run: node scripts/publication-static-assets.mjs --check
       - run: python -m pipeline.build --check
       - run: python -m pipeline.program_catalog --check
       - run: pnpm install --frozen-lockfile
@@ -77,6 +78,7 @@ jobs:
         env:
           VERCEL_ENV: preview
           ELECTIONOPEN_INDEXABLE: "1"
+      - run: node scripts/verify-pause-preview.mjs
       - run: pnpm test:e2e --project=desktop tests/e2e/seo.spec.ts
         if: steps.publication.outputs.status == 'active'
         env:
