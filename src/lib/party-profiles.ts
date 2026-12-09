@@ -4,7 +4,7 @@ export type PartyAlignment =
 type PartyProfile = {
   name: string;
   logo: string;
-  alignment: PartyAlignment;
+  alignment?: PartyAlignment;
 };
 
 export const partyProfiles: Partial<Record<string, PartyProfile>> = {
@@ -31,7 +31,6 @@ export const partyProfiles: Partial<Record<string, PartyProfile>> = {
   "it-ir-63": {
     name: "MoVimento 5 Stelle",
     logo: "/party-logos/m5s.webp",
-    alignment: "centre-left",
   },
   "it-ir-78": {
     name: "Futuro Nazionale",

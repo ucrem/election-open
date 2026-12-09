@@ -49,6 +49,7 @@ jobs:
       - run: node scripts/publication-static-assets.mjs --check
       - run: python -m pipeline.build --check
       - run: python -m pipeline.program_catalog --check
+      - run: python -m pipeline.program_parliamentary_votes --check
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
@@ -74,6 +75,12 @@ jobs:
         if: steps.publication.outputs.status == 'active'
         env:
           ELECTIONOPEN_INDEXABLE: "1"
+      - run: pnpm build
+        if: steps.publication.outputs.status == 'active'
+        env:
+          ELECTIONOPEN_PAUSE_PUBLIC: "1"
+      - run: node scripts/build-public.mjs --assert-paused-output
+        if: steps.publication.outputs.status == 'active'
       - run: pnpm build:runtime
         env:
           VERCEL_ENV: preview
@@ -84,3 +91,7 @@ jobs:
         env:
           ELECTIONOPEN_TEST_RUNTIME: "1"
           ELECTIONOPEN_INDEXABLE: "1"
+      - run: pnpm build:runtime
+        if: steps.publication.outputs.status == 'active'
+      - run: node scripts/verify-publication-runtime.mjs
+        if: steps.publication.outputs.status == 'active'

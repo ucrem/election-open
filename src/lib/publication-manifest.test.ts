@@ -4,6 +4,7 @@ import history from "../../public/data/v1/it/national-polls-history.json";
 import projection from "../../public/data/v1/it/municipal-projection-summary.json";
 import assets from "../../data/it/publication-static-assets.json";
 import {
+  manifestContentsAgree,
   publicationJson,
   publicationManifest,
   sha256,
@@ -31,6 +32,18 @@ it("canonicalizes objects and keeps artifact identity stable across rebuilds", (
     publicationManifest({ ...inputs, generatedAt: "later" }).publicationId,
   );
   expect(first.projectionInput.documentIds).toEqual(projection.polls);
+  expect(
+    publicationManifest({
+      ...inputs,
+      hashes: { ...inputs.hashes, "programs.json": "2".repeat(64) },
+    }).staticBundleId,
+  ).toBe(first.staticBundleId);
+  expect(
+    publicationManifest({
+      ...inputs,
+      hashes: { ...inputs.hashes, "party-details.json": "2".repeat(64) },
+    }).staticBundleId,
+  ).not.toBe(first.staticBundleId);
   expect(first.dependencies.simulator).toContain(
     "municipal-projection-summary.json",
   );
@@ -40,6 +53,24 @@ it("canonicalizes objects and keeps artifact identity stable across rebuilds", (
       hashes: { ...inputs.hashes, "programs.json": "2".repeat(64) },
     }).publicationId,
   ).not.toBe(first.publicationId);
+});
+
+it("verifies saved document and manifest digests without the current build", () => {
+  const manifest = publicationManifest({
+    ...inputs,
+    hashes: { ...inputs.hashes, "territorial-polls.json": "9".repeat(64) },
+  });
+  const documents = { "national-polls.json": current };
+  expect(manifestContentsAgree(manifest, documents)).toBe(true);
+  expect(
+    manifestContentsAgree(
+      { ...manifest, historicalCutoff: "2026-01-01" },
+      documents,
+    ),
+  ).toBe(false);
+  expect(
+    manifestContentsAgree(manifest, { "national-polls.json": history }),
+  ).toBe(false);
 });
 
 it("rejects orphan projection inputs or a missing digest before activation", () => {

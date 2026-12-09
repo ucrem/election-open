@@ -17,9 +17,11 @@ import {
 import { programCatalogSchema, type ProgramCatalog } from "./program-catalog";
 import { publicCatalog } from "./program-public-catalog";
 import {
+  manifestContentsAgree,
   publicationJson,
   publicationManifest,
   sha256,
+  staticPublicationBundleId,
 } from "./publication-manifest.mjs";
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
@@ -36,12 +38,24 @@ const payloadSchema = z.strictObject({
   history: pollingSchema,
   programs: programCatalogSchema,
 });
-const manifestSchema = z.object({
+const manifestSchema = z.looseObject({
   schemaVersion: z.literal(1),
   country: z.literal("IT"),
   publicationId: digest,
+  staticBundleId: digest,
   generatedAt: z.iso.datetime(),
+  builtAt: z.iso.datetime(),
   commit: z.string().nullable(),
+  mode: z.enum(["active", "candidate", "static", "preview", "legacy"]),
+  snapshotRetrievedOn: z.iso.date(),
+  latestPollPublishedAt: z.iso.date(),
+  historicalCutoff: z.iso.date(),
+  projectionAsOf: z.iso.date(),
+  projectionInput: z.object({
+    documentIds: z.array(z.number().int()),
+    sha256: digest,
+  }),
+  dependencies: z.record(z.string(), z.array(z.string())),
   sha256: z.record(z.string(), digest),
 });
 const storedSchema = z.strictObject({
@@ -98,8 +112,9 @@ function restore(payload: Payload): SiteDocuments {
   };
 }
 
-export async function readStoredPublication(id?: string) {
+export async function readStoredPublication(id?: string, historical = false) {
   const { data, error } = await pollDatabase().rpc("read_site_publication", {
+    p_bundle_id: staticPublicationBundleId(staticHashes),
     p_publication_id: id ?? null,
   });
   if (error)
@@ -107,13 +122,21 @@ export async function readStoredPublication(id?: string) {
   if (data === null) return null;
   const { manifest: stored, payload } = storedSchema.parse(data);
   const documents = restore(payload);
-  const manifest = describePublication(
-    documents,
-    "active",
-    stored.generatedAt,
-    stored.commit,
-  );
-  if (manifest.publicationId !== stored.publicationId) {
+  const manifest = { ...stored, mode: "active" as const };
+  if (
+    !manifestContentsAgree(manifest, {
+      "national-polls.json": documents.current,
+      "national-polls-history.json": documents.history,
+      "programs.json": documents.programs,
+    })
+  ) {
+    throw new Error("Stored documents do not match their publication ID");
+  }
+  if (
+    !historical &&
+    describePublication(documents, "active").publicationId !==
+      manifest.publicationId
+  ) {
     throw new Error(
       "Publication data or deployed artifacts differ from the active manifest",
     );

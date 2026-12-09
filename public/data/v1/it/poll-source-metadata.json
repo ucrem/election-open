@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "country": "IT",
   "verifiedOn": "2026-12-09",
+  "reviews": [
+    {
+      "seriesId": "only-numbers-rti",
+      "status": "in-review",
+      "reportedFieldworkStart": "2026-12-02",
+      "reportedFieldworkEnd": "2026-12-03",
+      "depositId": null,
+      "depositSearchOn": "2026-12-09",
+      "publisherPage": "https://mediasetinfinity.mediaset.it/video/realpolitik/venerdi-4-dicembre_F314705801004001",
+      "sourceUrl": "https://sondaggibidimedia.com/sondaggio-only-numbers-3-dicembre-2026/",
+      "additionalReportUrl": "https://www.liberoquotidiano.it/news/politica/sondaggio-ghisleri-fdi-davanti-a-tutti-a-sinistra-ce-un-crollo-importante/",
+      "reason": "La ricerca PCM per autore e date di rilevazione non ha restituito risultati. La pagina della puntata è disponibile. Quesito, base e comparabilità richiedono una nota verificabile."
+    }
+  ],
   "polls": [
     {
       "documentId": 13730,
@@ -1605,6 +1619,15 @@
     {
       "documentId": 14442,
       "depositId": 14442,
+      "shareEvidence": [
+        {
+          "partyId": "it-ir-56",
+          "share": 0.8,
+          "sourceUrl": "https://www.fanpage.it/politica/sondaggi-politici-schlein-sorpassa-conte-alle-primarie-campo-largo-ancora-in-vantaggio-sul-centrodestra/",
+          "locator": "Grafico delle intenzioni di voto ai partiti",
+          "reason": "L'estrazione testuale del PDF PCM omette la cifra per questa riga."
+        }
+      ],
       "sourceUrl": "https://www.fanpage.it/politica/sondaggi-politici-schlein-sorpassa-conte-alle-primarie-campo-largo-ancora-in-vantaggio-sul-centrodestra/",
       "pcmSha256": "77a1192fd75df962f9141a461a11acf2e9d147eacaa58bf3f09c77b49cdf35e8",
       "pcmPublishedAt": "2026-11-18",

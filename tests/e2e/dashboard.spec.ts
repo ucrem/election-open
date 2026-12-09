@@ -704,10 +704,14 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     }),
   ).toBe(true);
   await expect(map.getByText("5/20 areas covered")).toBeVisible();
-  await expect(map.locator('.map-areas path[data-area="19"]')).toHaveAttribute(
-    "data-alignment",
-    "centre-left",
-  );
+  await expect(
+    map.locator('.map-areas path[data-area="19"]'),
+  ).not.toHaveAttribute("data-alignment");
+  await expect(
+    map.getByText("Local surveys use different dates and scenarios.", {
+      exact: false,
+    }),
+  ).toBeVisible();
   const area = map.getByRole("combobox", { name: "Select an area" });
   for (const [region, result, documentId] of [
     ["Liguria", "Fratelli d’Italia · 27.1%", 14347],

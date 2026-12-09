@@ -3134,5 +3134,114 @@
         "majority": 67
       }
     }
+  ],
+  "1920250080": [
+    {
+      "chamber": "chamber",
+      "stage": "final",
+      "act": "A.C. 2355",
+      "date": "2025-05-29",
+      "reading": 1,
+      "session": 487,
+      "eventId": "it-xix-camera:487:114",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 163,
+        "against": 91,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 255,
+        "voting": 254,
+        "majority": 128
+      },
+      "source": "https://documenti.camera.it/apps/votazioni/votazionitutte/schedavotazione.asp?Legislatura=19&RifVotazione=487_114&tipo=dettaglio"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 1509",
+      "date": "2025-06-04",
+      "reading": 2,
+      "session": 312,
+      "eventId": "it-xix-senato:312:1",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 109,
+        "against": 69,
+        "abstained": 1
+      },
+      "summary": {
+        "present": 180,
+        "voting": 179,
+        "majority": 90
+      },
+      "source": "https://www.senato.it/service/PDF/PDFServer/DF/443224.pdf#page=77"
+    }
+  ],
+  "1920260180": [
+    {
+      "chamber": "chamber",
+      "stage": "final",
+      "act": "A.C. 2822",
+      "date": "2026-07-16",
+      "reading": 1,
+      "session": 691,
+      "eventId": "it-xix-camera:691:1",
+      "scrutiny": "secret",
+      "totals": {
+        "for": 217,
+        "against": 152,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 371,
+        "voting": 369,
+        "majority": 185
+      },
+      "source": "https://documenti.camera.it/apps/votazioni/votazionitutte/schedavotazione.asp?Legislatura=19&RifVotazione=691_1&tipo=dettaglio"
+    },
+    {
+      "chamber": "senate",
+      "stage": "final",
+      "act": "A.S. 1971",
+      "date": "2026-09-15",
+      "reading": 2,
+      "session": 454,
+      "eventId": "it-xix-senato:454:1971:final",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 113,
+        "against": 71,
+        "abstained": 2
+      },
+      "summary": {
+        "present": 187,
+        "voting": 186,
+        "majority": 93
+      },
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60317&tab=votazioni"
+    },
+    {
+      "chamber": "chamber",
+      "stage": "final",
+      "act": "A.C. 2822-B",
+      "date": "2026-10-08",
+      "reading": 3,
+      "session": 723,
+      "eventId": "it-xix-camera:723:1",
+      "scrutiny": "secret",
+      "totals": {
+        "for": 227,
+        "against": 164,
+        "abstained": 0
+      },
+      "summary": {
+        "present": 391,
+        "voting": 391,
+        "majority": 196
+      },
+      "source": "https://documenti.camera.it/apps/votazioni/votazionitutte/schedavotazione.asp?Legislatura=19&RifVotazione=723_1&tipo=dettaglio"
+    }
   ]
 }

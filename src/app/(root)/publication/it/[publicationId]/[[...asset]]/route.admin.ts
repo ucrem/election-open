@@ -20,7 +20,7 @@ export async function GET(
   ) {
     return new Response(null, { status: 404, headers });
   }
-  const publication = await readStoredPublication(publicationId);
+  const publication = await readStoredPublication(publicationId, true);
   if (!publication) return new Response(null, { status: 404, headers });
   const file = asset?.[0];
   switch (file) {

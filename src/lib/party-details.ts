@@ -1,5 +1,6 @@
 import { z } from "zod";
 import snapshot from "../../public/data/v1/it/party-details.json";
+import { getPartyRelationships } from "./party-relationships";
 
 const sourceUrl = z.url({ protocol: /^https$/ });
 const officeFields = {
@@ -87,6 +88,7 @@ export function getPartyDetails(id: string, statuteUrl: string) {
     },
     leadership,
     alignment,
+    relationships: getPartyRelationships(id),
   };
 }
 
