@@ -8,6 +8,12 @@ import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
 import { latestPollsAt } from "@/lib/party-polling";
+import { readProgramCatalog } from "@/lib/program-catalog-server";
+import { publicProgramReview } from "@/lib/program-document-review";
+import {
+  programDocumentStatuses,
+  programDocumentStatusCopy,
+} from "@/lib/program-document-status";
 import { checkPublicationDocuments } from "@/lib/publication-quality";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
@@ -36,10 +42,17 @@ export default async function DataQualityPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const it = locale === "it";
   const text = messages[locale];
-  const [active, polling] = await Promise.all([
+  const [active, polling, programs] = await Promise.all([
     activePublication(),
     sitePolling(),
+    readProgramCatalog(),
   ]);
+  const documentReviewTotals = Object.fromEntries(
+    programDocumentStatuses.map((status) => [status, 0]),
+  );
+  for (const record of programs.records)
+    documentReviewTotals[publicProgramReview(record).status] += 1;
+  const programDocumentCopy = programDocumentStatusCopy[locale];
   const { history, analytics } = polling;
   const manifest = active?.manifest;
   const cohort = latestPollsAt(analytics.currentPolls, analytics.latest);
@@ -261,6 +274,23 @@ export default async function DataQualityPage({ params }: Props) {
               {it ? "Istituti nella media" : "Pollsters in the average"} ·{" "}
               {cohort.map(({ pollster }) => pollster).join(", ")}
             </p>
+          </Card>
+          <Card className="methodology-section">
+            <h2>
+              {it
+                ? "Verifica documentale dei programmi"
+                : "Programme documentary review"}
+            </h2>
+            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {programDocumentStatuses.map((status) => (
+                <div key={status} data-document-review-count={status}>
+                  <dt>{programDocumentCopy[status]}</dt>
+                  <dd className="font-semibold">
+                    {documentReviewTotals[status]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Card>
           <Card className="methodology-section">
             <h2>{it ? "Controlli automatici" : "Automated checks"}</h2>

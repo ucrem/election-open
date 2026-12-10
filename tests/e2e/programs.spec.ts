@@ -345,10 +345,16 @@ test("votes distinguish the group breakdown, overall result and executive acts",
     breakdown.getByRole("row", { name: /^FDI / }).getByRole("cell").first(),
   ).toHaveText("86");
   await expect(
-    page.getByText("Solo esito complessivo in questa scheda"),
+    page.getByRole("table", { name: /Voti per gruppo · Senato/ }),
   ).toBeVisible();
   await expect(
     page.getByText(/Voto di fiducia sull’articolo unico/),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator(".program-vote-totals")
+      .last()
+      .getByText("179", { exact: true }),
   ).toBeVisible();
   await expect(
     page
@@ -737,4 +743,28 @@ test("government program filters commitments and preserves the evidence link", a
     "/it/programs/?view=government&chapter=14&progress=in_progress&record=gov-impegno-buono-scuola",
   );
   await expect(voucher.getByText("Attuato", { exact: true })).toBeVisible();
+});
+
+test("programme documentary review is visible in both locales", async ({
+  page,
+}) => {
+  for (const [locale, text] of [
+    ["it", "Verifica documentale"],
+    ["en", "Documentary review"],
+  ] as const) {
+    await page.goto(
+      `/${locale}/programs/?view=government&record=gov-impegno-flussi-lavoro`,
+    );
+    const status = page
+      .getByRole("dialog")
+      .locator('[data-document-review="verified"]');
+    await expect(status).toContainText(text);
+    await page.goto(`/${locale}/data-quality/`);
+    await expect(
+      page.locator('[data-document-review-count="verified"] dd'),
+    ).toHaveText("10");
+    await expect(
+      page.locator('[data-document-review-count="in-review"] dd'),
+    ).toHaveText("349");
+  }
 });

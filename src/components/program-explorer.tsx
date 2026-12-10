@@ -46,7 +46,6 @@ import {
   programScopes,
   programStatuses,
   programTopics,
-  type ProgramRecord,
   type ProgramScope,
   type ProgramTopic,
 } from "@/lib/program-catalog";
@@ -62,6 +61,10 @@ import {
   programStatusCopy,
   programTopicsCopy,
 } from "@/lib/program-copy";
+import {
+  programDocumentStatusCopy,
+  type PublicProgramRecord as ProgramRecord,
+} from "@/lib/program-document-status";
 import { programVoteMeasures } from "@/lib/program-votes";
 
 const catalogEvent = "electionopen-programs-query";
@@ -168,6 +171,30 @@ function PartyMark({ logo, scope }: { logo?: string; scope: ProgramScope }) {
   );
 }
 
+function DocumentReview({
+  record,
+  locale,
+  showDate = false,
+}: {
+  record: ProgramRecord;
+  locale: Locale;
+  showDate?: boolean;
+}) {
+  const { status, date } = record.documentReview;
+  const copy = programDocumentStatusCopy[locale];
+  return (
+    <span className="program-checked-date" data-document-review={status}>
+      {copy.heading} · {copy[status]}
+      {showDate && date && (
+        <>
+          {" · "}
+          <RecordDate value={date} locale={locale} />
+        </>
+      )}
+    </span>
+  );
+}
+
 function RecordDate({ value, locale }: { value: string; locale: Locale }) {
   return (
     <time dateTime={value}>
@@ -256,6 +283,7 @@ function ProgramEntry({
         <span className="program-row-title">
           <strong>{filed ? record.actorName : record.title[locale]}</strong>
           <small>{filed ? record.title[locale] : record.actorName}</small>
+          <DocumentReview record={record} locale={locale} />
         </span>
         <Status record={record} locale={locale} />
         <ChevronDown
@@ -270,6 +298,9 @@ function ProgramEntry({
             <h3>{programCopy[locale].explanation}</h3>
             {record.date && <RecordDate value={record.date} locale={locale} />}
           </div>
+          <p>
+            <DocumentReview record={record} locale={locale} showDate />
+          </p>
           <RecordExplanation record={record} locale={locale} />
           {record.electoralLinks?.length ? (
             <ul className="program-affiliations">
@@ -339,6 +370,8 @@ function GovernmentProgram({
                 {showTemporary &&
                   commitment.temporary &&
                   ` · ${copy.temporary}`}
+                <br />
+                <DocumentReview record={record} locale={locale} />
               </small>
               <ChevronRight size={15} aria-hidden="true" />
             </button>
@@ -568,6 +601,9 @@ function ProgramDetailDialog({
               )
             )}
           </div>
+          <p>
+            <DocumentReview record={record} locale={locale} showDate />
+          </p>
           {commitment && (
             <div className="program-pledge">
               <h3>{government.pledge}</h3>
