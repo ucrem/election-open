@@ -197,7 +197,7 @@ def merge_confirmed(index, records, people, confirmations):
         law = laws[law_id]
         existing = {event_key(vote): vote for vote in records.get(law["id"], [])}
         for confirmed in evidence:
-            vote = {key: value for key, value in confirmed.items() if key != "names"}
+            vote = {key: value for key, value in confirmed.items() if key not in {"names", "previousStage"}}
             if not index["governmentStart"] <= vote["date"] <= law["date"]:
                 raise ValueError(f"Confirmed vote outside the legislative period: {law_id}")
             event_id = vote.get("eventId")
@@ -218,6 +218,11 @@ def merge_confirmed(index, records, people, confirmations):
             chamber = vote["chamber"]
             key = event_key(vote)
             current = existing.get(key)
+            previous_stage = confirmed.get("previousStage")
+            if previous_stage:
+                previous_key = event_key({**vote, "stage": previous_stage})
+                previous = existing.pop(previous_key, None)
+                current = current or previous
             if not current and event_id and vote["stage"] == "reading":
                 # The archive calls the vote at the end of each reading a final vote.
                 # An imported event can therefore need the confirmed stage on a full rebuild.
@@ -234,9 +239,10 @@ def merge_confirmed(index, records, people, confirmations):
                 vote = {**current, **vote}
                 if "summary" in confirmed:
                     vote["summary"] = {**current.get("summary", {}), **confirmed["summary"]}
-            if vote.get("scrutiny") == "secret":
+            scrutiny = vote.get("scrutiny")
+            if scrutiny in {"secret", "showOfHands"}:
                 if "names" in confirmed or "groups" in confirmed:
-                    raise ValueError(f"Nominal or group ballots on secret vote: {law_id}, {key}")
+                    raise ValueError(f"Nominal or group ballots on {scrutiny} vote: {law_id}, {key}")
                 vote.pop("individualVotes", None)
                 vote.pop("groups", None)
 
@@ -259,7 +265,7 @@ def merge_confirmed(index, records, people, confirmations):
                 vote["individualVotes"] = {**vote.get("individualVotes", {}), **individual}
             existing[key] = vote
         records[law["id"]] = list(existing.values())
-        if any("reading" in vote for vote in evidence):
+        if any("reading" in vote or "previousStage" in vote for vote in evidence):
             records[law["id"]].sort(key=lambda vote: event_key(vote)[1:] + (vote["chamber"],))
 
 
@@ -289,7 +295,7 @@ def apply_senate_groups(records):
         positions = tuple(POSITIONS.values())
         nominal = vote.get("individualVotes", {})
         if (
-            vote.get("scrutiny") == "secret" or vote["stage"] == "showOfHands"
+            vote.get("scrutiny") in {"secret", "showOfHands"} or vote["stage"] == "showOfHands"
             or {position: len(nominal.get(position, [])) for position in positions} != vote.get("totals")
             or len(groups) != len({group["name"] for group in groups})
             or any(not group["name"] or any(group[position] < 0 for position in positions) for group in groups)
