@@ -15,6 +15,10 @@ const next = fileURLToPath(import.meta.resolve("next/dist/bin/next"));
 const paths = [
   "/it/",
   "/en/",
+  "/it/latest-poll/",
+  "/en/latest-poll/",
+  "/it/data-quality/",
+  "/en/data-quality/",
   "/it/polls/",
   "/en/parties/",
   "/it/methodology/",
@@ -28,6 +32,7 @@ const paths = [
   "/publication/it/",
   "/data/v1/it/publication.json",
   "/data/v1/it/municipal-projection.json.gz",
+  "/data/v1/it/municipal-votes-2022.json",
   "/data/v1/it/territorial-polls.json",
   "/data/v1/it/poll-rectifications.json",
   "/data/v1/it/poll-source-metadata.json",

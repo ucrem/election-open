@@ -231,6 +231,17 @@ try {
       "simulator uses the national publication cutoff",
     );
   }
+  for (const [locale, heading] of [
+    ["it", "Qualità e trasparenza dei dati"],
+    ["en", "Data quality and transparency"],
+  ]) {
+    const quality = await fetch(`${base}/${locale}/data-quality/`);
+    assert.equal(quality.status, 200);
+    const html = await quality.text();
+    assert.ok(html.includes(`data-publication-id="${active.publicationId}"`));
+    assert.ok(html.includes(heading));
+    assert.ok(html.includes("/data/v1/it/poll-rectifications.json"));
+  }
   const admin = async (input, status = 200) => {
     const res = await fetch(base + "/admin/api/pubblicazione/", {
       method: "POST",
@@ -318,7 +329,7 @@ try {
     const law = html.match(
       /<p class="law-bonus-status"[^>]*>([^<]+)<\/p>/,
     )?.[1];
-    assert.equal(law, "Requisiti di voto soddisfatti", path);
+    assert.equal(law, "Soglia di voto raggiunta nello scenario", path);
   }
   const pollsPage = await (await fetch(base + "/it/polls/")).text();
   assert.ok(pollsPage.includes('dateTime="' + nextDate + '"'));

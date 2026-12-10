@@ -211,7 +211,8 @@ const en = {
       "The coalition composition for this poll has yet to be verified.",
     latestLists: "Party-list shares published in the selected poll.",
     noEligiblePolls: "No eligible polls in the averaging window.",
-    bonusBasis: "Bonus scenario based on the coalition shares above.",
+    bonusBasis:
+      "Illustrative vote-threshold check using the coalition shares above.",
   },
   coalitionAverage: {
     title: "Coalition polling average",
@@ -256,12 +257,13 @@ const en = {
     title: "Electoral law 180/2026",
     threshold: "Bonus threshold",
     bonus: "Governability bonus",
-    qualifies: "Vote requirements met",
-    doesNotQualify: "Vote requirements unmet",
+    qualifies: "Vote threshold met in this scenario",
+    doesNotQualify: "Vote threshold unmet in this scenario",
     undetermined: "Eligibility undetermined",
     caps: "Bonus seats under the law, subject to statutory caps.",
     rule: "The same list or coalition must lead and reach the threshold in both chambers.",
-    assumption: "Same polling shares for the Chamber and the Senate.",
+    assumption:
+      "The scenario assumes simultaneous elections, formal linkage and identical valid-vote shares for the Chamber and Senate.",
   },
   simulatorTitle: "Seat simulator",
   simulatorDescription: "Simplified proportional scenario",
@@ -546,7 +548,7 @@ const it: typeof en = {
     latestLists: "Quote di lista pubblicate nella rilevazione selezionata.",
     noEligiblePolls: "Nessuna rilevazione idonea nella finestra della media.",
     bonusBasis:
-      "Scenario del premio calcolato sulle quote di coalizione mostrate in alto.",
+      "Verifica illustrativa della soglia sulle quote di coalizione mostrate in alto.",
   },
   coalitionAverage: {
     title: "Media dei sondaggi per coalizione",
@@ -592,12 +594,13 @@ const it: typeof en = {
     title: "Legge elettorale 180/2026",
     threshold: "Soglia per il premio",
     bonus: "Premio di governabilità",
-    qualifies: "Requisiti di voto soddisfatti",
-    doesNotQualify: "Requisiti di voto non soddisfatti",
+    qualifies: "Soglia di voto raggiunta nello scenario",
+    doesNotQualify: "Soglia di voto non raggiunta nello scenario",
     undetermined: "Esito indeterminato",
-    caps: "Seggi del premio previsti, entro i limiti di legge.",
+    caps: "Seggi riservati dalla legge. Il riparto effettivo dipende dai risultati e dai tetti complessivi.",
     rule: "La stessa lista o coalizione deve arrivare prima e raggiungere la soglia in entrambe le Camere.",
-    assumption: "Stesse quote per Camera e Senato.",
+    assumption:
+      "Lo scenario assume il rinnovo simultaneo, il collegamento formale e le stesse quote di voti validi per Camera e Senato.",
   },
   simulatorTitle: "Simulatore dei seggi",
   simulatorDescription: "Scenario proporzionale semplificato",

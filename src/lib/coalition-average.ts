@@ -1,28 +1,45 @@
+import { compositionFitsBallot } from "./coalition-composition";
 import { normalizeLabel } from "./electoral-lists";
 import { latestPollsAt, type Survey } from "./party-polling";
 
 function coalitionListShares(poll: Survey) {
   const composition = poll.coalitionComposition;
-  if (!composition) return;
+  if (!composition || !compositionFitsBallot(composition, poll.results)) return;
 
-  const results = new Map(
-    poll.results.map(({ label, share }) => [normalizeLabel(label), share]),
-  );
-  const total = poll.results.reduce((sum, { share }) => sum + share, 0);
-  const share = (labels: string[]) =>
+  const left = new Set(composition.centreLeft.map(normalizeLabel));
+  const right = new Set(composition.centreRight.map(normalizeLabel));
+  const lists = poll.results.map(({ label, share }) => {
+    const key = normalizeLabel(label);
+    const group = left.has(key)
+      ? "centreLeft"
+      : right.has(key)
+        ? "centreRight"
+        : "unassigned";
+    return { label, share, group } as const;
+  });
+  const total = lists.reduce((sum, { share }) => sum + share, 0);
+  if (!Number.isFinite(total) || Math.abs(total - 100) > 0.21) return;
+
+  const share = (group: (typeof lists)[number]["group"]) =>
     (100 *
-      labels.reduce(
-        (sum, label) => sum + (results.get(normalizeLabel(label)) ?? 0),
-        0,
-      )) /
+      lists
+        .filter((list) => list.group === group)
+        .reduce((sum, { share }) => sum + share, 0)) /
     total;
 
   return {
+    documentId: poll.documentId,
     pollster: poll.pollster,
     sampleSize: poll.sampleSize,
+    fieldworkEnd: poll.fieldworkEnd,
+    publishedAt: poll.publishedAt,
     source: composition.source,
-    centreLeft: share(composition.centreLeft),
-    centreRight: share(composition.centreRight),
+    questionType: poll.questionType,
+    total,
+    lists,
+    centreLeft: share("centreLeft"),
+    centreRight: share("centreRight"),
+    unassigned: share("unassigned"),
   };
 }
 
@@ -43,15 +60,17 @@ export function coalitionTotals(
   }
 
   const sampleSize = sources.reduce((sum, poll) => sum + poll.sampleSize, 0);
-  const average = (side: "centreLeft" | "centreRight") =>
+  const average = (side: "centreLeft" | "centreRight" | "unassigned") =>
     sources.reduce((sum, poll) => sum + poll[side] * poll.sampleSize, 0) /
     sampleSize;
   return {
     selectedCount: selected.length,
     sources,
+    sampleSize,
     shares: {
       centreLeft: average("centreLeft"),
       centreRight: average("centreRight"),
+      unassigned: average("unassigned"),
     },
   };
 }
