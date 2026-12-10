@@ -141,6 +141,102 @@
         "meanAbsoluteDifferenceVersusPublishedPP": 0.4938
       }
     },
+    "currentFloorWithoutProxy": {
+      "municipalities": {
+        "p05": 2.5488,
+        "median": 20.5877,
+        "p95": 68.7126,
+        "meanAbsoluteDifferenceVersusPublishedPP": 20.2135
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 38.3861,
+        "median": 53.0031,
+        "p95": 82.8212,
+        "meanAbsoluteDifferenceVersusPublishedPP": 48.1578
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 0.7467,
+        "median": 3.2733,
+        "p95": 5.3206,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.295
+      },
+      "province": {
+        "p05": 2.1905,
+        "median": 7.5461,
+        "p95": 17.3479,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.9869
+      },
+      "region": {
+        "p05": 3.6441,
+        "median": 6.7851,
+        "p95": 13.2419,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.3455
+      }
+    },
+    "proportionalFloorWithoutProxy": {
+      "municipalities": {
+        "p05": 6.0542,
+        "median": 6.3356,
+        "p95": 6.6684,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.8859
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 5.9825,
+        "median": 6.351,
+        "p95": 6.7644,
+        "meanAbsoluteDifferenceVersusPublishedPP": 2.1256
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 6.0538,
+        "median": 6.2878,
+        "p95": 6.5685,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.3522
+      },
+      "province": {
+        "p05": 6.0901,
+        "median": 6.2825,
+        "p95": 6.5173,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.2039
+      },
+      "region": {
+        "p05": 6.1014,
+        "median": 6.2761,
+        "p95": 6.4543,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.9816
+      }
+    },
+    "proportionalFloorWithProxy": {
+      "municipalities": {
+        "p05": 3.5969,
+        "median": 7.3727,
+        "p95": 10.3723,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0089
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 3.4214,
+        "median": 7.8098,
+        "p95": 10.9945,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0278
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 3.694,
+        "median": 6.3381,
+        "p95": 9.0851,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0009
+      },
+      "province": {
+        "p05": 4.1317,
+        "median": 6.2439,
+        "p95": 8.6154,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.001
+      },
+      "region": {
+        "p05": 4.5814,
+        "median": 5.7801,
+        "p95": 7.6284,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0007
+      }
+    },
     "hybridSwingV1": {
       "municipalities": {
         "p05": 6.209,
@@ -171,6 +267,230 @@
         "median": 6.2773,
         "p95": 6.2825,
         "meanAbsoluteDifferenceVersusPublishedPP": 0.9436
+      }
+    }
+  },
+  "spilloverOnOtherListsAtFixedNationalTargets": {
+    "publishedProxyVersusCurrentFloorWithoutProxy": {
+      "it-ir-04": {
+        "municipalMeanAbsolutePP": 6.665398,
+        "municipalWeightedMeanAbsolutePP": 1.79222,
+        "municipalUnder500MeanAbsolutePP": 16.215588,
+        "municipalP95AbsolutePP": 21.664778,
+        "provinceMeanAbsolutePP": 1.211786,
+        "regionMeanAbsolutePP": 0.911746
+      },
+      "it-ir-29": {
+        "municipalMeanAbsolutePP": 3.855806,
+        "municipalWeightedMeanAbsolutePP": 1.14523,
+        "municipalUnder500MeanAbsolutePP": 9.092557,
+        "municipalP95AbsolutePP": 12.340459,
+        "provinceMeanAbsolutePP": 0.818538,
+        "regionMeanAbsolutePP": 0.672253
+      },
+      "it-ir-63": {
+        "municipalMeanAbsolutePP": 2.256401,
+        "municipalWeightedMeanAbsolutePP": 0.72515,
+        "municipalUnder500MeanAbsolutePP": 5.018957,
+        "municipalP95AbsolutePP": 8.080777,
+        "provinceMeanAbsolutePP": 0.55197,
+        "regionMeanAbsolutePP": 0.50096
+      },
+      "it-ir-20": {
+        "municipalMeanAbsolutePP": 1.841689,
+        "municipalWeightedMeanAbsolutePP": 0.49534,
+        "municipalUnder500MeanAbsolutePP": 4.423627,
+        "municipalP95AbsolutePP": 6.458154,
+        "provinceMeanAbsolutePP": 0.370344,
+        "regionMeanAbsolutePP": 0.317265
+      },
+      "it-ir-41": {
+        "municipalMeanAbsolutePP": 1.614554,
+        "municipalWeightedMeanAbsolutePP": 0.392523,
+        "municipalUnder500MeanAbsolutePP": 4.12638,
+        "municipalP95AbsolutePP": 6.035532,
+        "provinceMeanAbsolutePP": 0.256679,
+        "regionMeanAbsolutePP": 0.195075
+      },
+      "avs": {
+        "municipalMeanAbsolutePP": 1.09794,
+        "municipalWeightedMeanAbsolutePP": 0.329656,
+        "municipalUnder500MeanAbsolutePP": 2.618012,
+        "municipalP95AbsolutePP": 3.981848,
+        "provinceMeanAbsolutePP": 0.232342,
+        "regionMeanAbsolutePP": 0.209634
+      },
+      "centre-lists": {
+        "municipalMeanAbsolutePP": 1.016039,
+        "municipalWeightedMeanAbsolutePP": 0.3144,
+        "municipalUnder500MeanAbsolutePP": 2.343656,
+        "municipalP95AbsolutePP": 3.471576,
+        "provinceMeanAbsolutePP": 0.201307,
+        "regionMeanAbsolutePP": 0.177541
+      },
+      "it-ir-47": {
+        "municipalMeanAbsolutePP": 0.221149,
+        "municipalWeightedMeanAbsolutePP": 0.066522,
+        "municipalUnder500MeanAbsolutePP": 0.523307,
+        "municipalP95AbsolutePP": 0.78711,
+        "provinceMeanAbsolutePP": 0.04296,
+        "regionMeanAbsolutePP": 0.032807
+      },
+      "other": {
+        "municipalMeanAbsolutePP": 1.658558,
+        "municipalWeightedMeanAbsolutePP": 0.479165,
+        "municipalUnder500MeanAbsolutePP": 3.795664,
+        "municipalP95AbsolutePP": 5.679347,
+        "provinceMeanAbsolutePP": 0.332788,
+        "regionMeanAbsolutePP": 0.368232
+      }
+    },
+    "proportionalFloorWithProxyVersusWithoutProxy": {
+      "it-ir-04": {
+        "municipalMeanAbsolutePP": 0.618253,
+        "municipalWeightedMeanAbsolutePP": 0.450893,
+        "municipalUnder500MeanAbsolutePP": 0.724691,
+        "municipalP95AbsolutePP": 1.691001,
+        "provinceMeanAbsolutePP": 0.370813,
+        "regionMeanAbsolutePP": 0.280666
+      },
+      "it-ir-29": {
+        "municipalMeanAbsolutePP": 0.3515,
+        "municipalWeightedMeanAbsolutePP": 0.293124,
+        "municipalUnder500MeanAbsolutePP": 0.383434,
+        "municipalP95AbsolutePP": 0.679241,
+        "provinceMeanAbsolutePP": 0.24351,
+        "regionMeanAbsolutePP": 0.188729
+      },
+      "it-ir-63": {
+        "municipalMeanAbsolutePP": 0.217113,
+        "municipalWeightedMeanAbsolutePP": 0.208307,
+        "municipalUnder500MeanAbsolutePP": 0.225513,
+        "municipalP95AbsolutePP": 0.516651,
+        "provinceMeanAbsolutePP": 0.171026,
+        "regionMeanAbsolutePP": 0.151075
+      },
+      "it-ir-20": {
+        "municipalMeanAbsolutePP": 0.182007,
+        "municipalWeightedMeanAbsolutePP": 0.123349,
+        "municipalUnder500MeanAbsolutePP": 0.213318,
+        "municipalP95AbsolutePP": 0.452495,
+        "provinceMeanAbsolutePP": 0.114906,
+        "regionMeanAbsolutePP": 0.089925
+      },
+      "it-ir-41": {
+        "municipalMeanAbsolutePP": 0.14292,
+        "municipalWeightedMeanAbsolutePP": 0.092462,
+        "municipalUnder500MeanAbsolutePP": 0.184787,
+        "municipalP95AbsolutePP": 0.449222,
+        "provinceMeanAbsolutePP": 0.075245,
+        "regionMeanAbsolutePP": 0.05975
+      },
+      "avs": {
+        "municipalMeanAbsolutePP": 0.105037,
+        "municipalWeightedMeanAbsolutePP": 0.091459,
+        "municipalUnder500MeanAbsolutePP": 0.11223,
+        "municipalP95AbsolutePP": 0.238246,
+        "provinceMeanAbsolutePP": 0.074071,
+        "regionMeanAbsolutePP": 0.065068
+      },
+      "centre-lists": {
+        "municipalMeanAbsolutePP": 0.101309,
+        "municipalWeightedMeanAbsolutePP": 0.090743,
+        "municipalUnder500MeanAbsolutePP": 0.10326,
+        "municipalP95AbsolutePP": 0.244911,
+        "provinceMeanAbsolutePP": 0.071377,
+        "regionMeanAbsolutePP": 0.055928
+      },
+      "it-ir-47": {
+        "municipalMeanAbsolutePP": 0.021448,
+        "municipalWeightedMeanAbsolutePP": 0.019152,
+        "municipalUnder500MeanAbsolutePP": 0.022763,
+        "municipalP95AbsolutePP": 0.053039,
+        "provinceMeanAbsolutePP": 0.01463,
+        "regionMeanAbsolutePP": 0.011337
+      },
+      "other": {
+        "municipalMeanAbsolutePP": 0.187665,
+        "municipalWeightedMeanAbsolutePP": 0.118191,
+        "municipalUnder500MeanAbsolutePP": 0.205605,
+        "municipalP95AbsolutePP": 0.379493,
+        "provinceMeanAbsolutePP": 0.113172,
+        "regionMeanAbsolutePP": 0.113628
+      }
+    },
+    "publishedProxyVersusProportionalFloorWithoutProxy": {
+      "it-ir-04": {
+        "municipalMeanAbsolutePP": 0.629263,
+        "municipalWeightedMeanAbsolutePP": 0.451195,
+        "municipalUnder500MeanAbsolutePP": 0.759092,
+        "municipalP95AbsolutePP": 1.725121,
+        "provinceMeanAbsolutePP": 0.371726,
+        "regionMeanAbsolutePP": 0.281551
+      },
+      "it-ir-29": {
+        "municipalMeanAbsolutePP": 0.345515,
+        "municipalWeightedMeanAbsolutePP": 0.2928,
+        "municipalUnder500MeanAbsolutePP": 0.363328,
+        "municipalP95AbsolutePP": 0.668768,
+        "provinceMeanAbsolutePP": 0.243156,
+        "regionMeanAbsolutePP": 0.189019
+      },
+      "it-ir-63": {
+        "municipalMeanAbsolutePP": 0.212414,
+        "municipalWeightedMeanAbsolutePP": 0.208507,
+        "municipalUnder500MeanAbsolutePP": 0.211633,
+        "municipalP95AbsolutePP": 0.51155,
+        "provinceMeanAbsolutePP": 0.17069,
+        "regionMeanAbsolutePP": 0.150488
+      },
+      "it-ir-20": {
+        "municipalMeanAbsolutePP": 0.182604,
+        "municipalWeightedMeanAbsolutePP": 0.123392,
+        "municipalUnder500MeanAbsolutePP": 0.216198,
+        "municipalP95AbsolutePP": 0.460809,
+        "provinceMeanAbsolutePP": 0.114732,
+        "regionMeanAbsolutePP": 0.08957
+      },
+      "it-ir-41": {
+        "municipalMeanAbsolutePP": 0.149242,
+        "municipalWeightedMeanAbsolutePP": 0.092905,
+        "municipalUnder500MeanAbsolutePP": 0.205872,
+        "municipalP95AbsolutePP": 0.469392,
+        "provinceMeanAbsolutePP": 0.075589,
+        "regionMeanAbsolutePP": 0.059751
+      },
+      "avs": {
+        "municipalMeanAbsolutePP": 0.104026,
+        "municipalWeightedMeanAbsolutePP": 0.091053,
+        "municipalUnder500MeanAbsolutePP": 0.111049,
+        "municipalP95AbsolutePP": 0.236234,
+        "provinceMeanAbsolutePP": 0.073777,
+        "regionMeanAbsolutePP": 0.06536
+      },
+      "centre-lists": {
+        "municipalMeanAbsolutePP": 0.102213,
+        "municipalWeightedMeanAbsolutePP": 0.090907,
+        "municipalUnder500MeanAbsolutePP": 0.105918,
+        "municipalP95AbsolutePP": 0.247664,
+        "provinceMeanAbsolutePP": 0.071515,
+        "regionMeanAbsolutePP": 0.055973
+      },
+      "it-ir-47": {
+        "municipalMeanAbsolutePP": 0.022231,
+        "municipalWeightedMeanAbsolutePP": 0.019249,
+        "municipalUnder500MeanAbsolutePP": 0.025316,
+        "municipalP95AbsolutePP": 0.054798,
+        "provinceMeanAbsolutePP": 0.014697,
+        "regionMeanAbsolutePP": 0.011347
+      },
+      "other": {
+        "municipalMeanAbsolutePP": 0.186884,
+        "municipalWeightedMeanAbsolutePP": 0.118075,
+        "municipalUnder500MeanAbsolutePP": 0.205491,
+        "municipalP95AbsolutePP": 0.386467,
+        "provinceMeanAbsolutePP": 0.112903,
+        "regionMeanAbsolutePP": 0.112948
       }
     }
   }

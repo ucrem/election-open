@@ -27,7 +27,26 @@ def aggregate(votes, areas):
     totals = np.zeros((len(keys), votes.shape[1]))
     np.add.at(totals, index, votes)
     np.testing.assert_allclose(totals.sum(axis=0), votes.sum(axis=0), atol=1e-7, rtol=0)
-    return totals[:, GROUPS.index(NEW_PARTY)] / totals.sum(axis=1) * 100
+    return totals / totals.sum(axis=1, keepdims=True) * 100
+
+
+def spillover(votes, reference, turnout, partitions):
+    local = np.abs(votes - reference) / turnout[:, None] * 100
+    geographic = {
+        level: np.abs(aggregate(votes, keys) - aggregate(reference, keys))
+        for level, keys in partitions.items()
+    }
+    return {
+        group: {
+            "municipalMeanAbsolutePP": round(float(local[:, j].mean()), 6),
+            "municipalWeightedMeanAbsolutePP": round(float(np.average(local[:, j], weights=turnout)), 6),
+            "municipalUnder500MeanAbsolutePP": round(float(local[turnout < 500, j].mean()), 6),
+            "municipalP95AbsolutePP": round(float(np.quantile(local[:, j], 0.95)), 6),
+            "provinceMeanAbsolutePP": round(float(geographic["province"][:, j].mean()), 6),
+            "regionMeanAbsolutePP": round(float(geographic["region"][:, j].mean()), 6),
+        }
+        for j, group in enumerate(GROUPS) if group != NEW_PARTY
+    }
 
 
 def scenarios(data):
@@ -70,6 +89,13 @@ def scenarios(data):
         start[:, f] += prior
         fits[model] = fit_projection(start, turnout, target)
 
+    proportional_floor = (turnout / turnout.mean())[:, None] * target
+    fits["currentFloorWithoutProxy"] = fit_projection(history + target, turnout, target)
+    fits["proportionalFloorWithoutProxy"] = fit_projection(history + proportional_floor, turnout, target)
+    start = history + proportional_floor
+    start[:, f] += proxy
+    fits["proportionalFloorWithProxy"] = fit_projection(start, turnout, target)
+
     local = history / turnout[:, None]
     national = history.sum(axis=0) / turnout.sum()
     shifted = np.maximum(0, local + target - national)
@@ -89,7 +115,7 @@ def scenarios(data):
             "municipalitiesUnder500ValidVotes": describe(share[turnout < 500], published[turnout < 500]),
             "municipalitiesWithAtLeast5000ValidVotes": describe(share[turnout >= 5000], published[turnout >= 5000]),
             **{
-                level: describe(aggregate(votes, keys), existing_aggregate[level])
+                level: describe(aggregate(votes, keys)[:, f], existing_aggregate[level][:, f])
                 for level, keys in partitions.items()
             },
         }
@@ -104,6 +130,17 @@ def scenarios(data):
         "municipalitiesWithAtLeast5000ValidVotes": int((turnout >= 5000).sum()),
         "futuroNazionaleNationalPercent": round(float(100 * target[f]), 8),
         "profileScenarios": results,
+        "spilloverOnOtherListsAtFixedNationalTargets": {
+            "publishedProxyVersusCurrentFloorWithoutProxy": spillover(
+                existing, fits["currentFloorWithoutProxy"], turnout, partitions,
+            ),
+            "proportionalFloorWithProxyVersusWithoutProxy": spillover(
+                fits["proportionalFloorWithProxy"], fits["proportionalFloorWithoutProxy"], turnout, partitions,
+            ),
+            "publishedProxyVersusProportionalFloorWithoutProxy": spillover(
+                existing, fits["proportionalFloorWithoutProxy"], turnout, partitions,
+            ),
+        },
     }
 
 
