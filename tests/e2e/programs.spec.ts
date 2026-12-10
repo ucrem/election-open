@@ -512,7 +512,7 @@ test("the recovered votes show committee records and official Senate attendance"
   await page
     .getByRole("combobox", { name: "Provvedimento" })
     .selectOption("legge-1920250144");
-  await expect(senate.getByText(/A\.S\. 957/)).toBeVisible();
+  await expect(senate.getByText(/^A\.S\. 957 · Voto finale/)).toBeVisible();
   await expect(senate.locator('[data-vote="for"] dd')).toHaveText("78");
   await expect(senate.getByRole("table")).toBeVisible();
 
