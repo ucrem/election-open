@@ -5294,6 +5294,25 @@
       "date": "2022-12-21",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56123&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 345",
+      "date": "2022-12-21",
+      "session": 21,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56123&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 105,
+        "against": 76,
+        "abstained": 3
+      },
+      "summary": {
+        "voting": 184,
+        "present": 185
+      }
     }
   ],
   "1920230012": [
@@ -5633,6 +5652,15 @@
       "date": "2023-03-01",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56414&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 462",
+      "date": "2023-03-01",
+      "session": 44,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56414&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230022": [
@@ -5642,6 +5670,15 @@
       "date": "2023-03-01",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56575&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 531",
+      "date": "2023-03-01",
+      "session": 44,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56575&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230023": [
@@ -5651,6 +5688,15 @@
       "date": "2023-03-08",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56654&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 555",
+      "date": "2023-03-08",
+      "session": 47,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56654&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230037": [
@@ -5660,6 +5706,16 @@
       "date": "2023-03-22",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56496&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 494",
+      "date": "2023-03-22",
+      "session": 51,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56496&tab=trattazioni_aula",
+      "scrutiny": "showOfHands",
+      "unanimous": true
     }
   ],
   "1920230038": [
@@ -5669,6 +5725,25 @@
       "date": "2023-04-05",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56911&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 636",
+      "date": "2023-04-05",
+      "session": 54,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56911&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 94,
+        "against": 72,
+        "abstained": 2
+      },
+      "summary": {
+        "voting": 168,
+        "present": 168
+      }
     }
   ],
   "1920230049": [
@@ -6026,6 +6101,16 @@
           "abstained": 0
         }
       ]
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 495",
+      "date": "2023-03-22",
+      "session": 51,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56499&tab=trattazioni_aula",
+      "scrutiny": "showOfHands",
+      "unanimous": true
     }
   ],
   "1920230056": [
@@ -6035,6 +6120,25 @@
       "date": "2023-05-25",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57078&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 714",
+      "date": "2023-05-25",
+      "session": 72,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57078&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 99,
+        "against": 54,
+        "abstained": 2
+      },
+      "summary": {
+        "voting": 155,
+        "present": 156
+      }
     }
   ],
   "1920230060": [
@@ -6044,6 +6148,15 @@
       "date": "2023-05-17",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56778&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 592",
+      "date": "2023-05-17",
+      "session": 68,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56778&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230062": [
@@ -6053,6 +6166,15 @@
       "date": "2023-05-09",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56915&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 639",
+      "date": "2023-05-09",
+      "session": 66,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56915&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230063": [
@@ -6062,6 +6184,15 @@
       "date": "2023-05-09",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56916&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 640",
+      "date": "2023-05-09",
+      "session": 66,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56916&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230074": [
@@ -6071,6 +6202,25 @@
       "date": "2023-06-20",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57156&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 747",
+      "date": "2023-06-20",
+      "session": 78,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57156&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 103,
+        "against": 72,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 176,
+        "present": 177
+      }
     }
   ],
   "1920230083": [
@@ -6390,6 +6540,25 @@
       "date": "2023-06-28",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57217&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 774",
+      "date": "2023-06-28",
+      "session": 82,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57217&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 100,
+        "against": 74,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 175,
+        "present": 175
+      }
     }
   ],
   "1920230093": [
@@ -6560,6 +6729,25 @@
       "date": "2023-07-20",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57317&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 803",
+      "date": "2023-07-20",
+      "session": 90,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57317&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 97,
+        "against": 67,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 165,
+        "present": 166
+      }
     }
   ],
   "1920230100": [
@@ -6569,6 +6757,25 @@
       "date": "2023-07-27",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57351&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 819",
+      "date": "2023-07-27",
+      "session": 93,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57351&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 102,
+        "against": 69,
+        "abstained": 0
+      },
+      "summary": {
+        "voting": 171,
+        "present": 171
+      }
     }
   ],
   "1920230112": [
@@ -6578,6 +6785,25 @@
       "date": "2023-08-03",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57381&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 829",
+      "date": "2023-08-03",
+      "session": 96,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57381&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 101,
+        "against": 68,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 170,
+        "present": 171
+      }
     }
   ],
   "1920230117": [
@@ -6587,6 +6813,15 @@
       "date": "2023-03-22",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56388&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 453",
+      "date": "2023-03-22",
+      "session": 51,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56388&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230136": [
@@ -6596,6 +6831,25 @@
       "date": "2023-09-28",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57434&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 854",
+      "date": "2023-09-28",
+      "session": 107,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57434&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 94,
+        "against": 49,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 144,
+        "present": 144
+      }
     }
   ],
   "1920230137": [
@@ -6605,6 +6859,25 @@
       "date": "2023-10-04",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57538&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 897",
+      "date": "2023-10-04",
+      "session": 109,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57538&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 100,
+        "against": 71,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 172,
+        "present": 172
+      }
     }
   ],
   "1920230139": [
@@ -6614,6 +6887,15 @@
       "date": "2023-03-22",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56389&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 454",
+      "date": "2023-03-22",
+      "session": 51,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56389&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920230141": [
@@ -6623,6 +6905,16 @@
       "date": "2023-03-22",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56596&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 541",
+      "date": "2023-03-22",
+      "session": 51,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56596&tab=trattazioni_aula",
+      "scrutiny": "showOfHands",
+      "unanimous": true
     }
   ],
   "1920230159": [
@@ -6632,6 +6924,25 @@
       "date": "2023-10-27",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57495&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 878",
+      "date": "2023-10-27",
+      "session": 119,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57495&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 90,
+        "against": 45,
+        "abstained": 0
+      },
+      "summary": {
+        "voting": 135,
+        "present": 135
+      }
     }
   ],
   "1920230162": [
@@ -6641,6 +6952,25 @@
       "date": "2023-11-09",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57659&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 927",
+      "date": "2023-11-09",
+      "session": 123,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57659&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 102,
+        "against": 64,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 167,
+        "present": 168
+      }
     }
   ],
   "1920230169": [
@@ -6650,6 +6980,25 @@
       "date": "2023-11-21",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57696&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 937",
+      "date": "2023-11-21",
+      "session": 127,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57696&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 104,
+        "against": 74,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 179,
+        "present": 180
+      }
     }
   ],
   "1920230170": [
@@ -6659,6 +7008,25 @@
       "date": "2023-11-16",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57544&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 899",
+      "date": "2023-11-16",
+      "session": 126,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57544&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 98,
+        "against": 60,
+        "abstained": 0
+      },
+      "summary": {
+        "voting": 158,
+        "present": 159
+      }
     }
   ],
   "1920230176": [
@@ -6668,6 +7036,25 @@
       "date": "2023-11-30",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57739&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 951",
+      "date": "2023-11-30",
+      "session": 131,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57739&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 97,
+        "against": 65,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 163,
+        "present": 164
+      }
     }
   ],
   "1920230202": [
@@ -6677,6 +7064,15 @@
       "date": "2023-11-09",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56858&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "reading",
+      "act": "A.S. 622",
+      "date": "2023-11-09",
+      "session": 123,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56858&tab=trattazioni_aula",
+      "scrutiny": "showOfHands"
     }
   ],
   "1920240011": [
@@ -6686,6 +7082,25 @@
       "date": "2024-01-31",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57888&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 996",
+      "date": "2024-01-31",
+      "session": 152,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57888&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 97,
+        "against": 74,
+        "abstained": 2
+      },
+      "summary": {
+        "voting": 173,
+        "present": 174
+      }
     }
   ],
   "1920240016": [
@@ -6863,6 +7278,25 @@
       "date": "2024-02-21",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57977&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 1027",
+      "date": "2024-02-21",
+      "session": 161,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57977&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 93,
+        "against": 61,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 155,
+        "present": 156
+      }
     }
   ],
   "1920240027": [
@@ -7024,6 +7458,25 @@
       "date": "2024-04-23",
       "stage": "reading",
       "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58173&tab=datiGenerali"
+    },
+    {
+      "chamber": "senate",
+      "stage": "confidence",
+      "act": "A.S. 1110",
+      "date": "2024-04-23",
+      "session": 182,
+      "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=58173&tab=trattazioni_aula",
+      "previousStage": "reading",
+      "scrutiny": "nominal",
+      "totals": {
+        "for": 95,
+        "against": 68,
+        "abstained": 1
+      },
+      "summary": {
+        "voting": 164,
+        "present": 164
+      }
     }
   ],
   "1920250047": [
