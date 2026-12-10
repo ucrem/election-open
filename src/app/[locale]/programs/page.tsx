@@ -23,6 +23,7 @@ import { getPartyAlignment } from "@/lib/party-details";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister } from "@/lib/party-register";
 import { partyPolling, currentPollCutoff } from "@/lib/party-polling";
+import { publicProgramReview } from "@/lib/program-document-review";
 import { programActorKey, programCatalogPath } from "@/lib/program-catalog";
 import { readProgramCatalog } from "@/lib/program-catalog-server";
 import { programCopy } from "@/lib/program-copy";
@@ -52,7 +53,10 @@ export default async function ProgramsPage({ params }: Props) {
     readProgramCatalog(),
     process.env.VERCEL_ENV === "preview" ? undefined : sitePolling(),
   ]);
-  const { records } = catalog;
+  const records = catalog.records.map((record) => ({
+    ...record,
+    documentReview: publicProgramReview(record),
+  }));
   const lastChecked = records.reduce(
     (latest, { checkedOn }) => (checkedOn > latest ? checkedOn : latest),
     "",
