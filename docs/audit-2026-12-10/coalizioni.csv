@@ -1,0 +1,110 @@
+documentId,pollster,fieldworkEnd,publishedAt,questionType,assignment,list,originalShare,total,sample,source
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Partito Democratico,20.1,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Movimento 5 Stelle,13.1,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Alleanza Verdi e Sinistra,6.2,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Italia Viva – Casa Riformista,2.2,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,+Europa,1.4,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Avanti PSI,1,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreLeft,Altri centrosinistra,1,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreRight,Fratelli d’Italia,28.4,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreRight,Forza Italia,7,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreRight,Lega,5.8,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreRight,Noi Moderati,1.2,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,centreRight,Sindaci d’Italia – Sud chiama Nord,1,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,unassigned,Futuro Nazionale,5.9,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,unassigned,Il Centro – Azione,3.3,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+-10,SWG,2026-12-07,2026-12-07,party-vote-in-coalition-scenario,unassigned,Altre liste,2.4,100.0,1200,https://tg.la7.it/sondaggi/sondaggio-politico-7-dicembre-voto-07-12-2026-267023
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreRight,Fratelli d'Italia,27.4,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,Partito Democratico,20.7,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,Movimento 5 Stelle,13.4,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreRight,Forza Italia,7.1,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,Alleanza Verdi e Sinistra,6.3,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,unassigned,Futuro Nazionale,6.2,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreRight,Lega,4.7,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,unassigned,Azione,3.6,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,Italia Viva,2.4,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,+Europa,1.3,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,unassigned,Ora,1.2,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreRight,Altri centrodestra,1.5,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,centreLeft,Altri centrosinistra,1.1,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+14482,YouTrend,2026-11-30,2026-12-02,party-vote,unassigned,Altri,3.1,100.0,1610,https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Fratelli d’Italia,28.1,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,Partito Democratico,19.7,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,Movimento 5 Stelle,13.4,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,unassigned,Futuro Nazionale,6.5,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Forza Italia,6.4,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,Alleanza Verdi e Sinistra,6,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Lega Italia Federale,6,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,unassigned,Azione – Il Centro,4.2,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,Italia Viva,2.4,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Sud Chiama Nord – Sindaci d’Italia,1.5,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,Progetto Civico Italia,1.4,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreLeft,+Europa,1.2,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Partito Liberaldemocratico,1.1,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,centreRight,Noi Moderati,1.1,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+-8,LAB21,2026-12-01,2026-12-02,party-vote,unassigned,Altri partiti,1,100.0,1011,https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreRight,FRATELLI D'ITALIA-GIORGIA MELONI,27.6,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,PARTITO DEMOCRATICO-PSE-SOCIALISTI & DEMOCRATICI,20,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,MOVIMENTO 5 STELLE-2050-#PACE,13,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreRight,FORZA ITALIA-BERLUSCONI PRESIDENTE-PPE,7.2,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,unassigned,FUTURO NAZIONALE VANNACCI,6.7,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,ALLEANZA VERDI E SINISTRA-EUROPA VERDE-SINISTRA ITALIANA,6.5,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreRight,LEGA-ITALIA FEDERALE,6,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,unassigned,AZIONE - IL CENTRO,3.3,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,CASA RIFORMISTA-ITALIA VIVA-RENZI,2.5,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,+EUROPA,1.2,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,PROGETTO CIVICO,1.2,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreRight,NOI MODERATI,1,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreRight,SUD CHIAMA NORD,0.8,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,centreLeft,PIU' UNO,0.4,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14480,Only Numbers,2026-11-30,2026-12-01,party-vote,unassigned,Altri,2.6,100.0,1000,https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Fratelli D'Italia,28.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Lega Salvini Presidente,5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Forza Italia Berlusconi,7,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Noi Moderati,1.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Sindaci d'Italia Cateno De Luca,1.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreRight,Italia Unione di Centro,1.1,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,Partito Democratico,20,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,Alleanza Verdi Sinistra,6,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,+Europa,1.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,Movimento 5 Stelle,13,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,Italia Viva,2.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,centreLeft,Altri di centrosinistra,1.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,unassigned,Azione,2.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,unassigned,Partito Liberaldemocratico,1.5,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,unassigned,Futuro Nazionale Vannacci,6,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+14487,Istituto Piepoli,2026-11-30,2026-12-02,party-vote,unassigned,Altri partiti,0.9,100.0,513,https://sondaggibidimedia.com/sondaggio-piepoli-1-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,Fratelli d’Italia,26.4,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,Partito Democratico,20.3,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,Movimento 5 Stelle,12.3,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,Forza Italia,7.7,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,Lega,6.8,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,unassigned,Futuro Nazionale,5.7,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,Alleanza Verdi e Sinistra,5.3,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,unassigned,Il Centro di Calenda,3,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,Italia Viva,2.8,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,Noi Moderati,1.8,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,unassigned,Partito Liberaldemocratico,1.4,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,Sud chiama Nord – Sindaci d’Italia,1.2,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,+Europa,1.2,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreLeft,Altri centrosinistra,1.2,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,centreRight,UDC,0.7,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,unassigned,Ora!,0.4,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-7,EMG,2026-12-01,2026-12-08,party-vote,unassigned,Altra lista,1.8,100.0,1000,https://sondaggibidimedia.com/sondaggio-emg-2-dicembre-2026/
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreRight,Fratelli d’Italia,27.7,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Partito Democratico,19.9,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Movimento 5 Stelle,12.3,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreRight,Forza Italia,7.3,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Alleanza Verdi e Sinistra,5.8,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,unassigned,Futuro Nazionale,5.6,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreRight,Lega,5.6,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,unassigned,Azione,2.8,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Italia Viva,2.3,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,+Europa,1.4,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreRight,Noi Moderati,1,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Rifondazione Comunista,1,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,unassigned,Italia Domani,0.9,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreRight,Altri centrodestra,1.9,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,centreLeft,Altri centrosinistra,1.5,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,unassigned,Altri centro,0.7,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html
+-9,Termometro Politico,2026-12-04,2026-12-04,party-vote,unassigned,Altri,2.3,100.0,4000,https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html

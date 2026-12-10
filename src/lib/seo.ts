@@ -63,6 +63,18 @@ const pageCopy = {
         "See how ElectionOpen calculates polling averages, models local results and simulates seats, with source data, limitations and worked examples.",
     },
   },
+  "data-quality": {
+    it: {
+      title: "Qualità e trasparenza dei dati",
+      description:
+        "Consulta la versione pubblicata, la copertura delle fonti, i controlli, le esclusioni e il registro delle rettifiche di ElectionOpen.",
+    },
+    en: {
+      title: "Data quality and transparency",
+      description:
+        "See ElectionOpen’s active snapshot, source coverage, checks, exclusions and corrections.",
+    },
+  },
   "electoral-law": {
     it: {
       title: "Legge elettorale italiana 180/2026",

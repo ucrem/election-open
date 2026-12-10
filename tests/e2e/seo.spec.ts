@@ -8,6 +8,7 @@ const sections = [
   "parties",
   "programs",
   "methodology",
+  "data-quality",
   "electoral-law",
   "changelog",
   "credits",
@@ -96,7 +97,9 @@ for (const locale of locales) {
             ]),
           }),
         );
-        for (const destination of sections.filter(Boolean)) {
+        for (const destination of sections.filter(
+          (section) => section && section !== "data-quality",
+        )) {
           expect(
             await page
               .locator(`a[href="${pathFor(locale, destination)}"]`)

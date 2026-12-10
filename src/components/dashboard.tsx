@@ -73,8 +73,7 @@ export async function Dashboard({
         ...sides,
         {
           id: "other",
-          share:
-            100 - coalition.shares.centreLeft - coalition.shares.centreRight,
+          share: coalition.shares.unassigned,
         },
       ]
     : [];
@@ -109,6 +108,9 @@ export async function Dashboard({
         className="page-shell"
         data-publication-id={publicationId}
         data-polling-mode={mode}
+        data-projection-documents={(
+          projection ?? municipalProjection
+        ).polls.join(",")}
       >
         <section id="overview" aria-labelledby="page-title">
           <div className="election-page-head">
@@ -198,7 +200,10 @@ export async function Dashboard({
               )}
             </div>
             <a
-              href={methodologyHref(locale, "coalition-average")}
+              href={methodologyHref(
+                locale,
+                isLatest ? "coalition-latest" : "coalition-average",
+              )}
               className="law-link"
             >
               {text.methodology}
@@ -223,7 +228,7 @@ export async function Dashboard({
               <ElectionLawCard
                 locale={locale}
                 text={text}
-                results={displayLeader ? lawResults : []}
+                results={lawResults}
               />
               {projection && (
                 <ElectionExplorer

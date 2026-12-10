@@ -225,7 +225,9 @@ test("the static site serves reciprocal SEO metadata, a sitemap and the social c
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);
   const locations = (await sitemap.text()).match(/<loc>[^<]+<\/loc>/g);
-  expect(locations).toHaveLength(16);
+  expect(locations).toHaveLength(18);
+  expect(locations).toContain(`<loc>${origin}/it/data-quality/</loc>`);
+  expect(locations).toContain(`<loc>${origin}/en/data-quality/</loc>`);
   expect(locations).toContain(`<loc>${origin}/it/programs/</loc>`);
   expect(locations).toContain(`<loc>${origin}/en/programs/</loc>`);
   expect(locations).toContain(`<loc>${origin}/it/credits/</loc>`);
