@@ -26,7 +26,11 @@ POSITIONS = {"pour": "for", "contre": "against", "abstention": "abstained"}
 CAMERA_NUMBERS = {"PRESENTI": "present", "VOTANTI": "voting", "MAGGIORANZA": "majority",
                   "FAVOREVOLI": "for", "CONTRARI": "against", "ASTENUTI": "abstained"}
 CAMERA_BILL = re.compile(r"\b[DP]DL\s+(?:n\.\s*)?(\d+(?:-[A-Z]+)?)\b", re.I)
-SENATE_OFFICIAL_VOTE = re.compile(r"https://dati\.senato\.it/votazione/19-\d+-\d+\.html")
+SENATE_OFFICIAL_VOTE = re.compile(
+    r"https://(?:dati\.senato\.it/votazione/19-\d+-\d+\.html|"
+    r"www\.senato\.it/leggi-e-documenti/disegni-di-legge/scheda-ddl/votazione"
+    r"\?did=\d+&sessionId=\d+&voteId=\d+)"
+)
 SENATE_CONFIDENCE_SOURCE = re.compile(
     r"https://www\.senato\.it/(?:leg/19/BGT/Schede/Votel/\d{4}/vot_\d+\.htm|"
     r"service/PDF/PDFServer/BGT/\d+\.pdf#page=\d+)"

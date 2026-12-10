@@ -507,7 +507,14 @@ test("the recovered votes show committee records and official Senate attendance"
   ).toBeVisible();
   await expect(senate.getByText("Approvato", { exact: true })).toBeVisible();
   await expect(senate.locator('[data-vote="for"] dd')).toHaveText("105");
-  await expect(senate.getByRole("table")).toHaveCount(0);
+  await expect(senate.getByRole("row", { name: /FdI.*59/ })).toBeVisible();
+
+  await page
+    .getByRole("combobox", { name: "Provvedimento" })
+    .selectOption("legge-1920250144");
+  await expect(senate.getByText(/A\.S\. 957/)).toBeVisible();
+  await expect(senate.locator('[data-vote="for"] dd')).toHaveText("78");
+  await expect(senate.getByRole("table")).toBeVisible();
 
   await page
     .getByRole("combobox", { name: "Provvedimento" })
