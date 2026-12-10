@@ -48,7 +48,7 @@ describe("Italian party cards polling", () => {
         .commissioner,
     ).toBe("IL RIFORMISTA");
   });
-  it("weights comparable full-sample undecided and abstention shares once per pollster", () => {
+  it("weights full-sample shares including the SWG ballot once per pollster", () => {
     const { currentPolls, latest } = pollingAnalytics([]);
     const youTrend = currentPolls.find(
       ({ documentId }) => documentId === 14482,
@@ -56,21 +56,36 @@ describe("Italian party cards polling", () => {
     const onlyNumbers = currentPolls.find(
       ({ documentId }) => documentId === 14480,
     )!;
+    const swgDeposit = currentPolls.find(
+      ({ documentId }) => documentId === 14477,
+    )!;
     const result = unexpressedVoteAverage(
       [
         ...currentPolls,
         {
-          ...youTrend,
-          pollster: "Conditional",
+          ...swgDeposit,
+          fieldworkEnd: latest,
+          publishedAt: latest,
+          nonExpressedShare: 60,
           nonExpressedBase: "intending-to-vote",
+        },
+        { ...swgDeposit, pollster: "Other pollster" },
+        {
+          ...swgDeposit,
+          commissioner: "Other commissioner",
+          fieldworkEnd: latest,
+          publishedAt: latest,
+          nonExpressedShare: 50,
         },
       ],
       latest,
     );
-    expect(result?.pollsters).toEqual(["Only Numbers", "YouTrend"]);
+    expect(result?.pollsters).toEqual(["Only Numbers", "SWG", "YouTrend"]);
     expect(result?.share).toBeCloseTo(
-      (35.7 * youTrend.sampleSize + 40.7 * onlyNumbers.sampleSize) /
-        (youTrend.sampleSize + onlyNumbers.sampleSize),
+      (35.7 * youTrend.sampleSize +
+        40.7 * onlyNumbers.sampleSize +
+        27 * swgDeposit.sampleSize) /
+        (youTrend.sampleSize + onlyNumbers.sampleSize + swgDeposit.sampleSize),
     );
     expect(unexpressedVoteAverage([youTrend], latest)).toBeUndefined();
   });
@@ -252,6 +267,12 @@ it("uses the validated SWG release before deposit and counts the official editio
       ({ pollster }) => pollster === "SWG",
     ),
   ).toEqual([source]);
+  const unexpressed = unexpressedVoteAverage(
+    before.analytics.currentPolls,
+    before.analytics.latest,
+  );
+  expect(unexpressed?.pollsters).toEqual(["Only Numbers", "SWG", "YouTrend"]);
+  expect(unexpressed?.share).toBeCloseTo(34.5871);
   expect(
     before.analytics.annual.timeline.at(-1)?.shares["it-ir-04"],
   ).toBeCloseTo(average!.share);
@@ -282,6 +303,12 @@ it("uses the validated SWG release before deposit and counts the official editio
   expect(after.analytics.averages.get("it-ir-04")?.current.share).toBeCloseTo(
     average!.share,
   );
+  expect(
+    unexpressedVoteAverage(
+      after.analytics.currentPolls,
+      after.analytics.latest,
+    ),
+  ).toEqual(unexpressed);
 });
 
 describe("Italian annual party comparison", () => {
