@@ -18,6 +18,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data/it/program-approved-laws.json"
 CONFIRMED = ROOT / "data/it/program-parliamentary-confirmations.json"
+SENATE_GROUPS = ROOT / "data/it/program-senate-group-confirmations.json"
 OUTPUT = ROOT / "public/data/v1/it/program-parliamentary-votes.json"
 CAMERA = "https://documenti.camera.it/apps/votazioni/votazionitutte/"
 MIRROR = "https://www.ilsontvote.org/it/donnees"
@@ -249,6 +250,28 @@ def merge_confirmed(index, records, people, confirmations):
             records[law["id"]].sort(key=lambda vote: event_key(vote)[1:] + (vote["chamber"],))
 
 
+def apply_senate_groups(records):
+    """Use date-specific primary-source group totals for reviewed Senate finals."""
+    for entry in json.loads(SENATE_GROUPS.read_bytes()):
+        matches = [
+            vote for vote in records.get(int(entry["lawId"]), [])
+            if vote["chamber"] == "senate" and vote["stage"] == "final"
+            and vote["act"] == entry["act"] and vote["date"] == entry["date"]
+        ]
+        if len(matches) != 1:
+            raise ValueError(f"No unique Senate final for confirmed groups: {entry['act']}, {entry['date']}")
+        vote, = matches
+        groups = entry["groups"]
+        positions = tuple(POSITIONS.values())
+        if (
+            len(groups) != len({group["name"] for group in groups})
+            or any(not group["name"] or any(group[position] < 0 for position in positions) for group in groups)
+            or {position: sum(group[position] for group in groups) for position in positions} != vote.get("totals")
+        ):
+            raise ValueError(f"Official group totals do not reconcile for {entry['act']}")
+        vote["groups"] = groups
+
+
 def main(cache):
     index = json.loads(INDEX.read_text(encoding="utf-8"))
     confirmations = json.loads(CONFIRMED.read_text(encoding="utf-8"))
@@ -285,6 +308,7 @@ def main(cache):
 
     people = add_nominal_votes(selected, cache, roll_calls)
     merge_confirmed(index, records, people, confirmations)
+    apply_senate_groups(records)
     sources = {
         "camera": {"url": CAMERA, "reuse": "https://creativecommons.org/licenses/by-sa/4.0/"},
         "senate": {"url": "https://dati.senato.it/sito/home", "reuse": "https://creativecommons.org/licenses/by/3.0/"},
@@ -319,6 +343,7 @@ def apply_confirmations(check=False):
     snapshot = json.loads(OUTPUT.read_text(encoding="utf-8"))
     records = {int(law): votes for law, votes in snapshot["records"].items()}
     merge_confirmed(index, records, snapshot["people"], confirmations)
+    apply_senate_groups(records)
     write_index(snapshot["sources"], snapshot["reuse"], snapshot["people"], records, check)
 
 

@@ -1,0 +1,27 @@
+{
+  "electronicFinalsChecked": 212,
+  "results": {
+    "nominativi e opzioni coincidenti": 212
+  },
+  "groupResults": {
+    "distribuzione per gruppo esatta": 212
+  },
+  "responseDigests": {
+    "nominal-00.json": "6f1710987accb5b2da43140133e898ed971bd83078fcb2efbca86392151d1948",
+    "nominal-01.json": "ba43d5fdb3242e8a6fe4b10822558c9b4ae39d03739905ab758c548b6850990d",
+    "nominal-02.json": "4e87733899af44593efb17af5ff6a41517921374faec7c77fd905d0242112281",
+    "nominal-03.json": "216d0a376009622ce7b3602020eb66e0fef3dd32fc0c829f9d8c016790ead4fa",
+    "nominal-04.json": "4b4d257db3d16aafd0ca912f54090735dc8e3fbdeca823a5477aae42356da2d0",
+    "nominal-05.json": "55d34901593bac7ed95e31458aed7fc7ea6e66dd833b5c69b0c68cda553e4b83",
+    "nominal-06.json": "a1893d29fd8884533584bf953b467fb24c6f394c3fd6e530a39f42d04ffd5385",
+    "nominal-07.json": "261af9de05587a104899e5a745d9ecdc19b9a0b2cbd23018451ef8bd28e0eefc",
+    "nominal-08.json": "28d0f1eea2ec5558518af270f4b49e72efc315dede1e9c8936dede7ed18bfd2f",
+    "nominal-09.json": "7c6c3de883d6f538eb61e24ec23435ff57ab25576466838ca3201c904e80ce70",
+    "nominal-10.json": "65df02b73fe0c8f261486e8e964c56edaba68e5d5547fba75ed029cde80c7e66",
+    "nominal-11.json": "c74b491a6fe3f2d99d0dac6d1ea7ed073976e34e986a5e2e9191a7b494253a0a",
+    "nominal-12.json": "4eb4a5a0b27c6f48a541826e75d4f305e7bd5c5d6dbeeb6879dd94f92bb9c96c",
+    "nominal-13.json": "1965e63723abb936bff726502c68036da7768fed07ca6b4a836622a4eaa589dc",
+    "affiliations.json": "243543312e10296b8c3b86cc731e5dd91a695707d03863b53b35c6770afe35c9",
+    "group-names.json": "0aa7e97098330b770393132d70675ae8f1810fd91925b9be68d1d958b291bf06"
+  }
+}
