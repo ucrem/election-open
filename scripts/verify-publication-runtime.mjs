@@ -91,6 +91,7 @@ const stored = new Map([
 
 const sqlProxy = createServer(async (req, res) => {
   try {
+    req.setEncoding("utf8");
     let body = "";
     for await (const part of req) body += part;
     const input = JSON.parse(body);
