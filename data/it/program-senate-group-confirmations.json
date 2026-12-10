@@ -6075,22 +6075,467 @@
       }
     ]
   },
-  {"lawId": "1920240056", "act": "A.S. 1110", "date": "2024-04-23", "source": "https://dati.senato.it/votazione/19-182-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 1}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 13, "against": 0, "abstained": 0}, {"name": "FdI", "for": 54, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 6, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 25, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 31, "abstained": 0}]},
-  {"lawId": "1920240018", "act": "A.S. 1027", "date": "2024-02-21", "source": "https://www.senato.it/leg/19/BGT/Schede/Votel/0161/vot_1.htm", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 3, "abstained": 1}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 4, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0}, {"name": "FdI", "for": 51, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 5, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 20, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 29, "abstained": 0}]},
-  {"lawId": "1920240011", "act": "A.S. 996", "date": "2024-01-31", "source": "https://dati.senato.it/votazione/19-152-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 3, "abstained": 2}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0}, {"name": "FdI", "for": 53, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 5, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 27, "abstained": 0}, {"name": "Misto", "for": 0, "against": 7, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 32, "abstained": 0}]},
-  {"lawId": "1920230176", "act": "A.S. 951", "date": "2023-11-30", "source": "https://dati.senato.it/votazione/19-131-2.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 1, "abstained": 1}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0}, {"name": "FdI", "for": 55, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 4, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 24, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 33, "abstained": 0}]},
-  {"lawId": "1920230170", "act": "A.S. 899", "date": "2023-11-16", "source": "https://dati.senato.it/votazione/19-126-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 17, "against": 0, "abstained": 0}, {"name": "FdI", "for": 52, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 3, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 24, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 28, "abstained": 0}]},
-  {"lawId": "1920230169", "act": "A.S. 937", "date": "2023-11-21", "source": "https://dati.senato.it/votazione/19-127-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 1}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 18, "against": 0, "abstained": 0}, {"name": "FdI", "for": 54, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 6, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 26, "abstained": 0}, {"name": "Misto", "for": 0, "against": 6, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 34, "abstained": 0}]},
-  {"lawId": "1920230162", "act": "A.S. 927", "date": "2023-11-09", "source": "https://www.senato.it/leg/19/BGT/Schede/Votel/0123/vot_0.htm", "stage": "confidence", "groups": [{"name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 1, "abstained": 1}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0}, {"name": "FdI", "for": 57, "against": 0, "abstained": 0}, {"name": "IV-C-RE", "for": 0, "against": 4, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 22, "abstained": 0}, {"name": "Misto", "for": 0, "against": 5, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 32, "abstained": 0}]},
-  {"lawId": "1920230159", "act": "A.S. 878", "date": "2023-10-27", "source": "https://dati.senato.it/votazione/19-119-1.html", "stage": "confidence", "groups": [{"name": "Az-IV-RE", "for": 0, "against": 4, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 9, "against": 0, "abstained": 0}, {"name": "FdI", "for": 53, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 22, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 17, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 21, "abstained": 0}]},
-  {"lawId": "1920230136", "act": "A.S. 854", "date": "2023-09-28", "source": "https://dati.senato.it/votazione/19-107-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 0, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 3, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0}, {"name": "FdI", "for": 51, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 20, "abstained": 0}, {"name": "Misto", "for": 0, "against": 2, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 24, "abstained": 0}]},
-  {"lawId": "1920230137", "act": "A.S. 897", "date": "2023-10-04", "source": "https://dati.senato.it/votazione/19-109-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 3, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0}, {"name": "FdI", "for": 58, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 25, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 33, "abstained": 0}]},
-  {"lawId": "1920230112", "act": "A.S. 829", "date": "2023-08-03", "source": "https://dati.senato.it/votazione/19-96-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 1, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 5, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0}, {"name": "FdI", "for": 55, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 27, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 25, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 34, "abstained": 0}]},
-  {"lawId": "1920230100", "act": "A.S. 819", "date": "2023-07-27", "source": "https://dati.senato.it/votazione/19-93-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 1, "against": 2, "abstained": 0}, {"name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0}, {"name": "FdI", "for": 56, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 25, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 31, "abstained": 0}]},
-  {"lawId": "1920230095", "act": "A.S. 803", "date": "2023-07-20", "source": "https://www.senato.it/service/PDF/PDFServer/BGT/1383574.pdf#page=40", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 4, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 13, "against": 0, "abstained": 0}, {"name": "FdI", "for": 55, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 23, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 29, "abstained": 0}]},
-  {"lawId": "1920230087", "act": "A.S. 774", "date": "2023-06-28", "source": "https://dati.senato.it/votazione/19-82-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 4, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 6, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0}, {"name": "FdI", "for": 56, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 27, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 33, "abstained": 0}]},
-  {"lawId": "1920230074", "act": "A.S. 747", "date": "2023-06-20", "source": "https://dati.senato.it/votazione/19-78-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 4, "abstained": 1}, {"name": "Az-IV-RE", "for": 0, "against": 8, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 6, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 17, "against": 0, "abstained": 0}, {"name": "FdI", "for": 55, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 26, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 31, "abstained": 0}]},
-  {"lawId": "1920230056", "act": "A.S. 714", "date": "2023-05-25", "source": "https://dati.senato.it/votazione/19-72-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 0, "abstained": 2}, {"name": "Az-IV-RE", "for": 0, "against": 5, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0}, {"name": "FdI", "for": 56, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 20, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 25, "abstained": 0}]},
-  {"lawId": "1920230038", "act": "A.S. 636", "date": "2023-04-05", "source": "https://dati.senato.it/votazione/19-54-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 0, "abstained": 2}, {"name": "Az-IV-RE", "for": 0, "against": 9, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0}, {"name": "FdI", "for": 50, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 24, "abstained": 0}, {"name": "Misto", "for": 0, "against": 4, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 35, "abstained": 0}]},
-  {"lawId": "1920230006", "act": "A.S. 345", "date": "2022-12-21", "source": "https://dati.senato.it/votazione/19-21-1.html", "stage": "confidence", "groups": [{"name": "Aut (SVP-Patt, Cb, SCN)", "for": 0, "against": 3, "abstained": 3}, {"name": "Az-IV-RE", "for": 0, "against": 9, "abstained": 0}, {"name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE", "for": 5, "against": 0, "abstained": 0}, {"name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0}, {"name": "FdI", "for": 59, "against": 0, "abstained": 0}, {"name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0}, {"name": "M5S", "for": 0, "against": 27, "abstained": 0}, {"name": "Misto", "for": 0, "against": 3, "abstained": 0}, {"name": "PD-IDP", "for": 0, "against": 34, "abstained": 0}]}
+  {
+    "lawId": "1920240056",
+    "act": "A.S. 1110",
+    "date": "2024-04-23",
+    "source": "https://dati.senato.it/votazione/19-182-1.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 1 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 13, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 54, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 6, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 25, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 31, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920240018",
+    "act": "A.S. 1027",
+    "date": "2024-02-21",
+    "source": "https://www.senato.it/leg/19/BGT/Schede/Votel/0161/vot_1.htm",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 3, "abstained": 1 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 4,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 51, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 5, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 20, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 29, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920240011",
+    "act": "A.S. 996",
+    "date": "2024-01-31",
+    "source": "https://dati.senato.it/votazione/19-152-1.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 3, "abstained": 2 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 53, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 5, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 27, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 7, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 32, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230176",
+    "act": "A.S. 951",
+    "date": "2023-11-30",
+    "source": "https://dati.senato.it/votazione/19-131-2.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 1, "abstained": 1 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 55, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 24, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 33, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230170",
+    "act": "A.S. 899",
+    "date": "2023-11-16",
+    "source": "https://dati.senato.it/votazione/19-126-1.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 17, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 52, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 24, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 28, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230169",
+    "act": "A.S. 937",
+    "date": "2023-11-21",
+    "source": "https://dati.senato.it/votazione/19-127-1.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 2, "abstained": 1 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 18, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 54, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 6, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 26, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 6, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 34, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230162",
+    "act": "A.S. 927",
+    "date": "2023-11-09",
+    "source": "https://www.senato.it/leg/19/BGT/Schede/Votel/0123/vot_0.htm",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Aut (SVP-PATT, Cb)", "for": 0, "against": 1, "abstained": 1 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 57, "against": 0, "abstained": 0 },
+      { "name": "IV-C-RE", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 22, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 5, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 32, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230159",
+    "act": "A.S. 878",
+    "date": "2023-10-27",
+    "source": "https://dati.senato.it/votazione/19-119-1.html",
+    "stage": "confidence",
+    "groups": [
+      { "name": "Az-IV-RE", "for": 0, "against": 4, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 9, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 53, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 22, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 17, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 21, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230136",
+    "act": "A.S. 854",
+    "date": "2023-09-28",
+    "source": "https://dati.senato.it/votazione/19-107-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 0,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 3, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 12, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 51, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 20, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 2, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 24, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230137",
+    "act": "A.S. 897",
+    "date": "2023-10-04",
+    "source": "https://dati.senato.it/votazione/19-109-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 3,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 58, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 25, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 33, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230112",
+    "act": "A.S. 829",
+    "date": "2023-08-03",
+    "source": "https://dati.senato.it/votazione/19-96-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 1,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 5, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 55, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 27, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 25, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 34, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230100",
+    "act": "A.S. 819",
+    "date": "2023-07-27",
+    "source": "https://dati.senato.it/votazione/19-93-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 1,
+        "against": 2,
+        "abstained": 0
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 56, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 25, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 31, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230095",
+    "act": "A.S. 803",
+    "date": "2023-07-20",
+    "source": "https://www.senato.it/service/PDF/PDFServer/BGT/1383574.pdf#page=40",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 4,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 7, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 13, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 55, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 23, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 23, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 29, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230087",
+    "act": "A.S. 774",
+    "date": "2023-06-28",
+    "source": "https://dati.senato.it/votazione/19-82-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 4,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 6, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 56, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 27, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 33, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230074",
+    "act": "A.S. 747",
+    "date": "2023-06-20",
+    "source": "https://dati.senato.it/votazione/19-78-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 4,
+        "abstained": 1
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 8, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 6,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 17, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 55, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 25, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 26, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 31, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230056",
+    "act": "A.S. 714",
+    "date": "2023-05-25",
+    "source": "https://dati.senato.it/votazione/19-72-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 0,
+        "abstained": 2
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 5, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 14, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 56, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 20, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 25, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230038",
+    "act": "A.S. 636",
+    "date": "2023-04-05",
+    "source": "https://dati.senato.it/votazione/19-54-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 0,
+        "abstained": 2
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 9, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 50, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 24, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 24, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 4, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 35, "abstained": 0 }
+    ]
+  },
+  {
+    "lawId": "1920230006",
+    "act": "A.S. 345",
+    "date": "2022-12-21",
+    "source": "https://dati.senato.it/votazione/19-21-1.html",
+    "stage": "confidence",
+    "groups": [
+      {
+        "name": "Aut (SVP-Patt, Cb, SCN)",
+        "for": 0,
+        "against": 3,
+        "abstained": 3
+      },
+      { "name": "Az-IV-RE", "for": 0, "against": 9, "abstained": 0 },
+      {
+        "name": "Cd'I-NM (UDC-CI-NcI-IaC)-MAIE",
+        "for": 5,
+        "against": 0,
+        "abstained": 0
+      },
+      { "name": "FI-BP-PPE", "for": 15, "against": 0, "abstained": 0 },
+      { "name": "FdI", "for": 59, "against": 0, "abstained": 0 },
+      { "name": "LSP-PSd'Az", "for": 26, "against": 0, "abstained": 0 },
+      { "name": "M5S", "for": 0, "against": 27, "abstained": 0 },
+      { "name": "Misto", "for": 0, "against": 3, "abstained": 0 },
+      { "name": "PD-IDP", "for": 0, "against": 34, "abstained": 0 }
+    ]
+  }
 ]
