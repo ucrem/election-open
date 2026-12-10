@@ -70,6 +70,7 @@ export const programVotesCopy = {
     session: "Seduta",
     readingNumber: "Lettura",
     secretVote: "Scrutinio segreto",
+    raisedHands: "Per alzata di mano",
     objectiveUnverified: "Esito dell’obiettivo da verificare",
     inForce: "Atto in vigore",
     approved: "Approvato",
@@ -140,6 +141,7 @@ export const programVotesCopy = {
     session: "Sitting",
     readingNumber: "Reading",
     secretVote: "Secret ballot",
+    raisedHands: "By show of hands",
     objectiveUnverified: "Objective outcome unverified",
     inForce: "Act in force",
     approved: "Approved",
@@ -284,6 +286,7 @@ function VoteResult({
         {vote.reading && ` · ${copy.readingNumber} ${vote.reading}`}
         {vote.session && ` · ${copy.session} ${vote.session}`}
         {vote.scrutiny === "secret" && ` · ${copy.secretVote}`}
+        {vote.scrutiny === "showOfHands" && ` · ${copy.raisedHands}`}
       </p>
       <strong className="program-vote-outcome">
         {vote.unanimous ? copy.unanimous : copy[vote.outcome]}

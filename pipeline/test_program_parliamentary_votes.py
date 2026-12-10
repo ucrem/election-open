@@ -116,3 +116,15 @@ def test_documented_binding_updates_an_imported_reading_without_duplicate():
     vote, = records[1920220197]
     assert vote["stage"] == "reading" and vote["eventId"] == "it-xix-camera:27:118"
     assert {position: len(voters) for position, voters in vote["individualVotes"].items()} == vote["totals"]
+
+
+def test_senate_vote_modes_keep_one_event_and_never_infer_individual_ballots():
+    records = json.loads(OUTPUT.read_bytes())["records"]
+    confidence, = [event for event in records["1920240056"] if event["act"] == "A.S. 1110"]
+    assert confidence["stage"] == "confidence" and confidence["scrutiny"] == "nominal"
+    assert confidence["totals"] == {"for": 95, "against": 68, "abstained": 1}
+    raised_hands, = [event for event in records["1920230141"] if event["act"] == "A.S. 541"]
+    assert raised_hands["stage"] == "reading" and raised_hands["scrutiny"] == "showOfHands"
+    assert raised_hands["unanimous"] and "totals" not in raised_hands
+    for vote in (confidence, raised_hands):
+        assert "individualVotes" not in vote and "groups" not in vote
