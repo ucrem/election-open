@@ -1,0 +1,175 @@
+{
+  "sources": {
+    "camera18.zip": [
+      "https://elezionistorico.interno.gov.it/daithome/documenti/opendata/camera/camera-20180304.zip",
+      "98b2dc30821f96d640497421f9bfaeb62aba8013b29cb1bbea29352bfe329372"
+    ],
+    "camera22.csv": [
+      "https://dait.interno.gov.it/documenti/opendata/catalogoagid/camera-2022-Italia-livcomune.csv",
+      "9f4f49dd0dfde3d1ea32ccda9665d6d230959f97ce074418ef2553242aa675b3"
+    ],
+    "europe19.zip": [
+      "https://elezionistorico.interno.gov.it/daithome/documenti/opendata/europee/europee-20190526.zip",
+      "81d21e26d5761ba81797a726316718ef82aa56894c0cdbd3ad236535148daa19"
+    ],
+    "europe24.zip": [
+      "https://elezionistorico.interno.gov.it/daithome/documenti/opendata/europee/Europee-20240609.zip",
+      "89295a0e708fd91a158a088f6849346ec2b0c94d8d170ed7a3a3b61c09115187"
+    ],
+    "istat26.zip": [
+      "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+      "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6"
+    ],
+    "istat-changes.pdf": [
+      "https://www.istat.it/wp-content/uploads/2024/09/Novita-2026-2017.pdf",
+      "496923a713c51d6ca6b3f300c7140ef53e5be371f4f17b677fc1f1af108fd769"
+    ],
+    "swg22.pdf": [
+      "https://www.swg.it/pa/attachment/631b87ba5d877/Radar_speciale%20Elezioni%20verso%20il%20voto%2C%209%20settembre%202022.pdf",
+      "1b4924df23ee1af15c81fd265674fdeeb816e0000434ca27275d0f35953216df"
+    ],
+    "tp22.html": [
+      "https://www.termometropolitico.it/1602190_sondaggi-tp-fdi-stacca-il-pd-il-m5s-aggancia-la-lega.html",
+      "c4dee4a8d0db0d34bd3fc38ace44110ed6ed60ac2042c9ecfb550c75de60bdbc"
+    ]
+  },
+  "coveragePolicy": "Exact normalized region/name join; no fuzzy matches or mergers. Exclude ambiguous geographies, zero-vote rows, different territorial units and foreign votes. Province mapping from Istat or the European target archive is used solely for scoring.",
+  "metricPolicy": "Compute errors in percentage points on all named groups plus the residual. Each municipality has equal weight unless explicitly weighted by observed valid list votes. Provincial and regional aggregation weights are the origin election totals for predictions and destination election totals for observations. Top-list accuracy uses municipalities where every observed joint leader is tracked, with ties disclosed.",
+  "models": {
+    "A": "Origin list shares unchanged",
+    "B": "Add the same national poll-minus-origin delta to each municipality, clip at zero, renormalize each municipal row",
+    "C": "Production IPF seed origin votes plus one vote allocated by poll target per municipality, with origin turnout and poll column targets",
+    "D": "Same IPF using destination national list votes as diagnostic only. Local turnout remains from origin."
+  },
+  "pollWindow": {
+    "startsOn": "2022-08-20",
+    "cutoff": "2022-09-09",
+    "selection": "Newest separately published comparable national list-intent wave by institute within the 21-day window, using the explicitly checked institute publications listed below. Weight complete vectors by declared total sample. No claims of archive exhaustiveness. Exclude nonexpressed vote from list vectors; other is the residual to 100."
+  },
+  "polls": [
+    {
+      "institute": "SWG",
+      "source": "swg22.pdf",
+      "sourcePage": 3,
+      "fieldworkStart": "2022-09-06",
+      "fieldworkEnd": "2022-09-09",
+      "publishedAt": "2022-09-09",
+      "sample": 1200,
+      "mode": "CATI-CAMI-CAWI",
+      "listShares": {
+        "fdi": 27,
+        "pd": 20.4,
+        "lega": 12.1,
+        "m5s": 12,
+        "azione-iv": 7.5,
+        "fi": 6.7,
+        "avs": 4,
+        "italexit": 2.9,
+        "europa": 2.1,
+        "nm": 1.4,
+        "ic": 1,
+        "up": 1
+      }
+    },
+    {
+      "institute": "Termometro Politico",
+      "source": "tp22.html",
+      "fieldworkStart": "2022-09-06",
+      "fieldworkEnd": "2022-09-08",
+      "publishedAt": "2022-09-09",
+      "sample": 4600,
+      "mode": "CAWI",
+      "listShares": {
+        "fdi": 25.2,
+        "pd": 22.2,
+        "lega": 13.3,
+        "m5s": 13.3,
+        "azione-iv": 5.1,
+        "fi": 7.2,
+        "avs": 2.6,
+        "italexit": 2.8,
+        "europa": 1.6,
+        "nm": 1.1,
+        "ic": 0.7,
+        "up": 1.7
+      }
+    }
+  ],
+  "camera": {
+    "lists": {
+      "fdi": [
+        "FRATELLI D'ITALIA CON GIORGIA MELONI",
+        "FRATELLI D'ITALIA CON GIORGIA MELONI"
+      ],
+      "pd": [
+        "PARTITO DEMOCRATICO",
+        "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
+      ],
+      "m5s": ["MOVIMENTO 5 STELLE", "MOVIMENTO 5 STELLE"],
+      "lega": ["LEGA", "LEGA PER SALVINI PREMIER"],
+      "fi": ["FORZA ITALIA", "FORZA ITALIA"],
+      "europa": ["+EUROPA", "+EUROPA"],
+      "avs": [null, "ALLEANZA VERDI E SINISTRA"],
+      "azione-iv": [null, "AZIONE - ITALIA VIVA - CALENDA"],
+      "italexit": [null, "ITALEXIT PER L'ITALIA"],
+      "nm": [null, "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"],
+      "ic": [null, "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"],
+      "up": [null, "UNIONE POPOLARE CON DE MAGISTRIS"]
+    },
+    "skipRegions": ["VALLE D'AOSTA"],
+    "territorialChanges": [
+      "Corigliano-Rossano",
+      "Alagna Valsesia",
+      "Saluzzo",
+      "Santo Stefano Belbo",
+      "Busca",
+      "Torre de' Picenardi",
+      "San Giorgio Bigarello",
+      "Pesaro",
+      "San Michele all'Adige",
+      "Bellano",
+      "Trapani",
+      "Misiliscemi",
+      "Montecopiolo",
+      "Sassofeltrio"
+    ]
+  },
+  "europe": {
+    "lists": {
+      "fdi": ["FRATELLI D'ITALIA", "FRATELLI D'ITALIA"],
+      "pd": ["PARTITO DEMOCRATICO", "PARTITO DEMOCRATICO"],
+      "m5s": ["MOVIMENTO 5 STELLE", "MOVIMENTO 5 STELLE"],
+      "lega": ["LEGA SALVINI PREMIER", "LEGA SALVINI PREMIER"],
+      "fi-nm": ["FORZA ITALIA", "FORZA ITALIA - NOI MODERATI - PPE"],
+      "avs": [null, "ALLEANZA VERDI E SINISTRA"],
+      "azione": [null, "AZIONE - SIAMO EUROPEI"],
+      "sue": [null, "STATI UNITI D'EUROPA"],
+      "liberta": [null, "LIBERTA'"],
+      "ptd": [null, "PACE TERRA DIGNITA'"],
+      "ap": [null, "ALTERNATIVA POPOLARE"]
+    },
+    "skipRegions": [],
+    "territorialChanges": [
+      "Pesaro",
+      "San Michele all'Adige",
+      "Bellano",
+      "Trapani",
+      "Misiliscemi",
+      "Montecopiolo",
+      "Sassofeltrio",
+      "Campospinoso Albaredo",
+      "Sovizzo",
+      "Setteville",
+      "Santa Caterina d'Este",
+      "Uggiate con Ronago",
+      "Moransengo-Tonengo",
+      "Bardello con Malgesso e Bregano"
+    ]
+  },
+  "ipf": {
+    "pseudocount": 1,
+    "maxIterations": 500,
+    "maxAbsoluteColumnErrorVotes": 0.01
+  },
+  "percentiles": [50, 75, 90, 95, 99, 100]
+}
