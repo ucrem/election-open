@@ -242,6 +242,10 @@ try {
     return JSON.parse(text);
   };
   const draft = await admin({ action: "validate" });
+  assert.deepEqual(draft.active, {
+    publicationId: active.publicationId,
+    latestPollPublishedAt: active.latestPollPublishedAt,
+  });
   const review = draft.coalitionPolls.find(
     ({ documentId }) => documentId === nextPoll.documentId,
   );
@@ -286,11 +290,12 @@ try {
     draft.manifest.publicationId,
   );
   assert.equal(reviewed.manifest.staticBundleId, active.staticBundleId);
-  await admin({
+  const published = await admin({
     action: "publish",
     publicationId: reviewed.manifest.publicationId,
     expected: reviewed.expected,
   });
+  assert.equal(published.latestPollPublishedAt, nextDate);
   const updated = await fetch(base + "/data/v1/it/national-polls.json");
   assert.equal(
     updated.headers.get("x-electionopen-publication"),

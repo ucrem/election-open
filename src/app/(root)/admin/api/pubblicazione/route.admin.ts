@@ -52,11 +52,18 @@ export async function POST(request: Request) {
     if (action === "validate") {
       const current = await readStoredPublication();
       const { manifest, coalitionPolls } = await preparePublication();
+      const active = current?.manifest;
       return Response.json(
         {
           manifest,
           coalitionPolls,
-          expected: current?.manifest.publicationId ?? null,
+          active: active
+            ? {
+                publicationId: active.publicationId,
+                latestPollPublishedAt: active.latestPollPublishedAt,
+              }
+            : null,
+          expected: active?.publicationId ?? null,
         },
         { headers },
       );
@@ -94,7 +101,13 @@ export async function POST(request: Request) {
     }
     const activated = await activatePublication(expected, prepared);
     return Response.json(
-      { status: activated ? "active" : "pointer-changed", publicationId },
+      activated
+        ? {
+            status: "active",
+            publicationId,
+            latestPollPublishedAt: prepared.manifest.latestPollPublishedAt,
+          }
+        : { status: "pointer-changed", publicationId },
       { status: activated ? 200 : 409, headers },
     );
   } catch (error) {

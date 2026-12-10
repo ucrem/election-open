@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import { adminPollData, pollReviewEnabled } from "@/lib/admin-poll-review";
 import { adminPollSources } from "@/lib/admin-poll-sources";
+import { activePublication } from "@/lib/site-publication";
 import { signOutAdmin } from "./actions";
 import { AdminPasswordForm } from "./forms";
 import { pollDepositsHref, pollSourcesHref } from "./poll-navigation";
 import { AdminPollWorkspace } from "./poll-workspace";
 import { PollSources } from "./poll-sources";
 import { AdminProgramWorkspace } from "./program-workspace";
+import { PublicationControls } from "./publication-controls";
 import "./workspace.css";
 
 const navigation = {
@@ -207,8 +209,6 @@ const headings = {
   { title: string; description: string }
 >;
 
-import { PublicationControls } from "./publication-controls";
-
 export async function AdminWorkspace({
   section,
   sourcesView,
@@ -229,11 +229,21 @@ export async function AdminWorkspace({
   const heading =
     section === "fonti" || section === "programmi" ? null : headings[section];
   const showSources = section === "fonti" && sourcesView === "rilevazioni";
+  const reviewEnabled = pollReviewEnabled();
+  const publication =
+    section === "fonti" && reviewEnabled
+      ? activePublication()
+          .then((active) => active?.manifest ?? null)
+          .catch((error: unknown) => {
+            console.error("Could not read the active publication", error);
+            return undefined;
+          })
+      : undefined;
   const data =
     section !== "account" &&
     section !== "programmi" &&
     !showSources &&
-    pollReviewEnabled()
+    reviewEnabled
       ? await adminPollData().catch((error: unknown) => {
           console.error(
             "The local poll dashboard could not read Supabase",
@@ -243,12 +253,14 @@ export async function AdminWorkspace({
         })
       : null;
   const sources =
-    showSources && pollReviewEnabled()
+    showSources && reviewEnabled
       ? await adminPollSources().catch((error: unknown) => {
           console.error("Could not read the poll source workspace", error);
           return null;
         })
       : null;
+
+  const active = await publication;
 
   return (
     <div className="admin-shell admin-workspace">
@@ -275,7 +287,17 @@ export async function AdminWorkspace({
             <p>{heading.description}</p>
           </header>
         )}
-        {section === "fonti" && pollReviewEnabled() && <PublicationControls />}
+        {section === "fonti" && reviewEnabled && (
+          <PublicationControls
+            key={active?.publicationId}
+            initialActive={
+              active && {
+                publicationId: active.publicationId,
+                latestPollPublishedAt: active.latestPollPublishedAt,
+              }
+            }
+          />
+        )}
         {section === "fonti" && (
           <nav className="admin-source-views" aria-label="Viste di Fonti">
             <Link
