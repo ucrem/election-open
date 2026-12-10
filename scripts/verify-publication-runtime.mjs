@@ -144,12 +144,23 @@ try {
       filename,
     );
   }
-  const home = await fetch(base + "/it/");
-  assert.equal(home.status, 200);
-  const pageId = (await home.text()).match(
-    /data-publication-id="([a-f0-9]{64})"/,
-  )?.[1];
-  assert.equal(pageId, active.publicationId, "dashboard publication ID");
+  for (const [path, mode] of [
+    ["/it/", "average"],
+    ["/it/latest-poll/", "latest"],
+  ]) {
+    const home = await fetch(base + path);
+    assert.equal(home.status, 200);
+    const html = await home.text();
+    const pageId = html.match(/data-publication-id="([a-f0-9]{64})"/)?.[1];
+    assert.equal(pageId, active.publicationId, "dashboard publication ID");
+    assert.ok(html.includes('data-polling-mode="' + mode + '"'), path);
+    assert.ok(
+      html.includes(
+        'data-projection-as-of="' + active.latestPollPublishedAt + '"',
+      ),
+      "simulator uses the national publication cutoff",
+    );
+  }
   console.log(
     "Active and past bundle, V1 and historical payloads, and dashboard matched their publication IDs.",
   );

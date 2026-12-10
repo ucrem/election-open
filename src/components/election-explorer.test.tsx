@@ -10,6 +10,7 @@ it("recalculates the scenario and restores the default weights", () => {
   render(
     <ElectionExplorer
       locale="en"
+      basisLabel={messages.en.homePolling.average}
       pollDate="2026-11-29"
       lists={[
         { id: "list-a", name: "List A", share: 60, color: "green" },

@@ -9,14 +9,16 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export function SiteHeader({
   locale,
   page = "",
+  latestPoll = false,
 }: {
   locale: Locale;
   page?: SitePage;
+  latestPoll?: boolean;
 }) {
   const text = messages[locale];
   const home = `/${locale}/`;
   const navBase = page ? home : "";
-  const suffix = page ? `${page}/` : "";
+  const suffix = latestPoll ? "latest-poll/" : page ? `${page}/` : "";
 
   return (
     <>

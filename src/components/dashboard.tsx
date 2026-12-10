@@ -1,4 +1,4 @@
-import { coalitionAverage } from "@/lib/coalition-average";
+import { coalitionTotals } from "@/lib/coalition-average";
 import { territorialPolling } from "@/lib/territorial-polling";
 import { ElectionExplorer } from "@/components/election-explorer";
 import { ElectionLawCard } from "@/components/election-law-card";
@@ -6,7 +6,6 @@ import { ElectionMap } from "@/components/election-map";
 import { JsonLd } from "@/components/json-ld";
 import { PartyCards } from "@/components/party-cards";
 import { PartyPollSources } from "@/components/party-poll-sources";
-import { PoliticalOrientation } from "@/components/political-orientation";
 import { SiteHeader } from "@/components/site-header";
 import { formatDate } from "@/lib/date-format";
 import { messages, type Locale } from "@/lib/messages";
@@ -15,6 +14,10 @@ import {
   municipalProjection,
   projectionLabel,
 } from "@/lib/municipal-projection";
+import { dashboardProjection } from "@/lib/dashboard-projection";
+import { ballotLeader } from "@/lib/governability";
+import { latestPollsAt, latestPublishedPoll } from "@/lib/party-polling";
+import { OutboundLink } from "@/components/outbound-link";
 import { sitePolling } from "@/lib/site-polling";
 import { websiteSchema } from "@/lib/structured-data";
 
@@ -31,32 +34,81 @@ const simulatorColors: Record<string, string> = {
   other: "#a7adb9",
 };
 
-export async function Dashboard({ locale }: { locale: Locale }) {
+export async function Dashboard({
+  locale,
+  mode = "average",
+}: {
+  locale: Locale;
+  mode?: "average" | "latest";
+}) {
   const text = messages[locale];
+  const copy = text.homePolling;
   const regionalLocale = text.snapshotDateFormat;
   const {
     analytics: { latest: latestPollDate, currentPolls },
     publicationId,
   } = await sitePolling();
+  const isLatest = mode === "latest";
+  const latestPoll = latestPublishedPoll(currentPolls);
+  const selected = isLatest
+    ? [latestPoll]
+    : latestPollsAt(currentPolls, latestPollDate);
   const date = formatDate(regionalLocale, latestPollDate, {
     dateStyle: "long",
   });
-  const average = coalitionAverage(currentPolls, latestPollDate);
+  const coalition = coalitionTotals(selected, isLatest ? 1 : 2);
   const coalitionCopy = text.coalitionAverage;
+  const projection = selected.length
+    ? dashboardProjection(selected, latestPollDate)
+    : undefined;
+  const basisLabel = isLatest ? latestPoll.pollster : copy.average;
+  const sides = coalition.shares
+    ? [
+        { id: "centre-left" as const, share: coalition.shares.centreLeft },
+        { id: "centre-right" as const, share: coalition.shares.centreRight },
+      ]
+    : [];
+  const lawResults = coalition.shares
+    ? [
+        ...sides,
+        {
+          id: "other",
+          share:
+            100 - coalition.shares.centreLeft - coalition.shares.centreRight,
+        },
+      ]
+    : [];
   const percentage = new Intl.NumberFormat(regionalLocale, {
     style: "percent",
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });
+  const rounded = (share: number) => Math.round(share * 10) / 10;
+  const displayLeader = ballotLeader(
+    sides.map((side) => ({ ...side, share: rounded(side.share) })),
+  );
+  const margin =
+    sides.length === 2
+      ? Math.abs(rounded(sides[0].share) - rounded(sides[1].share))
+      : 0;
+  const points = new Intl.NumberFormat(regionalLocale, {
+    maximumFractionDigits: 1,
+  });
+  const source = latestPoll.publicationUrl;
+  const modes = [
+    { id: "average", label: copy.average, href: `/${locale}/` },
+    { id: "latest", label: copy.latest, href: `/${locale}/latest-poll/` },
+  ];
 
   return (
     <>
       <JsonLd value={websiteSchema} />
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} latestPoll={isLatest} />
       <main
         id="content"
         className="page-shell"
         data-publication-id={publicationId}
+        data-polling-mode={mode}
       >
         <section id="overview" aria-labelledby="page-title">
           <div className="election-page-head">
@@ -64,48 +116,85 @@ export async function Dashboard({ locale }: { locale: Locale }) {
               <span className="italy-flag" aria-hidden="true" />
               <h1 id="page-title">{text.heroTitle}</h1>
             </div>
-            <div className="page-context">
-              <p>
-                <span>{text.updated}</span>{" "}
-                <time dateTime={latestPollDate}>{date}</time>
-              </p>
-            </div>
+            <nav
+              className="range-control polling-mode"
+              aria-label={copy.selector}
+            >
+              {modes.map(({ id, label, href }) => (
+                <a
+                  key={id}
+                  href={href}
+                  aria-current={id === mode ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
           </div>
           <section
             className="coalition-summary"
             aria-labelledby="coalition-average-title"
           >
             <div>
-              <h2 id="coalition-average-title">{coalitionCopy.title}</h2>
-              {average.shares ? (
+              <h2 id="coalition-average-title">
+                {isLatest ? copy.latestTitle : coalitionCopy.title}
+              </h2>
+              <p className="polling-basis">
+                {isLatest ? (
+                  source ? (
+                    <OutboundLink className="law-link" href={source}>
+                      {latestPoll.pollster} · {latestPoll.commissioner}
+                    </OutboundLink>
+                  ) : (
+                    <a className="law-link" href="#party-polls">
+                      {latestPoll.pollster} · {latestPoll.commissioner}
+                    </a>
+                  )
+                ) : selected.length ? (
+                  coalitionCopy.coverage.replace(
+                    "{count}",
+                    String(selected.length),
+                  )
+                ) : (
+                  copy.noEligiblePolls
+                )}
+                {" · "}
+                <time dateTime={latestPollDate}>{date}</time>
+              </p>
+              {sides.length ? (
                 <>
                   <dl>
-                    <div>
-                      <dt>{text.partyAlignment["centre-left"]}</dt>
-                      <dd>
-                        {percentage.format(average.shares.centreLeft / 100)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{text.partyAlignment["centre-right"]}</dt>
-                      <dd>
-                        {percentage.format(average.shares.centreRight / 100)}
-                      </dd>
-                    </div>
+                    {sides.map(({ id, share }) => (
+                      <div key={id}>
+                        <dt>{text.partyAlignment[id]}</dt>
+                        <dd>{percentage.format(share / 100)}</dd>
+                      </div>
+                    ))}
                   </dl>
-                  <p>
-                    {coalitionCopy.coverage.replace(
-                      "{count}",
-                      String(average.selectedCount),
-                    )}
+                  <p className="coalition-lead">
+                    {displayLeader
+                      ? copy.lead
+                          .replace(
+                            "{coalition}",
+                            text.partyAlignment[displayLeader.id],
+                          )
+                          .replace("{points}", points.format(margin))
+                      : copy.tie}
                   </p>
                 </>
               ) : (
-                <p>
-                  {coalitionCopy.unavailable
-                    .replace("{reviewed}", String(average.sources.length))
-                    .replace("{count}", String(average.selectedCount))}
-                </p>
+                selected.length > 0 && (
+                  <p>
+                    {isLatest
+                      ? copy.latestUnavailable
+                      : coalitionCopy.unavailable
+                          .replace(
+                            "{reviewed}",
+                            String(coalition.sources.length),
+                          )
+                          .replace("{count}", String(coalition.selectedCount))}
+                  </p>
+                )
               )}
             </div>
             <a
@@ -116,34 +205,45 @@ export async function Dashboard({ locale }: { locale: Locale }) {
             </a>
           </section>
           <div className="election-explorer">
-            <PartyCards locale={locale} text={text} />
+            <PartyCards
+              locale={locale}
+              text={text}
+              poll={isLatest ? latestPoll : undefined}
+            />
             <div className="map-column">
               <ElectionMap
                 locale={locale}
                 text={text}
-                municipalProjection={municipalProjection}
+                basisLabel={basisLabel}
+                municipalProjection={projection ?? municipalProjection}
                 territorialPolling={territorialPolling}
               />
-              <PoliticalOrientation locale={locale} text={text} />
             </div>
             <div className="seat-rail">
-              <ElectionLawCard locale={locale} text={text} />
-              <ElectionExplorer
+              <ElectionLawCard
                 locale={locale}
-                pollDate={municipalProjection.asOf}
-                lists={municipalProjection.groups.map((id, index) => ({
-                  id,
-                  name: projectionLabel(id, text),
-                  share: municipalProjection.targets[index],
-                  color: simulatorColors[id] ?? "#a7adb9",
-                }))}
                 text={text}
+                results={displayLeader ? lawResults : []}
               />
+              {projection && (
+                <ElectionExplorer
+                  locale={locale}
+                  pollDate={latestPollDate}
+                  basisLabel={basisLabel}
+                  lists={projection.groups.map((id, index) => ({
+                    id,
+                    name: projectionLabel(id, text),
+                    share: projection.targets[index],
+                    color: simulatorColors[id] ?? "#a7adb9",
+                  }))}
+                  text={text}
+                />
+              )}
             </div>
           </div>
         </section>
         <div className="workspace">
-          <PartyPollSources locale={locale} text={text} />
+          <PartyPollSources locale={locale} text={text} polls={selected} />
         </div>
       </main>
       <footer className="site-footer">

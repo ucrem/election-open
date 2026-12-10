@@ -44,12 +44,18 @@ function coalitionListShares(poll: Survey) {
 }
 
 export function coalitionAverage(polls: Survey[], asOf: string) {
-  const selected = latestPollsAt(polls, asOf);
+  return coalitionTotals(latestPollsAt(polls, asOf), 2);
+}
+
+export function coalitionTotals(
+  selected: readonly Survey[],
+  minimumPolls: number,
+) {
   const sources = selected.flatMap((poll) => {
     const shares = coalitionListShares(poll);
     return shares ? [shares] : [];
   });
-  if (sources.length < 2 || sources.length !== selected.length) {
+  if (sources.length < minimumPolls || sources.length !== selected.length) {
     return { selectedCount: selected.length, sources };
   }
 

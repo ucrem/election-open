@@ -195,6 +195,13 @@ export function latestPollsAt<Poll extends Survey>(
   return [...byPollster.values()];
 }
 
+export function latestPublishedPoll(polls: readonly Survey[]) {
+  return polls.toSorted(
+    (a, b) =>
+      b.publishedAt.localeCompare(a.publishedAt) || compareFieldwork(b, a),
+  )[0];
+}
+
 export function unexpressedVoteAverage(polls: Survey[], asOf: string) {
   const comparable = latestPollsAt(
     polls.filter(

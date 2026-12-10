@@ -106,7 +106,7 @@ const en = {
   partyPollTrend: "Polling trend",
   partyPollChange: "Change from the previous polling average",
   percentagePoints: "pp",
-  partyPollSources: "Sources for the national averages",
+  partyPollSources: "Polling sources",
   partyPollMethod:
     "For each date, the cards use the latest national poll per pollster whose fieldwork ended within 21 days. Each party or list uses the surveys reporting it separately, weighted by their declared full sample size.",
   partyPollArchive: "Official polling archive",
@@ -198,14 +198,27 @@ const en = {
   demoPollsTitle: "Demo polls",
   demoNotice: "The demonstration polling charts use fictional data.",
   updated: "Latest national poll included in the average",
+  homePolling: {
+    selector: "Polling basis",
+    average: "Polling average",
+    latest: "Latest available poll",
+    latestTitle: "Coalitions in the latest poll",
+    lead: "{coalition} leads by {points} points",
+    tie: "The coalitions are tied to the precision shown.",
+    latestUnavailable:
+      "The coalition composition for this poll has yet to be verified.",
+    latestLists: "Party-list shares published in the selected poll.",
+    noEligiblePolls: "No eligible polls in the averaging window.",
+    bonusBasis: "Bonus scenario based on the coalition shares above.",
+  },
   coalitionAverage: {
     title: "Coalition polling average",
     coverage:
-      "Party-list totals across {count} pollsters, weighted by sample size.",
+      "Party-list totals across {count} pollsters, weighted by sample size",
     unavailable:
       "Coalition composition verified for {reviewed} of {count} pollsters in the current average.",
     method:
-      "For each pollster’s latest poll in the 21-day window, party-list shares are added using the coalition composition documented for that poll. Those totals are weighted by the declared sample size. The average is available when every poll in the cohort has a verified composition. A direct coalition question is reported separately in the electoral law panel.",
+      "For each pollster’s latest poll in the 21-day window, party-list shares are added using the coalition composition documented for that poll. Those totals are weighted by the declared sample size. The average is available when every poll in the cohort has a verified composition. The latest-poll view uses the most recently published eligible list-vote poll and applies the same grouping. Direct coalition questions are labelled in the polling archive.",
   },
   politicalOrientation: {
     title: "Voting intention by political orientation",
@@ -239,34 +252,18 @@ const en = {
   download: "Download JSON",
   electionLaw: {
     title: "Electoral law 180/2026",
-    leading: "Leading in the poll",
-    noLeader: "No clear leader",
-    noPoll:
-      "No national coalition question is available from the last 21 days of fieldwork.",
-    comparison: "Direct coalition question in one national poll",
-    leadOver: "points ahead of",
-    other: "Other",
-    total: "Total",
-    normalised: "Normalised shares",
     threshold: "Bonus threshold",
     bonus: "Governability bonus",
-    scenario: "In this scenario",
     qualifies: "Vote requirements met",
     doesNotQualify: "Vote requirements unmet",
     undetermined: "Eligibility undetermined",
     caps: "Bonus seats under the law, subject to statutory caps.",
     rule: "The same list or coalition must lead and reach the threshold in both chambers.",
     assumption: "Same polling shares for the Chamber and the Senate.",
-    pollSource: "for",
-    fieldworkEnd: "Fieldwork ended",
-    compositionNote:
-      "The published results of the direct question give coalition shares without listing their member parties.",
-    pollUncertainty:
-      "The lead and threshold check use point estimates from this poll.",
   },
   simulatorTitle: "Seat simulator",
   simulatorDescription: "Simplified proportional scenario",
-  simulatorPolling: "Simulator baseline from the map projection as of",
+  simulatorPolling: "Simulator baseline from the map projection ·",
   simulatorCustom: "Custom vote weights",
   simulatorNote:
     "The simulator uses largest remainders in one national district. Electoral thresholds, coalitions and Italian allocation rules are outside this model.",
@@ -279,11 +276,11 @@ const en = {
   list: "List",
   mapTitle: "Voting intention by area",
   mapView: "Map data",
+  mapLegend: "Political orientation of the leading list",
   mapProjection: "Projection",
   mapObserved: "Local polls",
   mapHistorical: "Chamber 2022",
-  mapProjectionDescription:
-    "2022 list vote adjusted using the polling snapshot dated",
+  mapProjectionDescription: "Projection from the 2022 list vote ·",
   mapHistoricalDescription: "Leading list by directly cast list votes",
   mapProjectionUnavailable: "No 2022 list vote",
   mapSearchMunicipality: "Search for a municipality",
@@ -295,7 +292,7 @@ const en = {
   mapResultsSource: "2022 results (Eligendo)",
   mapProjectionMethod: "How the projection works",
   mapProjectionNote:
-    "The model adjusts each municipality’s 2022 list votes so the national totals match the polling average. Futuro Nazionale uses a starting distribution based on Fratelli d’Italia and Lega. The model groups the centre lists and smaller lists. Valle d’Aosta had a single-member contest and has no comparable list vote.",
+    "The model adjusts each municipality’s 2022 list votes so the national totals match the selected poll or average. Futuro Nazionale uses a starting distribution based on Fratelli d’Italia and Lega. The model groups the centre lists and smaller lists. Valle d’Aosta had a single-member contest and has no comparable list vote.",
   projectionCentreLists: "Azione, Italia Viva and Il Centro",
   projectionOther: "Other lists (combined)",
   mapLocalProjection: "Projected vote shares",
@@ -441,7 +438,7 @@ const it: typeof en = {
   partyPollTrend: "Andamento nei sondaggi",
   partyPollChange: "Variazione rispetto alla media precedente",
   percentagePoints: "p.p.",
-  partyPollSources: "Fonti delle medie nazionali",
+  partyPollSources: "Fonti dei sondaggi",
   partyPollMethod:
     "Per ogni data, le schede usano l’ultima rilevazione nazionale di ciascun istituto con campo concluso entro 21 giorni. Per ciascun partito o lista contano le rilevazioni che lo riportano separatamente, ponderate per il campione totale dichiarato.",
   partyPollArchive: "Archivio ufficiale dei sondaggi",
@@ -532,14 +529,28 @@ const it: typeof en = {
   demoPollsTitle: "Sondaggi dimostrativi",
   demoNotice: "I grafici dimostrativi dei sondaggi usano dati fittizi.",
   updated: "Ultimo sondaggio nazionale incluso nella media",
+  homePolling: {
+    selector: "Base dei sondaggi",
+    average: "Media dei sondaggi",
+    latest: "Ultimo sondaggio disponibile",
+    latestTitle: "Coalizioni nell’ultimo sondaggio",
+    lead: "{coalition} avanti di {points} punti",
+    tie: "Coalizioni alla pari alla precisione mostrata.",
+    latestUnavailable:
+      "La composizione delle coalizioni di questo sondaggio è ancora da verificare.",
+    latestLists: "Quote di lista pubblicate nella rilevazione selezionata.",
+    noEligiblePolls: "Nessuna rilevazione idonea nella finestra della media.",
+    bonusBasis:
+      "Scenario del premio calcolato sulle quote di coalizione mostrate in alto.",
+  },
   coalitionAverage: {
     title: "Media dei sondaggi per coalizione",
     coverage:
-      "Somma dei voti di lista su {count} istituti, ponderata per campione.",
+      "Somma dei voti di lista su {count} istituti, ponderata per campione",
     unavailable:
       "Composizione delle coalizioni verificata per {reviewed} dei {count} istituti della media corrente.",
     method:
-      "Per l’ultima rilevazione di ciascun istituto nella finestra di 21 giorni, sommiamo i voti di lista secondo la composizione delle coalizioni documentata per quel sondaggio. I totali sono ponderati per il campione dichiarato. La media è disponibile quando la composizione è verificata per tutte le rilevazioni della coorte. Il quesito diretto sulle coalizioni è riportato nella scheda della legge elettorale.",
+      "Per l’ultima rilevazione di ciascun istituto nella finestra di 21 giorni, sommiamo i voti di lista secondo la composizione delle coalizioni documentata per quel sondaggio. I totali sono ponderati per il campione dichiarato. La media è disponibile quando la composizione è verificata per tutte le rilevazioni della coorte. La vista dell’ultimo sondaggio usa la rilevazione di lista idonea pubblicata più di recente con lo stesso criterio di raggruppamento. I quesiti diretti sulle coalizioni sono indicati nell’archivio dei sondaggi.",
   },
   politicalOrientation: {
     title: "Intenzioni di voto per orientamento politico",
@@ -574,34 +585,18 @@ const it: typeof en = {
   download: "Scarica JSON",
   electionLaw: {
     title: "Legge elettorale 180/2026",
-    leading: "In testa nel sondaggio",
-    noLeader: "Nessun leader univoco",
-    noPoll:
-      "Non è disponibile un quesito nazionale sulle coalizioni con rilevazione conclusa negli ultimi 21 giorni.",
-    comparison: "Quesito diretto sulle coalizioni in un sondaggio nazionale",
-    leadOver: "punti di vantaggio su",
-    other: "Altri",
-    total: "Totale",
-    normalised: "Quote normalizzate",
     threshold: "Soglia per il premio",
     bonus: "Premio di governabilità",
-    scenario: "In questo scenario",
     qualifies: "Requisiti di voto soddisfatti",
     doesNotQualify: "Requisiti di voto non soddisfatti",
     undetermined: "Esito indeterminato",
     caps: "Seggi del premio previsti, entro i limiti di legge.",
     rule: "La stessa lista o coalizione deve arrivare prima e raggiungere la soglia in entrambe le Camere.",
-    assumption: "Stesse quote del sondaggio per Camera e Senato.",
-    pollSource: "per",
-    fieldworkEnd: "Rilevazione conclusa il",
-    compositionNote:
-      "I risultati del quesito diretto riportano le quote delle coalizioni senza elencare le liste che le compongono.",
-    pollUncertainty:
-      "Il vantaggio e la verifica della soglia usano le stime puntuali del sondaggio.",
+    assumption: "Stesse quote per Camera e Senato.",
   },
   simulatorTitle: "Simulatore dei seggi",
   simulatorDescription: "Scenario proporzionale semplificato",
-  simulatorPolling: "Base del simulatore, proiezione del",
+  simulatorPolling: "Base del simulatore, proiezione ·",
   simulatorCustom: "Pesi di voto personalizzati",
   simulatorNote:
     "Il simulatore usa i maggiori resti in un collegio nazionale unico. Soglie, coalizioni e regole elettorali italiane sono fuori dal modello.",
@@ -614,11 +609,11 @@ const it: typeof en = {
   list: "Lista",
   mapTitle: "Intenzioni di voto per territorio",
   mapView: "Dati della mappa",
+  mapLegend: "Area politica della lista in testa",
   mapProjection: "Proiezione",
   mapObserved: "Sondaggi locali",
   mapHistorical: "Camera 2022",
-  mapProjectionDescription:
-    "Voti di lista del 2022 adattati ai sondaggi disponibili al",
+  mapProjectionDescription: "Proiezione dai voti di lista del 2022 ·",
   mapHistoricalDescription: "Prima lista per voti espressi direttamente",
   mapProjectionUnavailable: "Senza voto di lista nel 2022",
   mapSearchMunicipality: "Cerca un comune",
@@ -630,7 +625,7 @@ const it: typeof en = {
   mapResultsSource: "Risultati 2022 (Eligendo)",
   mapProjectionMethod: "Come si calcola la proiezione",
   mapProjectionNote:
-    "Il modello aggiorna i voti di lista del 2022 di ogni comune per far coincidere i totali nazionali con la media dei sondaggi. Per Futuro Nazionale la distribuzione iniziale si basa su Fratelli d’Italia e Lega. Il modello raggruppa le liste di centro e quelle minori. In Valle d’Aosta nel 2022 si votava in un collegio uninominale e manca un voto di lista comparabile.",
+    "Il modello aggiorna i voti di lista del 2022 di ogni comune per far coincidere i totali nazionali con il sondaggio o la media selezionati. Per Futuro Nazionale la distribuzione iniziale si basa su Fratelli d’Italia e Lega. Il modello raggruppa le liste di centro e quelle minori. In Valle d’Aosta nel 2022 si votava in un collegio uninominale e manca un voto di lista comparabile.",
   projectionCentreLists: "Azione, Italia Viva e Il Centro",
   projectionOther: "Altre liste (insieme)",
   mapLocalProjection: "Quote di voto proiettate",

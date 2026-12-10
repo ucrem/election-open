@@ -23,6 +23,7 @@ import { methodologySections } from "@/lib/methodology";
 import { methodologyContent } from "@/lib/methodology-content";
 import {
   municipalMapPath,
+  municipalVotesPath,
   municipalProjection,
 } from "@/lib/municipal-projection";
 import {
@@ -51,6 +52,7 @@ const downloads = {
   history: nationalPollingHistoryPath,
   territorial: "/data/v1/it/territorial-polls.json",
   projection: municipalMapPath,
+  projectionBaseline: municipalVotesPath,
   results: "/data/v1/it/camera-2022-territorial.json",
   parties: partyRegisterPath,
 };

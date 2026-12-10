@@ -1,3 +1,4 @@
+import { PoliticalOrientation } from "@/components/political-orientation";
 import {
   ArrowDownRight,
   ArrowDownToLine,
@@ -436,6 +437,7 @@ export default async function PollsPage({ params }: Props) {
             methodologyUrl={methodologyHref(locale, "sources")}
           />
         </div>
+        <PoliticalOrientation locale={locale} text={text} />
         <Card
           id="poll-methodology"
           className="polling-method"
