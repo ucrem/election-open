@@ -15,12 +15,15 @@ I resoconti della VII Commissione confermano tre nominali parziali del 23 maggio
 
 La candidata aggiunge tre fiducie alla Camera sull'A.C. 2822-B (legge 180/2026). Il 6 ottobre l'articolo 1 ha 226 favorevoli, 147 contrari e 3 astenuti e l'articolo 2 ha 227 favorevoli, 149 contrari e 3 astenuti. Il 7 ottobre l'articolo 3 ha 228 favorevoli, 144 contrari e 3 astenuti. I nominativi provengono dagli appelli riportati nei resoconti e coincidono con i totali per opzione. I resoconti delle tre votazioni non attribuiscono gruppi ai nominativi. I gruppi alla data del voto restano da verificare. [Seduta 721](https://www.camera.it/leg19/410?idSeduta=721&tipo=stenografico) · [Seduta 722](https://www.camera.it/leg19/410?idSeduta=722&tipo=stenografico)
 
-La ricerca massiva del Senato ha incontrato HTTP 403 nell'endpoint di consultazione, pagine senza un corpo utile o HTTP 202 sugli export tentati. Rimangono da esaminare nominali, gruppi alle date di voto, fiducie e letture del Senato. I voti segreti nelle letture Camera della legge 180/2026 e la fiducia del Senato per la legge 80/2025 restano rappresentati come atti distinti. I voti consultivi, gli emendamenti e gli ordini del giorno non costituiscono un censimento del progetto. [Download ufficiali Senato](https://dati.senato.it/sito/scarica_i_dati) · [Dati e digest del riscontro Camera](comparison.json)
+L'endpoint SPARQL del Senato ha restituito 331 associazioni tra atti e voti finali, per 261 votazioni elettroniche distinte della XIX legislatura nel perimetro della query. Le 212 righe elettroniche già presenti nel catalogo coincidono per numero dell'atto, data e totali e hanno un riferimento ufficiale individuale nel registro. La riga finale rimanente, A.S. 2098 del 25 novembre 2026, è un'approvazione per alzata di mano confermata dall'iter della seduta 480. I totali non sono riportati. Rimangono da attribuire ai singoli iter gli altri risultati dell'estrazione, da verificare i nominali, i gruppi, le fiducie e le letture del Senato. I voti consultivi, gli emendamenti e gli ordini del giorno non costituiscono un censimento del progetto. [Endpoint SPARQL](https://dati.senato.it/sito/23) · [A.S. 2098, trattazione in Assemblea](https://www.senato.it/node/94168/printable/print?did=60613&tab=trattazioni_aula) · [Digest e conteggi](comparison.json)
 
 ## Replay
 
-```sh
-python -m pipeline.audit_parliamentary_coverage --cache .local/camera-source --output .local/parliamentary-audit
+```powershell
+New-Item -ItemType Directory -Force .local/parliamentary-audit
+$query = (Get-Content -Raw docs/audit-parliamentary/senate-finals.rq) -replace '\s+', ' '
+curl.exe --fail --get 'https://dati.senato.it/sparql' --data-urlencode 'format=application/sparql-results+json' --data-urlencode "query=$($query.Trim())" --output .local/parliamentary-audit/senate.json
+python -m pipeline.audit_parliamentary_coverage --cache .local/camera-source --senate-file .local/parliamentary-audit/senate.json --output .local/parliamentary-audit
 ```
 
-Gli hash dei cinque indici indicano la cattura di questa sessione. L'archivio ufficiale è aggiornato nel tempo. Lo script espone i disallineamenti nel report e non modifica il dataset dei voti.
+Gli hash dei cinque indici Camera e della risposta SPARQL indicano le catture di questa sessione. Gli archivi ufficiali sono aggiornati nel tempo. Lo script espone i disallineamenti nel report e non modifica il dataset dei voti.

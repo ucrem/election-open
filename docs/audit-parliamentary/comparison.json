@@ -23,9 +23,15 @@
   },
   "catalogLaws": 381,
   "events": 641,
+  "officialSenateIndex": {
+    "sha256": "c620ca685cab493907df7ba2dd4d6765ab658b57dbc608d13f2cac43be5dc844",
+    "votes": 261
+  },
   "chamberFinalWithPrimaryCrosscheck": 359,
   "chamberConfidenceWithPrimaryCrosscheck": 3,
   "chamberFinalsWithDiscrepancy": [],
+  "senateFinalWithPrimaryCrosscheck": 213,
+  "senateFinalsWithDiscrepancy": [],
   "nominalCoverage": {
     "complete": 584,
     "absent": 54,

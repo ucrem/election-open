@@ -1,0 +1,15 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+SELECT ?v ?d ?n ?f ?c ?a WHERE {
+  ?v a osr:Votazione;
+     osr:legislatura 19;
+     <http://www.w3.org/2000/01/rdf-schema#label> ?label;
+     osr:oggetto ?o;
+     osr:seduta ?s;
+     osr:favorevoli ?f;
+     osr:contrari ?c;
+     osr:astenuti ?a .
+  ?o osr:relativoA ?act .
+  ?act osr:numeroFase ?n .
+  ?s osr:dataSeduta ?d .
+  FILTER(STR(?label) = "Votazione finale")
+} LIMIT 1000
