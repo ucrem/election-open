@@ -240,6 +240,24 @@
   font-size: 0.94rem;
 }
 
+.admin-coalition-review {
+  display: grid;
+  max-width: 36rem;
+  gap: 0.5rem;
+}
+.admin-coalition-review label {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: center;
+  gap: 0.25rem;
+}
+.admin-coalition-review input,
+.admin-coalition-review select {
+  min-width: 0;
+}
+.admin-coalition-review button {
+  justify-self: start;
+}
 .admin-profile-details .admin-account-note,
 .admin-account-note,
 .admin-field-note {

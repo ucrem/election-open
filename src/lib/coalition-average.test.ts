@@ -25,6 +25,7 @@ it("withholds the average when the newest wave has no reviewed composition", () 
   const newer = {
     ...youTrend,
     documentId: 99999,
+    coalitionComposition: undefined,
     fieldworkEnd: "2026-12-06",
     publishedAt: "2026-12-07",
   };

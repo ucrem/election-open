@@ -8,11 +8,18 @@ import projection from "../../public/data/v1/it/municipal-projection-summary.jso
 import { pollDatabase } from "./admin-poll-database";
 import { runsWithDatabase } from "./admin-session";
 import {
+  coalitionReviewSchema,
+  compositionFitsBallot,
+} from "./coalition-composition";
+import {
   calculationInputs,
+  latestPollsAt,
+  latestPublishedPoll,
   pollingSchema,
   sourceSurveySchema,
   surveySchema,
   type PollingSnapshot,
+  type Survey,
 } from "./party-polling";
 import { programCatalogSchema, type ProgramCatalog } from "./program-catalog";
 import { publicCatalog } from "./program-public-catalog";
@@ -150,9 +157,9 @@ export const activePublication = cache(async () => {
   return readStoredPublication();
 });
 
-export async function preparePublication() {
+async function loadCandidate() {
   const { data, error } = await pollDatabase().rpc(
-    "site_publication_candidate",
+    "site_publication_candidate_with_coalitions",
   );
   if (error)
     throw new Error("Could not load a publication candidate", { cause: error });
@@ -160,14 +167,95 @@ export async function preparePublication() {
     .strictObject({
       polling: pollingCandidateSchema,
       programs: programCatalogSchema,
+      coalitionReviews: z.array(coalitionReviewSchema),
     })
     .parse(data);
+  const reviewKey = (poll: { documentId: number; publishedAt: string }) =>
+    JSON.stringify([poll.documentId, poll.publishedAt]);
+  const reviews = new Map(
+    candidate.coalitionReviews.map((row) => [reviewKey(row), row]),
+  );
+  function attach<Poll extends Survey>(poll: Poll): Poll {
+    const saved = reviews.get(reviewKey(poll));
+    if (
+      saved &&
+      (!saved.ballotHash || saved.ballotHash === coalitionBallotHash(poll)) &&
+      compositionFitsBallot(saved.composition, poll.results)
+    ) {
+      return { ...poll, coalitionComposition: saved.composition };
+    }
+    const ballot = { ...poll };
+    delete ballot.coalitionComposition;
+    return ballot;
+  }
+
   const { current, history, additions, sources } = candidate.polling;
-  const input = calculationInputs(current, history, [...additions, ...sources]);
+  return {
+    input: calculationInputs(
+      { ...current, polls: current.polls.map(attach) },
+      { ...history, polls: history.polls.map(attach) },
+      [...additions, ...sources].map(attach),
+    ),
+    programs: candidate.programs,
+  };
+}
+
+function candidateCoalitionPolls({
+  currentPolls,
+  latest,
+}: ReturnType<typeof calculationInputs>["analytics"]) {
+  const latestPoll = latestPublishedPoll(currentPolls);
+  const selected = latestPollsAt(currentPolls, latest);
+  return selected.some(({ documentId }) => documentId === latestPoll.documentId)
+    ? selected
+    : [...selected, latestPoll];
+}
+
+function coalitionBallotHash(poll: Survey) {
+  return sha256(
+    publicationJson({
+      fieldworkEnd: poll.fieldworkEnd,
+      results: poll.results,
+    }),
+  );
+}
+
+export async function saveCoalitionReview(
+  review: z.infer<typeof coalitionReviewSchema> & { ballotHash: string },
+) {
+  const { input } = await loadCandidate();
+  const poll = candidateCoalitionPolls(input.analytics).find(
+    ({ documentId, publishedAt }) =>
+      documentId === review.documentId && publishedAt === review.publishedAt,
+  );
+  if (
+    !poll ||
+    coalitionBallotHash(poll) !== review.ballotHash ||
+    !compositionFitsBallot(review.composition, poll.results)
+  ) {
+    return false;
+  }
+  const { error } = await pollDatabase().rpc("save_coalition_list_review", {
+    p_document_id: review.documentId,
+    p_published_at: review.publishedAt,
+    p_ballot_hash: review.ballotHash,
+    p_source: review.composition.source,
+    p_centre_left: review.composition.centreLeft,
+    p_centre_right: review.composition.centreRight,
+  });
+  if (error)
+    throw new Error("Could not save the verified coalition composition", {
+      cause: error,
+    });
+  return true;
+}
+
+export async function preparePublication() {
+  const { input, programs } = await loadCandidate();
   const documents = {
     current: input.current,
     history: input.history,
-    programs: publicCatalog(candidate.programs),
+    programs: publicCatalog(programs),
   };
   if (!documents.programs.records.length)
     throw new Error("The program catalog is empty");
@@ -184,7 +272,19 @@ export async function preparePublication() {
   ) {
     throw new Error("The publication candidate cannot be restored exactly");
   }
-  return { manifest, payload };
+  const coalitionPolls = candidateCoalitionPolls(input.analytics).map(
+    (poll) => ({
+      documentId: poll.documentId,
+      publishedAt: poll.publishedAt,
+      pollster: poll.pollster,
+      commissioner: poll.commissioner,
+      labels: poll.results.map(({ label }) => label),
+      ballotHash: coalitionBallotHash(poll),
+      source: poll.publicationUrl,
+      composition: poll.coalitionComposition,
+    }),
+  );
+  return { manifest, payload, coalitionPolls };
 }
 
 export async function activatePublication(

@@ -1,13 +1,130 @@
 "use client";
 
-import { ChangeEvent, useState } from "react";
+import { type ChangeEvent, useState } from "react";
+import type { CoalitionComposition } from "@/lib/coalition-composition";
+import { normalizeLabel } from "@/lib/electoral-lists";
+
+type CoalitionPoll = {
+  documentId: number;
+  publishedAt: string;
+  pollster: string;
+  commissioner: string;
+  labels: string[];
+  ballotHash: string;
+  source?: string;
+  composition?: CoalitionComposition;
+};
+
+function CoalitionReviewForm({
+  poll,
+  busy,
+  save,
+}: {
+  poll: CoalitionPoll;
+  busy: boolean;
+  save: (composition: CoalitionComposition) => void;
+}) {
+  const available = poll.composition;
+  const [positions, setPositions] = useState(() => {
+    const left = new Set(available?.centreLeft.map(normalizeLabel));
+    const right = new Set(available?.centreRight.map(normalizeLabel));
+    return poll.labels.map((label) => {
+      const key = normalizeLabel(label);
+      return left.has(key) ? "centreLeft" : right.has(key) ? "centreRight" : "";
+    });
+  });
+  const [source, setSource] = useState(available?.source ?? poll.source ?? "");
+
+  return (
+    <details className="admin-account-note">
+      <summary>
+        {poll.pollster} · {poll.commissioner} · {poll.publishedAt} ·{" "}
+        {available ? "Verificata" : "Da verificare"}
+      </summary>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          save({
+            source: source.trim(),
+            centreLeft: poll.labels.filter(
+              (_, index) => positions[index] === "centreLeft",
+            ),
+            centreRight: poll.labels.filter(
+              (_, index) => positions[index] === "centreRight",
+            ),
+          });
+        }}
+      >
+        <fieldset disabled={busy} className="admin-coalition-review">
+          <legend>Composizione documentata delle coalizioni</legend>
+          <label>
+            Fonte della composizione
+            <input
+              type="url"
+              required
+              pattern="https://.+"
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+            />
+          </label>
+          {poll.labels.map((label, index) => (
+            <label key={label}>
+              {label}
+              <select
+                value={positions[index]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (
+                    value !== "" &&
+                    value !== "centreLeft" &&
+                    value !== "centreRight"
+                  )
+                    return;
+                  setPositions((current) =>
+                    current.map((position, option) =>
+                      option === index ? value : position,
+                    ),
+                  );
+                }}
+              >
+                <option value="">Fuori dalle due coalizioni</option>
+                <option value="centreLeft">Centrosinistra</option>
+                <option value="centreRight">Centrodestra</option>
+              </select>
+            </label>
+          ))}
+          <button
+            type="submit"
+            className="admin-secondary"
+            disabled={
+              !positions.includes("centreLeft") ||
+              !positions.includes("centreRight")
+            }
+          >
+            Salva composizione verificata
+          </button>
+        </fieldset>
+      </form>
+    </details>
+  );
+}
+
+const publicationEndpoint = "/admin/api/pubblicazione/";
+
+async function publicationRequest(body: object) {
+  return fetch(publicationEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
 
 type Candidate = {
   expected: string | null;
+  coalitionPolls: CoalitionPoll[];
   manifest: {
     publicationId: string;
     latestPollPublishedAt: string;
-    projectionAsOf: string;
   };
 };
 
@@ -21,22 +138,18 @@ export function PublicationControls() {
     setBusy(true);
     setStatus("");
     try {
-      const response = await fetch("/admin/api/pubblicazione/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          action === "validate"
-            ? { action }
-            : {
-                action,
-                expected: candidate?.expected,
-                publicationId:
-                  action === "publish"
-                    ? candidate?.manifest.publicationId
-                    : rollback.trim(),
-              },
-        ),
-      });
+      const response = await publicationRequest(
+        action === "validate"
+          ? { action }
+          : {
+              action,
+              expected: candidate?.expected,
+              publicationId:
+                action === "publish"
+                  ? candidate?.manifest.publicationId
+                  : rollback.trim(),
+            },
+      );
       if (!response.ok) {
         setCandidate(undefined);
         setStatus(
@@ -45,8 +158,13 @@ export function PublicationControls() {
         return;
       }
       if (action === "validate") {
-        setCandidate(await response.json());
-        setStatus("Versione candidata verificata.");
+        const validated: Candidate = await response.json();
+        setCandidate(validated);
+        setStatus(
+          validated.coalitionPolls.some((poll) => !poll.composition)
+            ? "Completa le composizioni delle coalizioni prima di pubblicare."
+            : "Versione candidata verificata.",
+        );
       } else {
         setCandidate(undefined);
         setStatus(
@@ -59,6 +177,44 @@ export function PublicationControls() {
       setCandidate(undefined);
       setStatus(
         "Verifica non riuscita. Ricarica lo stato prima di proseguire.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveReview(
+    poll: CoalitionPoll,
+    composition: CoalitionComposition,
+  ) {
+    setBusy(true);
+    setStatus("");
+    try {
+      const response = await publicationRequest({
+        action: "review-coalition",
+        documentId: poll.documentId,
+        publishedAt: poll.publishedAt,
+        ballotHash: poll.ballotHash,
+        composition,
+      });
+      if (!response.ok) {
+        setStatus(
+          "La composizione richiede una nuova verifica della versione candidata.",
+        );
+        setCandidate(undefined);
+        return;
+      }
+      const validated = await publicationRequest({ action: "validate" });
+      setCandidate(validated.ok ? await validated.json() : undefined);
+      setStatus(
+        validated.ok
+          ? "Composizione salvata e versione candidata aggiornata."
+          : "Composizione salvata. Verifica di nuovo la versione candidata.",
+      );
+    } catch {
+      setCandidate(undefined);
+      setStatus(
+        "Operazione interrotta. Verifica la versione candidata per controllare lo stato.",
       );
     } finally {
       setBusy(false);
@@ -90,14 +246,29 @@ export function PublicationControls() {
             Candidata <code>{candidate.manifest.publicationId}</code>
           </p>
           <p>
-            Medie al {candidate.manifest.latestPollPublishedAt} · Proiezione al{" "}
-            {candidate.manifest.projectionAsOf}
+            Sondaggi nazionali al {candidate.manifest.latestPollPublishedAt}
           </p>
+          <details className="admin-account-note">
+            <summary>Composizione delle coalizioni</summary>
+            {candidate.coalitionPolls.map((poll) => (
+              <CoalitionReviewForm
+                key={JSON.stringify([
+                  candidate.manifest.publicationId,
+                  poll.documentId,
+                ])}
+                poll={poll}
+                busy={busy}
+                save={(composition) => void saveReview(poll, composition)}
+              />
+            ))}
+          </details>
           <button
             type="button"
             className="admin-secondary"
             onClick={() => void submit("publish")}
-            disabled={busy}
+            disabled={
+              busy || candidate.coalitionPolls.some((poll) => !poll.composition)
+            }
           >
             Pubblica questa versione
           </button>
