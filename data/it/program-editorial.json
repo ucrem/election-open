@@ -514,7 +514,8 @@
     "pdHealth": {
       "kind": "party",
       "label": "Partito Democratico · proposte per il servizio sanitario",
-      "url": "https://partitodemocratico.it/elly-schlein-sanita-pubblica-meloni-atreju/"
+      "url": "https://partitodemocratico.it/elly-schlein-sanita-pubblica-meloni-atreju/",
+      "date": "2026-12-05"
     },
     "fiHealth": {
       "kind": "party",
@@ -568,6 +569,12 @@
       "label": "Partito Democratico · finanziamento, assunzioni e cure di prossimità",
       "url": "https://partitodemocratico.it/sanita-pd-domani-in-piazza-nostre-proposte-per-garantire-accesso-equo-e-cure-appropriate/",
       "date": "2026-12-04"
+    },
+    "budget2027HealthBill": {
+      "kind": "parliament",
+      "label": "Camera dei deputati · A.C. 3174-bis, articolo 69",
+      "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/11/11/leg.19.bol0763.data20261111.com12.pdf#page=9",
+      "date": "2026-11-11"
     },
     "pdInnerAreasAct": {
       "kind": "parliament",
@@ -2921,6 +2928,12 @@
       "label": "Ministero del Lavoro · chiusura del bonus trasporti 2023 per esaurimento dei fondi",
       "url": "https://www.lavoro.gov.it/stampa-e-media/comunicati/pagine/bonus-trasporti-1395-voucher-lavorati-al-minuto",
       "kind": "government"
+    },
+    "govTaxWedgeLaw2025": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 207/2024",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2024/12/31/24G00229/SG",
+      "date": "2024-12-30"
     }
   },
   "groups": [
@@ -3171,10 +3184,16 @@
             "en": "Strengthen public healthcare"
           },
           "summary": {
-            "it": "Il PD propone di portare gradualmente la spesa sanitaria pubblica al 7% del PIL. Nella nota del 4 dicembre indica, per la manovra 2027, un aumento dei fondi di 6,4 miliardi di euro: 2,4 già previsti dalla manovra e altri 4 proposti dal PD, insieme a un piano di assunzioni basato sui fabbisogni e una migliore retribuzione del personale.\n\nIl piano punta anche su cure domiciliari e servizi di prossimità, prevenzione e salute mentale. L’idea è rafforzare l’assistenza prima che sia necessario ricorrere all’ospedale. Il 7% è l’obiettivo sulla spesa nazionale, mentre i 6,4 miliardi riguardano la richiesta formulata nella discussione sulla manovra.",
-            "en": "The Democratic Party proposes gradually raising public health expenditure to 7% of GDP. In its 4 December statement, it proposes a €6.4 billion funding increase in the 2027 budget: €2.4 billion already in the budget and an additional €4 billion proposed by the party, alongside recruitment based on staffing needs and better pay for health workers.\n\nThe plan also prioritises home and community care, prevention and mental health. The aim is to strengthen care before a hospital visit becomes necessary. The 7% is the nationwide spending goal, while €6.4 billion refers to the request in the budget debate."
+            "it": "Il PD propone di portare gradualmente la spesa sanitaria pubblica al 7% del PIL. Nella nota del 4 dicembre chiede di portare a 6,4 miliardi di euro l’aumento dei fondi previsto per il 2027. Il disegno di legge di bilancio prevede 2,365 miliardi di incremento per quell’anno. Nell’intervista del 5 dicembre, la segretaria del PD cita la proposta di aggiungere 4 miliardi ai circa 2,4 miliardi previsti dal disegno di legge.\n\nIl piano del PD include assunzioni basate sui fabbisogni, una migliore retribuzione del personale, cure domiciliari e servizi di prossimità, prevenzione e salute mentale.",
+            "en": "The Democratic Party proposes gradually raising public health expenditure to 7% of GDP. Its 4 December statement calls for the 2027 funding increase to reach €6.4 billion. The draft budget provides for a €2.365 billion increase for that year. In an interview on 5 December, the party leader refers to the proposal to add €4 billion to the roughly €2.4 billion in the draft bill.\n\nThe party’s plan includes recruitment based on staffing needs, better pay for health workers, home and community care, prevention and mental health."
           },
-          "sources": ["pd", "pdEconomy", "pdHealth", "pdHealthDecember"],
+          "sources": [
+            "pd",
+            "pdEconomy",
+            "pdHealth",
+            "pdHealthDecember",
+            "budget2027HealthBill"
+          ],
           "date": "2026-12-04"
         },
         {
@@ -7032,10 +7051,10 @@
             "it": "Dal 2025 sono operative una somma aggiuntiva fino a 20.000 euro di reddito complessivo e una detrazione aggiuntiva oltre quella soglia e fino a 40.000 euro. Il bilancio 2026 ha anche previsto agevolazioni fiscali per determinati premi di produttività (1%), aumenti contrattuali (5%) e indennità di turno, lavoro notturno o festivo (15%), entro i requisiti delle singole misure.",
             "en": "Since 2025, an additional payment has applied to total income up to €20,000, and a further tax deduction above that threshold and up to €40,000. The 2026 budget also provides tax relief on qualifying productivity bonuses (1%), contractual pay increases (5%), and shift, night or holiday work allowances (15%), subject to each measure’s rules."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-10",
           "commitment": {
             "chapter": 8,
-            "progress": "fulfilled",
+            "progress": "in_progress",
             "pledge": {
               "it": "Ridurre il cuneo fiscale sul lavoro. La verifica riguarda le misure per i lavoratori dipendenti.",
               "en": "Reduce the tax wedge on work. This assessment covers measures for employees."
@@ -7047,10 +7066,15 @@
               "locator": "Punto 8 · voce 1"
             },
             "govConfidenceSpeech",
+            {
+              "source": "govTaxWedgeLaw2025",
+              "locator": "Articolo 1, commi 4–9"
+            },
             "govTaxWedge",
             "budget2026law",
             "budget2026"
-          ]
+          ],
+          "date": "2025-01-01"
         },
         {
           "id": "gov-impegno-reddito-cittadinanza",
@@ -12882,14 +12906,14 @@
         {
           "id": "ap-piano-energia-europeo",
           "status": "proposal",
-          "topics": ["energy", "foreign", "infrastructure"],
+          "topics": ["energy", "infrastructure"],
           "title": {
-            "it": "Piano europeo per energia pulita e reti",
-            "en": "European plan for clean energy and grids"
+            "it": "Energia e reti elettriche",
+            "en": "Energy and electricity grids"
           },
           "summary": {
-            "it": "Il manifesto propone procedure più semplici per gli impianti a basse emissioni, incentivi europei stabili per le rinnovabili e investimenti per potenziare e digitalizzare le reti elettriche.\n\nGli impianti e le reti richiedono interventi distinti. I primi aumentano la produzione, le seconde servono a integrare nuove fonti e gestire meglio la variabilità della generazione.",
-            "en": "The manifesto proposes simpler approvals for low-emission plants, stable European incentives for renewables, and investment to expand and digitise power grids.\n\nGeneration and grids require different kinds of investment. New plants increase production, while grids help integrate energy sources and manage variability."
+            "it": "Il manifesto propone di sostenere la produzione da fonti rinnovabili e le comunità energetiche rinnovabili con procedure più semplici. Include una maggiore integrazione e resilienza delle reti elettriche nel piano energetico nazionale.",
+            "en": "The manifesto proposes supporting renewable generation and renewable energy communities through simpler procedures. It includes better integration and resilience of electricity grids in the national energy plan."
           },
           "sources": ["ap-piano-energia-europeo"]
         }

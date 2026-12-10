@@ -1,0 +1,238 @@
+region,municipality,reason,originVotes,targetVotes,targetInPerimeter
+CALABRIA,CORIGLIANOCALABRO,name unmatched or ambiguous,16852,0,False
+CALABRIA,CORIGLIANOROSSANO,Istat territorial change,0,22255,True
+CALABRIA,ROSSANO,name unmatched or ambiguous,15401,0,False
+EMILIAROMAGNA,BERRA,name unmatched or ambiguous,2675,0,False
+EMILIAROMAGNA,FORMIGNANA,name unmatched or ambiguous,1625,0,False
+EMILIAROMAGNA,MEZZANI,name unmatched or ambiguous,1675,0,False
+EMILIAROMAGNA,MONTECOPIOLO,Istat territorial change,0,591,True
+EMILIAROMAGNA,RIVADELPO,name unmatched or ambiguous,0,3692,True
+EMILIAROMAGNA,RO,name unmatched or ambiguous,1950,0,False
+EMILIAROMAGNA,SASSOFELTRIO,Istat territorial change,0,635,True
+EMILIAROMAGNA,SORBOLO,name unmatched or ambiguous,5327,0,False
+EMILIAROMAGNA,SORBOLOMEZZANI,name unmatched or ambiguous,0,6314,True
+EMILIAROMAGNA,TRESIGALLO,name unmatched or ambiguous,2524,0,False
+EMILIAROMAGNA,TRESIGNANA,name unmatched or ambiguous,0,3534,True
+LOMBARDIA,BELLANO,Istat territorial change,1927,1793,True
+LOMBARDIA,BIGARELLO,name unmatched or ambiguous,1224,0,False
+LOMBARDIA,BORGOCARBONARA,name unmatched or ambiguous,0,916,True
+LOMBARDIA,BORGOFRANCOSULPO,name unmatched or ambiguous,400,0,False
+LOMBARDIA,CADANDREA,name unmatched or ambiguous,241,0,False
+LOMBARDIA,CADREZZATE,name unmatched or ambiguous,993,0,False
+LOMBARDIA,CADREZZATECONOSMATE,name unmatched or ambiguous,0,1302,True
+LOMBARDIA,CAGNO,name unmatched or ambiguous,1193,0,False
+LOMBARDIA,CANEVINO,name unmatched or ambiguous,58,0,False
+LOMBARDIA,CARBONARADIPO,name unmatched or ambiguous,736,0,False
+LOMBARDIA,COLLIVERDI,name unmatched or ambiguous,0,569,True
+LOMBARDIA,DRIZZONA,name unmatched or ambiguous,343,0,False
+LOMBARDIA,OSMATE,name unmatched or ambiguous,436,0,False
+LOMBARDIA,PIADENA,name unmatched or ambiguous,1881,0,False
+LOMBARDIA,PIADENADRIZZONA,name unmatched or ambiguous,0,1900,True
+LOMBARDIA,RUINO,name unmatched or ambiguous,413,0,False
+LOMBARDIA,SANGIORGIOBIGARELLO,Istat territorial change,0,5784,True
+LOMBARDIA,SANGIORGIODIMANTOVA,name unmatched or ambiguous,5411,0,False
+LOMBARDIA,SOLBIATE,name unmatched or ambiguous,1479,0,False
+LOMBARDIA,SOLBIATECONCAGNO,name unmatched or ambiguous,0,2331,True
+LOMBARDIA,TORREDEPICENARDI,Istat territorial change,991,1043,True
+LOMBARDIA,VALVERDE,name unmatched or ambiguous,160,0,False
+LOMBARDIA,VENDROGNO,name unmatched or ambiguous,166,0,False
+LOMBARDIA,VERMEZZO,name unmatched or ambiguous,2286,0,False
+LOMBARDIA,VERMEZZOCONZELO,name unmatched or ambiguous,0,3015,True
+LOMBARDIA,ZELOSURRIGONE,name unmatched or ambiguous,1063,0,False
+MARCHE,AUDITORE,name unmatched or ambiguous,951,0,False
+MARCHE,MONTECICCARDO,name unmatched or ambiguous,905,0,False
+MARCHE,MONTECOPIOLO,Istat territorial change,673,0,False
+MARCHE,PESARO,Istat territorial change,55887,49889,True
+MARCHE,SASSOCORVARO,name unmatched or ambiguous,2046,0,False
+MARCHE,SASSOCORVAROAUDITORE,name unmatched or ambiguous,0,2546,True
+MARCHE,SASSOFELTRIO,Istat territorial change,723,0,False
+PIEMONTE,ALAGNAVALSESIA,Istat territorial change,238,363,True
+PIEMONTE,ALICESUPERIORE,name unmatched or ambiguous,405,0,False
+PIEMONTE,BUSCA,Istat territorial change,5598,4951,True
+PIEMONTE,CAMO,name unmatched or ambiguous,85,0,False
+PIEMONTE,CASORZO,name unmatched or ambiguous,324,0,False
+PIEMONTE,CASORZOMONFERRATO,name unmatched or ambiguous,0,285,True
+PIEMONTE,CASTELLANIA,name unmatched or ambiguous,56,0,False
+PIEMONTE,CASTELLANIACOPPI,name unmatched or ambiguous,0,46,True
+PIEMONTE,CASTELLAR,name unmatched or ambiguous,169,0,False
+PIEMONTE,CAVAGLIOSPOCCIA,name unmatched or ambiguous,135,0,False
+PIEMONTE,CERRETOCASTELLO,name unmatched or ambiguous,389,0,False
+PIEMONTE,CUCCAROMONFERRATO,name unmatched or ambiguous,216,0,False
+PIEMONTE,CURSOLOORASSO,name unmatched or ambiguous,54,0,False
+PIEMONTE,FALMENTA,name unmatched or ambiguous,55,0,False
+PIEMONTE,GATTICO,name unmatched or ambiguous,1961,0,False
+PIEMONTE,GATTICOVERUNO,name unmatched or ambiguous,0,2724,True
+PIEMONTE,LU,name unmatched or ambiguous,644,0,False
+PIEMONTE,LUECUCCAROMONFERRATO,name unmatched or ambiguous,0,712,True
+PIEMONTE,LUGNACCO,name unmatched or ambiguous,217,0,False
+PIEMONTE,MEUGLIANO,name unmatched or ambiguous,41,0,False
+PIEMONTE,MOSSO,name unmatched or ambiguous,736,0,False
+PIEMONTE,PECCO,name unmatched or ambiguous,130,0,False
+PIEMONTE,QUAREGNA,name unmatched or ambiguous,857,0,False
+PIEMONTE,QUAREGNACERRETO,name unmatched or ambiguous,0,1076,True
+PIEMONTE,RIVAVALDOBBIA,name unmatched or ambiguous,147,0,False
+PIEMONTE,SALUZZO,Istat territorial change,8814,8266,True
+PIEMONTE,SANTOSTEFANOBELBO,Istat territorial change,2126,1862,True
+PIEMONTE,SOPRANA,name unmatched or ambiguous,400,0,False
+PIEMONTE,TRAUSELLA,name unmatched or ambiguous,53,0,False
+PIEMONTE,TRIVERO,name unmatched or ambiguous,3010,0,False
+PIEMONTE,VALCHIUSA,name unmatched or ambiguous,0,424,True
+PIEMONTE,VALDICHY,name unmatched or ambiguous,0,573,True
+PIEMONTE,VALDILANA,name unmatched or ambiguous,0,4725,True
+PIEMONTE,VALLECANNOBINA,name unmatched or ambiguous,0,193,True
+PIEMONTE,VALLEMOSSO,name unmatched or ambiguous,1614,0,False
+PIEMONTE,VALMALA,name unmatched or ambiguous,36,0,False
+PIEMONTE,VERUNO,name unmatched or ambiguous,1112,0,False
+PIEMONTE,VICOCANAVESE,name unmatched or ambiguous,369,0,False
+PUGLIA,ACQUARICADELCAPO,name unmatched or ambiguous,2381,0,False
+PUGLIA,PRESICCE,name unmatched or ambiguous,2825,0,False
+PUGLIA,PRESICCEACQUARICA,name unmatched or ambiguous,0,3810,True
+SICILIA,MISILISCEMI,Istat territorial change,0,3273,True
+SICILIA,TRAPANI,Istat territorial change,30628,20722,True
+TOSCANA,BARBERINOTAVARNELLE,name unmatched or ambiguous,0,6396,True
+TOSCANA,BARBERINOVALDELSA,name unmatched or ambiguous,2568,0,False
+TOSCANA,TAVARNELLEVALDIPESA,name unmatched or ambiguous,4510,0,False
+TRENTINOALTOADIGE,BORGODANAUNIA,name unmatched or ambiguous,0,1089,True
+TRENTINOALTOADIGE,BREZ,name unmatched or ambiguous,415,0,False
+TRENTINOALTOADIGE,CAGNO,name unmatched or ambiguous,185,0,False
+TRENTINOALTOADIGE,CARANO,name unmatched or ambiguous,583,0,False
+TRENTINOALTOADIGE,CASTELFONDO,name unmatched or ambiguous,328,0,False
+TRENTINOALTOADIGE,CLOZ,name unmatched or ambiguous,338,0,False
+TRENTINOALTOADIGE,DAIANO,name unmatched or ambiguous,337,0,False
+TRENTINOALTOADIGE,FAEDO,name unmatched or ambiguous,387,0,False
+TRENTINOALTOADIGE,FIEALLOSCILIARVILSAMSCHLERN,name unmatched or ambiguous,1551,0,False
+TRENTINOALTOADIGE,FIEALLOSCILIARVOLSAMSCHLERN,name unmatched or ambiguous,0,1377,True
+TRENTINOALTOADIGE,FONDO,name unmatched or ambiguous,739,0,False
+TRENTINOALTOADIGE,FUNESVILLNISS,name unmatched or ambiguous,1106,0,False
+TRENTINOALTOADIGE,FUNESVILLNOSS,name unmatched or ambiguous,0,1038,True
+TRENTINOALTOADIGE,LUSONLSEN,name unmatched or ambiguous,615,0,False
+TRENTINOALTOADIGE,LUSONLUSEN,name unmatched or ambiguous,0,597,True
+TRENTINOALTOADIGE,MALOSCO,name unmatched or ambiguous,208,0,False
+TRENTINOALTOADIGE,MELTINAMILTEN,name unmatched or ambiguous,747,0,False
+TRENTINOALTOADIGE,MELTINAMOLTEN,name unmatched or ambiguous,0,675,True
+TRENTINOALTOADIGE,NAVESANROCCO,name unmatched or ambiguous,815,0,False
+TRENTINOALTOADIGE,NOVELLA,name unmatched or ambiguous,0,1570,True
+TRENTINOALTOADIGE,REVO,name unmatched or ambiguous,668,0,False
+TRENTINOALTOADIGE,RIODIPUSTERIAMHLBACH,name unmatched or ambiguous,1109,0,False
+TRENTINOALTOADIGE,RIODIPUSTERIAMUHLBACH,name unmatched or ambiguous,0,1096,True
+TRENTINOALTOADIGE,ROMALLO,name unmatched or ambiguous,341,0,False
+TRENTINOALTOADIGE,SALORNOSALURN,name unmatched or ambiguous,1722,0,False
+TRENTINOALTOADIGE,SALORNOSULLASTRADADELVINOSALURNANDERWEINSTRASSE,name unmatched or ambiguous,0,1581,True
+TRENTINOALTOADIGE,SANGIOVANNIDIFASSA,name unmatched or ambiguous,0,1608,True
+TRENTINOALTOADIGE,SANMICHELEALLADIGE,Istat territorial change,1552,1845,True
+TRENTINOALTOADIGE,SANTACRISTINAVALGARDENASTCHRISTINAINGRIDEN,name unmatched or ambiguous,975,0,False
+TRENTINOALTOADIGE,SANTACRISTINAVALGARDENASTCHRISTINAINGRODEN,name unmatched or ambiguous,0,757,True
+TRENTINOALTOADIGE,SELVADEIMOLINIMHLWALD,name unmatched or ambiguous,558,0,False
+TRENTINOALTOADIGE,SELVADEIMOLINIMUHLWALD,name unmatched or ambiguous,0,492,True
+TRENTINOALTOADIGE,SELVADIVALGARDENAWOLKENSTEININGRIDEN,name unmatched or ambiguous,1321,0,False
+TRENTINOALTOADIGE,SELVADIVALGARDENAWOLKENSTEININGRODEN,name unmatched or ambiguous,0,1149,True
+TRENTINOALTOADIGE,SNJANDIFASSA,name unmatched or ambiguous,1770,0,False
+TRENTINOALTOADIGE,TERREDADIGE,name unmatched or ambiguous,0,1354,True
+TRENTINOALTOADIGE,TUBRETAUFERSIMMNSTERTAL,name unmatched or ambiguous,305,0,False
+TRENTINOALTOADIGE,TUBRETAUFERSIMMUNSTERTAL,name unmatched or ambiguous,0,270,True
+TRENTINOALTOADIGE,VARENA,name unmatched or ambiguous,437,0,False
+TRENTINOALTOADIGE,VERANOVIRAN,name unmatched or ambiguous,424,0,False
+TRENTINOALTOADIGE,VERANOVORAN,name unmatched or ambiguous,0,408,True
+TRENTINOALTOADIGE,VILLEDIFIEMME,name unmatched or ambiguous,0,1224,True
+TRENTINOALTOADIGE,ZAMBANA,name unmatched or ambiguous,953,0,False
+VALLEDAOSTA,ALLEIN,outside list perimeter,0,0,False
+VALLEDAOSTA,ANTEYSAINTANDRE,outside list perimeter,0,0,False
+VALLEDAOSTA,AOSTA,outside list perimeter,0,0,False
+VALLEDAOSTA,ARNAD,outside list perimeter,0,0,False
+VALLEDAOSTA,ARVIER,outside list perimeter,0,0,False
+VALLEDAOSTA,AVISE,outside list perimeter,0,0,False
+VALLEDAOSTA,AYAS,outside list perimeter,0,0,False
+VALLEDAOSTA,AYMAVILLES,outside list perimeter,0,0,False
+VALLEDAOSTA,BARD,outside list perimeter,0,0,False
+VALLEDAOSTA,BIONAZ,outside list perimeter,0,0,False
+VALLEDAOSTA,BRISSOGNE,outside list perimeter,0,0,False
+VALLEDAOSTA,BRUSSON,outside list perimeter,0,0,False
+VALLEDAOSTA,CHALLANDSAINTANSELME,outside list perimeter,0,0,False
+VALLEDAOSTA,CHALLANDSAINTVICTOR,outside list perimeter,0,0,False
+VALLEDAOSTA,CHAMBAVE,outside list perimeter,0,0,False
+VALLEDAOSTA,CHAMOIS,outside list perimeter,0,0,False
+VALLEDAOSTA,CHAMPDEPRAZ,outside list perimeter,0,0,False
+VALLEDAOSTA,CHAMPORCHER,outside list perimeter,0,0,False
+VALLEDAOSTA,CHARVENSOD,outside list perimeter,0,0,False
+VALLEDAOSTA,CHATILLON,outside list perimeter,0,0,False
+VALLEDAOSTA,COGNE,outside list perimeter,0,0,False
+VALLEDAOSTA,COURMAYEUR,outside list perimeter,0,0,False
+VALLEDAOSTA,DONNAS,outside list perimeter,0,0,False
+VALLEDAOSTA,DOUES,outside list perimeter,0,0,False
+VALLEDAOSTA,EMARSE,outside list perimeter,0,0,False
+VALLEDAOSTA,ETROUBLES,outside list perimeter,0,0,False
+VALLEDAOSTA,FNIS,outside list perimeter,0,0,False
+VALLEDAOSTA,FONTAINEMORE,outside list perimeter,0,0,False
+VALLEDAOSTA,GABY,outside list perimeter,0,0,False
+VALLEDAOSTA,GIGNOD,outside list perimeter,0,0,False
+VALLEDAOSTA,GRESSAN,outside list perimeter,0,0,False
+VALLEDAOSTA,GRESSONEYLATRINITE,outside list perimeter,0,0,False
+VALLEDAOSTA,GRESSONEYSAINTJEAN,outside list perimeter,0,0,False
+VALLEDAOSTA,HONE,outside list perimeter,0,0,False
+VALLEDAOSTA,INTROD,outside list perimeter,0,0,False
+VALLEDAOSTA,ISSIME,outside list perimeter,0,0,False
+VALLEDAOSTA,ISSOGNE,outside list perimeter,0,0,False
+VALLEDAOSTA,JOVENCAN,outside list perimeter,0,0,False
+VALLEDAOSTA,LAMAGDELEINE,outside list perimeter,0,0,False
+VALLEDAOSTA,LASALLE,outside list perimeter,0,0,False
+VALLEDAOSTA,LATHUILE,outside list perimeter,0,0,False
+VALLEDAOSTA,LILLIANES,outside list perimeter,0,0,False
+VALLEDAOSTA,MONTJOVET,outside list perimeter,0,0,False
+VALLEDAOSTA,MORGEX,outside list perimeter,0,0,False
+VALLEDAOSTA,NUS,outside list perimeter,0,0,False
+VALLEDAOSTA,OLLOMONT,outside list perimeter,0,0,False
+VALLEDAOSTA,OYACE,outside list perimeter,0,0,False
+VALLEDAOSTA,PERLOZ,outside list perimeter,0,0,False
+VALLEDAOSTA,POLLEIN,outside list perimeter,0,0,False
+VALLEDAOSTA,PONTBOSET,outside list perimeter,0,0,False
+VALLEDAOSTA,PONTEY,outside list perimeter,0,0,False
+VALLEDAOSTA,PONTSAINTMARTIN,outside list perimeter,0,0,False
+VALLEDAOSTA,PRESAINTDIDIER,outside list perimeter,0,0,False
+VALLEDAOSTA,QUART,outside list perimeter,0,0,False
+VALLEDAOSTA,RHEMESNOTREDAME,outside list perimeter,0,0,False
+VALLEDAOSTA,RHEMESSAINTGEORGES,outside list perimeter,0,0,False
+VALLEDAOSTA,ROISAN,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTCHRISTOPHE,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTDENIS,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTMARCEL,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTNICOLAS,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTOYEN,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTPIERRE,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTRHEMYENBOSSES,outside list perimeter,0,0,False
+VALLEDAOSTA,SAINTVINCENT,outside list perimeter,0,0,False
+VALLEDAOSTA,SARRE,outside list perimeter,0,0,False
+VALLEDAOSTA,TORGNON,outside list perimeter,0,0,False
+VALLEDAOSTA,VALGRISENCHE,outside list perimeter,0,0,False
+VALLEDAOSTA,VALPELLINE,outside list perimeter,0,0,False
+VALLEDAOSTA,VALSAVARENCHE,outside list perimeter,0,0,False
+VALLEDAOSTA,VALTOURNENCHE,outside list perimeter,0,0,False
+VALLEDAOSTA,VERRAYES,outside list perimeter,0,0,False
+VALLEDAOSTA,VERRS,outside list perimeter,0,0,False
+VALLEDAOSTA,VILLENEUVE,outside list perimeter,0,0,False
+VENETO,BARBARANOMOSSANO,name unmatched or ambiguous,0,3077,True
+VENETO,BARBARANOVICENTINO,name unmatched or ambiguous,2468,0,False
+VENETO,BORGOVALBELLUNA,name unmatched or ambiguous,0,6398,True
+VENETO,BORGOVENETO,name unmatched or ambiguous,0,3515,True
+VENETO,CAMPOLONGOSULBRENTA,name unmatched or ambiguous,482,0,False
+VENETO,CISMONDELGRAPPA,name unmatched or ambiguous,524,0,False
+VENETO,COLCERESA,name unmatched or ambiguous,0,3388,True
+VENETO,CONCO,name unmatched or ambiguous,1340,0,False
+VENETO,CRESPANODELGRAPPA,name unmatched or ambiguous,2342,0,False
+VENETO,LENTIAI,name unmatched or ambiguous,1660,0,False
+VENETO,LUSIANA,name unmatched or ambiguous,1600,0,False
+VENETO,LUSIANACONCO,name unmatched or ambiguous,0,2471,True
+VENETO,MASONVICENTINO,name unmatched or ambiguous,2157,0,False
+VENETO,MEGLIADINOSANFIDENZIO,name unmatched or ambiguous,1200,0,False
+VENETO,MEL,name unmatched or ambiguous,3205,0,False
+VENETO,MOLVENA,name unmatched or ambiguous,1622,0,False
+VENETO,MOSSANO,name unmatched or ambiguous,1012,0,False
+VENETO,NEGRAR,name unmatched or ambiguous,10036,0,False
+VENETO,NEGRARDIVALPOLICELLA,name unmatched or ambiguous,0,9217,True
+VENETO,PADERNODELGRAPPA,name unmatched or ambiguous,1215,0,False
+VENETO,PIEVEDELGRAPPA,name unmatched or ambiguous,0,3016,True
+VENETO,SALETTO,name unmatched or ambiguous,1687,0,False
+VENETO,SANNAZARIO,name unmatched or ambiguous,969,0,False
+VENETO,SANTAMARGHERITADADIGE,name unmatched or ambiguous,1373,0,False
+VENETO,TRICHIANA,name unmatched or ambiguous,2747,0,False
+VENETO,VALBRENTA,name unmatched or ambiguous,0,2443,True
+VENETO,VALSTAGNA,name unmatched or ambiguous,1019,0,False

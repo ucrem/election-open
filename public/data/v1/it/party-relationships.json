@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "country": "IT",
-  "checkedOn": "2026-12-09",
+  "checkedOn": "2026-12-10",
   "parties": {
     "it-ir-03": {
       "ideology": {
@@ -45,6 +45,50 @@
         "status": "unknown"
       }
     },
+    "it-ir-51": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "unknown"
+      },
+      "group": {
+        "status": "verified",
+        "kind": "parliamentary-group",
+        "chamber": "chamber",
+        "legislature": 19,
+        "observedOn": "2026-12-10",
+        "value": "Azione – Popolari Europeisti Riformatori – Renew Europe",
+        "source": "https://www.camera.it/Leg19/46"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    },
+    "it-ir-52": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "verified",
+        "kind": "political-cooperation",
+        "observedOn": "2026-11-07",
+        "value": "Tavolo per il programma comune del centrosinistra",
+        "source": "https://www.piueuropa.eu/centrosinistra_avviato_il_tavolo_per_il_programma_comune_obiettivo_concludere_entro_novembre"
+      },
+      "group": {
+        "status": "verified",
+        "kind": "parliamentary-group",
+        "chamber": "chamber",
+        "legislature": 19,
+        "observedOn": "2026-12-10",
+        "value": "Italia Viva – Casa Riformista",
+        "source": "https://www.camera.it/Leg19/46"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    },
     "it-ir-63": {
       "ideology": {
         "status": "verified",
@@ -69,6 +113,26 @@
         "legislature": 19,
         "observedOn": "2026-12-09",
         "value": "Movimento 5 Stelle",
+        "source": "https://www.camera.it/Leg19/46"
+      },
+      "majority": {
+        "status": "unknown"
+      }
+    },
+    "it-ir-78": {
+      "ideology": {
+        "status": "unknown"
+      },
+      "coalition": {
+        "status": "unknown"
+      },
+      "group": {
+        "status": "verified",
+        "kind": "mixed-group-component",
+        "chamber": "chamber",
+        "legislature": 19,
+        "observedOn": "2026-12-10",
+        "value": "Futuro Nazionale Vannacci – Free",
         "source": "https://www.camera.it/Leg19/46"
       },
       "majority": {

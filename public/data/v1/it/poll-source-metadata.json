@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "country": "IT",
-  "verifiedOn": "2026-12-09",
+  "verifiedOn": "2026-12-10",
   "reviews": [
     {
       "seriesId": "only-numbers-rti",
@@ -1989,6 +1989,42 @@
           "denominator": "expressed-or-valid-vote",
           "nonExpressedShare": 33.5,
           "components": null
+        }
+      ]
+    },
+    {
+      "documentId": null,
+      "depositId": 14487,
+      "sourceUrl": "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+      "pcmSha256": "5fb8694bc5b33a786229d0e5d276159fa31af8a06626a6adf0dd03dfe13616cb",
+      "pcmPublishedAt": "2026-12-02",
+      "pcmSubmittedAt": "2026-12-03",
+      "publisherPublishedAt": null,
+      "firstPublishedAt": null,
+      "firstSeenAt": null,
+      "validatedAt": null,
+      "question": {
+        "type": "party-vote",
+        "text": "INTENZIONI DI VOTO",
+        "sourcePage": 2,
+        "scenarioId": null,
+        "denominator": "expressed-or-valid-vote",
+        "effectiveSampleSize": null,
+        "declaredSampleSize": 513,
+        "sampleKind": "declared-total-sample",
+        "nonExpressedKind": "undecided-and-abstention",
+        "nonExpressedBase": null,
+        "components": null
+      },
+      "validFrom": "2026-11-30",
+      "validThrough": "2026-11-30",
+      "sourceSeries": "piepoli-national",
+      "separateBallots": [
+        {
+          "type": "coalition-list-sum",
+          "sourcePage": 2,
+          "denominator": "expressed-or-valid-vote",
+          "nonExpressedShare": 27
         }
       ]
     },
