@@ -15,6 +15,12 @@ def test_official_readings_and_fiducia_are_present_without_disclosing_secret_bal
         [1, 2, 3, 3, 3, 3], [1, 2],
     ]
     assert histories[0][1]["totals"] == {"for": 113, "against": 71, "abstained": 2}
+    senate_final = histories[0][1]
+    assert {position: len(names) for position, names in senate_final["individualVotes"].items()} == senate_final["totals"]
+    assert {
+        position: sum(group[position] for group in senate_final["groups"])
+        for position in senate_final["totals"]
+    } == senate_final["totals"]
     assert histories[1][1]["stage"] == "confidence"
     assert histories[1][1]["totals"] == {"for": 109, "against": 69, "abstained": 1}
     secret_finals = [event for event in histories[0] if event["chamber"] == "chamber" and event["stage"] == "final"]
