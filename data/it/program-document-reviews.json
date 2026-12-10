@@ -74,6 +74,36 @@
     "date": "2026-12-10",
     "recordSha256": "312bb390dd0645c07509357410a3117a78866de6a371e3ac18c4c3476369cc91"
   },
+  "centrosinistra-cedolare": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "f9ec1e566dccacb178242577a7810f36b71625c00f72cd2c9efef81f9fd6e28a"
+  },
+  "centrosinistra-congedo-paternita": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "ce432c0e37d94d324593d591732a42028086e568e55140e75d6cf78888dd7b29"
+  },
+  "centrosinistra-contributo-piu-uno": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "d22ae01130c0de7833071a27210e6fc81dc0937b680b70de691fb68c3c3a0594"
+  },
+  "centrosinistra-emendamento-salario": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "a9282775a54d974df1091a3ca13b4d9b82466f2ccc35cf77152c40b4d48b9357"
+  },
+  "centrosinistra-finanziamento-sanita": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "0671824864f664e29b20896eed622f9068563ab173818c0015a1347573c33080"
+  },
+  "centrosinistra-tavoli": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "1fda6b1b560847af0537f339a1a4c98bcc277f7d64578dcfbe7f02da8a88eb22"
+  },
   "dc-efficienza-energetica": {
     "status": "partial",
     "date": "2026-12-10",
@@ -448,6 +478,11 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "ea9369338e7cc91c9370119baf9a2df36ac0a1359b746963e6e27e50fc5a9379"
+  },
+  "pd-fondo-affitto": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "9b621ad029ea63238cfc6f4dac7dba5dcd3e76e7228e995458864f49d265c718"
   },
   "pd-sanita-pubblica": {
     "status": "verified",
