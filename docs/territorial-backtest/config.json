@@ -105,50 +105,18 @@
         "PARTITO DEMOCRATICO",
         "PARTITO DEMOCRATICO - ITALIA DEMOCRATICA E PROGRESSISTA"
       ],
-      "m5s": [
-        "MOVIMENTO 5 STELLE",
-        "MOVIMENTO 5 STELLE"
-      ],
-      "lega": [
-        "LEGA",
-        "LEGA PER SALVINI PREMIER"
-      ],
-      "fi": [
-        "FORZA ITALIA",
-        "FORZA ITALIA"
-      ],
-      "europa": [
-        "+EUROPA",
-        "+EUROPA"
-      ],
-      "avs": [
-        null,
-        "ALLEANZA VERDI E SINISTRA"
-      ],
-      "azione-iv": [
-        null,
-        "AZIONE - ITALIA VIVA - CALENDA"
-      ],
-      "italexit": [
-        null,
-        "ITALEXIT PER L'ITALIA"
-      ],
-      "nm": [
-        null,
-        "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"
-      ],
-      "ic": [
-        null,
-        "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"
-      ],
-      "up": [
-        null,
-        "UNIONE POPOLARE CON DE MAGISTRIS"
-      ]
+      "m5s": ["MOVIMENTO 5 STELLE", "MOVIMENTO 5 STELLE"],
+      "lega": ["LEGA", "LEGA PER SALVINI PREMIER"],
+      "fi": ["FORZA ITALIA", "FORZA ITALIA"],
+      "europa": ["+EUROPA", "+EUROPA"],
+      "avs": [null, "ALLEANZA VERDI E SINISTRA"],
+      "azione-iv": [null, "AZIONE - ITALIA VIVA - CALENDA"],
+      "italexit": [null, "ITALEXIT PER L'ITALIA"],
+      "nm": [null, "NOI MODERATI/LUPI - TOTI - BRUGNARO - UDC"],
+      "ic": [null, "IMPEGNO CIVICO LUIGI DI MAIO - CENTRO DEMOCRATICO"],
+      "up": [null, "UNIONE POPOLARE CON DE MAGISTRIS"]
     },
-    "skipRegions": [
-      "VALLE D'AOSTA"
-    ],
+    "skipRegions": ["VALLE D'AOSTA"],
     "territorialChanges": [
       "Corigliano-Rossano",
       "Alagna Valsesia",
@@ -168,50 +136,17 @@
   },
   "europe": {
     "lists": {
-      "fdi": [
-        "FRATELLI D'ITALIA",
-        "FRATELLI D'ITALIA"
-      ],
-      "pd": [
-        "PARTITO DEMOCRATICO",
-        "PARTITO DEMOCRATICO"
-      ],
-      "m5s": [
-        "MOVIMENTO 5 STELLE",
-        "MOVIMENTO 5 STELLE"
-      ],
-      "lega": [
-        "LEGA SALVINI PREMIER",
-        "LEGA SALVINI PREMIER"
-      ],
-      "fi-nm": [
-        "FORZA ITALIA",
-        "FORZA ITALIA - NOI MODERATI - PPE"
-      ],
-      "avs": [
-        null,
-        "ALLEANZA VERDI E SINISTRA"
-      ],
-      "azione": [
-        null,
-        "AZIONE - SIAMO EUROPEI"
-      ],
-      "sue": [
-        null,
-        "STATI UNITI D'EUROPA"
-      ],
-      "liberta": [
-        null,
-        "LIBERTA'"
-      ],
-      "ptd": [
-        null,
-        "PACE TERRA DIGNITA'"
-      ],
-      "ap": [
-        null,
-        "ALTERNATIVA POPOLARE"
-      ]
+      "fdi": ["FRATELLI D'ITALIA", "FRATELLI D'ITALIA"],
+      "pd": ["PARTITO DEMOCRATICO", "PARTITO DEMOCRATICO"],
+      "m5s": ["MOVIMENTO 5 STELLE", "MOVIMENTO 5 STELLE"],
+      "lega": ["LEGA SALVINI PREMIER", "LEGA SALVINI PREMIER"],
+      "fi-nm": ["FORZA ITALIA", "FORZA ITALIA - NOI MODERATI - PPE"],
+      "avs": [null, "ALLEANZA VERDI E SINISTRA"],
+      "azione": [null, "AZIONE - SIAMO EUROPEI"],
+      "sue": [null, "STATI UNITI D'EUROPA"],
+      "liberta": [null, "LIBERTA'"],
+      "ptd": [null, "PACE TERRA DIGNITA'"],
+      "ap": [null, "ALTERNATIVA POPOLARE"]
     },
     "skipRegions": [],
     "territorialChanges": [
@@ -236,12 +171,5 @@
     "maxIterations": 500,
     "maxAbsoluteColumnErrorVotes": 0.01
   },
-  "percentiles": [
-    50,
-    75,
-    90,
-    95,
-    99,
-    100
-  ]
+  "percentiles": [50, 75, 90, 95, 99, 100]
 }
