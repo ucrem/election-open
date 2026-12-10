@@ -1,19 +1,10 @@
 "use client";
 
-import {
-  BadgeCheck,
-  ChevronDown,
-  CircleAlert,
-  Copy,
-  Database,
-  GitCompareArrows,
-  LoaderCircle,
-  RotateCcw,
-  Upload,
-} from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, Copy, LoaderCircle } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import type { CoalitionComposition } from "@/lib/coalition-composition";
 import { normalizeLabel } from "@/lib/electoral-lists";
+import tableStyles from "./poll-table.module.css";
 import styles from "./publication-controls.module.css";
 
 export type PublicationVersion = {
@@ -51,25 +42,24 @@ function PollDate({ date }: { date: string }) {
   return <time dateTime={date}>{italianDate.format(new Date(date))}</time>;
 }
 
-function PublicationVersionCard({
+function PublicationVersionRow({
   label,
   version,
-  candidate,
+  status,
+  state,
   onCopy,
 }: {
   label: string;
   version: PublicationVersion | null | undefined;
-  candidate?: boolean;
+  status: string;
+  state?: "ready" | "incomplete";
   onCopy: (feedback: Feedback) => void;
 }) {
   return (
-    <div className={candidate ? styles.candidateVersion : styles.version}>
-      <div className={styles.versionLabel}>{label}</div>
-      {version ? (
-        <>
-          <p>
-            Sondaggi al <PollDate date={version.latestPollPublishedAt} />
-          </p>
+    <tr>
+      <th scope="row">
+        <span className={styles.versionLabel}>{label}</span>
+        {version && (
           <button
             className={styles.copy}
             type="button"
@@ -90,17 +80,23 @@ function PublicationVersionCard({
             }}
           >
             <Copy size={14} aria-hidden="true" />
-            <code>{version.publicationId.slice(0, 12)}</code>
+            <code>{version.publicationId.slice(0, 8)}</code>
           </button>
-        </>
-      ) : (
-        <p>Archivio precedente</p>
-      )}
-    </div>
+        )}
+      </th>
+      <td>
+        {version ? <PollDate date={version.latestPollPublishedAt} /> : "—"}
+      </td>
+      <td>
+        <span className={styles.status} data-state={state}>
+          {status}
+        </span>
+      </td>
+    </tr>
   );
 }
 
-function CoalitionReviewForm({
+function CoalitionReviewRow({
   poll,
   busy,
   save,
@@ -110,6 +106,8 @@ function CoalitionReviewForm({
   save: (composition: CoalitionComposition) => void;
 }) {
   const available = poll.composition;
+  const [expanded, setExpanded] = useState(false);
+  const formId = useId();
   const [positions, setPositions] = useState(() => {
     const left = new Set(available?.centreLeft.map(normalizeLabel));
     const right = new Set(available?.centreRight.map(normalizeLabel));
@@ -121,91 +119,137 @@ function CoalitionReviewForm({
   const [source, setSource] = useState(available?.source ?? poll.source ?? "");
 
   return (
-    <details className={styles.poll}>
-      <summary className={styles.disclosure}>
-        <span className={styles.pollMeta}>
-          <strong>{poll.pollster}</strong>
-          <span>
+    <>
+      <tr>
+        <th scope="row">
+          {poll.pollster}
+          <span className={styles.meta}>
             {poll.commissioner && poll.commissioner + " · "}
             <PollDate date={poll.publishedAt} />
           </span>
-        </span>
-        <span className={available ? styles.onlineBadge : styles.pendingBadge}>
-          {available ? "Verificata" : "Da verificare"}
-        </span>
-        <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
-      </summary>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          save({
-            source: source.trim(),
-            centreLeft: poll.labels.filter(
-              (_, index) => positions[index] === "centreLeft",
-            ),
-            centreRight: poll.labels.filter(
-              (_, index) => positions[index] === "centreRight",
-            ),
-          });
-        }}
-      >
-        <fieldset
-          disabled={busy}
-          className={styles.reviewForm}
-          aria-label="Composizione documentata delle coalizioni"
-        >
-          <label className={styles.field}>
-            Fonte della composizione
-            <input
-              type="url"
-              required
-              pattern="https://.+"
-              placeholder="https://"
-              value={source}
-              onChange={(event) => setSource(event.target.value)}
-            />
-          </label>
-          <div className={styles.listFields}>
-            {poll.labels.map((label, index) => (
-              <label className={styles.field} key={label}>
-                {label}
-                <select
-                  value={positions[index]}
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    if (
-                      value !== "" &&
-                      value !== "centreLeft" &&
-                      value !== "centreRight"
-                    )
-                      return;
-                    setPositions((current) =>
-                      current.map((position, option) =>
-                        option === index ? value : position,
-                      ),
-                    );
-                  }}
-                >
-                  <option value="">Fuori dalle due coalizioni</option>
-                  <option value="centreLeft">Centrosinistra</option>
-                  <option value="centreRight">Centrodestra</option>
-                </select>
-              </label>
-            ))}
-          </div>
-          <button
-            type="submit"
-            className="admin-secondary"
-            disabled={
-              !positions.includes("centreLeft") ||
-              !positions.includes("centreRight")
-            }
+        </th>
+        <td>
+          <span
+            className={styles.status}
+            data-state={available ? "ready" : "incomplete"}
           >
-            Salva composizione
+            {available ? "Verificata" : "Da verificare"}
+          </span>
+        </td>
+        <td className={styles.rowAction}>
+          <button
+            type="button"
+            className="admin-secondary"
+            aria-expanded={expanded}
+            aria-controls={expanded ? formId : undefined}
+            aria-label={
+              (expanded ? "Chiudi" : "Apri") +
+              " composizione " +
+              poll.pollster +
+              " del " +
+              italianDate.format(new Date(poll.publishedAt))
+            }
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "Chiudi" : "Apri"}
           </button>
-        </fieldset>
-      </form>
-    </details>
+        </td>
+      </tr>
+      {expanded && (
+        <tr id={formId}>
+          <td colSpan={3}>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                save({
+                  source: source.trim(),
+                  centreLeft: poll.labels.filter(
+                    (_, index) => positions[index] === "centreLeft",
+                  ),
+                  centreRight: poll.labels.filter(
+                    (_, index) => positions[index] === "centreRight",
+                  ),
+                });
+              }}
+            >
+              <fieldset
+                disabled={busy}
+                className={styles.reviewForm}
+                aria-label="Composizione documentata delle coalizioni"
+              >
+                <label className={styles.field}>
+                  Fonte della composizione
+                  <input
+                    type="url"
+                    required
+                    pattern="https://.+"
+                    placeholder="https://"
+                    value={source}
+                    onChange={(event) => setSource(event.target.value)}
+                  />
+                </label>
+                <div className={tableStyles.tableScroll}>
+                  <table className={`${tableStyles.table} ${styles.table}`}>
+                    <caption className="sr-only">
+                      Attribuzione delle liste
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Lista</th>
+                        <th scope="col">Coalizione</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {poll.labels.map((label, index) => (
+                        <tr key={label}>
+                          <th scope="row">{label}</th>
+                          <td>
+                            <select
+                              aria-label={label}
+                              value={positions[index]}
+                              onChange={(event) => {
+                                const value = event.target.value;
+                                if (
+                                  value !== "" &&
+                                  value !== "centreLeft" &&
+                                  value !== "centreRight"
+                                )
+                                  return;
+                                setPositions((current) =>
+                                  current.map((position, option) =>
+                                    option === index ? value : position,
+                                  ),
+                                );
+                              }}
+                            >
+                              <option value="">
+                                Fuori dalle due coalizioni
+                              </option>
+                              <option value="centreLeft">Centrosinistra</option>
+                              <option value="centreRight">Centrodestra</option>
+                            </select>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <button
+                  type="submit"
+                  className="admin-secondary"
+                  disabled={
+                    !positions.includes("centreLeft") ||
+                    !positions.includes("centreRight")
+                  }
+                >
+                  Salva composizione
+                </button>
+              </fieldset>
+            </form>
+          </td>
+        </tr>
+      )}
+    </>
   );
 }
 
@@ -230,6 +274,7 @@ export function PublicationControls({
 }: {
   initialActive: PublicationVersion | null | undefined;
 }) {
+  const verifyButton = useRef<HTMLButtonElement>(null);
   const [active, setActive] = useState(initialActive);
   const [candidate, setCandidate] = useState<Candidate>();
   const [rollback, setRollback] = useState("");
@@ -351,133 +396,109 @@ export function PublicationControls({
     candidate && candidate.manifest.publicationId === candidate.expected;
   const pending =
     candidate?.coalitionPolls.filter((poll) => !poll.composition).length ?? 0;
+  const candidateStatus = pending
+    ? pending === 1
+      ? "1 composizione da verificare"
+      : pending + " composizioni da verificare"
+    : online
+      ? "Già online"
+      : "Pronta da pubblicare";
   const verifying = busy === "validate";
 
   return (
-    <section className={styles.panel} aria-labelledby="publication-title">
-      <header className={styles.header}>
-        <span className={styles.featureIcon}>
-          <Database size={22} aria-hidden="true" />
-        </span>
-        <div className={styles.heading}>
-          <h2 id="publication-title">Pubblicazione dei dati</h2>
-          <div className={styles.liveVersion}>
-            {active ? (
-              <>
-                <span className={styles.onlineBadge}>
-                  <span className={styles.dot} aria-hidden="true" />
-                  Online
-                </span>
-                <span>
-                  Sondaggi al <PollDate date={active.latestPollPublishedAt} />
-                </span>
-              </>
-            ) : active === null ? (
-              "Archivio precedente online"
-            ) : (
-              "Stato della versione online da verificare"
-            )}
-          </div>
-        </div>
-        <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={`${candidate ? "admin-secondary" : "admin-primary"} ${styles.action}`}
-            onClick={() => void submit("validate")}
-            disabled={Boolean(busy)}
-            aria-expanded={Boolean(candidate)}
-            aria-controls={candidate ? "publication-candidate" : undefined}
-          >
-            {verifying ? (
-              <LoaderCircle
-                className={styles.spinner}
-                size={17}
-                aria-hidden="true"
-              />
-            ) : (
-              <GitCompareArrows size={17} aria-hidden="true" />
-            )}
-            {verifying
-              ? "Verifica in corso…"
-              : candidate
-                ? "Verifica di nuovo"
-                : "Verifica versione"}
-          </button>
-          {candidate && (
-            <button
-              type="button"
-              className={styles.textButton}
-              onClick={() => setCandidate(undefined)}
-              disabled={Boolean(busy)}
-              aria-controls="publication-candidate"
-            >
-              Chiudi dettagli
-            </button>
+    <section
+      className={`admin-catalog ${styles.panel}`}
+      aria-labelledby="publication-title"
+    >
+      <header className={`admin-catalog-heading ${styles.header}`}>
+        <h2 id="publication-title">Pubblicazione dei dati</h2>
+        <button
+          ref={verifyButton}
+          type="button"
+          className="admin-secondary"
+          onClick={() => void submit("validate")}
+          disabled={Boolean(busy)}
+          aria-controls="publication-versions"
+        >
+          {verifying && (
+            <LoaderCircle
+              className={styles.spinner}
+              size={17}
+              aria-hidden="true"
+            />
           )}
-        </div>
+          {verifying ? "Verifica in corso…" : "Verifica versione"}
+        </button>
       </header>
+      <div className={tableStyles.tableScroll}>
+        <table
+          id="publication-versions"
+          className={`${tableStyles.table} ${styles.table} ${styles.versions}`}
+          aria-busy={verifying}
+        >
+          <caption className="sr-only">Versioni dei dati</caption>
+          <thead>
+            <tr>
+              <th scope="col">Versione</th>
+              <th scope="col">Ultimo sondaggio</th>
+              <th scope="col">Stato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <PublicationVersionRow
+              label="Online"
+              version={active}
+              status={
+                active
+                  ? "Pubblicata"
+                  : active === null
+                    ? "Archivio precedente"
+                    : "Da verificare"
+              }
+              state={active ? "ready" : undefined}
+              onCopy={setFeedback}
+            />
+            {candidate && (
+              <PublicationVersionRow
+                label="Candidata"
+                version={candidate.manifest}
+                status={candidateStatus}
+                state={pending ? "incomplete" : "ready"}
+                onCopy={setFeedback}
+              />
+            )}
+          </tbody>
+        </table>
+      </div>
       {feedback && (
         <p
           className={feedback.error ? styles.error : styles.feedback}
           role={feedback.error ? "alert" : "status"}
         >
-          {feedback.error ? (
-            <CircleAlert size={18} aria-hidden="true" />
-          ) : (
-            <BadgeCheck size={18} aria-hidden="true" />
-          )}
           {feedback.message}
         </p>
       )}
       {candidate && (
-        <div id="publication-candidate" className={styles.body}>
-          <div className={styles.comparison}>
-            <PublicationVersionCard
-              label="Versione online"
-              version={candidate.active}
-              onCopy={setFeedback}
-            />
-            <PublicationVersionCard
-              label="Versione candidata"
-              version={candidate.manifest}
-              candidate
-              onCopy={setFeedback}
-            />
-          </div>
-          <div className={styles.decision}>
-            <p
-              className={pending ? styles.pending : styles.readiness}
-              role="status"
+        <div className={styles.body}>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={() => {
+                setCandidate(undefined);
+                verifyButton.current?.focus();
+              }}
+              disabled={Boolean(busy)}
             >
-              {pending ? (
-                <CircleAlert size={18} aria-hidden="true" />
-              ) : (
-                <BadgeCheck size={18} aria-hidden="true" />
-              )}
-              {pending
-                ? pending === 1
-                  ? "1 composizione da verificare per pubblicare"
-                  : pending + " composizioni da verificare per pubblicare"
-                : online
-                  ? "La versione candidata è già online"
-                  : "Pronta da pubblicare"}
-            </p>
+              Chiudi confronto
+            </button>
             {!online && (
               <button
                 type="button"
-                className={`admin-primary ${styles.action} ${styles.publish}`}
+                className={`admin-primary ${styles.publish}`}
                 onClick={() => void submit("publish")}
                 disabled={Boolean(busy) || pending > 0}
               >
-                {busy === "publish" ? (
-                  <LoaderCircle
-                    className={styles.spinner}
-                    size={17}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Upload size={17} aria-hidden="true" />
-                )}
                 {busy === "publish"
                   ? "Pubblicazione in corso…"
                   : "Pubblica versione"}
@@ -485,47 +506,58 @@ export function PublicationControls({
             )}
           </div>
           {candidate.coalitionPolls.length > 0 && (
-            <details className={styles.details} open={pending > 0}>
+            <details open={pending > 0}>
               <summary className={styles.disclosure}>
                 <span>Composizione delle coalizioni</span>
-                <ChevronDown
-                  className={styles.chevron}
-                  size={16}
-                  aria-hidden="true"
-                />
+                <ChevronDown size={16} aria-hidden="true" />
               </summary>
-              <div className={styles.polls}>
-                {[...candidate.coalitionPolls]
-                  .sort(
-                    (a, b) =>
-                      Number(Boolean(a.composition)) -
-                      Number(Boolean(b.composition)),
-                  )
-                  .map((poll) => (
-                    <CoalitionReviewForm
-                      key={JSON.stringify([
-                        poll.documentId,
-                        poll.publishedAt,
-                        poll.ballotHash,
-                        poll.composition,
-                      ])}
-                      poll={poll}
-                      busy={Boolean(busy)}
-                      save={(composition) => void saveReview(poll, composition)}
-                    />
-                  ))}
+              <div
+                className={`${tableStyles.tableScroll} ${styles.reviewTable}`}
+              >
+                <table className={`${tableStyles.table} ${styles.table}`}>
+                  <caption className="sr-only">
+                    Composizione delle coalizioni
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Rilevazione</th>
+                      <th scope="col">Stato</th>
+                      <th scope="col" className={styles.rowAction}>
+                        Azioni
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...candidate.coalitionPolls]
+                      .sort(
+                        (a, b) =>
+                          Number(Boolean(a.composition)) -
+                          Number(Boolean(b.composition)),
+                      )
+                      .map((poll) => (
+                        <CoalitionReviewRow
+                          key={JSON.stringify([
+                            poll.documentId,
+                            poll.publishedAt,
+                            poll.ballotHash,
+                            poll.composition,
+                          ])}
+                          poll={poll}
+                          busy={Boolean(busy)}
+                          save={(composition) =>
+                            void saveReview(poll, composition)
+                          }
+                        />
+                      ))}
+                  </tbody>
+                </table>
               </div>
             </details>
           )}
-          <details className={styles.details}>
+          <details>
             <summary className={styles.disclosure}>
-              <RotateCcw size={16} aria-hidden="true" />
               <span>Ripristina una versione precedente</span>
-              <ChevronDown
-                className={styles.chevron}
-                size={16}
-                aria-hidden="true"
-              />
+              <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <form
               className={styles.rollback}
