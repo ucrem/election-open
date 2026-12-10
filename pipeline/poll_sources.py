@@ -256,17 +256,20 @@ def main():
     channel_ids = list(dict.fromkeys(args.channel or CHANNELS))
     known_urls = {channel: set() for channel in channel_ids}
     known_waves = {channel: set() for channel in channel_ids}
+    existing_waves = set()
     if args.record:
         rpc("configure_poll_source_series", {"p_series": list(SERIES.values())})
         if not args.include_history:
             for wave in rpc("admin_poll_sources")["waves"]:
+                existing_waves.add((wave["series"], wave["surveyDate"]))
                 for publication in wave["publications"]:
                     channel = publication["source"]
                     if channel in known_urls:
                         known_urls[channel].add(publication["url"])
                         known_waves[channel].add(wave["surveyDate"])
     specialized = {"la7": la7_reports, "swg": swg_reports}
-    errors = review = 0
+    errors = 0
+    observed_waves = set()
     with ThreadPoolExecutor(max_workers=10) as pool:
         checks = {}
         for channel in channel_ids:
@@ -284,21 +287,25 @@ def main():
             channel = checks[future]
             reports, error = future.result()
             errors += bool(error)
-            review += len(reports)
             if channel == "la7" and args.include_history:
                 reports = [report for report in reports if report["surveyDate"] != PILOT["surveyDate"]]
                 reports.append(PILOT)
             reports = source_transcriptions(channel, reports, include_history=args.include_history)
             reports = list({report["surveyDate"]: report for report in reversed(reports)}.values())
+            series = CHANNELS[channel]["series"]
+            observed_waves.update((series, report["surveyDate"]) for report in reports)
             if args.record:
                 rpc("save_poll_source_check", {
                     "p_source": channel, "p_checked_at": checked_at,
-                    "p_reports": [{**report, "series": CHANNELS[channel]["series"]} for report in reports],
+                    "p_reports": [{**report, "series": series} for report in reports],
                     "p_error": error,
                 })
             print(f"{channel}: {[(row['surveyDate'], len(row.get('results', []))) for row in reports]}", flush=True)
-    write_acquisition_status(args.status_report, complete=not errors, errors=errors,
-                             new=None if args.include_history else review, review=review)
+    write_acquisition_status(
+        args.status_report, complete=not errors, errors=errors,
+        new=len(observed_waves - existing_waves) if args.record and not args.include_history else None,
+        review=len(observed_waves),
+    )
 
 
 if __name__ == "__main__":
