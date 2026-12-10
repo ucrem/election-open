@@ -1,0 +1,367 @@
+.panel {
+  margin-bottom: 1.15rem;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--admin-border);
+  border-radius: 0.9rem;
+  background: linear-gradient(110deg, #16312f, var(--admin-surface) 34%);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.featureIcon {
+  display: grid;
+  width: 2.85rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #37635e;
+  border-radius: 0.72rem;
+  background: #193937;
+  color: var(--admin-accent);
+}
+
+.heading h2 {
+  margin: 0;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 1.06rem;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.liveVersion,
+.headerActions,
+.decision {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.liveVersion {
+  margin-top: 0.3rem;
+  color: var(--admin-muted);
+  font-size: 0.83rem;
+  line-height: 1.35;
+}
+
+.onlineBadge,
+.pendingBadge {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #1d433b;
+  color: #a4ead6;
+  font-size: 0.71rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pendingBadge {
+  background: #413421;
+  color: #ffda92;
+}
+
+.dot {
+  width: 0.39rem;
+  height: 0.39rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.panel .action {
+  min-height: 2.7rem;
+  margin: 0;
+  padding-inline: 0.9rem;
+  white-space: nowrap;
+}
+
+.panel button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+
+.textButton,
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2rem;
+  border-radius: 0.35rem;
+  color: var(--admin-muted);
+  font-size: 0.81rem;
+  font-weight: 590;
+}
+
+.textButton {
+  min-height: 2.65rem;
+  padding-inline: 0.5rem;
+}
+
+.textButton:hover,
+.copy:hover {
+  color: var(--admin-accent);
+}
+
+.body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--admin-border);
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.version,
+.candidateVersion {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem 0.45rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.65rem;
+  background: var(--admin-input-bg);
+}
+
+.candidateVersion {
+  border-color: #37635e;
+  background: #132a30;
+}
+
+.versionLabel {
+  color: var(--admin-muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.comparison p {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 620;
+}
+
+.decision {
+  justify-content: space-between;
+  min-height: 2.7rem;
+  padding: 0.05rem 0.15rem;
+}
+
+.readiness,
+.pending,
+.feedback,
+.error {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: #a4ead6;
+  font-size: 0.85rem;
+  font-weight: 590;
+}
+
+.pending {
+  color: #ffda92;
+}
+
+.feedback,
+.error {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #37635e;
+  border-radius: 0.6rem;
+  background: #132f31;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  border-color: #67434d;
+  background: #302129;
+  color: var(--admin-danger);
+}
+
+.panel svg {
+  flex-shrink: 0;
+}
+
+.details,
+.poll {
+  min-width: 0;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.65rem;
+  background: var(--admin-input-bg);
+}
+
+.disclosure {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.8rem;
+  color: var(--admin-text);
+  font-size: 0.85rem;
+  font-weight: 620;
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > .chevron {
+  margin-inline-start: auto;
+  color: var(--admin-muted);
+}
+
+details[open] > .disclosure > .chevron {
+  transform: rotate(180deg);
+}
+
+.disclosure:hover {
+  color: var(--admin-accent);
+}
+
+.polls {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0 0.65rem 0.65rem;
+}
+
+.poll {
+  background: var(--admin-surface);
+}
+
+.pollMeta {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.1rem;
+  overflow-wrap: anywhere;
+}
+
+.pollMeta > span {
+  color: var(--admin-muted);
+  font-size: 0.77rem;
+  font-weight: 450;
+}
+
+.reviewForm,
+.rollback {
+  display: grid;
+  align-items: end;
+  gap: 0.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.3rem 0.8rem 0.8rem;
+  border: 0;
+}
+
+.reviewForm {
+  max-width: 56rem;
+  padding-top: 0.6rem;
+}
+
+.listFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 0.55rem 0.75rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  align-content: end;
+  gap: 0.28rem;
+  color: var(--admin-muted);
+  font-size: 0.79rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 0.45rem;
+  background: var(--admin-input-bg);
+  color: var(--admin-text);
+  font-size: 0.85rem;
+  font-weight: 450;
+}
+
+.rollback {
+  grid-template-columns: minmax(0, 26rem) auto;
+  justify-content: start;
+}
+
+.reviewForm button,
+.rollback button {
+  justify-self: start;
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .headerActions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 490px) {
+  .headerActions {
+    gap: 0.4rem;
+  }
+
+  .headerActions .action {
+    flex: 1 1 auto;
+  }
+
+  .decision {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .comparison,
+  .rollback {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .liveVersion {
+    gap: 0.35rem 0.5rem;
+  }
+}
