@@ -59,22 +59,92 @@ const payload = {
   history,
   programs,
 };
+const source = current.polls.find((row) => row.documentId === 14482);
+const nextDate = "2026-12-04";
+const nextPoll = {
+  ...source,
+  documentId: 9000000,
+  title: "Rilevazione sintetica CI",
+  fieldworkStart: "2026-12-03",
+  fieldworkEnd: "2026-12-03",
+  publishedAt: nextDate,
+  coalitionComposition: undefined,
+  coalitionBallot: undefined,
+  results: source.results.map((row) => {
+    const shift =
+      row.partyId === "it-ir-04" ? 3 : row.partyId === "it-ir-29" ? -3 : 0;
+    return { ...row, share: row.share + shift };
+  }),
+};
+const reviews = current.polls
+  .filter(({ coalitionComposition }) => coalitionComposition)
+  .map(({ documentId, publishedAt, coalitionComposition }) => ({
+    documentId,
+    publishedAt,
+    composition: coalitionComposition,
+  }));
+let selectedId = active.publicationId;
+const stored = new Map([
+  [active.publicationId, { manifest: active, payload }],
+  [past.publicationId, { manifest: past, payload }],
+]);
+
 const sqlProxy = createServer(async (req, res) => {
   try {
-    assert.equal(req.url, "/rest/v1/rpc/read_site_publication");
     let body = "";
     for await (const part of req) body += part;
-    const { p_bundle_id, p_publication_id } = JSON.parse(body);
-    const manifest = p_publication_id
-      ? [past, active].find(
-          ({ publicationId }) => publicationId === p_publication_id,
+    const input = JSON.parse(body);
+    let response;
+    switch (req.url) {
+      case "/rest/v1/rpc/read_site_publication":
+        response = stored.get(input.p_publication_id ?? selectedId) ?? null;
+        if (
+          !input.p_publication_id &&
+          response?.manifest.staticBundleId !== input.p_bundle_id
         )
-      : [past, active].find(
-          ({ staticBundleId }) => staticBundleId === p_bundle_id,
-        );
+          response = null;
+        break;
+      case "/rest/v1/rpc/site_publication_candidate_with_coalitions":
+        response = {
+          polling: { current, history, additions: [nextPoll], sources: [] },
+          programs,
+          coalitionReviews: reviews,
+        };
+        break;
+      case "/rest/v1/rpc/survey_administrator_access":
+        response = "allowed";
+        break;
+      case "/rest/v1/rpc/save_coalition_list_review":
+        assert.equal(input.p_document_id, nextPoll.documentId);
+        assert.equal(input.p_published_at, nextPoll.publishedAt);
+        reviews.push({
+          documentId: input.p_document_id,
+          publishedAt: input.p_published_at,
+          ballotHash: input.p_ballot_hash,
+          composition: {
+            source: input.p_source,
+            centreLeft: input.p_centre_left,
+            centreRight: input.p_centre_right,
+          },
+        });
+        response = null;
+        break;
+      case "/rest/v1/rpc/activate_site_publication":
+        response = input.p_expected === selectedId;
+        if (response) {
+          selectedId = input.p_manifest.publicationId;
+          stored.set(selectedId, {
+            manifest: input.p_manifest,
+            payload: input.p_payload,
+          });
+        }
+        break;
+      default:
+        throw new Error("Unexpected RPC " + req.url);
+    }
     res
       .writeHead(200, { "Content-Type": "application/json" })
-      .end(JSON.stringify(manifest ? { manifest, payload } : null));
+      .end(JSON.stringify(response));
   } catch (error) {
     console.error(error);
     res.writeHead(500).end();
@@ -161,8 +231,95 @@ try {
       "simulator uses the national publication cutoff",
     );
   }
+  const admin = async (input, status = 200) => {
+    const res = await fetch(base + "/admin/api/pubblicazione/", {
+      method: "POST",
+      headers: { origin: base, "content-type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    const text = await res.text();
+    assert.equal(res.status, status, text);
+    return JSON.parse(text);
+  };
+  const draft = await admin({ action: "validate" });
+  const review = draft.coalitionPolls.find(
+    ({ documentId }) => documentId === nextPoll.documentId,
+  );
+  assert.ok(review && !review.composition);
+  assert.deepEqual(
+    await admin(
+      {
+        action: "publish",
+        publicationId: draft.manifest.publicationId,
+        expected: draft.expected,
+      },
+      409,
+    ),
+    { status: "coalition-review-required" },
+  );
+  assert.equal(
+    (await (await fetch(base + "/data/v1/it/publication.json")).json())
+      .publicationId,
+    active.publicationId,
+  );
+  await admin(
+    {
+      action: "review-coalition",
+      documentId: review.documentId,
+      publishedAt: review.publishedAt,
+      ballotHash: "0".repeat(64),
+      composition: source.coalitionComposition,
+    },
+    409,
+  );
+  await admin({
+    action: "review-coalition",
+    documentId: review.documentId,
+    publishedAt: review.publishedAt,
+    ballotHash: review.ballotHash,
+    composition: source.coalitionComposition,
+  });
+  const reviewed = await admin({ action: "validate" });
+  assert.ok(reviewed.coalitionPolls.every((poll) => poll.composition));
+  assert.notEqual(
+    reviewed.manifest.publicationId,
+    draft.manifest.publicationId,
+  );
+  assert.equal(reviewed.manifest.staticBundleId, active.staticBundleId);
+  await admin({
+    action: "publish",
+    publicationId: reviewed.manifest.publicationId,
+    expected: reviewed.expected,
+  });
+  const updated = await fetch(base + "/data/v1/it/national-polls.json");
+  assert.equal(
+    updated.headers.get("x-electionopen-publication"),
+    reviewed.manifest.publicationId,
+  );
+  const poll = (await updated.json()).polls.find(
+    ({ documentId }) => documentId === nextPoll.documentId,
+  );
+  assert.deepEqual(poll.coalitionComposition, source.coalitionComposition);
+  for (const path of ["/it/", "/it/latest-poll/"]) {
+    const html = await (await fetch(base + path)).text();
+    assert.ok(
+      html.includes(
+        'data-publication-id="' + reviewed.manifest.publicationId + '"',
+      ),
+      path,
+    );
+    assert.ok(html.includes('data-projection-as-of="' + nextDate + '"'), path);
+    assert.match(html, /class="coalition-summary"[\s\S]*?<dl>/);
+    const law = html.match(
+      /<p class="law-bonus-status"[^>]*>([^<]+)<\/p>/,
+    )?.[1];
+    assert.equal(law, "Requisiti di voto soddisfatti", path);
+  }
+  const pollsPage = await (await fetch(base + "/it/polls/")).text();
+  assert.ok(pollsPage.includes('dateTime="' + nextDate + '"'));
+  assert.ok(pollsPage.includes(nextPoll.title));
   console.log(
-    "Active and past bundle, V1 and historical payloads, and dashboard matched their publication IDs.",
+    "Verified immutable publications and a new reviewed poll in both dashboard views and the polls page without a restart.",
   );
 } finally {
   child.kill();

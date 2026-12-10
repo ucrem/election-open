@@ -781,7 +781,26 @@
       "publicationUrl": "https://www.ilriformista.it/sondaggi-elezioni-politiche-premiati-calenda-e-il-centro-le-piazze-fanno-crescere-i-populisti-ma-le-due-coalizioni-sono-separate-da-pochi-decimi-539991/",
       "nonExpressedBase": "intending-to-vote",
       "nonExpressedShare": 28.7,
-      "averagePolicy": "eligible"
+      "averagePolicy": "eligible",
+      "coalitionComposition": {
+        "source": "https://www.ilriformista.it/sondaggi-elezioni-politiche-premiati-calenda-e-il-centro-le-piazze-fanno-crescere-i-populisti-ma-le-due-coalizioni-sono-separate-da-pochi-decimi-539991/",
+        "centreLeft": [
+          "Partito Democratico",
+          "Movimento 5 Stelle",
+          "Alleanza Verdi Sinistra",
+          "Italia Viva",
+          "Progetto Civico Italia",
+          "Più Europa"
+        ],
+        "centreRight": [
+          "Fratelli d’Italia",
+          "Forza Italia",
+          "Lega Italia Federale",
+          "Sud Chiama Nord - Sindaci d'Italia",
+          "Partito Liberaldemocratico",
+          "Noi Moderati"
+        ]
+      }
     },
     {
       "documentId": 14465,
@@ -1030,7 +1049,26 @@
           "share": 2.3
         }
       ],
-      "publicationUrl": "https://tg.la7.it/sondaggi/sondaggio-politico-30-novembre-voto-30-11-2026-266694"
+      "publicationUrl": "https://tg.la7.it/sondaggi/sondaggio-politico-30-novembre-voto-30-11-2026-266694",
+      "coalitionComposition": {
+        "source": "https://tg.la7.it/sondaggi/sondaggio-politico-30-novembre-voto-30-11-2026-266694",
+        "centreLeft": [
+          "P. DEMOCRATICO",
+          "MOV. 5 STELLE",
+          "VERDI-SINISTRA",
+          "ITALIA VIVA–C.RIF.",
+          "+EUROPA",
+          "AVANTI-PSI",
+          "ALTRI CSX"
+        ],
+        "centreRight": [
+          "FRATELLI D'ITALIA",
+          "FORZA ITALIA",
+          "LEGA",
+          "NOI MODERATI",
+          "SINDACI D'IT.-SCN"
+        ]
+      }
     },
     {
       "documentId": 14480,
@@ -1116,7 +1154,26 @@
           "label": "Altri",
           "share": 2.6
         }
-      ]
+      ],
+      "coalitionComposition": {
+        "source": "https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L",
+        "centreLeft": [
+          "PARTITO DEMOCRATICO-PSE-SOCIALISTI & DEMOCRATICI",
+          "MOVIMENTO 5 STELLE-2050-#PACE",
+          "ALLEANZA VERDI E SINISTRA-EUROPA VERDE-SINISTRA ITALIANA",
+          "CASA RIFORMISTA-ITALIA VIVA-RENZI",
+          "+EUROPA",
+          "PROGETTO CIVICO",
+          "PIU' UNO"
+        ],
+        "centreRight": [
+          "FRATELLI D'ITALIA-GIORGIA MELONI",
+          "FORZA ITALIA-BERLUSCONI PRESIDENTE-PPE",
+          "LEGA-ITALIA FEDERALE",
+          "NOI MODERATI",
+          "SUD CHIAMA NORD"
+        ]
+      }
     },
     {
       "documentId": 14482,
@@ -1229,7 +1286,24 @@
           "share": 3.1
         }
       ],
-      "publicationUrl": "https://tg24.sky.it/politica/video/2026/12/02/il-sondaggio-di-youtrend-per-sky-tg24-1144665"
+      "publicationUrl": "https://tg24.sky.it/politica/video/2026/12/02/il-sondaggio-di-youtrend-per-sky-tg24-1144665",
+      "coalitionComposition": {
+        "source": "https://tg24.sky.it/politica/2026/12/02/sondaggio-primarie-centrosinistra-schlein-conte",
+        "centreLeft": [
+          "Partito Democratico",
+          "Movimento 5 Stelle",
+          "Alleanza Verdi e Sinistra",
+          "Italia Viva",
+          "+Europa",
+          "Altri centrosinistra"
+        ],
+        "centreRight": [
+          "Fratelli d'Italia",
+          "Forza Italia",
+          "Lega",
+          "Altri centrodestra"
+        ]
+      }
     }
   ]
 }

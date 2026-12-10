@@ -1,45 +1,28 @@
-import scenarios from "../../data/it/coalition-list-scenarios.json";
 import { normalizeLabel } from "./electoral-lists";
 import { latestPollsAt, type Survey } from "./party-polling";
 
-type CoalitionScenario = {
-  publishedAt: string;
-  source: string;
-  centreLeft: string[];
-  centreRight: string[];
-};
-
-const reviewedScenarios: Partial<Record<number, CoalitionScenario>> = scenarios;
-
 function coalitionListShares(poll: Survey) {
-  const scenario = reviewedScenarios[poll.documentId];
-  if (!scenario || scenario.publishedAt !== poll.publishedAt) return;
+  const composition = poll.coalitionComposition;
+  if (!composition) return;
 
   const results = new Map(
     poll.results.map(({ label, share }) => [normalizeLabel(label), share]),
   );
-  const left = scenario.centreLeft.map(normalizeLabel);
-  const right = scenario.centreRight.map(normalizeLabel);
-  const assigned = [...left, ...right];
-  if (
-    results.size !== poll.results.length ||
-    new Set(assigned).size !== assigned.length ||
-    assigned.some((label) => !results.has(label))
-  ) {
-    return;
-  }
-
   const total = poll.results.reduce((sum, { share }) => sum + share, 0);
   const share = (labels: string[]) =>
-    (100 * labels.reduce((sum, label) => sum + (results.get(label) ?? 0), 0)) /
+    (100 *
+      labels.reduce(
+        (sum, label) => sum + (results.get(normalizeLabel(label)) ?? 0),
+        0,
+      )) /
     total;
 
   return {
     pollster: poll.pollster,
     sampleSize: poll.sampleSize,
-    source: scenario.source,
-    centreLeft: share(left),
-    centreRight: share(right),
+    source: composition.source,
+    centreLeft: share(composition.centreLeft),
+    centreRight: share(composition.centreRight),
   };
 }
 

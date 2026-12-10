@@ -4,6 +4,7 @@ import {
   activatePublication,
   preparePublication,
   readStoredPublication,
+  saveCoalitionReview,
   publicationIdSchema,
 } from "@/lib/site-publication";
 import {
@@ -11,16 +12,24 @@ import {
   previewWindows,
   publicationPaused,
 } from "@/lib/publication-policy.mjs";
+import { coalitionReviewSchema } from "@/lib/coalition-composition";
 import windows from "../../../../../../data/it/publication-pauses.json";
 
 export const dynamic = "force-dynamic";
 
 const headers = { "Cache-Control": "private, no-store" };
-const inputSchema = z.strictObject({
-  action: z.enum(["validate", "publish", "rollback"]),
-  publicationId: publicationIdSchema.optional(),
-  expected: publicationIdSchema.nullable().optional(),
-});
+const inputSchema = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("validate") }),
+  z.strictObject({
+    action: z.enum(["publish", "rollback"]),
+    publicationId: publicationIdSchema,
+    expected: publicationIdSchema.nullable(),
+  }),
+  coalitionReviewSchema.extend({
+    action: z.literal("review-coalition"),
+    ballotHash: publicationIdSchema,
+  }),
+]);
 
 export async function POST(request: Request) {
   if (!adminSameOrigin(request))
@@ -31,13 +40,24 @@ export async function POST(request: Request) {
   const parsed = inputSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success)
     return Response.json({ status: "invalid" }, { status: 400, headers });
-  const { action, publicationId, expected } = parsed.data;
+  const { action } = parsed.data;
   try {
+    if (action === "review-coalition") {
+      const saved = await saveCoalitionReview(parsed.data);
+      return Response.json(
+        { status: saved ? "review-saved" : "coalition-ballot-changed" },
+        { status: saved ? 200 : 409, headers },
+      );
+    }
     if (action === "validate") {
       const current = await readStoredPublication();
-      const { manifest } = await preparePublication();
+      const { manifest, coalitionPolls } = await preparePublication();
       return Response.json(
-        { manifest, expected: current?.manifest.publicationId ?? null },
+        {
+          manifest,
+          coalitionPolls,
+          expected: current?.manifest.publicationId ?? null,
+        },
         { headers },
       );
     }
@@ -46,12 +66,13 @@ export async function POST(request: Request) {
       process.env.ELECTIONOPEN_PAUSE_PUBLIC === "1",
       pauseClock(process.env),
     );
-    if (paused || publicationId === undefined || expected === undefined) {
+    if (paused) {
       return Response.json(
         { status: "publication-blocked" },
         { status: 409, headers },
       );
     }
+    const { publicationId, expected } = parsed.data;
     const prepared =
       action === "rollback"
         ? await readStoredPublication(publicationId)
@@ -59,6 +80,15 @@ export async function POST(request: Request) {
     if (!prepared || prepared.manifest.publicationId !== publicationId) {
       return Response.json(
         { status: "candidate-changed" },
+        { status: 409, headers },
+      );
+    }
+    if (
+      "coalitionPolls" in prepared &&
+      prepared.coalitionPolls.some(({ composition }) => !composition)
+    ) {
+      return Response.json(
+        { status: "coalition-review-required" },
         { status: 409, headers },
       );
     }

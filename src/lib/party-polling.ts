@@ -7,6 +7,10 @@ import {
   normalizeLabel,
   sourcePartyId,
 } from "./electoral-lists";
+import {
+  coalitionCompositionSchema,
+  compositionFitsBallot,
+} from "./coalition-composition";
 import { pollCommissioner, pollText } from "./poll-text";
 import { partyRegister } from "./party-register";
 import { applyPollRectifications } from "./poll-rectifications";
@@ -54,6 +58,7 @@ const surveyFields = z.strictObject({
   averagePolicy: pollAveragePolicySchema.optional(),
   publicationUrl: z.url({ protocol: /^https$/ }).optional(),
   coalitionBallot: coalitionBallotSchema.optional(),
+  coalitionComposition: coalitionCompositionSchema.optional(),
   results: z
     .array(
       z.strictObject({
@@ -77,6 +82,8 @@ function validSurvey(survey: z.infer<typeof surveyFields>) {
     survey.fieldworkStart <= survey.fieldworkEnd &&
     survey.fieldworkEnd <= survey.publishedAt &&
     new Set(mapped).size === mapped.length &&
+    (!survey.coalitionComposition ||
+      compositionFitsBallot(survey.coalitionComposition, survey.results)) &&
     Math.abs(total - 100) <= 0.21
   );
 }
