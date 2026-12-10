@@ -5,7 +5,11 @@ import { useActionState, useRef, useState } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import type { PollSourcesWorkspace } from "@/lib/admin-poll-sources";
 import catalog from "../../../../data/it/poll-source-catalog.json";
-import { pollDepositHref, pollDepositPdfHref } from "./poll-navigation";
+import {
+  pollDepositHref,
+  pollDepositPdfHref,
+  pollDepositsHref,
+} from "./poll-navigation";
 import { PollDetailsButton, PollDrawer } from "./poll-drawer";
 import styles from "./poll-table.module.css";
 
@@ -101,7 +105,7 @@ function checkNotice(data: PollSourcesWorkspace) {
   return data.archive.complete === false ||
     data.checks.some(({ error }) => error)
     ? "Ricerca completata con alcuni esiti parziali. Controlla lo stato delle fonti."
-    : "Ricerca completata. Le rilevazioni e i depositi disponibili sono aggiornati.";
+    : "Ricerca completata.";
 }
 
 async function waitForCheck(response: Response) {
@@ -208,6 +212,27 @@ export function PollSources({
             ? "Ricerca di nuove pubblicazioni sulle fonti monitorate e di nuovi depositi ufficiali."
             : notice}
         </p>
+        {!!data.archive.newDepositIds?.length && (
+          <p className={styles.notice}>
+            Depositi trovati nell’ultimo controllo{" "}
+            {data.archive.newDepositIds.slice(0, 5).map((id, index) => (
+              <span key={id}>
+                {index > 0 && ", "}
+                <a className="law-link" href={pollDepositHref(id)}>
+                  n. {id}
+                </a>
+              </span>
+            ))}
+            {data.archive.newDepositIds.length > 5 && (
+              <>
+                {" · "}
+                <a className="law-link" href={pollDepositsHref}>
+                  Tutti i depositi
+                </a>
+              </>
+            )}
+          </p>
+        )}
         <div className={styles.tableToolbar}>
           <div className={styles.instituteFilter}>
             <label htmlFor="poll-source-institute">Istituto</label>

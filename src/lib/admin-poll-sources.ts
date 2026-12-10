@@ -20,6 +20,7 @@ const sourceWorkspaceSchema = z.object({
     checkedAt: time.nullable(),
     latestDepositOn: z.iso.date().nullable(),
     complete: z.boolean().nullable(),
+    newDepositIds: z.array(z.number().int().positive()).optional(),
   }),
   waves: z.array(
     z.object({

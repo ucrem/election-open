@@ -241,7 +241,10 @@ class PollReview:
             result["sourceArchiveCheck"] = {
                 key: result[key] for key in ("checkedAt", "latestDepositOn", "complete")
             }
-            if self.complete and self.latest_deposit_on:
+            result["sourceArchiveCheck"]["newDepositIds"] = sorted(
+                self.deposits.keys() - previous_deposits.keys(), reverse=True,
+            )
+            if self.complete and self.latest_deposit_on and self.latest_deposit_on >= since:
                 result["discoveryThrough"] = self.latest_deposit_on.isoformat()
         history_checks = {**previous.get("sourceHistoricalChecks", {}), **self.source_historical_checks}
         if history_checks:
