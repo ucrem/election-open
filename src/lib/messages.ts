@@ -126,7 +126,7 @@ const en = {
   pollArchiveTitle: "Survey archive",
   pollArchiveCount: "Surveys shown",
   pollArchiveLocalPreview: "in local preview",
-  pollArchiveAveragePolicy: "Polling averages",
+  pollArchiveAveragePolicy: "Party vote average",
   pollArchiveAverageStatuses: {
     eligible: "Eligible",
     "requires-review": "Archived pending methodology review",
@@ -141,7 +141,8 @@ const en = {
   pollScenarioQuestion: "Party vote in a coalition scenario",
   pollPartyResults: "Party and list results",
   pollCoalitionResults: "Separate coalition question",
-  pollUnexpressed: "Without an expressed voting intention",
+  pollUnexpressed: "No vote stated (as reported)",
+  pollUndecidedAndAbstention: "Undecided respondents and abstainers",
   pollUndecidedAmongLikelyVoters: "Undecided among those intending to vote",
   pollSharesBase: "Shares among respondents who expressed a voting intention.",
   pollVariation: "Change since the previous average",
@@ -151,10 +152,11 @@ const en = {
   pollAverageTrend: "Trend",
   pollAverageWindow: "Poll fieldwork ended",
   pollUnexpressedAverage: {
+    title: "Without a stated voting choice",
     description:
-      "Undecided respondents and abstainers as a share of all respondents.",
-    coverage: "{count} comparable polls",
-    insufficient: "At least two comparable polls are needed for an average.",
+      "Share of all respondents. Uses undecided respondents and abstainers, and the SWG share who do not state a choice.",
+    coverage: "{count} polls",
+    insufficient: "At least two eligible polls are needed for an average.",
   },
   pollChartNote:
     "Trends use the same 12-month period, with a separate vertical scale for each party.",
@@ -461,7 +463,7 @@ const it: typeof en = {
   pollArchiveTitle: "Archivio delle rilevazioni",
   pollArchiveCount: "Rilevazioni mostrate",
   pollArchiveLocalPreview: "in anteprima locale",
-  pollArchiveAveragePolicy: "Medie dei sondaggi",
+  pollArchiveAveragePolicy: "Media del voto di lista",
   pollArchiveAverageStatuses: {
     eligible: "Idoneo",
     "requires-review": "Archiviato, da verificare per le medie",
@@ -476,7 +478,8 @@ const it: typeof en = {
   pollScenarioQuestion: "Voto di lista in uno scenario di coalizione",
   pollPartyResults: "Risultati per lista",
   pollCoalitionResults: "Domanda separata sulle coalizioni",
-  pollUnexpressed: "Senza un’intenzione di voto espressa",
+  pollUnexpressed: "Non si esprime (dato della fonte)",
+  pollUndecidedAndAbstention: "Indecisi e astenuti",
   pollUndecidedAmongLikelyVoters: "Indecisi tra chi andrebbe a votare",
   pollSharesBase: "Quote tra chi ha espresso un’intenzione di voto.",
   pollVariation: "Variazione rispetto alla media precedente",
@@ -486,9 +489,11 @@ const it: typeof en = {
   pollAverageTrend: "Andamento",
   pollAverageWindow: "Rilevazioni concluse",
   pollUnexpressedAverage: {
-    description: "Indecisi e astenuti sul totale degli intervistati.",
-    coverage: "{count} rilevazioni confrontabili",
-    insufficient: "Per la media servono almeno due rilevazioni confrontabili.",
+    title: "Senza una scelta di voto",
+    description:
+      "Quota sul totale degli intervistati. Comprende indecisi e astenuti e la voce «Non si esprime» di SWG.",
+    coverage: "{count} rilevazioni",
+    insufficient: "Per la media servono almeno due rilevazioni idonee.",
   },
   pollChartNote:
     "I mini-grafici coprono gli stessi 12 mesi. La scala verticale varia per partito.",

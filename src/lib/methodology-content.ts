@@ -39,7 +39,7 @@ const en = {
     "ElectionOpen assigns political alignments using documents that describe a party’s identity or its stated political position. The party directory links to each document. For this breakdown, we group each poll’s complete list ballot, normalise it to 100% and weight it by the declared sample size. We require at least two pollsters. Residual categories and options without a classification valid at the time of fieldwork are unclassified.",
   orientationOngoing: "current classification",
   unexpressedAverage:
-    "The separate average uses surveys that explicitly report undecided respondents and abstainers together as a share of the full sample. We use the latest comparable survey from each pollster within the same 21-day window, weight by sample size and require at least two pollsters. General non-response and uncertainty among people intending to vote are excluded.",
+    "The average without a stated voting choice uses the combined share of undecided respondents and abstainers on the full sample. For the SWG series for TG La7, we use the reported share who do not state a choice in the routine party-vote question. We take the latest eligible survey per pollster within the same 21-day window, weight by sample size and require at least two pollsters.",
   steps: [
     "Keep polls published by the calculation date with fieldwork ending during the preceding 21 days, including that date.",
     "Take the most recent eligible survey from each pollster. For each party, use the surveys that give it a separate figure.",
@@ -132,7 +132,7 @@ const it: typeof en = {
     "ElectionOpen assegna le collocazioni politiche a partire da documenti che descrivono l’identità o la linea dichiarata di un partito. Le schede dei partiti riportano i documenti usati. Per questo riepilogo raggruppiamo le liste di ogni rilevazione, riportiamo il totale al 100% e ponderiamo per il campione dichiarato. Servono almeno due istituti. Le voci residuali e le liste prive di una collocazione valida alla data della rilevazione restano non attribuite.",
   orientationOngoing: "classificazione corrente",
   unexpressedAverage:
-    "La media separata usa le rilevazioni che riportano esplicitamente indecisi e astenuti insieme sul totale degli intervistati. Prendiamo il sondaggio confrontabile più recente per istituto nella stessa finestra di 21 giorni, ponderiamo per dimensione del campione e richiediamo almeno due istituti. Le mancate risposte generiche e gli indecisi tra chi dichiara che andrebbe a votare restano esclusi.",
+    "Per stimare la quota di chi non esprime una scelta di voto usiamo il dato complessivo di indecisi e astenuti sul totale degli intervistati. Nella serie SWG per il TG La7 usiamo la voce «Non si esprime» del quesito abituale sul voto di lista. Prendiamo il sondaggio idoneo più recente per istituto nella stessa finestra di 21 giorni, ponderiamo per dimensione del campione e richiediamo almeno due istituti.",
   steps: [
     "Consideriamo i sondaggi già pubblicati alla data del calcolo, con interviste concluse nei 21 giorni fino a quella data inclusa.",
     "Prendiamo la rilevazione più recente di ogni istituto che rispetta questi requisiti. Per ogni partito usiamo le rilevazioni che lo riportano separatamente.",
