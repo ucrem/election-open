@@ -137,19 +137,19 @@ Il controllo sulle composizioni ha riscontrato negli articoli del committente SW
 
 La metodologia IT/EN ora riporta l'errore comunale dell'IPF del test originale, 5,87 punti contro 3,09 dello swing, e il maggior errore per le nuove liste, 5,75 contro 1,16. La pagina descrive le proiezioni comunali come stime ottenute da campioni nazionali e documenta l'assenza di intervalli calibrati e di validazione per il profilo di Futuro Nazionale. [IT](https://www.electionopen.com/it/methodology/) · [EN](https://www.electionopen.com/en/methodology/)
 
-La PR #29 rimane in ricerca. Riproduce i sette artefatti originali e affianca un test Camera con un terzo sondaggio storico e una prova diagnostica separata sulle europee. MAE comunale in punti percentuali.
+La PR #29 rimane in ricerca. Riproduce i sette artefatti originali e affianca un test Camera con un terzo sondaggio storico e due prove separate sulle europee, con un sondaggio preelettorale e con il risultato nazionale noto. MAE comunale in punti percentuali.
 
-| Modello                              | Camera, due sondaggi | Camera, tre sondaggi | Camera, risultato noto | Europee, risultato noto |
-| ------------------------------------ | -------------------: | -------------------: | ---------------------: | ----------------------: |
-| A · Profilo storico                  |                 6,46 |                 6,46 |                   6,46 |                    7,62 |
-| B · Swing uniforme                   |                 3,09 |                 3,07 |                   2,70 |                    2,99 |
-| B con vincoli nazionali              |                 3,09 |                 3,07 |                   2,62 |                    2,89 |
-| C · IPF in uso                       |                 5,87 |                 5,85 |                   5,96 |                    6,52 |
-| D · IPF con pseudovoto proporzionale |                 2,90 |                 2,88 |                   2,46 |                    2,80 |
-| E · IPF con profili storici          |                 2,89 |                 2,87 |                   2,44 |                    2,76 |
-| F · Swing e regressione nazionale    |                 2,77 |                 2,75 |                   2,36 |                    2,69 |
-| G · Shrinkage e limiti agli scarti   |                 2,89 |                 2,87 |                   2,53 |                    2,90 |
+| Modello                              | Camera, due sondaggi | Camera, tre sondaggi | Camera, risultato noto | Europee, risultato noto | Europee, sondaggio |
+| ------------------------------------ | -------------------: | -------------------: | ---------------------: | ----------------------: | -----------------: |
+| A · Profilo storico                  |                 6,46 |                 6,46 |                   6,46 |                    7,62 |               7,62 |
+| B · Swing uniforme                   |                 3,09 |                 3,07 |                   2,70 |                    2,99 |               3,40 |
+| B con vincoli nazionali              |                 3,09 |                 3,07 |                   2,62 |                    2,89 |               3,26 |
+| C · IPF in uso                       |                 5,87 |                 5,85 |                   5,96 |                    6,52 |               6,52 |
+| D · IPF con pseudovoto proporzionale |                 2,90 |                 2,88 |                   2,46 |                    2,80 |               3,22 |
+| E · IPF con profili storici          |                 2,89 |                 2,87 |                   2,44 |                    2,76 |               3,20 |
+| F · Swing e regressione nazionale    |                 2,77 |                 2,75 |                   2,36 |                    2,69 |               3,12 |
+| G · Shrinkage e limiti agli scarti   |                 2,89 |                 2,87 |                   2,53 |                    2,90 |               3,36 |
 
-Le varianti IPF conservano ogni target nazionale entro 0,01 voti. Per i comuni sotto 500 voti di origine, nel test Camera con due sondaggi il passaggio da C a D riduce l'errore da 10,28 a 3,46 punti e quello delle nuove liste da 11,16 a 1,55. Le prove con target osservati sono diagnostiche. Una prova preelettorale indipendente, dati di affluenza con denominatori omogenei e la verifica del profilo di Futuro Nazionale restano necessari per scegliere una sostituzione. La rappresentazione attuale con una cifra decimale è accompagnata dalla precisazione metodologica. [Ricerca e artefatti](https://github.com/ucrem/election-open/pull/29) · [Sondaggio storico aggiunto](https://tg24.sky.it/politica/2022/09/09/sondaggi-politici-oggi-elezioni)
+Le varianti IPF conservano ogni target nazionale entro 0,01 voti. Per i comuni sotto 500 voti di origine, nel test Camera con due sondaggi il passaggio da C a D riduce l'errore da 10,28 a 3,46 punti e quello delle nuove liste da 11,16 a 1,55. Sul sondaggio europeo di Quorum/YouTrend del 21–22 maggio 2024, F ha la MAE comunale più bassa e individua la prima lista nel 75,09% dei comuni eleggibili. L’IPF attuale raggiunge il 44,87%. Il test europeo preelettorale usa una sola onda. Ulteriori prove temporali, dati di affluenza con denominatori omogenei e la verifica del profilo di Futuro Nazionale restano necessari per scegliere una sostituzione. La rappresentazione attuale con una cifra decimale è accompagnata dalla precisazione metodologica. [Ricerca e artefatti](https://github.com/ucrem/election-open/pull/29) · [Sondaggio Camera aggiunto](https://tg24.sky.it/politica/2022/09/09/sondaggi-politici-oggi-elezioni) · [Sondaggio Europee](https://tg24.sky.it/politica/2024/05/24/sondaggi-politici-elezioni-europee)
 
 Il confronto aggiuntivo dei finali identifica un singolo iter del catalogo per 36 dei 95 riferimenti residui. Cinque sono già registrati come letture del Senato e attendono il riscontro dei dettagli. Due riferimenti hanno più leggi candidate e 57 attendono l'identificazione dell'iter. [Registro dei finali](../audit-parliamentary/finali-da-riconciliare.csv)
