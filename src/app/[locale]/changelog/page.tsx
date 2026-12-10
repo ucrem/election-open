@@ -30,6 +30,7 @@ const content = {
       "Le schede di M5S, +Europa e Alternativa Popolare distinguono orientamento, rapporti di coalizione, gruppo parlamentare e appartenenza alla maggioranza.",
       "Il dataset parlamentare comprende 638 eventi di voto, incluse le letture aggiunte per le leggi 180/2026 e 80/2025.",
       "La Home mette in apertura la media dei voti di lista per coalizione. Il quesito diretto del singolo sondaggio compare nella scheda della legge elettorale.",
+      "Il Movimento 5 Stelle è indicato come progressista indipendente e rientra nell’area sinistra e centrosinistra nel grafico per orientamento.",
     ],
     seoHeading: "Indicizzazione e fonti più accessibili",
     seoChanges: [
@@ -82,6 +83,7 @@ const content = {
       "The M5S, +Europa and Alternativa Popolare profiles distinguish political orientation, coalition relationships, parliamentary groups and government majority membership.",
       "The parliamentary dataset covers 638 voting events, including newly recorded votes on laws 180/2026 and 80/2025.",
       "The home page leads with the coalition average based on party-list votes. The direct question from one poll is shown in the electoral law panel.",
+      "The Five Star Movement is identified as independent progressive and counted in the left and centre-left category in the orientation chart.",
     ],
     seoHeading: "Search indexing and easier access to sources",
     seoChanges: [

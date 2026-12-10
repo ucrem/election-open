@@ -687,7 +687,10 @@ body:has(.party-drawer[open]) {
   --list-color: #ffd0d0;
   --tile-wash: #742d40;
 }
-:is(.list-tile, .map-political-color)[data-alignment="left"] {
+:is(.list-tile, .map-political-color):is(
+  [data-alignment="left"],
+  [data-alignment="independent-progressive"]
+) {
   --list-color: #ffc4cb;
   --tile-wash: #8a283d;
 }
