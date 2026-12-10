@@ -1,4 +1,5 @@
 import copy
+import csv
 import json
 
 import pytest
@@ -104,3 +105,44 @@ def test_five_official_readings_enrich_existing_events():
         assert sum(event["totals"].values()) == total
         assert sum(len(voters) for voters in event["individualVotes"].values()) == total
         assert sum(sum(row[position] for position in event["totals"]) for row in event["groups"]) == total
+
+
+def test_documented_binding_updates_an_imported_reading_without_duplicate():
+    index = json.loads(INDEX.read_bytes())
+    confirmed = next(v for v in json.loads(CONFIRMED.read_bytes())["1920220197"]
+                     if v.get("eventId") == "it-xix-camera:27:118")
+    imported = {key: value for key, value in confirmed.items() if key not in {"eventId", "names"}}
+    records = {1920220197: [{**imported, "stage": "final"}]}
+    merge_confirmed(index, records, [], {"1920220197": [confirmed]})
+    vote, = records[1920220197]
+    assert vote["stage"] == "reading" and vote["eventId"] == "it-xix-camera:27:118"
+    assert {position: len(voters) for position, voters in vote["individualVotes"].items()} == vote["totals"]
+
+
+def test_senate_vote_modes_keep_one_event_and_never_infer_individual_ballots():
+    records = json.loads(OUTPUT.read_bytes())["records"]
+    confidence, = [event for event in records["1920240056"] if event["act"] == "A.S. 1110"]
+    assert confidence["stage"] == "confidence" and confidence["scrutiny"] == "nominal"
+    assert confidence["totals"] == {"for": 95, "against": 68, "abstained": 1}
+    raised_hands, = [event for event in records["1920230141"] if event["act"] == "A.S. 541"]
+    assert raised_hands["stage"] == "reading" and raised_hands["scrutiny"] == "showOfHands"
+    assert raised_hands["unanimous"] and "totals" not in raised_hands
+    assert "individualVotes" not in raised_hands and "groups" not in raised_hands
+
+
+def test_senate_confidence_ballots_reconcile_to_official_nominal_and_group_totals():
+    records = json.loads(OUTPUT.read_bytes())["records"]
+    register = pipeline.ROOT / "docs/audit-parliamentary/senato-fiducie.csv"
+    with register.open(encoding="utf-8", newline="") as stream:
+        documented = list(csv.DictReader(stream))
+    assert len(documented) == 18
+    for row in documented:
+        vote, = [
+            event for event in records[row["lawId"]]
+            if (event["chamber"], event["act"], event["date"]) == ("senate", row["act"], row["date"])
+        ]
+        assert vote["stage"] == "confidence" and vote["scrutiny"] == "nominal"
+        assert vote["source"] == (row["rdfSource"] or row["nominalSheet"])
+        assert vote["totals"] == {position: int(row[position]) for position in ("for", "against", "abstained")}
+        assert {position: len(voters) for position, voters in vote["individualVotes"].items()} == vote["totals"]
+        assert {position: sum(group[position] for group in vote["groups"]) for position in vote["totals"]} == vote["totals"]

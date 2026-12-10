@@ -24,7 +24,7 @@ export type ParliamentaryVote = {
   session?: number;
   reading?: number;
   article?: number;
-  scrutiny?: "secret" | "nominal";
+  scrutiny?: "secret" | "nominal" | "showOfHands";
   date: string;
   outcome: "approved" | "rejected";
   totals?: VoteCount;

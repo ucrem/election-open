@@ -49,6 +49,26 @@ Esaminate altre nove schede originariamente senza data. Verifiche documentali co
 
 In totale 21 nuovi primi esami, con 9 verifiche complete per la scheda e 12 parziali. Restano 171 schede originariamente senza data e 169 già datate da esaminare, 50 riscontri parziali da completare e un documento inaccessibile. La PR #38 ha pubblicato i nove stati aggiuntivi: la dashboard riporta 15 verificati, 50 verificati parzialmente, 340 in revisione e uno non verificabile. [PR #38](https://github.com/ucrem/election-open/pull/38) · [Dashboard IT](https://www.electionopen.com/it/data-quality/) · [Dashboard EN](https://www.electionopen.com/en/data-quality/)
 
+## Proposte di AVS, M5S e PSI
+
+| Gruppo di fonti                | Primo esame | Verificate | Parziali |
+| ------------------------------ | ----------: | ---------: | -------: |
+| AVS, esiti di Decidiamo        |           7 |          6 |        1 |
+| M5S, programma ed esiti NOVA   |          15 |         14 |        1 |
+| PSI, contributo di Enzo Maraio |           3 |          3 |        0 |
+
+Per ciascuna scheda sono stati riscontrati la data, il contenuto sostanziale, le versioni IT/EN e lo stadio documentato. Le 25 schede riguardano proposte e voti di consultazione. La scheda M5S sul salario minimo distingue il voto NOVA dall'articolo aggiuntivo 47.023, che propone 10 euro lordi. Restano parziali l'attribuzione formale della linea sulla difesa comune ad AVS e la finalità specifica del fondo M5S rispetto alle ondate di calore. La tranche aggiorna gli stati documentali. Il registro conserva i riscontri e le impronte delle cinque fonti. [Registro](registro.csv) · [Esiti NOVA](https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf) · [PSI](https://www.partitosocialista.it/idee-prima-delle-formule-il-contributo-socialista-al-centrosinistra/)
+
+## Programmi depositati per le politiche 2022
+
+Per 30 schede già parziali sono state confrontate le intestazioni, le copertine e, dove necessarie, le dichiarazioni dei depositanti con la voce del Viminale e con la scheda pubblica in italiano e inglese. A tre file è servita una riacquisizione completa prima di poterli leggere. Le schede verificano l'identità del documento d'archivio e la consultazione a cui è associato. Il registro conserva l'impronta di ogni PDF e distingue la data delle elezioni dalla data individuale di deposito, che resta ignota. Il file originale del Partito Comunista dei Lavoratori resta inaccessibile. [Archivio del Viminale](https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022) · [Registro individuale](registro.csv)
+
+## Riscontri su atti attuativi, governance economica e proposte
+
+Sono state esaminate per la prima volta otto schede, due verificate e sei con riscontro parziale. Tre verifiche già parziali si chiudono con le fonti che documentano la decorrenza delle procedure digitali, i decreti fiscali e il PNACC. I riscontri distinguono la pubblicazione e l'entrata in vigore del regolamento sulla valutazione generazionale. Nel caso EASO la legge documenta l'autorizzazione alla ratifica e resta da riscontrarne il perfezionamento internazionale. Le proposte di DC con Rotondi e PLD sono riscontrate nel merito. La data delle rispettive edizioni resta da documentare. [Registro individuale](registro.csv)
+
+Il registro complessivo conta 406 schede, di cui 73 verificate, 25 parziali, 307 ancora da esaminare e una con l'originale inaccessibile.
+
 ## Consolidamento dei riscontri individuali
 
 La tranche esamina 33 schede per la prima volta e completa 33 schede già parziali. Sono stati consultati i documenti originali per AVS, M5S e PSI, gli atti dei programmi del Governo e 30 PDF originali delle politiche 2022 nell'archivio del Ministero dell'interno. Le schede dell'archivio attestano esattamente il deposito o l'oggetto riportato nella singola scheda. Dove la fonte data la consultazione o l'edizione, il registro conserva quel tipo di data.
