@@ -218,6 +218,13 @@ def merge_confirmed(index, records, people, confirmations):
             chamber = vote["chamber"]
             key = event_key(vote)
             current = existing.get(key)
+            if not current and event_id and vote["stage"] == "reading":
+                # The archive calls the vote at the end of each reading a final vote.
+                # An imported event can therefore need the confirmed stage on a full rebuild.
+                imported_key = event_key({**vote, "stage": "final"})
+                imported = existing.get(imported_key)
+                if imported and not imported.get("eventId"):
+                    current = existing.pop(imported_key)
             if current:
                 if any(
                     position in current.get("totals", {}) and current["totals"][position] != total

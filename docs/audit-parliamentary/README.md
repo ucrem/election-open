@@ -45,3 +45,9 @@ L'errore dei gruppi nasceva dall'uso del codice del gruppo del mirror e della su
 Il [registro delle assenze](nominali-assenti.csv) contiene i 47 eventi residui, con ragione e fonte verificata o tentata. Sette sono scrutini segreti o votazioni per alzata di mano. Per i restanti 40 il registro conserva le fonti puntuali e l'esito del tentativo. La distinzione fra lacuna di acquisizione e fonte originariamente priva di nominativi rimane in revisione quando il documento non lo dimostra.
 
 Le risposte RDF dei sei voti hanno SHA-256 `1dfc676dc6e07ffc8c59792a9a87938a6ef2a0e5626e3014e54263219893cc31` per le cinque letture e `883f9b2318858d5a93bd6bd46c13d040696026984f4c0302c3e2174ac30b1b04` per la fiducia. Le affiliazioni e i nomi dei gruppi provengono dalle catture già documentate in [senate-nominal.json](senate-nominal.json).
+
+## Integrazione delle votazioni già riconciliate
+
+Le 33 votazioni abbinate agli iter entrano nelle schede delle leggi. Sono 17 della Camera e 16 del Senato. Ventinove chiudono una lettura che ha avuto seguito. Quattro chiudono l'iter della legge. Il registro conserva l'identificativo, l'oggetto ufficiale, gli atti abbinati, la fonte dell'iter e le impronte delle catture. Il voto su più atti abbinati compare una sola volta. [Registro di integrazione](finali-integrati.csv)
+
+Per tutti i 33 eventi, i nominativi con l'opzione di voto riconciliano con i totali pubblicati. I gruppi della Camera provengono dal dettaglio dello scrutinio. Per il Senato le affiliazioni e le denominazioni sono verificate alla data del voto. Il catalogo conta 674 eventi per 381 leggi, con 624 eventi con nominativi completi, 3 parziali e 47 assenti. Nei 47 casi restano distinti 7 scrutini non nominali, 39 fonti puntuali non ancora acquisite e una fonte di commissione insufficiente. [Assenze](nominali-assenti.csv)

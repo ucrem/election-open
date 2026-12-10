@@ -104,3 +104,15 @@ def test_five_official_readings_enrich_existing_events():
         assert sum(event["totals"].values()) == total
         assert sum(len(voters) for voters in event["individualVotes"].values()) == total
         assert sum(sum(row[position] for position in event["totals"]) for row in event["groups"]) == total
+
+
+def test_documented_binding_updates_an_imported_reading_without_duplicate():
+    index = json.loads(INDEX.read_bytes())
+    confirmed = next(v for v in json.loads(CONFIRMED.read_bytes())["1920220197"]
+                     if v.get("eventId") == "it-xix-camera:27:118")
+    imported = {key: value for key, value in confirmed.items() if key not in {"eventId", "names"}}
+    records = {1920220197: [{**imported, "stage": "final"}]}
+    merge_confirmed(index, records, [], {"1920220197": [confirmed]})
+    vote, = records[1920220197]
+    assert vote["stage"] == "reading" and vote["eventId"] == "it-xix-camera:27:118"
+    assert {position: len(voters) for position, voters in vote["individualVotes"].items()} == vote["totals"]
