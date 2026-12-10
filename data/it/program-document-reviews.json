@@ -74,6 +74,16 @@
     "date": "2026-12-10",
     "recordSha256": "312bb390dd0645c07509357410a3117a78866de6a371e3ac18c4c3476369cc91"
   },
+  "dc-efficienza-energetica": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "4e58c9b717458a7c4d73a3ef999fec154a35fd694c554a4d80bd94beec520852"
+  },
+  "dc-rigenerazione-urbana": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "ad48153b2f133a1bb36dd8fd5f24a5d611abf6939c0ac11d1d2b3f65de4a0e3d"
+  },
   "fi-biocarburanti": {
     "status": "partial",
     "date": "2026-12-10",
@@ -110,7 +120,7 @@
     "recordSha256": "4b58cb7867c90dbafa2db4d177b16d63c6ddd575aa8320eb294b7a37b9c0f762"
   },
   "gov-impegno-codice-appalti": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "4e8e7043da1578c07c0f1118a661993db8ac54fad9e38082e789bb833a198633"
   },
@@ -149,6 +159,11 @@
     "date": "2026-12-10",
     "recordSha256": "63e68d472c02bbfd1de2cbfb2aa1b9c23bfae52b2c3e3d03ca3a773254145209"
   },
+  "gov-impegno-impatto-generazionale": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "12347969532234ccf15fac3f81dc6f464caa436629986e97c4bc91aa15e25a83"
+  },
   "gov-impegno-irpef": {
     "status": "partial",
     "date": "2026-12-10",
@@ -164,6 +179,21 @@
     "date": "2026-12-10",
     "recordSha256": "7d26b817cd761e17149e28a5941c0d0dc766c42ab9be92235a6a95a8010abdcd"
   },
+  "gov-impegno-nucleare": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "6da0355131c321a5a593808eb3c9ea732349f79bd36d5c24fd438f87ae242ad2"
+  },
+  "gov-impegno-p01-v05": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "9629dfeb494f0b49536e2c16cbea02582de6e93cc5bf8f496ead3c10ca932e3f"
+  },
+  "gov-impegno-p01-v07": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "0d782334f0d179f7c03fef1cc9c4026bfae6b3f465fcf0ec570883dd2236b18c"
+  },
   "gov-impegno-p04-v06": {
     "status": "verified",
     "date": "2026-12-10",
@@ -175,7 +205,7 @@
     "recordSha256": "4ead177d88cbbd3f6b60820f490e043195699be3d8b33dd8f734cacd245387d6"
   },
   "gov-impegno-p04-v08": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "1fbcdfc80131cf9335d1c1344c0305e3ea98e6011e0584de79b63218b470058d"
   },
@@ -380,7 +410,7 @@
     "recordSha256": "2ec87c1ba53db9d4aede4816c6f8a0f8925e772b17bc6cf59e338d0639460763"
   },
   "m5s-fondo-adattamento-climatico": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "d62bcf72794ce5b3abb1040a75927e06a08f6a505bb52d038d504d2435078c6e"
   },
@@ -433,6 +463,16 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "7fc57ee091e540c1732bc6d743205caed3cf77f63ec3e8c66b16c7537531579b"
+  },
+  "pld-ai-impresa": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "31bfd8f3eec32148c29cf73e7df45cfb91a71a0c6a2906535b9b1ae54bd3efca"
+  },
+  "pld-riforma-irap": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "90f308db8a556ca7e59cca7381829f3efedb4dcd7de4f58a5fbb7bf9f5bba766"
   },
   "possibile-salario-minimo": {
     "status": "partial",

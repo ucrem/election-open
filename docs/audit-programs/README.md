@@ -47,4 +47,8 @@ Per ciascuna scheda sono stati riscontrati la data, il contenuto sostanziale, le
 
 Per 30 schede già parziali sono state confrontate le intestazioni, le copertine e, dove necessarie, le dichiarazioni dei depositanti con la voce del Viminale e con la scheda pubblica in italiano e inglese. A tre file è servita una riacquisizione completa prima di poterli leggere. Le schede verificano l'identità del documento d'archivio e la consultazione a cui è associato. Il registro conserva l'impronta di ogni PDF e distingue la data delle elezioni dalla data individuale di deposito, che resta ignota. Il file originale del Partito Comunista dei Lavoratori resta inaccessibile. [Archivio del Viminale](https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022) · [Registro individuale](registro.csv)
 
-Il registro complessivo conta 406 schede, di cui 68 verificate, 22 parziali, 315 ancora da esaminare e una con l'originale inaccessibile.
+## Riscontri su atti attuativi, governance economica e proposte
+
+Sono state esaminate per la prima volta otto schede, due verificate e sei con riscontro parziale. Tre verifiche già parziali si chiudono con le fonti che documentano la decorrenza delle procedure digitali, i decreti fiscali e il PNACC. I riscontri distinguono la pubblicazione e l'entrata in vigore del regolamento sulla valutazione generazionale. Nel caso EASO la legge documenta l'autorizzazione alla ratifica e resta da riscontrarne il perfezionamento internazionale. Le proposte di DC con Rotondi e PLD sono riscontrate nel merito. La data delle rispettive edizioni resta da documentare. [Registro individuale](registro.csv)
+
+Il registro complessivo conta 406 schede, di cui 73 verificate, 25 parziali, 307 ancora da esaminare e una con l'originale inaccessibile.
