@@ -2113,5 +2113,366 @@
       "validThrough": "2026-12-01",
       "sourceSeries": "emg-tg3"
     }
-  ]
+  ],
+  "historicalCoalitions": {
+    "usage": "source-documentation",
+    "observedOn": "2026-12-10",
+    "polls": [
+      {
+        "documentId": -2,
+        "publishedAt": "2026-10-05",
+        "fieldworkEnd": "2026-09-24",
+        "questionType": "party-vote",
+        "basis": "Aggregazione dell’istituto sul voto di lista",
+        "denominatorDescription": "Quote di lista; base effettiva non dichiarata",
+        "groups": {
+          "centreLeft": {
+            "share": 44.2,
+            "lists": [
+              "Partito Democratico",
+              "Movimento 5 Stelle",
+              "Alleanza Verdi e Sinistra",
+              "Italia Viva",
+              "+Europa"
+            ]
+          },
+          "centreRight": {
+            "share": 38.7,
+            "lists": [
+              "Fratelli d’Italia",
+              "Forza Italia",
+              "Lega",
+              "Noi Moderati"
+            ]
+          },
+          "outside": {
+            "share": 17.1,
+            "lists": [
+              "Futuro Nazionale",
+              "Azione",
+              "Altra lista o altro partito",
+              "Sud chiama Nord"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.ilfattoquotidiano.it/in-edicola/articoli/2026/10/05/il-sondaggio-cluster-17-per-il-fatto-il-campo-largo-puo-vincere-la-destra-sempre-ostaggio-dei-voti-di-vannacci/8527450/",
+          "https://cluster17.com/intentions-de-vote-pour-les-elections-legislatives-italiennes-fratelli-ditalia-reste-largement-en-tete-mais-lemergence-de-futuro-nazionale-rebat-les-cartes-a-droite/"
+        ],
+        "pcmDepositId": null,
+        "pcmSha256": null
+      },
+      {
+        "documentId": -3,
+        "publishedAt": "2026-10-18",
+        "fieldworkEnd": "2026-10-15",
+        "questionType": "party-vote",
+        "basis": "Aggregazione del committente sul voto di lista",
+        "denominatorDescription": "Quote di lista; base numerica effettiva non documentata",
+        "groups": {
+          "centreLeft": {
+            "share": 43.0,
+            "lists": [
+              "Partito Democratico",
+              "Movimento 5 Stelle",
+              "Alleanza Verdi e Sinistra",
+              "Italia Viva",
+              "+Europa"
+            ]
+          },
+          "centreRight": {
+            "share": 43.2,
+            "lists": [
+              "Fratelli d’Italia",
+              "Forza Italia",
+              "Lega",
+              "Sud chiama Nord",
+              "Noi Moderati"
+            ]
+          },
+          "outside": {
+            "share": 13.8,
+            "lists": [
+              "Futuro Nazionale",
+              "Azione",
+              "Altri partiti"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://www.affaritaliani.it/politica/sondaggi-onorato-e-il-nome-a-sorpresa-per-guidare-il-campo-largo-sul-podio-con-conte-e-schlein.html"
+        ],
+        "pcmDepositId": 14383,
+        "pcmSha256": "5c3f84b2bff7a8fd7010d7fc32b07c6616308ad0c30bc7e4ff597da8dc8e7c48"
+      },
+      {
+        "documentId": -4,
+        "publishedAt": "2026-10-23",
+        "fieldworkEnd": "2026-10-21",
+        "questionType": "party-vote",
+        "basis": "Aggregazione del committente sul voto di lista",
+        "denominatorDescription": "Quote di lista; base numerica effettiva non documentata",
+        "groups": {
+          "centreLeft": {
+            "share": 43.0,
+            "lists": [
+              "Partito Democratico",
+              "Movimento 5 Stelle",
+              "Alleanza Verdi e Sinistra",
+              "Italia Viva",
+              "+Europa"
+            ]
+          },
+          "centreRight": {
+            "share": 42.8,
+            "lists": [
+              "Fratelli d’Italia",
+              "Forza Italia",
+              "Lega",
+              "Sud chiama Nord",
+              "Noi Moderati"
+            ]
+          },
+          "outside": {
+            "share": 14.2,
+            "lists": [
+              "Futuro Nazionale",
+              "Altro partito",
+              "Azione"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://www.la7.it/piazzapulita/video/sondaggi-eumetra-campo-largo-avanti-di-02-punti-sui-partiti-di-governo-in-calo-futuro-nazionale-23-10-2026-662958"
+        ],
+        "pcmDepositId": 14372,
+        "pcmSha256": "22bf9cd19456ef64ad0f7de5e5d7c2391c83366a4c17c09f3792723705fde00f"
+      },
+      {
+        "documentId": 14379,
+        "publishedAt": "2026-10-26",
+        "fieldworkEnd": "2026-10-26",
+        "questionType": "party-vote-in-coalition-scenario",
+        "basis": "Voto di lista in scenario di coalizione",
+        "denominatorDescription": "Voti espressi; 30% non si esprime",
+        "groups": {
+          "centreLeft": {
+            "share": 44.9,
+            "lists": [
+              "P. DEMOCRATICO",
+              "MOVIMENTO 5 STELLE",
+              "VERDI-SINISTRA",
+              "ITALIA VIVA–CASA R.",
+              "+EUROPA",
+              "AVANTI PSI",
+              "ALTRI CSX"
+            ]
+          },
+          "centreRight": {
+            "share": 44.1,
+            "lists": [
+              "FRATELLI D'ITALIA",
+              "FORZA ITALIA",
+              "LEGA",
+              "NOI MODERATI",
+              "SUD CHIAMA NORD"
+            ]
+          },
+          "outside": {
+            "share": 11.0,
+            "lists": [
+              "FUTURO NAZIONALE",
+              "AZIONE con SPAZIO PUBBLICO",
+              "ALTRE LISTE"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://tg.la7.it/sondaggi/sondaggio-politico-26-ottobre-voto-26-10-2026-264898"
+        ],
+        "pcmDepositId": 14379,
+        "pcmSha256": "076744a39504cfe0408e94f23d7789f510d1678ead335a17f4dff66e07e6e0c3"
+      },
+      {
+        "documentId": -6,
+        "publishedAt": "2026-11-11",
+        "fieldworkEnd": "2026-11-09",
+        "questionType": "party-vote",
+        "basis": "Voto di lista e grafico delle coalizioni dell’istituto",
+        "denominatorDescription": "Quote di lista; 48,7% di indecisi e astenuti",
+        "groups": {
+          "centreLeft": {
+            "share": 44.5,
+            "lists": [
+              "PD",
+              "M5S",
+              "AVS",
+              "Italia Viva",
+              "altri centrosinistra"
+            ]
+          },
+          "centreRight": {
+            "share": 40.8,
+            "lists": [
+              "Fratelli d'Italia",
+              "Forza Italia",
+              "Lega",
+              "altri centrodestra"
+            ]
+          },
+          "outside": {
+            "share": 14.7,
+            "lists": [
+              "Futuro Nazionale",
+              "Azione",
+              "altri"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://www.istitutoixe.it/2026/11/11/intenzioni-di-voto-novembre-2026/",
+          "https://sondaggibidimedia.com/sondaggio-ixe-11-novembre-2026/",
+          "https://www.sardegnagol.eu/sondaggio-ixe-fratelli-ditalia-al-265-e-campo-largo-avanti-sul-centrodestra-senza-vannacci-il-69-degli-italiani-il-paese-e-peggiorato/"
+        ],
+        "pcmDepositId": 14411,
+        "pcmSha256": "db264382ba312261c82c7e81c140963d9b7bd6d4f1b46012868307f63af0e97c"
+      },
+      {
+        "documentId": 14438,
+        "publishedAt": "2026-11-16",
+        "fieldworkEnd": "2026-11-16",
+        "questionType": "party-vote-in-coalition-scenario",
+        "basis": "Voto di lista in scenario di coalizione",
+        "denominatorDescription": "Voti espressi; 28% non si esprime",
+        "groups": {
+          "centreLeft": {
+            "share": 44.9,
+            "lists": [
+              "P. DEMOCRATICO",
+              "MOV. 5 STELLE",
+              "VERDI-SINISTRA",
+              "ITALIA VIVA–C.RIF.",
+              "+EUROPA",
+              "ALTRI CSX"
+            ]
+          },
+          "centreRight": {
+            "share": 43.6,
+            "lists": [
+              "FRATELLI D'ITALIA",
+              "FORZA ITALIA",
+              "LEGA",
+              "NOI MODERATI",
+              "SINDACI D'IT.-SCN"
+            ]
+          },
+          "outside": {
+            "share": 11.5,
+            "lists": [
+              "FUTURO NAZIONALE",
+              "IL CENTRO - AZIONE",
+              "ALTRE LISTE"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI"
+        ],
+        "pcmDepositId": 14438,
+        "pcmSha256": "9851cc669263c48f2aba6edb436c7615048c3ca4c182a76e62ffca9715374875"
+      },
+      {
+        "documentId": 14442,
+        "publishedAt": "2026-11-18",
+        "fieldworkEnd": "2026-11-13",
+        "questionType": "party-vote",
+        "basis": "Aggregazione del committente sul voto di lista",
+        "denominatorDescription": "Voti di lista; base numerica effettiva non documentata",
+        "groups": {
+          "centreLeft": {
+            "share": 44.1,
+            "lists": [
+              "Partito Democratico (Schlein)",
+              "Movimento 5 Stelle (Conte)",
+              "Alleanza Verdi e Sinistra (Bonelli, Fratoianni)",
+              "Italia Viva (Renzi)",
+              "PiùEuropa (Magi, Hallissey)"
+            ]
+          },
+          "centreRight": {
+            "share": 41.1,
+            "lists": [
+              "Fratelli d’Italia (Meloni)",
+              "Forza Italia (Tajani)",
+              "Lega (Salvini)",
+              "Noi Moderati (Lupi, Carfagna)"
+            ]
+          },
+          "outside": {
+            "share": 14.8,
+            "lists": [
+              "Azione (Calenda)",
+              "Futuro Nazionale (Vannacci)",
+              "Altre liste"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://www.fanpage.it/politica/sondaggi-politici-schlein-sorpassa-conte-alle-primarie-campo-largo-ancora-in-vantaggio-sul-centrodestra/"
+        ],
+        "pcmDepositId": 14442,
+        "pcmSha256": "77a1192fd75df962f9141a461a11acf2e9d147eacaa58bf3f09c77b49cdf35e8"
+      },
+      {
+        "documentId": 14462,
+        "publishedAt": "2026-11-23",
+        "fieldworkEnd": "2026-11-23",
+        "questionType": "party-vote-in-coalition-scenario",
+        "basis": "Voto di lista in scenario di coalizione",
+        "denominatorDescription": "Voti espressi; 27% non si esprime",
+        "groups": {
+          "centreLeft": {
+            "share": 45.0,
+            "lists": [
+              "P. DEMOCRATICO",
+              "MOV. 5 STELLE",
+              "VERDI-SINISTRA",
+              "ITALIA VIVA–C.RIF.",
+              "+EUROPA",
+              "ALTRI CSX"
+            ]
+          },
+          "centreRight": {
+            "share": 43.4,
+            "lists": [
+              "FRATELLI D'ITALIA",
+              "FORZA ITALIA",
+              "LEGA",
+              "NOI MODERATI",
+              "SINDACI D'IT.-SCN"
+            ]
+          },
+          "outside": {
+            "share": 11.6,
+            "lists": [
+              "FUTURO NAZIONALE",
+              "IL CENTRO - AZIONE",
+              "ALTRE LISTE"
+            ]
+          }
+        },
+        "sources": [
+          "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+          "https://tg.la7.it/sondaggi/sondaggio-politico-23-novembre-voto-23-11-2026-266412"
+        ],
+        "pcmDepositId": 14462,
+        "pcmSha256": "2819b0f38fafb296e14edef6ff69a96c597a4aaf3518afe8322adad1d3e8f85b"
+      }
+    ]
+  }
 }
