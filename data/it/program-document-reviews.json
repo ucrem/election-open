@@ -89,6 +89,11 @@
     "date": "2026-12-10",
     "recordSha256": "ba131c3438ebacec5d382f342c1593a061edd62b8a84da78a4191f424b2a2c11"
   },
+  "gov-impegno-decreti-sicurezza": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "013aa5e5ac098690a53d31fb96fa7203a32ebea78ade8ee546a336b123e442dd"
+  },
   "gov-impegno-elezione-presidente-repubblica": {
     "status": "partial",
     "date": "2026-12-10",
@@ -123,6 +128,26 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "7d26b817cd761e17149e28a5941c0d0dc766c42ab9be92235a6a95a8010abdcd"
+  },
+  "gov-impegno-p04-v06": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "f81dab7d207d0dde62306ce192eee599c652d38416b08a979fd9fd4158703465"
+  },
+  "gov-impegno-p04-v07": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "4ead177d88cbbd3f6b60820f490e043195699be3d8b33dd8f734cacd245387d6"
+  },
+  "gov-impegno-p04-v08": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "1fbcdfc80131cf9335d1c1344c0305e3ea98e6011e0584de79b63218b470058d"
+  },
+  "gov-impegno-p04-v10": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2e9ac5b612f1e13842c20ebdf6649834bc2e930b301552d55da816e817ab58da"
   },
   "it-2022-list-10": {
     "status": "partial",
@@ -279,9 +304,29 @@
     "date": "2026-12-10",
     "recordSha256": "ff7639f8b7cf616878c92e1159fde71fb2d4515a3ff354deabb83c802d2e16e7"
   },
+  "lega-riduzione-canone-rai": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "b8cbe496e300a24f5eb773c8676f1dfe64cc3766a2baf5a2f26b5512f0a70c29"
+  },
   "pd-sanita-pubblica": {
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "2749aeec8f18992c2b79a772b2d817b945cd6c71a01a05206252cd3ffb66c8fd"
+  },
+  "piueuropa-veto-europeo": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "865b1cf101e4eb3b8d9b317dff5192476f8baa8a7839ef91887d749c5bff8913"
+  },
+  "piueuropa-voto-fuorisede": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "7fc57ee091e540c1732bc6d743205caed3cf77f63ec3e8c66b16c7537531579b"
+  },
+  "possibile-salario-minimo": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "011d78040a095343f48be50355d3d2124fb3eaad8a97d85fcfcb4abd4688ffc3"
   }
 }
