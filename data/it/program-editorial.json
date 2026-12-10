@@ -611,6 +611,18 @@
       "label": "Azione · Legge Bove per il primo soccorso",
       "url": "https://www.azione.it/legge-bove-per-il-primo-soccorso/"
     },
+    "azione-bove-s1550": {
+      "kind": "parliament",
+      "label": "Senato · S. 1550, presentazione e iter",
+      "url": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=59292&tab=datiGenerali",
+      "date": "2025-06-19"
+    },
+    "azione-bove-s1550-text": {
+      "kind": "parliament",
+      "label": "Senato · S. 1550, testo depositato",
+      "url": "https://www.senato.it/show-doc?id=1468106&idoggetto=0&leg=19&part=ddlpres_ddlpres1&tipodoc=DDLPRES",
+      "date": "2025-06-19"
+    },
     "iv-lista-riformista": {
       "kind": "party",
       "label": "Italia Viva · dichiarazione di Maria Elena Boschi",
@@ -3949,11 +3961,11 @@
             "en": "Il Centro project"
           },
           "summary": {
-            "it": "Azione promuove Il Centro, un progetto di lista autonoma per le prossime politiche, annunciato a Bologna con Spazio Pubblico ed Europeisti.eu. La composizione resta in definizione. La sezione Coalizioni riporta il ruolo delle tre realtà nel progetto.",
-            "en": "Azione promotes Il Centro, a plan for an independent list at the next general election announced in Bologna with Spazio Pubblico and Europeisti.eu. The composition is still being determined. The Coalitions view describes the roles of the three organisations."
+            "it": "Azione promuove Il Centro, un progetto di lista autonoma per le prossime politiche annunciato a Bologna il 7 novembre 2026 con Spazio Pubblico ed Europeisti.eu. Azione ha rilanciato il progetto il 2 dicembre nel documento sul tesseramento. La composizione resta in definizione.",
+            "en": "Azione promotes Il Centro, a plan for an independent list at the next general election announced in Bologna on 7 November 2026 with Spazio Pubblico and Europeisti.eu. Azione reiterated the plan in its 2 December membership campaign. The composition is still being determined."
           },
           "sources": ["az", "centreBologna"],
-          "date": "2026-12-02"
+          "date": "2026-11-07"
         },
         {
           "id": "azione-primo-soccorso",
@@ -3964,10 +3976,15 @@
             "en": "First aid at school and for driving tests"
           },
           "summary": {
-            "it": "Azione propone un corso obbligatorio per gli studenti maggiorenni delle superiori e della formazione professionale e per i docenti di scienze motorie. L’attestato sarebbe richiesto anche per sostenere l’esame della patente e per gli iscritti ai corsi di laurea in scienze motorie.\n\nLa scheda del partito indica un fondo di 15 milioni di euro per finanziare la formazione su rianimazione, defibrillatore e disostruzione delle vie aeree.",
-            "en": "Azione proposes compulsory training for adult students in secondary and vocational education and for physical education teachers. A first-aid certificate would also be needed to sit a driving test or study for a degree in sport and exercise science.\n\nThe party proposes €15 million for courses covering CPR, defibrillator use and responding to choking."
+            "it": "Il disegno di legge S. 1550, presentato il 19 giugno 2025, prevede corsi di primo soccorso per gli studenti maggiorenni delle superiori e della formazione professionale e per i docenti di scienze motorie delle scuole secondarie. Il testo depositato richiede l’attestato anche per l’esame della patente e per chi si iscrive a un corso di laurea o diploma in scienze motorie.\n\nL’articolo 1 propone un fondo di 15 milioni di euro per la formazione. L’iter del Senato indica che il disegno di legge è in esame in commissione.",
+            "en": "Senate bill S. 1550, introduced on 19 June 2025, provides for first-aid courses for adult students in upper secondary and vocational education and for secondary-school physical education teachers. The bill as introduced also requires a certificate for driving tests and for students enrolling in degrees or diplomas in sport and exercise science.\n\nArticle 1 proposes €15 million in funding for training. The Senate’s legislative record lists the bill as under committee review."
           },
-          "sources": ["azione-primo-soccorso"]
+          "sources": [
+            "azione-primo-soccorso",
+            "azione-bove-s1550",
+            "azione-bove-s1550-text"
+          ],
+          "date": "2025-06-19"
         },
         {
           "id": "azione-nucleare-bollette",
@@ -4031,7 +4048,8 @@
             "it": "La raccolta delle iniziative di Forza Italia presenta un piano strategico per il servizio sanitario pubblico.\n\nIl piano presentato nel 2025 propone nuove assunzioni nel Servizio sanitario, un coordinamento più stretto tra ospedali e servizi territoriali e un nuovo assetto per i medici di famiglia, con parte delle attività nelle Case della Comunità. Fra gli obiettivi compaiono anche il controllo delle liste d’attesa e la riduzione della pressione sui pronto soccorso.",
             "en": "Forza Italia’s catalogue of initiatives presents a strategic plan for the public health service.\n\nThe plan presented in 2025 proposes public health service recruitment, closer coordination between hospitals and local services, and new arrangements for family doctors, including some work at community health centres. It also aims to manage waiting lists and reduce pressure on emergency departments."
           },
-          "sources": ["fi", "fiHealth"]
+          "sources": ["fi", "fiHealth"],
+          "date": "2025-07-11"
         },
         {
           "id": "fi-biocarburanti",
