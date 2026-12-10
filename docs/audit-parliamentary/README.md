@@ -35,3 +35,13 @@ python -m pipeline.audit_parliamentary_coverage --cache .local/camera-source --s
 ```
 
 Gli hash dei cinque indici Camera e della risposta SPARQL indicano le catture di questa sessione. Gli archivi ufficiali sono aggiornati nel tempo. Lo script espone i disallineamenti nel report e non modifica il dataset dei voti.
+
+## Verifica delle letture e delle fiducie
+
+La candidata integra le cinque letture già censite e la fiducia A.S. 1509. I sei scrutini contengono 880 voti individuali. Per ogni nominativo sono stati verificati opzione e gruppo alla data. Gli ID sono 19-11-8, 19-35-17, 19-86-37, 19-86-8, 19-108-1 e 19-312-1. Gli eventi sono stati arricchiti nei rispettivi iter. Il catalogo resta di 641 eventi per 381 leggi. La copertura nominale è di 591 completi, 3 parziali e 47 assenti. [Registro](events.csv) · [Sintesi](comparison.json) · [Fiducia del 4 giugno 2025](https://www.senato.it/lavori/assemblea/comunicato-di-seduta?num=312)
+
+L'errore dei gruppi nasceva dall'uso del codice del gruppo del mirror e della sua denominazione corrente come dato valido per ogni votazione del Senato. L'importazione ora usa il mirror per i nominativi e accetta le ripartizioni del Senato tramite riscontro nell'archivio ufficiale, con affiliazioni e denominazioni alla data. I test coprono una denominazione contemporanea spuria, la mancanza di conferma, il doppio identificativo e i nominativi delle cinque letture.
+
+Il [registro delle assenze](nominali-assenti.csv) contiene i 47 eventi residui, con ragione e fonte verificata o tentata. Sette sono scrutini segreti o votazioni per alzata di mano. Per i restanti 40 il registro conserva le fonti puntuali e l'esito del tentativo. La distinzione fra lacuna di acquisizione e fonte originariamente priva di nominativi rimane in revisione quando il documento non lo dimostra.
+
+Le risposte RDF dei sei voti hanno SHA-256 `1dfc676dc6e07ffc8c59792a9a87938a6ef2a0e5626e3014e54263219893cc31` per le cinque letture e `883f9b2318858d5a93bd6bd46c13d040696026984f4c0302c3e2174ac30b1b04` per la fiducia. Le affiliazioni e i nomi dei gruppi provengono dalle catture già documentate in [senate-nominal.json](senate-nominal.json).

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from pipeline.program_parliamentary_votes import CONFIRMED, INDEX, OUTPUT, camera_final_votes
+from pipeline.program_parliamentary_votes import CONFIRMED, INDEX, OUTPUT, SENATE_GROUPS, camera_final_votes
 
 DETAIL_CONFIRMATIONS = {
     # The index abbreviates the bill. The detail page and the session record include the suffix.
@@ -63,6 +63,7 @@ def main(cache, out, senate_file):
         for event in events
         if event["chamber"] == "chamber" and event["stage"] == "confidence" and "names" in event
     }
+    official_senate_sources = {row["source"] for row in json.loads(SENATE_GROUPS.read_bytes())}
     laws = index["laws"]
     years = sorted({law["date"][:4] for law in laws})
     cache.mkdir(parents=True, exist_ok=True)
@@ -113,7 +114,17 @@ def main(cache, out, senate_file):
                 and (law_id, row["act"], row["date"]) == ("1920260221", "A.S. 2098", "2026-11-25")
                 and "totals" not in row
             )
-            confirmed = confirmed or senate_electronic_confirmed or senate_voice_confirmed
+            senate_reading_confirmed = (
+                chamber == "senate" and stage == "reading"
+                and row["source"].replace("https://", "http://").removesuffix(".html") in senate.get((
+                    row["act"].removeprefix("A.S. "), row["date"],
+                    tuple(row.get("totals", {}).get(key) for key in ("for", "against", "abstained")),
+                ), set())
+            )
+            senate_confidence_confirmed = (
+                chamber == "senate" and stage == "confidence" and row["source"] in official_senate_sources
+            )
+            confirmed = confirmed or senate_electronic_confirmed or senate_voice_confirmed or senate_reading_confirmed or senate_confidence_confirmed
             status = "Parzialmente verificato" if confirmed else "In revisione"
             finding = "Data, suffisso dell'atto e totali riscontrati nell'archivio Camera."
             if confidence_confirmed:
@@ -122,6 +133,10 @@ def main(cache, out, senate_file):
             elif senate_electronic_confirmed:
                 primary_source = next(iter(senate_sources)).replace("http://", "https://") + ".html"
                 finding = "Atto, data e totali riscontrati nell'archivio elettronico Senato."
+            elif senate_confidence_confirmed or senate_reading_confirmed:
+                primary_source = row["source"]
+                status = "Verificato e corretto"
+                finding = "Voto riconciliato con i nominativi elettronici e le affiliazioni ufficiali alla data."
             elif senate_voice_confirmed:
                 primary_source = SENATE_VOICE_VOTE
                 finding = "Iter della seduta 480: approvazione per alzata di mano, senza totali."
@@ -176,13 +191,17 @@ def main(cache, out, senate_file):
             for row in event_rows
         ),
         "chamberConfidenceWithPrimaryCrosscheck": sum(
-            row["stage"] == "confidence" and row["primaryComparison"] for row in event_rows
+            row["stage"] == "confidence" and row["chamber"] == "chamber" and row["primaryComparison"] for row in event_rows
         ),
         "chamberFinalsWithDiscrepancy": [
             {"lawId": row["lawId"], "voteId": row["voteId"], "act": row["act"]}
             for row in event_rows
             if row["chamber"] == "chamber" and row["stage"] == "final" and not row["primaryComparison"]
         ],
+        "senateNonFinalWithPrimaryCrosscheck": sum(
+            row["chamber"] == "senate" and row["stage"] in {"reading", "confidence"} and row["primaryComparison"]
+            for row in event_rows
+        ),
         "senateFinalWithPrimaryCrosscheck": sum(
             row["chamber"] == "senate" and row["stage"] == "final" and row["primaryComparison"]
             for row in event_rows

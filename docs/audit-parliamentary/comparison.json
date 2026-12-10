@@ -30,11 +30,12 @@
   "chamberFinalWithPrimaryCrosscheck": 359,
   "chamberConfidenceWithPrimaryCrosscheck": 3,
   "chamberFinalsWithDiscrepancy": [],
+  "senateNonFinalWithPrimaryCrosscheck": 6,
   "senateFinalWithPrimaryCrosscheck": 213,
   "senateFinalsWithDiscrepancy": [],
   "nominalCoverage": {
-    "complete": 585,
-    "absent": 53,
+    "complete": 591,
+    "absent": 47,
     "partial": 3
   }
 }
