@@ -14,6 +14,41 @@
     "date": "2026-12-10",
     "recordSha256": "53100122a5abab932e97cc824db5d16f69bb9e19113da669b859e4ff9b4a3b52"
   },
+  "avs-affitti": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "73a3ea03c9fca8dd9ec691b71a79d7874c35001e59985846ba3986ba108f1670"
+  },
+  "avs-congedo-paritario": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "c55b9d2f4fed51e19c49702f50273c430457cff55632e09feb43b0a7b29a843b"
+  },
+  "avs-difesa-comune": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "eb48531a9e439ca1f616965a8fc4bceb3179c1630d508ab9dc1f16a712110930"
+  },
+  "avs-fotovoltaico": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "654b727f0b198d9a057b86c6163173c64a1dfe6feb58a37481feb55dc1517181"
+  },
+  "avs-liste-attesa": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "ffa016159c9aed6591823c5b263bf108d9174dc5874cf0849e13c4f489bbc695"
+  },
+  "avs-salari-orario": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "895cfd859594cad0a71e78810f6a8fa37868d55dc6da44ef4442e746e01d5efd"
+  },
+  "avs-tariffe-energia": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "454f3bc5f3a737da1dc7c131283f25d2fe0a1102c53c19b0607ffc2c6fed2b04"
+  },
   "azione-difesa-comune": {
     "status": "partial",
     "date": "2026-12-10",
@@ -150,42 +185,42 @@
     "recordSha256": "2e9ac5b612f1e13842c20ebdf6649834bc2e930b301552d55da816e817ab58da"
   },
   "it-2022-list-10": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "4a7f80e54ed08899d24cd01708108a0c5c257b6122be77329e4981f03e3c3682"
   },
   "it-2022-list-12": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "f5f7a2ef67d318413578c717b6bd80478aae72d750189cba1630cd8a904267ae"
   },
   "it-2022-list-16": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "0dd84953d6499ca2c93a082e0c6ced47ecbaa1a3721a58082b5740dea4e1aa8c"
   },
   "it-2022-list-19": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "557ec27459c10265a62ce93a742ea648e22031e18cdce9c0e89dc2e773baa37c"
   },
   "it-2022-list-21": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "c71e7899740c957c83d3c895bc977f44632d48d59a9a96a7321d45aa3979ce15"
   },
   "it-2022-list-22": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "f532831ad2bcc875146f2ea8606716f27c800235324690f52a6888ce3cd07c25"
   },
   "it-2022-list-29": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "3b2d53b860ce41bc5627a111378e32b18ca5017fb318bb26b2142dead86876fb"
   },
   "it-2022-list-30": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "4c17ec681288c69e331cfd778d0fd226045607fc4ece98f755991cf4bb41d7ce"
   },
@@ -195,112 +230,112 @@
     "recordSha256": "caaf5d60daa00c2217db13c37c50dcd784504345725fa499dd2f029797ce174c"
   },
   "it-2022-list-35": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "15f864e93fb70a99f152983fe1a30bb26ae661dfa7f809694336ca5d8a93ff73"
   },
   "it-2022-list-43": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "23faadd5775ebc37b4960ef34511d1f0319a25a2e38c32a5540bcd92d56baf69"
   },
   "it-2022-list-44": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "8a2e8056069a22e32b1d33aa7aa693c9c07f1ca52e4a063776a8e9dfff96b324"
   },
   "it-2022-list-45": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "8e5bca18ff74d1da124ee4f9b02c9941f06219b6885541b04ac7cc388d09a053"
   },
   "it-2022-list-48": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "5416800568df4fe7aefb4b41532e8787d9f83e8ee51d636cd31ed262dca0a4a1"
   },
   "it-2022-list-53": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "ceb32f03dd3c194964d526ebc06a87c252e07d0c6d6ad19ca270695b66a16e35"
   },
   "it-2022-list-54": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "b890a06d470c8a429174be24f8c8b171d12280a9a1677a1aa094dedca6d55014"
   },
   "it-2022-list-60": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "06f5cbe63e2cd2a9a3e86e19cedc62eccbff0939a94a4cb88dfe9f32067d2d0d"
   },
   "it-2022-list-65": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "60c4dcfdefd3b7b230116740d8ed57a07154577b28c6507fc8effe27ede2e356"
   },
   "it-2022-list-68": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "8c0c15e6a3778d2b347864a1ec9f7fd9586f8155a99815fdd69f05f9cea59476"
   },
   "it-2022-list-7": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "ee657b39f456b76b73539f65b23c4780b7fe9f234a8e1be981fdd156cd60cb61"
   },
   "it-2022-list-74": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "9207babb7388d8f09704765f89250ca67d0c816db1245aedea2fdd188e5954f9"
   },
   "it-2022-list-75": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "81cdae507dbd950a0c1f104d69c6925ee8c00d2582bf72ffa12f25edcaade3ac"
   },
   "it-2022-list-76": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "47f005068b33027f5dd7708d23add5fe72eefd8af3b26c0a19e2f5d1691c8185"
   },
   "it-2022-list-8": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "544ac5d616033c07d68c393882c3659477221405bdea4e0dd34a8c25236d8d4c"
   },
   "it-2022-list-83": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "8684c0bfda196a0fb6a23ae53ed6f135d6a7e2d35af9547b2a223b6c419de3e8"
   },
   "it-2022-list-86": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "37930171b461f2baa2cfdc724d8033bce1ce4ccee22a6de57d2de97f8e28b2b7"
   },
   "it-2022-list-88": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "31b95b90f4a9a0d4334dddf7e378f3efa70fa4c07a6d23e74fb053ad2564b74b"
   },
   "it-2022-list-9": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "aa25288a853d7dcfb740f85e05715233d49fce5e1002b90290ee0e233a2c970d"
   },
   "it-2022-list-90": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "27053cdd8fbbe9b4841efd0f1eeabebc8a9745e9b1582df942f69491d2de1157"
   },
   "it-2022-list-92": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "7fe89686d2ac04348aada529897f99361668fb48d6f3e58823edf1be3239a23a"
   },
   "it-2022-list-98": {
-    "status": "partial",
+    "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "ff7639f8b7cf616878c92e1159fde71fb2d4515a3ff354deabb83c802d2e16e7"
   },
@@ -308,6 +343,81 @@
     "status": "partial",
     "date": "2026-12-10",
     "recordSha256": "b8cbe496e300a24f5eb773c8676f1dfe64cc3766a2baf5a2f26b5512f0a70c29"
+  },
+  "m5s-agricoltura-filiere-corte": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "f2d1556dc4c048382eb818a2d9c73713afa4f6bb146658f24e88e5b063b25e09"
+  },
+  "m5s-asili": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "a870f47bf94f55ffc54a1b5cfc84e216af8c4119da912621977317997a9ebc15"
+  },
+  "m5s-attese-sanita": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "77d1141342dcaeb27ecbf189ccbbe2da644f999833622ce81a5a251296f7d0b3"
+  },
+  "m5s-caregiver": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "8ed331e140814bb233f64704e2c2ab536ef2c7663bd1e7edf1ae272bce75a9e4"
+  },
+  "m5s-comunita-energetiche": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "6e24475002956655b6b3f476dc7d88133a10dd95934786a726a9615907699ab4"
+  },
+  "m5s-contrasto-mafie": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "98c81ddb8642f794b3a119f2c3d30b13969e2d425f029b40fe09af19c54d6c1e"
+  },
+  "m5s-cuneo-finanza": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2ec87c1ba53db9d4aede4816c6f8a0f8925e772b17bc6cf59e338d0639460763"
+  },
+  "m5s-fondo-adattamento-climatico": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "d62bcf72794ce5b3abb1040a75927e06a08f6a505bb52d038d504d2435078c6e"
+  },
+  "m5s-fondo-liste-attesa": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "602f8218f57142a3849927cab87efb2bba8f6397df1d0b3f8628762f0dfc6333"
+  },
+  "m5s-giovani-eta-voto": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "a7864fded48a364fabcd11b1c4cac5f13c95542c32ba979476853504edfad572"
+  },
+  "m5s-no-ponte-stretto": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2d52b38fcf22bd5341b6620d6771e5bdd54ea396692a44001e0975e7bfa32b81"
+  },
+  "m5s-pensioni-lavori-pesanti": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "880aaf940ab42b92e62940acee544ff01d6003d50872e3447cfde696b66b1957"
+  },
+  "m5s-piano-abitare": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "a431443d0482ece25740a85ded02cb9536de21b7b2ec318f0952ec65e3f3310a"
+  },
+  "m5s-rai-governance": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "dd9384764c73fafc240f2b55ab7a3b5cd561d1279872124d65d272be34865e41"
+  },
+  "m5s-salario-minimo": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "ea9369338e7cc91c9370119baf9a2df36ac0a1359b746963e6e27e50fc5a9379"
   },
   "pd-sanita-pubblica": {
     "status": "verified",
@@ -328,5 +438,20 @@
     "status": "partial",
     "date": "2026-12-10",
     "recordSha256": "011d78040a095343f48be50355d3d2124fb3eaad8a97d85fcfcb4abd4688ffc3"
+  },
+  "psi-acconti-fiscali": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2690210a4b5278db2d3252cadded432580631f914ed819c18507f9b9cd778e5a"
+  },
+  "psi-fondo-ricerca": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "51e52ab0ece4cc573690c458ea1140d667d9beecec32d5f70a856f537f63392b"
+  },
+  "psi-piano-casa": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "87615aa3bc42cb17e370290b368d17e28b2930dd8cb35fcf1ccf281baec027e9"
   }
 }

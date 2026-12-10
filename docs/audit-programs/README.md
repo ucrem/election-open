@@ -32,3 +32,19 @@ La verifica dell'attuazione classifica separatamente impegno, proposta presentat
 Esaminate otto ulteriori schede senza data tra Azione e Forza Italia. Il registro conserva l'impronta dei PDF consultati e distingue le date dell'edizione da quelle dei singoli eventi. Per il primo soccorso sono stati riscontrati testo depositato e iter del disegno di legge S. 1550. Per il piano sanitario di Forza Italia il frontespizio documenta il giorno della presentazione. I due eventi possono essere datati. Le altre sei schede sono parzialmente verificate. Dopo questa tranche la coorte originale conta quattro rettifiche, 38 riscontri parziali, una fonte inaccessibile e 192 schede ancora da esaminare per la prima volta. [Registro](registro.csv) · [Senato, S. 1550](https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=59292&tab=datiGenerali) · [Piano sanitario Forza Italia](https://forzaitalia.it/wp-content/uploads/2026/04/Forza-Italia-Piano-Strategico-per-il-Servizio-Sanitario-Pubblico-1.pdf)
 
 Tra le schede già datate la candidata corregge anche Il Centro di Azione. L'annuncio al convegno di Bologna risale al 7 novembre 2026. La pagina di Azione del 2 dicembre è un aggiornamento successivo. Restano 169 schede già datate da esaminare in modo puntuale. [Agenda e registrazione del convegno](https://www.radioradicale.it/agenda?data=2026-11-07) · [Resoconto del 7 novembre](https://europeisti.eu/notizie/6af1eccf88ac4be49b2aff31) · [Documento di Azione del 2 dicembre](https://www.azione.it/diversi-da-loro/)
+
+## Proposte di AVS, M5S e PSI
+
+| Gruppo di fonti                | Primo esame | Verificate | Parziali |
+| ------------------------------ | ----------: | ---------: | -------: |
+| AVS, esiti di Decidiamo        |           7 |          6 |        1 |
+| M5S, programma ed esiti NOVA   |          15 |         14 |        1 |
+| PSI, contributo di Enzo Maraio |           3 |          3 |        0 |
+
+Per ciascuna scheda sono stati riscontrati la data, il contenuto sostanziale, le versioni IT/EN e lo stadio documentato. Le 25 schede riguardano proposte e voti di consultazione. La scheda M5S sul salario minimo distingue il voto NOVA dall'articolo aggiuntivo 47.023, che propone 10 euro lordi. Restano parziali l'attribuzione formale della linea sulla difesa comune ad AVS e la finalità specifica del fondo M5S rispetto alle ondate di calore. La tranche aggiorna gli stati documentali. Il registro conserva i riscontri e le impronte delle cinque fonti. [Registro](registro.csv) · [Esiti NOVA](https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf) · [PSI](https://www.partitosocialista.it/idee-prima-delle-formule-il-contributo-socialista-al-centrosinistra/)
+
+## Programmi depositati per le politiche 2022
+
+Per 30 schede già parziali sono state confrontate le intestazioni, le copertine e, dove necessarie, le dichiarazioni dei depositanti con la voce del Viminale e con la scheda pubblica in italiano e inglese. A tre file è servita una riacquisizione completa prima di poterli leggere. Le schede verificano l'identità del documento d'archivio e la consultazione a cui è associato. Il registro conserva l'impronta di ogni PDF e distingue la data delle elezioni dalla data individuale di deposito, che resta ignota. Il file originale del Partito Comunista dei Lavoratori resta inaccessibile. [Archivio del Viminale](https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022) · [Registro individuale](registro.csv)
+
+Il registro complessivo conta 406 schede, di cui 68 verificate, 22 parziali, 315 ancora da esaminare e una con l'originale inaccessibile.
