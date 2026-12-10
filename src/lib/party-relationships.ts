@@ -9,7 +9,15 @@ const fact = {
   source: z.url({ protocol: /^https$/ }),
 };
 const relationshipSchema = z.strictObject({
-  ideology: unknown,
+  ideology: z.union([
+    unknown,
+    z.strictObject({
+      ...fact,
+      kind: z.literal("declared-orientation"),
+      position: z.literal("independent-progressive"),
+      sourceTitle: z.string().min(1),
+    }),
+  ]),
   coalition: z.union([
     unknown,
     z.strictObject({ ...fact, kind: z.literal("political-cooperation") }),

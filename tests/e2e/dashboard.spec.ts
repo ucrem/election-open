@@ -394,6 +394,11 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   await expect(
     overviewCards.getByRole("heading", { name: "Alleanza Verdi e Sinistra" }),
   ).toBeVisible();
+  await expect(
+    overviewCards.getByRole("listitem").filter({
+      has: page.getByRole("heading", { name: /Movimento 5 Stelle/i }),
+    }),
+  ).toContainText(messages.it.partyAlignment["independent-progressive"]);
   const orientation = page.getByRole("region", {
     name: messages.it.politicalOrientation.title,
   });
@@ -885,6 +890,11 @@ test("the party directory displays and filters the official register", async ({
   await expect(left.getByRole("button").first()).toHaveAccessibleName(
     /Partito Democratico/,
   );
+  await expect(
+    left.getByRole("button", {
+      name: /Movimento 5 Stelle.*Progressista indipendente/i,
+    }),
+  ).toBeVisible();
   await expect(right.getByRole("button").first()).toHaveAccessibleName(
     /Fratelli d'Italia/,
   );

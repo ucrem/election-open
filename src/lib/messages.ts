@@ -85,6 +85,7 @@ const en = {
   partyCardDetails:
     "The eight leading separately identified parties and lists. Each card shows how many pollsters reported that option separately.",
   partyAlignment: {
+    "independent-progressive": "Independent progressive",
     left: "Left",
     "centre-left": "Centre-left",
     centre: "Centre",
@@ -419,6 +420,7 @@ const it: typeof en = {
   partyCardDetails:
     "Gli otto partiti e liste identificati separatamente con le quote più alte. Ogni scheda mostra il numero di istituti che hanno rilevato la voce separatamente.",
   partyAlignment: {
+    "independent-progressive": "Progressista indipendente",
     left: "Sinistra",
     "centre-left": "Centrosinistra",
     centre: "Centro",

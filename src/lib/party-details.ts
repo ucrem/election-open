@@ -51,6 +51,7 @@ const partyDetailsSchema = z.strictObject({
       position: z.enum([
         "left",
         "centre-left",
+        "independent-progressive",
         "centre",
         "centre-right",
         "right",
@@ -72,7 +73,7 @@ const { parties } = z
   .parse(snapshot);
 
 export function getPartyDetails(id: string, statuteUrl: string) {
-  const { websiteUrl, websiteArchiveUrl, office, leadership, alignment } =
+  const { websiteUrl, websiteArchiveUrl, office, leadership } =
     parties[id] ?? {};
   return {
     websiteUrl,
@@ -87,13 +88,22 @@ export function getPartyDetails(id: string, statuteUrl: string) {
           : office.sourceUrl,
     },
     leadership,
-    alignment,
+    alignment: getPartyAlignment(id),
     relationships: getPartyRelationships(id),
   };
 }
 
 export type PartyDetails = ReturnType<typeof getPartyDetails>;
 
-export function getPartyAlignment(id: string) {
-  return parties[id]?.alignment;
+export function getPartyAlignment(
+  id: string,
+): z.infer<typeof partyDetailsSchema>["alignment"] {
+  const alignment = parties[id]?.alignment;
+  const orientation = getPartyRelationships(id)?.ideology;
+  if (alignment || orientation?.status !== "verified") return alignment;
+  return {
+    position: orientation.position,
+    sourceUrl: orientation.source,
+    sourceTitle: orientation.sourceTitle,
+  };
 }

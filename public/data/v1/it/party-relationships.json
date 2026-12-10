@@ -47,7 +47,13 @@
     },
     "it-ir-63": {
       "ideology": {
-        "status": "unknown"
+        "status": "verified",
+        "kind": "declared-orientation",
+        "position": "independent-progressive",
+        "observedOn": "2026-10-19",
+        "value": "Progressista indipendente",
+        "source": "https://www.movimento5stelle.eu/tour-provinciale-in-liguria-dai-territori-la-forza-della-comunita/",
+        "sourceTitle": "Autodefinizione del Movimento 5 Stelle"
       },
       "coalition": {
         "status": "verified",

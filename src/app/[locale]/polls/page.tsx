@@ -55,6 +55,7 @@ const partyPollColors: Partial<Record<string, string>> = {
 const pollAlignmentColors = {
   left: "#f38c9a",
   "centre-left": "#f5a1aa",
+  "independent-progressive": "#f3ca74",
   centre: "#f3ca74",
   "centre-right": "#93c7ff",
   right: "#86b6ff",

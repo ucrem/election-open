@@ -11,6 +11,7 @@ export type PartyAlignmentGroup = (typeof partyAlignmentGroups)[number];
 export const groupByPartyAlignment = {
   left: "left",
   "centre-left": "left",
+  "independent-progressive": "left",
   centre: "centre",
   "centre-right": "right",
   right: "right",
