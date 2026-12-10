@@ -1,6 +1,7 @@
 """Compare territorial estimators on frozen cohorts and provisional extra targets."""
 
 import argparse
+from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,16 +11,26 @@ import numpy as np
 
 from pipeline.backtest_territorial import (
     CONFIG,
+    TABLES,
     build_cohort,
+    election_table,
     geography,
     poll_target,
+    region_name,
     scores,
     verified_inputs,
     write_csv,
 )
+from pipeline.build_camera_2022 import normalize
 from pipeline.build_municipal_projection import fit_projection
 
 RESEARCH = CONFIG.with_name("research-config.json")
+TURNOUT_FIELDS = {
+    "camera18.zip": ("ELETTORI", "VOTANTI"),
+    "camera22.csv": ("ELETTORITOT", "VOTANTITOT"),
+    "europe19.zip": ("ELETTORI", "VOTANTI"),
+    "europe24.zip": ("ELETTORI", "VOTANTI"),
+}
 
 
 def normalize_rows(values):
@@ -89,15 +100,51 @@ def estimates(cohort, target, settings, analysis):
         yield name, fitted, iterations, residual
 
 
-def errors_by_group(cohort, scenario, name, prediction):
+def municipal_turnout(path, crosswalk, side):
+    member, encoding, names = TABLES[path.name]
+    region, town, _, _, district, _ = names
+    electorate, voters = TURNOUT_FIELDS[path.name]
+    ordered_keys = [(row["region"], normalize(row[side])) for row in crosswalk]
+    keys = set(ordered_keys)
+    districts = defaultdict(dict)
+    with election_table(path, member, encoding) as rows:
+        for row in rows:
+            key = region_name(row[region]), normalize(row[town])
+            if key not in keys:
+                continue
+            block = row[district] if district else ""
+            counts = int(row[electorate]), int(row[voters])
+            if districts[key].setdefault(block, counts) != counts:
+                raise ValueError(f"{path.name}: inconsistent turnout for {key} {block}")
+    if districts.keys() != keys:
+        raise ValueError(f"{path.name}: turnout data does not cover the crosswalk")
+
+    sizes, rates = [], []
+    for key in ordered_keys:
+        counts = districts[key].values()
+        voters_count = sum(voted for _, voted in counts)
+        electorate_count = sum(registered for registered, _ in counts)
+        valid = all(0 <= voted <= registered and registered > 0 for registered, voted in counts)
+        sizes.append(electorate_count if valid else np.nan)
+        rates.append(voters_count / electorate_count if valid else np.nan)
+    return np.array(sizes), np.array(rates)
+
+
+def errors_by_group(cohort, scenario, name, prediction, turnout_bands):
     turnout = cohort.seed.sum(axis=1)
     observed_turnout = cohort.observed.sum(axis=1)
     absolute = 100 * np.abs(normalize_rows(prediction) - normalize_rows(cohort.observed))
     sizes = np.digitize(turnout, [500, 2000, 10000])
     turnout_change = np.digitize(observed_turnout / turnout, [0.8, 0.95, 1.05])
-    for factor, labels in (("origin_valid_votes_band", sizes), ("valid_votes_ratio_band", turnout_change),
-                           ("region", np.array(cohort.regions))):
+    for factor, labels in (
+        ("origin_valid_votes_band", sizes),
+        ("valid_votes_ratio_band", turnout_change),
+        ("region", np.array(cohort.regions)),
+        *turnout_bands,
+    ):
         for value in np.unique(labels):
+            if value == -1:
+                continue
             mask = labels == value
             yield {
                 "scenario": scenario, "model": name, "factor": factor, "band": str(value),
@@ -127,6 +174,17 @@ def compare(config, analysis, inputs, output):
         ("europe", "europe19.zip", "europe24.zip"),
     ):
         cohort = build_cohort(config, contest, first, last, inputs, geo)
+        electorate, origin_rate = municipal_turnout(inputs / first, cohort.crosswalk, "origin")
+        _, destination_rate = municipal_turnout(inputs / last, cohort.crosswalk, "target")
+        rate_change = 100 * (destination_rate - origin_rate)
+        turnout_bands = (
+            ("origin_electorate_band", np.where(
+                np.isfinite(electorate), np.digitize(electorate, [500, 2000, 10000]), -1,
+            )),
+            ("turnout_rate_change_pp_band", np.where(
+                np.isfinite(rate_change), np.digitize(rate_change, [-15, -5, 0, 5]), -1,
+            )),
+        )
         known = cohort.target_totals / cohort.target_totals.sum()
         targets = {f"{contest}_national_result": known}
         if contest == "camera":
@@ -156,7 +214,7 @@ def compare(config, analysis, inputs, output):
                     "maxTargetErrorPp": float(np.max(np.abs(error))),
                     "nationalActualMAEPp": float(np.abs(actual_error).mean()),
                 })
-                detail.extend(errors_by_group(cohort, scenario, name, prediction))
+                detail.extend(errors_by_group(cohort, scenario, name, prediction, turnout_bands))
                 lists.extend(
                     {"scenario": scenario, "model": name, "list": party, **values}
                     for party, values in result["lists"].items()
