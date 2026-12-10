@@ -22,6 +22,7 @@ import {
   type Survey,
 } from "./party-polling";
 import { programCatalogSchema, type ProgramCatalog } from "./program-catalog";
+import { assertPublicationQuality } from "./publication-quality";
 import { publicCatalog } from "./program-public-catalog";
 import {
   manifestContentsAgree,
@@ -257,8 +258,7 @@ export async function preparePublication() {
     history: input.history,
     programs: publicCatalog(programs),
   };
-  if (!documents.programs.records.length)
-    throw new Error("The program catalog is empty");
+  assertPublicationQuality(documents);
   const payload = {
     currentIds: documents.current.polls.map(({ documentId }) => documentId),
     currentRetrievedOn: documents.current.retrievedOn,

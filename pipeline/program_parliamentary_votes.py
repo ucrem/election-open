@@ -182,7 +182,7 @@ def add_nominal_votes(selected, cache, roll_calls):
 
 
 def event_key(vote):
-    return vote["chamber"], vote["date"], vote["stage"], vote["act"]
+    return vote["chamber"], vote["date"], vote["stage"], vote["act"], vote.get("article", 0)
 
 
 def merge_confirmed(index, records, people, confirmations):

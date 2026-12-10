@@ -1,0 +1,28 @@
+# Revisione documentale dei programmi · 10 dicembre 2026
+
+La baseline in produzione contiene 406 schede. Le 235 senza data dell'evento includono 158 schede del Governo, 45 di partito e 32 di archivio. Il [registro per scheda](registro.csv) distingue ciò che è stato verificato, le correzioni proposte e il lavoro ancora da esaminare. La data di verifica editoriale resta separata dalle date documentate.
+
+| Esito sulla coorte senza data             | Schede |
+| ----------------------------------------- | -----: |
+| Corrette nel ramo                         |      2 |
+| Parzialmente verificate                   |     32 |
+| Documento originale non raggiungibile     |      1 |
+| Ancora da esaminare individualmente       |    200 |
+| Verificate integralmente su tutti i campi |      0 |
+
+## Rettifiche proposte
+
+- **Alternativa Popolare, energia.** Il manifesto sostiene l'autoproduzione e le comunità energetiche rinnovabili, l'integrazione e la resilienza delle reti e la rimozione degli ostacoli burocratici. La scheda attribuiva incentivi europei stabili e digitalizzazione delle reti. Il testo consultato indica il sostegno alle rinnovabili senza incentivi economici. La rettifica usa il perimetro nazionale e le azioni esplicitamente descritte. La data esatta del manifesto resta aperta. [Manifesto, «L’Italia dell’ambiente per lo sviluppo»](https://www.alternativapopolare.it/manifesto-programmatico/)
+- **Cuneo fiscale.** Le istruzioni per la dichiarazione dei redditi documentano l'applicazione fiscale delle misure per dipendenti del bilancio 2025. La Gazzetta indica il 1º gennaio 2025 come entrata in vigore dei commi pertinenti. La scheda usa questa data per la misura iniziale, conserva la distinzione dalle agevolazioni introdotte con il bilancio 2026 e indica lo stato di attuazione. Il raggiungimento dell'obiettivo complessivo richiede evidenza quantitativa; lo stato dell'impegno passa da «Realizzato» a «In corso». [Legge 207/2024](https://www.gazzettaufficiale.it/eli/id/2024/12/31/24G00229/SG) · [Agenzia delle Entrate, quadro C](https://infoprecompilata.agenziaentrate.gov.it/portale/quadro-c-lavoro-dipendente)
+
+## Prima verifica delle schede già datate
+
+La scheda sanitaria del PD, datata 4 dicembre, riportava in produzione un refuso nella frase sul personale. La revisione bilingue attribuisce alla nota del 4 dicembre l'aumento richiesto di 6,4 miliardi per il 2027. Il verbale della Camera riscontra 2,365 miliardi nel disegno di legge, che l'intervista del 5 dicembre arrotonda a 2,4 miliardi quando descrive i 4 miliardi aggiuntivi proposti dal PD. La scheda rimane una posizione programmatica. [Nota del PD](https://partitodemocratico.it/sanita-pd-domani-in-piazza-nostre-proposte-per-garantire-accesso-equo-e-cure-appropriate/) · [Intervista del 5 dicembre](https://partitodemocratico.it/elly-schlein-sanita-pubblica-meloni-atreju/) · [XII Commissione della Camera, 11 novembre](https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/11/11/leg.19.bol0763.data20261111.com12.pdf#page=9)
+
+## Documenti d'archivio
+
+Sono stati riscontrati 31 identificativi nell'indice ufficiale. Trenta originali sono PDF leggibili come contenitori; per sette di essi è stato possibile leggere e riconciliare il titolo o l'intestazione. Il documento originale del Partito Comunista dei Lavoratori risponde HTTP 403. La copia sul sito del partito è indicata separatamente nel catalogo. L'elezione è datata 25 settembre 2022. La data generale del report dell'indice Viminale e la data delle elezioni non sono date di deposito individuali. [Indice Viminale](https://dait.interno.gov.it/documenti/trasparenza/POLITICHE_20220925/POLITICHE_20220925.json)
+
+L'accordo quadro del centrodestra è identificato come programma comune in 15 punti anche dalla fonte istituzionale. Il manifesto di Alternativa Popolare sostiene la descrizione del quoziente familiare e del fattore famiglia comunale. Per entrambe le schede resta da accertare una data esatta del documento originale. [Accordo quadro](https://www.fratelli-italia.it/programmacentrodestra/) · [Dipartimento del programma di Governo](https://www.programmagoverno.gov.it/it/notizie/cruscotto-istituzionale-sullattuazione-del-programma-di-governo-1-1/) · [Manifesto di Alternativa Popolare](https://www.alternativapopolare.it/manifesto-programmatico/)
+
+La verifica dell'attuazione classifica separatamente impegno, proposta presentata, provvedimento approvato, entrata in vigore, atti attuativi, risorse stanziate, risorse utilizzate, applicazione amministrativa, risultato osservato e raggiungimento dell'obiettivo. Questi passaggi valgono per tutte le forze politiche. Delle 171 schede già datate, 170 richiedono ancora un riscontro puntuale.

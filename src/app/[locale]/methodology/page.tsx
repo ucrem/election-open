@@ -9,10 +9,11 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CoalitionEvidence } from "@/components/coalition-evidence";
 import { OutboundLink } from "@/components/outbound-link";
 import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
-import { coalitionAverage } from "@/lib/coalition-average";
+import { coalitionAverage, coalitionTotals } from "@/lib/coalition-average";
 import { datasetPath } from "@/lib/dataset";
 import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
@@ -31,6 +32,8 @@ import {
   nationalPollingHistoryPath,
   nationalPollingPath,
   pollingWindowStart,
+  latestPublishedPoll,
+  latestPollsAt,
 } from "@/lib/party-polling";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
 import { partyOrientations } from "@/lib/political-orientation";
@@ -72,7 +75,8 @@ export default async function MethodologyPage({ params }: Props) {
   } = await sitePolling();
   const text = messages[locale];
   const copy = methodologyContent[locale];
-  const coalitionSources = coalitionAverage(currentPolls, latest).sources;
+  const latestPoll = latestPublishedPoll(currentPolls);
+  const averageCohort = latestPollsAt(currentPolls, latest);
   const number = new Intl.NumberFormat(text.snapshotDateFormat, {
     useGrouping: "always",
     maximumFractionDigits: 2,
@@ -324,30 +328,35 @@ export default async function MethodologyPage({ params }: Props) {
                 </div>
               )}
               <p>{copy.averageLimits}</p>
+              <p>
+                <a className="law-link" href={`/${locale}/data-quality/`}>
+                  {locale === "it"
+                    ? "Qualità e trasparenza dei dati"
+                    : "Data quality and transparency"}
+                </a>
+              </p>
               <p>{copy.unexpressedAverage}</p>
-              <section id="coalition-average" className="methodology-detail">
-                <h3>{text.coalitionAverage.title}</h3>
-                <p>{text.coalitionAverage.method}</p>
-                {coalitionSources.length > 0 && (
-                  <p className="methodology-detail-links">
-                    {coalitionSources.map(({ pollster, source }) => (
-                      <OutboundLink
-                        className="law-link"
-                        href={source}
-                        key={source}
-                      >
-                        {pollster}
-                      </OutboundLink>
-                    ))}
-                  </p>
-                )}
-              </section>
+              <CoalitionEvidence
+                locale={locale}
+                id="coalition-average"
+                result={coalitionAverage(currentPolls, latest)}
+              />
+              <CoalitionEvidence
+                locale={locale}
+                id="coalition-latest"
+                result={coalitionTotals(latestPoll ? [latestPoll] : [], 1)}
+              />
               <section
                 id="political-orientation"
                 className="methodology-detail"
               >
                 <h3>{text.politicalOrientation.title}</h3>
                 <p>{copy.orientation}</p>
+                <p>
+                  {locale === "it"
+                    ? "La descrizione scelta dal partito ha una fonte e una data. La macroarea del grafico è un raggruppamento editoriale. Ideologia, adesione elettorale, collaborazione programmatica, gruppo parlamentare e partecipazione alla maggioranza richiedono evidenze proprie con una validità temporale. Per il M5S, «Progressista indipendente» è un’autodefinizione documentata dal 19 ottobre 2026."
+                    : "A party's own description has a source and date. The chart’s broad grouping is an editorial classification. Ideology, electoral alliances, policy cooperation, parliamentary groups and government participation require separate dated evidence. For M5S, “Independent progressive” is a documented self-description from 19 October 2026."}
+                </p>
                 <ul className="methodology-orientation-sources">
                   {pollingOptions.flatMap(({ id, name }) => {
                     const rule = orientationRules[id];
@@ -403,6 +412,49 @@ export default async function MethodologyPage({ params }: Props) {
               <section id="map-projection" className="methodology-detail">
                 <h3>{text.mapProjection}</h3>
                 <p>{copy.projection}</p>
+                <p>
+                  {locale === "it"
+                    ? "Le proiezioni comunali sono stime modellistiche. Le rilevazioni usate dal modello sono nazionali. Nel backtest Camera 2018–2022 su 7.771 comuni, il modello in uso ha ottenuto un errore assoluto medio di 5,87 punti percentuali. Con gli stessi due sondaggi pre-elettorali, lo swing uniforme ha ottenuto 3,09 punti. Per le nuove liste gli errori medi sono stati rispettivamente di 5,75 e 1,16 punti. Non disponiamo ancora di intervalli d’incertezza comunali calibrati. Il profilo iniziale di Futuro Nazionale deriva da Fratelli d’Italia e Lega e non è stato valutato in questo backtest."
+                    : "Municipal projections are model estimates. The model uses national surveys. In the 2018–2022 Chamber backtest covering 7,771 municipalities, the current model had a mean absolute error of 5.87 percentage points using the same two pre-election polls as uniform swing, which scored 3.09. For new lists the respective mean errors were 5.75 and 1.16 points. Calibrated municipal uncertainty intervals are not yet available. The starting profile for Futuro Nazionale uses Fratelli d’Italia and Lega and was outside the scope of this backtest."}
+                </p>
+                <p className="methodology-detail-links">
+                  <OutboundLink
+                    className="law-link"
+                    href="https://github.com/ucrem/election-open/blob/4ba5cc33afeba77753c8c0d39db2eeb4166c8884/docs/territorial-backtest/README.md"
+                  >
+                    {locale === "it"
+                      ? "Risultati del backtest territoriale"
+                      : "Territorial backtest results"}
+                  </OutboundLink>
+                </p>
+                <ul>
+                  <li>
+                    {locale === "it" ? "Home, media" : "Home, average"} ·{" "}
+                    {latest} ·{" "}
+                    {averageCohort
+                      .map(
+                        ({ pollster, documentId }) =>
+                          `${pollster} (${documentId})`,
+                      )
+                      .join(", ")}
+                  </li>
+                  {latestPoll && (
+                    <li>
+                      {locale === "it"
+                        ? "Home, ultima rilevazione"
+                        : "Home, latest poll"}{" "}
+                      · {latestPoll.publishedAt} · {latestPoll.pollster} (
+                      {latestPoll.documentId})
+                    </li>
+                  )}
+                  <li>
+                    {locale === "it"
+                      ? "Download archiviato, coorte di lista completa"
+                      : "Archived download, complete-list cohort"}{" "}
+                    · {municipalProjection.asOf} ·{" "}
+                    {municipalProjection.polls.join(", ")}
+                  </li>
+                </ul>
               </section>
               <section id="map-polls" className="methodology-detail">
                 <h3>{text.mapObserved}</h3>

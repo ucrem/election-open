@@ -1,0 +1,69 @@
+region,municipality,reason,originVotes,targetVotes,targetInPerimeter
+ABRUZZO,POPOLI,name unmatched or ambiguous,2262,0,False
+ABRUZZO,POPOLITERME,name unmatched or ambiguous,0,1744,True
+CALABRIA,IONADI,name unmatched or ambiguous,1237,0,False
+CALABRIA,JONADI,name unmatched or ambiguous,0,1079,True
+EMILIAROMAGNA,MONTECOPIOLO,Istat territorial change,0,661,True
+EMILIAROMAGNA,SASSOFELTRIO,Istat territorial change,0,627,True
+LOMBARDIA,ALBAREDOARNABOLDI,name unmatched or ambiguous,126,0,False
+LOMBARDIA,BARDELLO,name unmatched or ambiguous,757,0,False
+LOMBARDIA,BARDELLOCONMALGESSOEBREGANO,Istat territorial change,0,1319,True
+LOMBARDIA,BELLANO,Istat territorial change,1579,1408,True
+LOMBARDIA,BREGANO,name unmatched or ambiguous,437,0,False
+LOMBARDIA,CAMPOSPINOSO,name unmatched or ambiguous,602,0,False
+LOMBARDIA,CAMPOSPINOSOALBAREDO,Istat territorial change,0,543,True
+LOMBARDIA,MALGESSO,name unmatched or ambiguous,630,0,False
+LOMBARDIA,RONAGO,name unmatched or ambiguous,950,0,False
+LOMBARDIA,UGGIATECONRONAGO,Istat territorial change,0,3587,True
+LOMBARDIA,UGGIATETREVANO,name unmatched or ambiguous,2659,0,False
+LOMBARDIA,VENDROGNO,name unmatched or ambiguous,176,0,False
+MARCHE,MONTECICCARDO,name unmatched or ambiguous,726,0,False
+MARCHE,MONTECOPIOLO,Istat territorial change,748,0,False
+MARCHE,PESARO,Istat territorial change,53297,48848,True
+MARCHE,SASSOFELTRIO,Istat territorial change,664,0,False
+PIEMONTE,CALLIANO,name unmatched or ambiguous,719,0,False
+PIEMONTE,CALLIANOMONFERRATO,name unmatched or ambiguous,0,596,True
+PIEMONTE,CASORZO,name unmatched or ambiguous,290,0,False
+PIEMONTE,CASORZOMONFERRATO,name unmatched or ambiguous,0,249,True
+PIEMONTE,CASTELLANIA,name unmatched or ambiguous,60,0,False
+PIEMONTE,CASTELLANIACOPPI,name unmatched or ambiguous,0,54,True
+PIEMONTE,GRANA,name unmatched or ambiguous,347,0,False
+PIEMONTE,GRANAMONFERRATO,name unmatched or ambiguous,0,278,True
+PIEMONTE,MONTEMAGNO,name unmatched or ambiguous,595,0,False
+PIEMONTE,MONTEMAGNOMONFERRATO,name unmatched or ambiguous,0,559,True
+PIEMONTE,MORANSENGO,name unmatched or ambiguous,114,0,False
+PIEMONTE,MORANSENGOTONENGO,Istat territorial change,0,195,True
+PIEMONTE,TONENGO,name unmatched or ambiguous,75,0,False
+PUGLIA,ACQUARICADELCAPO,name unmatched or ambiguous,1550,0,False
+PUGLIA,PRESICCE,name unmatched or ambiguous,1901,0,False
+PUGLIA,PRESICCEACQUARICA,name unmatched or ambiguous,0,2455,True
+SICILIA,MISILISCEMI,Istat territorial change,0,1724,True
+SICILIA,TRAPANI,Istat territorial change,15715,12544,True
+TRENTINOALTOADIGE,BORGODANAUNIA,name unmatched or ambiguous,0,829,True
+TRENTINOALTOADIGE,BREZ,name unmatched or ambiguous,327,0,False
+TRENTINOALTOADIGE,CAGNO,name unmatched or ambiguous,160,0,False
+TRENTINOALTOADIGE,CARANO,name unmatched or ambiguous,439,0,False
+TRENTINOALTOADIGE,CASTELFONDO,name unmatched or ambiguous,258,0,False
+TRENTINOALTOADIGE,CLOZ,name unmatched or ambiguous,316,0,False
+TRENTINOALTOADIGE,DAIANO,name unmatched or ambiguous,252,0,False
+TRENTINOALTOADIGE,FAEDO,name unmatched or ambiguous,323,0,False
+TRENTINOALTOADIGE,FONDO,name unmatched or ambiguous,590,0,False
+TRENTINOALTOADIGE,MALOSCO,name unmatched or ambiguous,166,0,False
+TRENTINOALTOADIGE,MONTAGNAMONTAN,name unmatched or ambiguous,916,0,False
+TRENTINOALTOADIGE,MONTAGNASULLASTRADADELVINOMONTANANDERWEINSTRASSE,name unmatched or ambiguous,0,765,True
+TRENTINOALTOADIGE,NOVELLA,name unmatched or ambiguous,0,1374,True
+TRENTINOALTOADIGE,REVO,name unmatched or ambiguous,559,0,False
+TRENTINOALTOADIGE,ROMALLO,name unmatched or ambiguous,264,0,False
+TRENTINOALTOADIGE,SALORNOSALURN,name unmatched or ambiguous,1612,0,False
+TRENTINOALTOADIGE,SALORNOSULLASTRADADELVINOSALURNANDERWEINSTRASSE,name unmatched or ambiguous,0,1309,True
+TRENTINOALTOADIGE,SANMICHELEALLADIGE,Istat territorial change,1325,1393,True
+TRENTINOALTOADIGE,VARENA,name unmatched or ambiguous,355,0,False
+TRENTINOALTOADIGE,VILLEDIFIEMME,name unmatched or ambiguous,0,793,True
+VENETO,ALANODIPIAVE,name unmatched or ambiguous,1199,0,False
+VENETO,CARCERI,name unmatched or ambiguous,890,0,False
+VENETO,GAMBUGLIANO,name unmatched or ambiguous,521,0,False
+VENETO,QUEROVAS,name unmatched or ambiguous,1582,0,False
+VENETO,SANTACATERINADESTE,Istat territorial change,0,1270,True
+VENETO,SETTEVILLE,Istat territorial change,0,2704,True
+VENETO,SOVIZZO,Istat territorial change,4356,4109,True
+VENETO,VIGHIZZOLODESTE,name unmatched or ambiguous,565,0,False

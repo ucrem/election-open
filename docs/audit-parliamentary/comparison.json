@@ -1,0 +1,40 @@
+{
+  "officialChamberIndex": {
+    "2022": {
+      "sha256": "74904422ea2b94b736d084424e5bda7c6fbf5675655cea2c089e069d354cbb11",
+      "approvedVotesParsed": 5
+    },
+    "2023": {
+      "sha256": "97fe3ef842a327b6fda3126c6f1921ab5a5acb776a5048ab3bc5e9e54996afae",
+      "approvedVotesParsed": 97
+    },
+    "2024": {
+      "sha256": "e81ec498bf9004ec510ab9a9e6b4b1fa7481b1857a9c8c859e64cdb97896bdce",
+      "approvedVotesParsed": 93
+    },
+    "2025": {
+      "sha256": "81bc5db59ea5b7d0fa23c2d9b22aa0ef84642bc6324d65f9e2efe3e5fd4f7a27",
+      "approvedVotesParsed": 118
+    },
+    "2026": {
+      "sha256": "e7ad459df37493f0e12f4f95b8123b57234c1e87c6f191ffcc3c62aa1ba80a01",
+      "approvedVotesParsed": 92
+    }
+  },
+  "catalogLaws": 381,
+  "events": 641,
+  "officialSenateIndex": {
+    "sha256": "c620ca685cab493907df7ba2dd4d6765ab658b57dbc608d13f2cac43be5dc844",
+    "votes": 261
+  },
+  "chamberFinalWithPrimaryCrosscheck": 359,
+  "chamberConfidenceWithPrimaryCrosscheck": 3,
+  "chamberFinalsWithDiscrepancy": [],
+  "senateFinalWithPrimaryCrosscheck": 213,
+  "senateFinalsWithDiscrepancy": [],
+  "nominalCoverage": {
+    "complete": 584,
+    "absent": 54,
+    "partial": 3
+  }
+}
