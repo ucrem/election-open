@@ -457,7 +457,10 @@ test("the recovered votes show committee records and official Senate attendance"
   const camera = page.locator(".program-vote-result").filter({
     has: page.getByRole("heading", { name: "Camera", exact: true }),
   });
-  await camera.getByText("Voti per parlamentare", { exact: true }).click();
+  await camera
+    .getByText("Voti per parlamentare · nominativi parziali", { exact: true })
+    .click();
+  await expect(camera.getByText("Nominativi non riportati")).toBeVisible();
   await expect(
     camera.getByRole("heading", { name: "Favorevoli (20)" }),
   ).toBeVisible();
