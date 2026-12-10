@@ -17385,8 +17385,8 @@
         "en": "Strengthen public healthcare"
       },
       "summary": {
-        "it": "Il PD propone di portare gradualmente la spesa sanitaria pubblica al 7% del PIL. Nella nota del 4 dicembre indica, per la manovra 2027, un aumento dei fondi di 6,4 miliardi di euro: 2,4 già previsti dalla manovra e altri 4 proposti dal PD, insieme a un piano di assunzioni basato sui fabbisogni e una migliore retribuzione del personale.\n\nIl piano punta anche su cure domiciliari e servizi di prossimità, prevenzione e salute mentale. L’idea è rafforzare l’assistenza prima che sia necessario ricorrere all’ospedale. Il 7% è l’obiettivo sulla spesa nazionale, mentre i 6,4 miliardi riguardano la richiesta formulata nella discussione sulla manovra.",
-        "en": "The Democratic Party proposes gradually raising public health expenditure to 7% of GDP. In its 4 December statement, it proposes a €6.4 billion funding increase in the 2027 budget: €2.4 billion already in the budget and an additional €4 billion proposed by the party, alongside recruitment based on staffing needs and better pay for health workers.\n\nThe plan also prioritises home and community care, prevention and mental health. The aim is to strengthen care before a hospital visit becomes necessary. The 7% is the nationwide spending goal, while €6.4 billion refers to the request in the budget debate."
+        "it": "Il PD propone di portare gradualmente la spesa sanitaria pubblica al 7% del PIL. Nella nota del 4 dicembre chiede di portare a 6,4 miliardi di euro l’aumento dei fondi previsto per il 2027. Il disegno di legge di bilancio prevede 2,365 miliardi di incremento per quell’anno. Nell’intervista del 5 dicembre, la segretaria del PD cita la proposta di aggiungere 4 miliardi ai circa 2,4 miliardi previsti dal disegno di legge.\n\nIl piano del PD include assunzioni basate sui fabbisogni, una migliore retribuzione del personale, cure domiciliari e servizi di prossimità, prevenzione e salute mentale.",
+        "en": "The Democratic Party proposes gradually raising public health expenditure to 7% of GDP. Its 4 December statement calls for the 2027 funding increase to reach €6.4 billion. The draft budget provides for a €2.365 billion increase for that year. In an interview on 5 December, the party leader refers to the proposal to add €4 billion to the roughly €2.4 billion in the draft bill.\n\nThe party’s plan includes recruitment based on staffing needs, better pay for health workers, home and community care, prevention and mental health."
       },
       "date": "2026-12-04",
       "sources": [
@@ -17405,13 +17405,20 @@
         {
           "kind": "party",
           "label": "Partito Democratico · proposte per il servizio sanitario",
-          "url": "https://partitodemocratico.it/elly-schlein-sanita-pubblica-meloni-atreju/"
+          "url": "https://partitodemocratico.it/elly-schlein-sanita-pubblica-meloni-atreju/",
+          "date": "2026-12-05"
         },
         {
           "kind": "party",
           "label": "Partito Democratico · finanziamento, assunzioni e cure di prossimità",
           "url": "https://partitodemocratico.it/sanita-pd-domani-in-piazza-nostre-proposte-per-garantire-accesso-equo-e-cure-appropriate/",
           "date": "2026-12-04"
+        },
+        {
+          "kind": "parliament",
+          "label": "Camera dei deputati · A.C. 3174-bis, articolo 69",
+          "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/11/11/leg.19.bol0763.data20261111.com12.pdf#page=9",
+          "date": "2026-11-11"
         }
       ]
     },
