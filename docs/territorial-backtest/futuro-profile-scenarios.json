@@ -1,0 +1,182 @@
+{
+  "kind": "scenario comparison without observed Futuro Nazionale results",
+  "sourceSha256": {
+    "municipal-votes-2022": "4cbee9017a92ae147b60c2f8ca7f9b9020a80f62bbdabb76e07dd66f9b011a96",
+    "municipal-projection-summary": "a10c6872183c10d4d88177351e8096d46f0727f9b1eae494b0e7b47b79986c4c",
+    "municipal-projection": "5e84374e7195f2b8a5d388f9bae69797b1ec6c718b626c613f66b5cddac765c4",
+    "national-polls-history": "01bce2754ccc7ac0929c002d68b6bc1b312f106dc8f0027929635c6623f13e88"
+  },
+  "polls": [
+    14464,
+    14477,
+    14480,
+    14482
+  ],
+  "asOf": "2026-12-02",
+  "municipalities": 7822,
+  "municipalitiesUnder500ValidVotes": 2085,
+  "municipalitiesWithAtLeast5000ValidVotes": 1117,
+  "futuroNazionaleNationalPercent": 6.27489106,
+  "profileScenarios": {
+    "constantVotes": {
+      "municipalities": {
+        "p05": 2.5488,
+        "median": 20.5877,
+        "p95": 68.7126,
+        "meanAbsoluteDifferenceVersusPublishedPP": 20.2135
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 38.3861,
+        "median": 53.0031,
+        "p95": 82.8212,
+        "meanAbsoluteDifferenceVersusPublishedPP": 48.1578
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 0.7467,
+        "median": 3.2733,
+        "p95": 5.3206,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.295
+      },
+      "province": {
+        "p05": 2.1905,
+        "median": 7.5461,
+        "p95": 17.3479,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.9869
+      },
+      "region": {
+        "p05": 3.6441,
+        "median": 6.7851,
+        "p95": 13.2419,
+        "meanAbsoluteDifferenceVersusPublishedPP": 3.3455
+      }
+    },
+    "proportionalToValidVotes": {
+      "municipalities": {
+        "p05": 6.0462,
+        "median": 6.3302,
+        "p95": 6.6565,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.8891
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 5.9514,
+        "median": 6.3339,
+        "p95": 6.7269,
+        "meanAbsoluteDifferenceVersusPublishedPP": 2.1359
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 6.0544,
+        "median": 6.2883,
+        "p95": 6.5694,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.3523
+      },
+      "province": {
+        "p05": 6.0904,
+        "median": 6.2799,
+        "p95": 6.5159,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.2041
+      },
+      "region": {
+        "p05": 6.1019,
+        "median": 6.2766,
+        "p95": 6.4533,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.9814
+      }
+    },
+    "publishedFdiLegaProxy": {
+      "municipalities": {
+        "p05": 3.5886,
+        "median": 7.3651,
+        "p95": 10.3622,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 3.4166,
+        "median": 7.7851,
+        "p95": 10.9341,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 3.6944,
+        "median": 6.3392,
+        "p95": 9.0864,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0
+      },
+      "province": {
+        "p05": 4.1316,
+        "median": 6.243,
+        "p95": 8.6156,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0
+      },
+      "region": {
+        "p05": 4.5818,
+        "median": 5.7807,
+        "p95": 7.628,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.0
+      }
+    },
+    "halfProxyHalfProportional": {
+      "municipalities": {
+        "p05": 5.0105,
+        "median": 6.8139,
+        "p95": 8.4182,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.9448
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 4.93,
+        "median": 7.0276,
+        "p95": 8.7572,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.0656
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 5.0372,
+        "median": 6.2769,
+        "p95": 7.7352,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.6791
+      },
+      "province": {
+        "p05": 5.2953,
+        "median": 6.2031,
+        "p95": 7.479,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.6045
+      },
+      "region": {
+        "p05": 5.5491,
+        "median": 5.9446,
+        "p95": 6.9529,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.4938
+      }
+    },
+    "hybridSwingV1": {
+      "municipalities": {
+        "p05": 6.209,
+        "median": 6.2795,
+        "p95": 6.2847,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.8932
+      },
+      "municipalitiesUnder500ValidVotes": {
+        "p05": 6.1786,
+        "median": 6.2772,
+        "p95": 6.2858,
+        "meanAbsoluteDifferenceVersusPublishedPP": 2.1674
+      },
+      "municipalitiesWithAtLeast5000ValidVotes": {
+        "p05": 6.2504,
+        "median": 6.2798,
+        "p95": 6.2838,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.347
+      },
+      "province": {
+        "p05": 6.2501,
+        "median": 6.279,
+        "p95": 6.2829,
+        "meanAbsoluteDifferenceVersusPublishedPP": 1.1794
+      },
+      "region": {
+        "p05": 6.2516,
+        "median": 6.2773,
+        "p95": 6.2825,
+        "meanAbsoluteDifferenceVersusPublishedPP": 0.9436
+      }
+    }
+  }
+}

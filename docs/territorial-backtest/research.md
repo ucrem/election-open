@@ -57,3 +57,18 @@ La ricerca sostiene un collaudo di F su dati indipendenti, con D e swing come co
 ```sh
 python -m pipeline.validate_territorial_candidate --inputs .local/backtest --output .local/backtest/holdout-2018-results.json --download
 ```
+# Sensibilità del profilo di Futuro Nazionale
+
+I cinque scenari usano le stesse quattro rilevazioni della fotografia del 2 dicembre 2026, gli stessi voti validi Camera 2022 per 7.822 comuni e lo stesso target nazionale del 6,27489106%. I digest dei quattro download sono registrati nel risultato. Il ricalcolo riproduce le quote comunali del profilo pubblicato entro l'arrotondamento a quattro decimali e conserva i target nazionali entro 0,01 voti.
+
+| Profilo iniziale | 5°–95° percentile comunale | Comuni con meno di 500 voti validi |
+| --- | ---: | ---: |
+| Stesso numero di pseudovoti in ogni comune | 2,55–68,71% | 38,39–82,82% |
+| Pseudovoti proporzionali ai voti validi | 6,05–6,66% | 5,95–6,73% |
+| Media dei voti 2022 di FdI e Lega, profilo pubblicato | 3,59–10,36% | 3,42–10,93% |
+| Metà profilo FdI/Lega e metà proporzionale | 5,01–8,42% | 4,93–8,76% |
+| Swing con base storica zero e regressione nazionale al 25% | 6,21–6,28% | 6,18–6,29% |
+
+Per i primi quattro scenari i profili iniziali hanno la stessa massa complessiva. Il bilanciamento con gli altri target fa variare localmente anche la soluzione inizializzata con una quota uniforme. L'esperimento mostra quanto cambia il risultato sostituendo una sola assunzione iniziale. I percentili descrivono la dispersione tra comuni, senza interpretazione probabilistica. Il profilo FdI/Lega è riproducibile con i voti ufficiali e resta un'ipotesi geografica. Per Futuro Nazionale mancano risultati comunali osservati con cui misurare l'errore dei cinque scenari e dati individuali con cui studiare i flussi.
+
+Riproduzione su una copia locale dei quattro asset italiani del manifest `4ca1b51e…` con `python -m pipeline.compare_futuro_profiles <snapshot> --check`. Il [risultato](futuro-profile-scenarios.json) contiene anche gli scarti per provincia, regione e comuni con almeno 5.000 voti validi. [Manifest della fotografia](https://www.electionopen.com/publication/it/4ca1b51ec5fa3ac948ce788671c29b4561a3f575dcd0fc2b5c5678dd7b26d9cb/)
