@@ -345,10 +345,16 @@ test("votes distinguish the group breakdown, overall result and executive acts",
     breakdown.getByRole("row", { name: /^FDI / }).getByRole("cell").first(),
   ).toHaveText("86");
   await expect(
-    page.getByText("Solo esito complessivo in questa scheda"),
+    page.getByRole("table", { name: /Voti per gruppo · Senato/ }),
   ).toBeVisible();
   await expect(
     page.getByText(/Voto di fiducia sull’articolo unico/),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator(".program-vote-totals")
+      .last()
+      .getByText("179", { exact: true }),
   ).toBeVisible();
   await expect(
     page
