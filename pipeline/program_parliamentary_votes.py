@@ -26,6 +26,7 @@ POSITIONS = {"pour": "for", "contre": "against", "abstention": "abstained"}
 CAMERA_NUMBERS = {"PRESENTI": "present", "VOTANTI": "voting", "MAGGIORANZA": "majority",
                   "FAVOREVOLI": "for", "CONTRARI": "against", "ASTENUTI": "abstained"}
 CAMERA_BILL = re.compile(r"\b[DP]DL\s+(?:n\.\s*)?(\d+(?:-[A-Z]+)?)\b", re.I)
+SENATE_OFFICIAL_VOTE = re.compile(r"https://dati\.senato\.it/votazione/19-\d+-\d+\.html")
 SENATE_BILL = re.compile(r"^Votazione finale:\s*S\.\s*(\d+(?:-\d+)*(?:-[A-Z]+)?)\b", re.I)
 SENATE_PRESENT = {
     "ITSENATE-19-4780060": (128, "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl/votazione?did=60495&sessionId=478&voteId=60"),
@@ -168,17 +169,19 @@ def add_nominal_votes(selected, cache, roll_calls):
             continue
 
         named = {position: [] for position in POSITIONS.values()}
-        grouped = defaultdict(Counter)
         for person, row in sorted(ballots.items(), key=lambda item: names[item[0]].casefold()):
             position = POSITIONS[row["position"]]
             named[position].append(people.setdefault(person, len(people)))
-            grouped[groups.get(row["groupe_id"])][position] += 1
         vote["individualVotes"] = named
-        if any(group is not None for group in grouped):
-            vote["groups"] = [
-                {"name": group, **{position: votes[position] for position in POSITIONS.values()}}
-                for group, votes in sorted(grouped.items(), key=lambda item: (item[0] is None, item[0] or ""))
-            ]
+        if vote["chamber"] == "chamber":
+            grouped = defaultdict(Counter)
+            for row in ballots.values():
+                grouped[groups.get(row["groupe_id"])][POSITIONS[row["position"]]] += 1
+            if any(group is not None for group in grouped):
+                vote["groups"] = [
+                    {"name": group, **{position: votes[position] for position in POSITIONS.values()}}
+                    for group, votes in sorted(grouped.items(), key=lambda item: (item[0] is None, item[0] or ""))
+                ]
     return [names[person] for person in people]
 
 
@@ -217,7 +220,7 @@ def merge_confirmed(index, records, people, confirmations):
             current = existing.get(key)
             if current:
                 if any(
-                    current.get("totals", {}).get(position) != total
+                    position in current.get("totals", {}) and current["totals"][position] != total
                     for position, total in vote.get("totals", {}).items()
                 ):
                     raise ValueError(f"Confirmed tally disagrees with imported vote: {law_id}, {chamber}")
@@ -232,6 +235,9 @@ def merge_confirmed(index, records, people, confirmations):
 
             if "names" in confirmed:
                 individual = {}
+                name_keys = [name.casefold() for names in confirmed["names"].values() for name in names]
+                if len(set(name_keys)) != len(name_keys):
+                    raise ValueError(f"Repeated official voter: {law_id}, {key}")
                 for position, names in confirmed["names"].items():
                     if len(names) != vote.get("totals", {}).get(position) or len(set(names)) != len(names):
                         raise ValueError(f"Confirmed names do not reconcile: {law_id}, {position}")
@@ -251,20 +257,34 @@ def merge_confirmed(index, records, people, confirmations):
 
 
 def apply_senate_groups(records):
-    """Use date-specific primary-source group totals for reviewed Senate finals."""
+    """Publish Senate groups only when a dated official confirmation exists."""
+    for events in records.values():
+        for vote in events:
+            if vote["chamber"] == "senate":
+                vote.pop("groups", None)
+
+    official_ids = set()
     for entry in json.loads(SENATE_GROUPS.read_bytes()):
+        source = entry["source"]
+        if not SENATE_OFFICIAL_VOTE.fullmatch(source) or source in official_ids:
+            raise ValueError(f"Missing or repeated official Senate vote identifier: {source}")
+        official_ids.add(source)
+        stage = entry.get("stage", "final")
         matches = [
             vote for vote in records.get(int(entry["lawId"]), [])
-            if vote["chamber"] == "senate" and vote["stage"] == "final"
+            if vote["chamber"] == "senate" and vote["stage"] == stage
             and vote["act"] == entry["act"] and vote["date"] == entry["date"]
         ]
         if len(matches) != 1:
-            raise ValueError(f"No unique Senate final for confirmed groups: {entry['act']}, {entry['date']}")
+            raise ValueError(f"No unique Senate vote for confirmed groups: {entry['act']}, {entry['date']}")
         vote, = matches
         groups = entry["groups"]
         positions = tuple(POSITIONS.values())
+        nominal = vote.get("individualVotes", {})
         if (
-            len(groups) != len({group["name"] for group in groups})
+            vote.get("scrutiny") == "secret" or vote["stage"] == "showOfHands"
+            or {position: len(nominal.get(position, [])) for position in positions} != vote.get("totals")
+            or len(groups) != len({group["name"] for group in groups})
             or any(not group["name"] or any(group[position] < 0 for position in positions) for group in groups)
             or {position: sum(group[position] for group in groups) for position in positions} != vote.get("totals")
         ):
@@ -312,7 +332,7 @@ def main(cache):
     sources = {
         "camera": {"url": CAMERA, "reuse": "https://creativecommons.org/licenses/by-sa/4.0/"},
         "senate": {"url": "https://dati.senato.it/sito/home", "reuse": "https://creativecommons.org/licenses/by/3.0/"},
-        "rollCalls": {"url": MIRROR, "derived": "Nominal votes and group aggregations"},
+        "rollCalls": {"url": MIRROR, "derived": "Nominal votes and Chamber group aggregations"},
     }
     write_index(sources, "https://creativecommons.org/licenses/by-sa/4.0/", people, records)
 
@@ -344,6 +364,7 @@ def apply_confirmations(check=False):
     records = {int(law): votes for law, votes in snapshot["records"].items()}
     merge_confirmed(index, records, snapshot["people"], confirmations)
     apply_senate_groups(records)
+    snapshot["sources"]["rollCalls"]["derived"] = "Nominal votes and Chamber group aggregations"
     write_index(snapshot["sources"], snapshot["reuse"], snapshot["people"], records, check)
 
 

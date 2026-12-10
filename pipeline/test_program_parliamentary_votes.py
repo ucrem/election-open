@@ -1,7 +1,9 @@
+import copy
 import json
 
 import pytest
 
+from pipeline import program_parliamentary_votes as pipeline
 from pipeline.program_parliamentary_votes import CONFIRMED, INDEX, OUTPUT, merge_confirmed
 
 
@@ -23,6 +25,8 @@ def test_official_readings_and_fiducia_are_present_without_disclosing_secret_bal
     } == senate_final["totals"]
     assert histories[1][1]["stage"] == "confidence"
     assert histories[1][1]["totals"] == {"for": 109, "against": 69, "abstained": 1}
+    assert histories[1][1]["source"] == "https://dati.senato.it/votazione/19-312-1.html"
+    assert sum(len(voters) for voters in histories[1][1]["individualVotes"].values()) == 179
     secret_finals = [event for event in histories[0] if event["chamber"] == "chamber" and event["stage"] == "final"]
     assert len(secret_finals) == 2
     for event in secret_finals:
@@ -45,3 +49,58 @@ def test_secret_confirmation_rejects_personal_attributions():
     confirmation = json.loads(CONFIRMED.read_bytes())["1920260180"][0]
     with pytest.raises(ValueError, match="secret vote"):
         merge_confirmed(index, {}, [], {"1920260180": [{**confirmation, "names": {"for": []}}]})
+
+
+def test_senate_import_does_not_assign_current_group_labels(monkeypatch):
+    votes = {
+        "parlementaires": [{"id": "p", "prenom": "A", "nom": "B"}],
+        "groupes": [{"id": "modern", "sigle": "current"}],
+        "votes": [{"scrutin_id": "v", "parlementaire_id": "p", "position": "pour", "groupe_id": "modern"}],
+    }
+    monkeypatch.setattr(pipeline, "read_csv", lambda name, cache: votes[name])
+    senate = {"chamber": "senate", "totals": {"for": 1}}
+    pipeline.add_nominal_votes({"v": senate}, None, {"v": {"nominatif_incomplet": "f"}})
+    assert senate["individualVotes"]["for"] == [0]
+    assert "groups" not in senate
+
+
+def test_senate_groups_use_the_dated_confirmation_or_stay_absent(monkeypatch, tmp_path):
+    source = "https://dati.senato.it/votazione/19-11-8.html"
+    vote = {
+        "chamber": "senate", "stage": "reading", "act": "A.S. 93", "date": "2022-11-24",
+        "totals": {"for": 1, "against": 0, "abstained": 0},
+        "individualVotes": {"for": [0]},
+        "groups": [{"name": "current", "for": 1, "against": 0, "abstained": 0}],
+    }
+    first = copy.deepcopy(vote)
+    other = {**copy.deepcopy(vote), "date": "2023-01-02"}
+    official = [{"name": "official-at-the-time", "for": 1, "against": 0, "abstained": 0}]
+    path = tmp_path / "groups.json"
+    evidence = {
+        "lawId": "1", "stage": "reading", "act": vote["act"], "date": vote["date"],
+        "source": source, "groups": official,
+    }
+    path.write_text(json.dumps([evidence]))
+    monkeypatch.setattr(pipeline, "SENATE_GROUPS", path)
+    pipeline.apply_senate_groups({1: [first, other]})
+    assert first["groups"] == official
+    assert "groups" not in other
+    path.write_text(json.dumps([evidence, evidence]))
+    with pytest.raises(ValueError, match="repeated official Senate"):
+        pipeline.apply_senate_groups({1: [first, other]})
+
+
+def test_five_official_readings_enrich_existing_events():
+    records = json.loads(OUTPUT.read_bytes())["records"]
+    expected = {"19-11-8": 139, "19-35-17": 143, "19-86-37": 130, "19-86-8": 140, "19-108-1": 149}
+    indexed = {
+        event["source"].rsplit("/", 1)[-1].removesuffix(".html"): event
+        for items in records.values() for event in items
+        if event["chamber"] == "senate" and event["stage"] == "reading"
+        and event["source"].startswith("https://dati.senato.it/votazione/")
+    }
+    for reference, total in expected.items():
+        event = indexed[reference]
+        assert sum(event["totals"].values()) == total
+        assert sum(len(voters) for voters in event["individualVotes"].values()) == total
+        assert sum(sum(row[position] for position in event["totals"]) for row in event["groups"]) == total
