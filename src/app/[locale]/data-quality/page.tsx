@@ -108,8 +108,10 @@ export default async function DataQualityPage({ params }: Props) {
     ({ question }) => question.effectiveSampleSize !== null,
   ).length;
   const official = history.polls.filter(
-    ({ documentId, sourcePublication }) =>
-      documentId > 0 || sourcePublication?.depositId !== undefined,
+    (poll) =>
+      poll.documentId > 0 ||
+      poll.sourcePublication?.depositId !== undefined ||
+      sourceRecord(poll)?.depositId != null,
   ).length;
   const monitors = [
     ...new Set(catalog.series.map(({ institute }) => institute)),
