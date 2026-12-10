@@ -1,0 +1,48 @@
+{
+  "nationalBlend": 0.25,
+  "shrinkageVotes": 500,
+  "deviationQuantile": 0.95,
+  "numericalFloor": 1e-8,
+  "donors": {
+    "camera": {
+      "avs": ["LIBERI E UGUALI", "ITALIA EUROPA INSIEME"],
+      "nm": ["NOI CON L'ITALIA - UDC"],
+      "up": ["POTERE AL POPOLO!"]
+    },
+    "europe": {
+      "avs": ["EUROPA VERDE", "LA SINISTRA"],
+      "sue": ["+EUROPA - ITALIA IN COMUNE - PDE ITALIA"],
+      "ap": ["POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE"]
+    }
+  },
+  "sources": {
+    "quorum-sky22.html": [
+      "https://tg24.sky.it/politica/2022/09/09/sondaggi-politici-oggi-elezioni",
+      "eebdd7e63ea9bc9c14cf32caa8811615b1887724203d0dba51f598547a0ea4f6"
+    ]
+  },
+  "additionalPolls": [
+    {
+      "institute": "Quorum/YouTrend",
+      "source": "quorum-sky22.html",
+      "fieldworkStart": "2022-09-07",
+      "fieldworkEnd": "2022-09-09",
+      "publishedAt": "2022-09-09",
+      "sample": 1000,
+      "listShares": {
+        "fdi": 25.3,
+        "pd": 21.2,
+        "m5s": 13.8,
+        "lega": 12.9,
+        "fi": 7.9,
+        "europa": 2.2,
+        "avs": 3.4,
+        "azione-iv": 5.5,
+        "italexit": 2.4,
+        "nm": 1.1,
+        "ic": 1.2,
+        "up": 1
+      }
+    }
+  ]
+}
