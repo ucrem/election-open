@@ -1,0 +1,287 @@
+{
+  "accordo-centrodestra-2022": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "baf377ca3dbd76c01b4dedec065c308caa431ead8f14280eb22893464e440aa3"
+  },
+  "ap-piano-energia-europeo": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2b03ce08f2c6fcd1fef36405b176540fb990485771de7490bb253fecd2be9b62"
+  },
+  "ap-quoziente-familiare": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "53100122a5abab932e97cc824db5d16f69bb9e19113da669b859e4ff9b4a3b52"
+  },
+  "azione-difesa-comune": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "2eaf75571830ee81ac77577def2f338a5ad970bfb45531cc227442e2c7d59f50"
+  },
+  "azione-il-centro": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "9ba16739acb925294064a8f75b5380141fd32cb30ac7d02207534763a440386a"
+  },
+  "azione-nucleare-bollette": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "46bc8a8b3d2b4bfac8cf7d76a6d4476d635e7734680aad71f53e79d9018410be"
+  },
+  "azione-primo-soccorso": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "85fb1ba74a351dd86f01284b0751fe027be740283a72cecb37d10dd19faec24f"
+  },
+  "azione-ssn-livelli-assistenza": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "312bb390dd0645c07509357410a3117a78866de6a371e3ac18c4c3476369cc91"
+  },
+  "fi-biocarburanti": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "33db092498cadff6c277883baa64dcad62a4bc4e712306fa5f4f9c400812bdc9"
+  },
+  "fi-concessioni-idroelettriche": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "a160ad58c2efb519f031095cf8f92323a646eb710048d86317ea4dcb047aea0e"
+  },
+  "fi-manifattura-piano-industriale": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "51567c1de9914039cccded9d3fcc65e6207605392b37c871cd3caa61aedc2037"
+  },
+  "fi-piano-sanitario": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "26f3b635d5aa8e60ed9092ad70fef2dcfac6865bf7fccc5e4da20bfad6a2e0d8"
+  },
+  "gov-impegno-alloggi-pubblici": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "7d00ae0cbaca76711e62714b88fb0b202185c45879b1c2e6ad7de4aa45a96484"
+  },
+  "gov-impegno-assegno-unico": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "107ed8296689a5b818050990f34579f4cc322e690cfe8f3bc010d4edcdc4caaf"
+  },
+  "gov-impegno-autonomia-differenziata": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "4b58cb7867c90dbafa2db4d177b16d63c6ddd575aa8320eb294b7a37b9c0f762"
+  },
+  "gov-impegno-codice-appalti": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "4e8e7043da1578c07c0f1118a661993db8ac54fad9e38082e789bb833a198633"
+  },
+  "gov-impegno-conto-unico": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "518b2026e41c1a85470fb0b458bc52ecf77be0c5e7972b5961ffc31e56eecf1e"
+  },
+  "gov-impegno-cuneo-fiscale": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "ba131c3438ebacec5d382f342c1593a061edd62b8a84da78a4191f424b2a2c11"
+  },
+  "gov-impegno-elezione-presidente-repubblica": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "b2723135e0988c444b3b95c3ea5f4b9f226e4bbea1b11e31de9e35bd2fc92596"
+  },
+  "gov-impegno-filiera-tecnica": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "3e6df7b433b1decb9bfb578ad27a0929b4b780b35775aa99204821254f9c28ba"
+  },
+  "gov-impegno-flussi-lavoro": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "112e029d1185f4c09ebe54be18503a2a893f05c1dd6af765aa926d63d172a9fa"
+  },
+  "gov-impegno-forfetario": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "63e68d472c02bbfd1de2cbfb2aa1b9c23bfae52b2c3e3d03ca3a773254145209"
+  },
+  "gov-impegno-irpef": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "56f931ea2e8c0bd4dd66ed362fca80510e9c5e459c19fa60bb9069c57ab92f31"
+  },
+  "gov-impegno-liste-attesa": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "39034f0a0862a965bc2624ae5bef8037d6ecff087ae25116efa55c4ccf6b3d84"
+  },
+  "gov-impegno-made-in-italy": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "7d26b817cd761e17149e28a5941c0d0dc766c42ab9be92235a6a95a8010abdcd"
+  },
+  "it-2022-list-10": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "4a7f80e54ed08899d24cd01708108a0c5c257b6122be77329e4981f03e3c3682"
+  },
+  "it-2022-list-12": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "f5f7a2ef67d318413578c717b6bd80478aae72d750189cba1630cd8a904267ae"
+  },
+  "it-2022-list-16": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "0dd84953d6499ca2c93a082e0c6ced47ecbaa1a3721a58082b5740dea4e1aa8c"
+  },
+  "it-2022-list-19": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "557ec27459c10265a62ce93a742ea648e22031e18cdce9c0e89dc2e773baa37c"
+  },
+  "it-2022-list-21": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "c71e7899740c957c83d3c895bc977f44632d48d59a9a96a7321d45aa3979ce15"
+  },
+  "it-2022-list-22": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "f532831ad2bcc875146f2ea8606716f27c800235324690f52a6888ce3cd07c25"
+  },
+  "it-2022-list-29": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "3b2d53b860ce41bc5627a111378e32b18ca5017fb318bb26b2142dead86876fb"
+  },
+  "it-2022-list-30": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "4c17ec681288c69e331cfd778d0fd226045607fc4ece98f755991cf4bb41d7ce"
+  },
+  "it-2022-list-32": {
+    "status": "unavailable",
+    "date": "2026-12-10",
+    "recordSha256": "caaf5d60daa00c2217db13c37c50dcd784504345725fa499dd2f029797ce174c"
+  },
+  "it-2022-list-35": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "15f864e93fb70a99f152983fe1a30bb26ae661dfa7f809694336ca5d8a93ff73"
+  },
+  "it-2022-list-43": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "23faadd5775ebc37b4960ef34511d1f0319a25a2e38c32a5540bcd92d56baf69"
+  },
+  "it-2022-list-44": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "8a2e8056069a22e32b1d33aa7aa693c9c07f1ca52e4a063776a8e9dfff96b324"
+  },
+  "it-2022-list-45": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "8e5bca18ff74d1da124ee4f9b02c9941f06219b6885541b04ac7cc388d09a053"
+  },
+  "it-2022-list-48": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "5416800568df4fe7aefb4b41532e8787d9f83e8ee51d636cd31ed262dca0a4a1"
+  },
+  "it-2022-list-53": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "ceb32f03dd3c194964d526ebc06a87c252e07d0c6d6ad19ca270695b66a16e35"
+  },
+  "it-2022-list-54": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "b890a06d470c8a429174be24f8c8b171d12280a9a1677a1aa094dedca6d55014"
+  },
+  "it-2022-list-60": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "06f5cbe63e2cd2a9a3e86e19cedc62eccbff0939a94a4cb88dfe9f32067d2d0d"
+  },
+  "it-2022-list-65": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "60c4dcfdefd3b7b230116740d8ed57a07154577b28c6507fc8effe27ede2e356"
+  },
+  "it-2022-list-68": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "8c0c15e6a3778d2b347864a1ec9f7fd9586f8155a99815fdd69f05f9cea59476"
+  },
+  "it-2022-list-7": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "ee657b39f456b76b73539f65b23c4780b7fe9f234a8e1be981fdd156cd60cb61"
+  },
+  "it-2022-list-74": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "9207babb7388d8f09704765f89250ca67d0c816db1245aedea2fdd188e5954f9"
+  },
+  "it-2022-list-75": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "81cdae507dbd950a0c1f104d69c6925ee8c00d2582bf72ffa12f25edcaade3ac"
+  },
+  "it-2022-list-76": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "47f005068b33027f5dd7708d23add5fe72eefd8af3b26c0a19e2f5d1691c8185"
+  },
+  "it-2022-list-8": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "544ac5d616033c07d68c393882c3659477221405bdea4e0dd34a8c25236d8d4c"
+  },
+  "it-2022-list-83": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "8684c0bfda196a0fb6a23ae53ed6f135d6a7e2d35af9547b2a223b6c419de3e8"
+  },
+  "it-2022-list-86": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "37930171b461f2baa2cfdc724d8033bce1ce4ccee22a6de57d2de97f8e28b2b7"
+  },
+  "it-2022-list-88": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "31b95b90f4a9a0d4334dddf7e378f3efa70fa4c07a6d23e74fb053ad2564b74b"
+  },
+  "it-2022-list-9": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "aa25288a853d7dcfb740f85e05715233d49fce5e1002b90290ee0e233a2c970d"
+  },
+  "it-2022-list-90": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "27053cdd8fbbe9b4841efd0f1eeabebc8a9745e9b1582df942f69491d2de1157"
+  },
+  "it-2022-list-92": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "7fe89686d2ac04348aada529897f99361668fb48d6f3e58823edf1be3239a23a"
+  },
+  "it-2022-list-98": {
+    "status": "partial",
+    "date": "2026-12-10",
+    "recordSha256": "ff7639f8b7cf616878c92e1159fde71fb2d4515a3ff354deabb83c802d2e16e7"
+  },
+  "pd-sanita-pubblica": {
+    "status": "verified",
+    "date": "2026-12-10",
+    "recordSha256": "2749aeec8f18992c2b79a772b2d817b945cd6c71a01a05206252cd3ffb66c8fd"
+  }
+}

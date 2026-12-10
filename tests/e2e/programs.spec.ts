@@ -738,3 +738,27 @@ test("government program filters commitments and preserves the evidence link", a
   );
   await expect(voucher.getByText("Attuato", { exact: true })).toBeVisible();
 });
+
+test("programme documentary review is visible in both locales", async ({
+  page,
+}) => {
+  for (const [locale, text] of [
+    ["it", "Verifica documentale"],
+    ["en", "Documentary review"],
+  ] as const) {
+    await page.goto(
+      `/${locale}/programs/?view=government&record=gov-impegno-flussi-lavoro`,
+    );
+    const status = page
+      .getByRole("dialog")
+      .locator('[data-document-review="verified"]');
+    await expect(status).toContainText(text);
+    await page.goto(`/${locale}/data-quality/`);
+    await expect(
+      page.locator('[data-document-review-count="verified"] dd'),
+    ).toHaveText("10");
+    await expect(
+      page.locator('[data-document-review-count="in-review"] dd'),
+    ).toHaveText("349");
+  }
+});
