@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 import csv
+from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
 from io import TextIOWrapper
@@ -39,6 +40,23 @@ TABLES = {
         ("DESCREGIONE", "DESCCOMUNE", "DESCLISTA", "NUMVOTI", None, "DESCPROVINCIA"),
     ),
 }
+
+
+@dataclass(frozen=True)
+class Cohort:
+    groups: list[str]
+    seed: np.ndarray
+    observed: np.ndarray
+    origin_totals: np.ndarray
+    target_totals: np.ndarray
+    provinces: list[str]
+    regions: list[str]
+    leaders: list[set[int]]
+    historical_ballots: list[Counter]
+    new_lists: list[int]
+    coverage: dict
+    crosswalk: list[dict]
+    exclusions: list[dict]
 
 
 def verified_inputs(config, inputs_dir, download):
@@ -215,7 +233,7 @@ def scores(model, expected, actual, provinces, regions, groups, new_lists, leade
     }
 
 
-def experiment(config, contest, source, destination, inputs, geo):
+def build_cohort(config, contest, source, destination, inputs, geo):
     settings = config[contest]
     skipped = {region_name(region) for region in settings["skipRegions"]}
     origin, _, origin_names = read_election(inputs / source, skipped)
@@ -237,7 +255,7 @@ def experiment(config, contest, source, destination, inputs, geo):
     ]).sum(axis=0)
     regions_by_name, istat_aliases = geo
     crosswalk, exclusions = [], []
-    source_rows, observed_rows, leaders, provinces, regions = [], [], [], [], []
+    source_rows, observed_rows, leaders, provinces, regions, historical_ballots = [], [], [], [], [], []
     for key in sorted(target.keys() | origin.keys()):
         region, town = key
         before = origin.get(key, Counter())
@@ -274,6 +292,7 @@ def experiment(config, contest, source, destination, inputs, geo):
             "targetVotes": after.total(),
         })
         source_rows.append(vector(before, source_labels, indices))
+        historical_ballots.append(before)
         observed_rows.append(vector(after, target_labels, indices))
         regions.append(region)
         provinces.append(region_province)
@@ -283,9 +302,30 @@ def experiment(config, contest, source, destination, inputs, geo):
 
     seed = np.array(source_rows)
     observed = np.array(observed_rows)
+    new_lists = [indices[group] for group, (predecessor, _) in settings["lists"].items() if predecessor is None]
+    coverage = {
+        "matchedMunicipalities": len(seed),
+        "targetMunicipalities": sum(key[0] not in skipped for key in target),
+        "targetVotesMatched": int(observed.sum()),
+        "targetVotesTotal": int(all_target.sum()),
+        "originVotesMatched": int(seed.sum()),
+        "originVotesTotal": int(all_origin.sum()),
+        "excludedTargetByReason": dict(sorted(Counter(
+            row["reason"] for row in exclusions if row["targetInPerimeter"]
+        ).items())),
+    }
+    return Cohort(
+        groups, seed, observed, all_origin, all_target, provinces, regions,
+        leaders, historical_ballots, new_lists, coverage, crosswalk, exclusions,
+    )
+
+
+def experiment(config, contest, source, destination, inputs, geo):
+    cohort = build_cohort(config, contest, source, destination, inputs, geo)
+    groups, seed, observed = cohort.groups, cohort.seed, cohort.observed
     turnout = seed.sum(axis=1)
-    observed_target = all_target / all_target.sum()
-    baseline_shares = all_origin / all_origin.sum()
+    observed_target = cohort.target_totals / cohort.target_totals.sum()
+    baseline_shares = cohort.origin_totals / cohort.origin_totals.sum()
     ipf = config["ipf"]
     if (ipf["maxIterations"], ipf["maxAbsoluteColumnErrorVotes"]) != (500, 0.01):
         raise ValueError("The protocol parameters differ from the production IPF implementation")
@@ -304,32 +344,20 @@ def experiment(config, contest, source, destination, inputs, geo):
     models["D"] = fit(observed_target)
     for model in models.values():
         np.testing.assert_allclose(model.sum(axis=1), turnout, atol=1e-7, rtol=0)
-    new_lists = [indices[group] for group, (predecessor, _) in settings["lists"].items() if predecessor is None]
-    coverage = {
-        "matchedMunicipalities": len(seed),
-        "targetMunicipalities": sum(key[0] not in skipped for key in target),
-        "targetVotesMatched": int(observed.sum()),
-        "targetVotesTotal": int(all_target.sum()),
-        "originVotesMatched": int(seed.sum()),
-        "originVotesTotal": int(all_origin.sum()),
-        "excludedTargetByReason": dict(sorted(Counter(
-            row["reason"] for row in exclusions if row["targetInPerimeter"]
-        ).items())),
-    }
     result = {
         "groups": groups,
-        "coverage": coverage,
+        "coverage": cohort.coverage,
         "nationalTargetsPct": {
             model: dict(zip(groups, 100 * values, strict=True))
             for model, values in national_targets.items()
         },
         "models": [
-            scores(name, prediction, observed, provinces, regions, groups, new_lists,
-                   leaders, config["percentiles"])
+            scores(name, prediction, observed, cohort.provinces, cohort.regions, groups,
+                   cohort.new_lists, cohort.leaders, config["percentiles"])
             for name, prediction in models.items()
         ],
     }
-    return result, crosswalk, exclusions
+    return result, cohort.crosswalk, cohort.exclusions
 
 
 def write_csv(path, rows):

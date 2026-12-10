@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "electio-2013.csv.gz": [
+      "https://electio-org.github.io/italia/data/derived/results_by_election/camera_2013.csv.gz",
+      "0f43477d75ae726b8fbb83b0f0d35dba5f936e64dfb770447c764e57d806c9ea"
+    ],
+    "electio-2018.csv.gz": [
+      "https://electio-org.github.io/italia/data/derived/results_by_election/camera_2018.csv.gz",
+      "0a6be933d230d9427d562e9849f202f0f535c3bab76501ef8c551c76a75f270b"
+    ]
+  },
+  "poll": {
+    "source": "https://www.demos.it/2018/pdf/4677ap72_20180216.pdf#page=7",
+    "fieldworkStart": "2018-02-12",
+    "fieldworkEnd": "2018-02-14",
+    "publishedAt": "2018-02-16",
+    "sample": 1014
+  },
+  "shares": {
+    "M5S": 27.8,
+    "PD": 21.9,
+    "Forza Italia": 16.3,
+    "Lega": 13.2,
+    "Liberi e Uguali": 6.1,
+    "FdI": 4.8,
+    "+Europa": 3.5
+  },
+  "crosswalks": {
+    "strict": null,
+    "pdl_as_geographic_proxy": "Il Popolo della Liberta'"
+  }
+}

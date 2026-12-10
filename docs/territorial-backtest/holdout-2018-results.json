@@ -1,0 +1,200 @@
+{
+  "originMunicipalities": 7819,
+  "destinationMunicipalities": 7824,
+  "groups": [
+    "M5S",
+    "PD",
+    "Forza Italia",
+    "Lega",
+    "Liberi e Uguali",
+    "FdI",
+    "+Europa",
+    "other"
+  ],
+  "targetPct": [
+    27.800000000000004, 21.9, 16.3, 13.200000000000001, 6.1, 4.8,
+    3.5000000000000004, 6.400000000000006
+  ],
+  "results": {
+    "strict": {
+      "A": {
+        "municipalMAE": 11.206579931029589,
+        "voteWeightedMAE": 10.94282708354233,
+        "provinceMAE": 10.854949966623513,
+        "regionMAE": 10.865648562789936,
+        "newListMAE": 6.4136490536508255,
+        "leaderAccuracy": 0.4034334763948498,
+        "municipalities": 7816
+      },
+      "B": {
+        "municipalMAE": 4.875476834268006,
+        "voteWeightedMAE": 4.185443258581838,
+        "provinceMAE": 3.8747387863241416,
+        "regionMAE": 3.7768785042736237,
+        "newListMAE": 3.367702139273434,
+        "leaderAccuracy": 0.5831707634282741,
+        "municipalities": 7816
+      },
+      "B_rebalanced": {
+        "municipalMAE": 4.8504135737866285,
+        "voteWeightedMAE": 4.158994466568828,
+        "provinceMAE": 3.877585435031631,
+        "regionMAE": 3.7912401809721494,
+        "newListMAE": 3.3863721910257336,
+        "leaderAccuracy": 0.5820002601118481,
+        "municipalities": 7816
+      },
+      "C": {
+        "municipalMAE": 11.595760568285938,
+        "voteWeightedMAE": 6.629765583859444,
+        "provinceMAE": 5.020500029534648,
+        "regionMAE": 4.700745492961851,
+        "newListMAE": 14.787268771291869,
+        "leaderAccuracy": 0.2549096111327871,
+        "municipalities": 7816
+      },
+      "D": {
+        "municipalMAE": 4.769699546664009,
+        "voteWeightedMAE": 4.123146856054962,
+        "provinceMAE": 3.8659438333066176,
+        "regionMAE": 3.945890607900234,
+        "newListMAE": 3.3388425911667268,
+        "leaderAccuracy": 0.7318246846143842,
+        "municipalities": 7816
+      },
+      "F": {
+        "municipalMAE": 4.820879096096295,
+        "voteWeightedMAE": 4.133304882005871,
+        "provinceMAE": 3.8573163629604426,
+        "regionMAE": 3.7627186016777303,
+        "newListMAE": 3.3958125767090137,
+        "leaderAccuracy": 0.5549486279100013,
+        "municipalities": 7816
+      },
+      "G": {
+        "municipalMAE": 4.931934505153993,
+        "voteWeightedMAE": 4.180143158144122,
+        "provinceMAE": 3.9030108298375015,
+        "regionMAE": 3.8430904859652517,
+        "newListMAE": 3.428272385908088,
+        "leaderAccuracy": 0.5578098582390428,
+        "municipalities": 7816
+      }
+    },
+    "pdl_as_geographic_proxy": {
+      "A": {
+        "municipalMAE": 7.602998647949634,
+        "voteWeightedMAE": 7.404922522917525,
+        "provinceMAE": 7.2813965619526435,
+        "regionMAE": 7.409757598000982,
+        "newListMAE": 2.2487054666806863,
+        "leaderAccuracy": 0.31499544804265833,
+        "municipalities": 7816
+      },
+      "B": {
+        "municipalMAE": 4.6515902750829525,
+        "voteWeightedMAE": 3.786492704193037,
+        "provinceMAE": 3.552403762092281,
+        "regionMAE": 3.4097939726933477,
+        "newListMAE": 2.7744233957527262,
+        "leaderAccuracy": 0.5304981141891013,
+        "municipalities": 7816
+      },
+      "B_rebalanced": {
+        "municipalMAE": 4.64998393728849,
+        "voteWeightedMAE": 3.7847597049591384,
+        "provinceMAE": 3.552246075859536,
+        "regionMAE": 3.4085699326638177,
+        "newListMAE": 2.7776579889515776,
+        "leaderAccuracy": 0.5306281701131487,
+        "municipalities": 7816
+      },
+      "C": {
+        "municipalMAE": 8.913926937604396,
+        "voteWeightedMAE": 4.949030657655188,
+        "provinceMAE": 4.302186326061018,
+        "regionMAE": 4.084402884149722,
+        "newListMAE": 15.159584473343083,
+        "leaderAccuracy": 0.4715827805956561,
+        "municipalities": 7816
+      },
+      "D": {
+        "municipalMAE": 4.596999030110066,
+        "voteWeightedMAE": 4.002089000311903,
+        "provinceMAE": 3.768208629509937,
+        "regionMAE": 3.720690594567836,
+        "newListMAE": 2.6745514963317887,
+        "leaderAccuracy": 0.7007413187670698,
+        "municipalities": 7816
+      },
+      "F": {
+        "municipalMAE": 4.559626020860396,
+        "voteWeightedMAE": 3.756946485350748,
+        "provinceMAE": 3.5514505722486467,
+        "regionMAE": 3.3608489177000727,
+        "newListMAE": 2.7798302352439426,
+        "leaderAccuracy": 0.5229548705943555,
+        "municipalities": 7816
+      },
+      "G": {
+        "municipalMAE": 4.676174685789555,
+        "voteWeightedMAE": 3.7803631700918086,
+        "provinceMAE": 3.5570499369018225,
+        "regionMAE": 3.4122479542276833,
+        "newListMAE": 2.8055928119429523,
+        "leaderAccuracy": 0.5239953179867343,
+        "municipalities": 7816
+      }
+    }
+  },
+  "stress": [
+    {
+      "crosswalk": "strict",
+      "pointsToLegaFromM5s": -5,
+      "municipalMAE": 5.309896456396443,
+      "nationalResidualVotes": 0.003812932875007391
+    },
+    {
+      "crosswalk": "strict",
+      "pointsToLegaFromM5s": -2,
+      "municipalMAE": 4.974691232844845,
+      "nationalResidualVotes": 0.0036459858529269695
+    },
+    {
+      "crosswalk": "strict",
+      "pointsToLegaFromM5s": 2,
+      "municipalMAE": 4.730183251017681,
+      "nationalResidualVotes": 0.003569943830370903
+    },
+    {
+      "crosswalk": "strict",
+      "pointsToLegaFromM5s": 5,
+      "municipalMAE": 4.748235048444362,
+      "nationalResidualVotes": 0.0034820493310689926
+    },
+    {
+      "crosswalk": "pdl_as_geographic_proxy",
+      "pointsToLegaFromM5s": -5,
+      "municipalMAE": 5.058547700742925,
+      "nationalResidualVotes": 0.0017876275815069675
+    },
+    {
+      "crosswalk": "pdl_as_geographic_proxy",
+      "pointsToLegaFromM5s": -2,
+      "municipalMAE": 4.717476966392327,
+      "nationalResidualVotes": 0.0017727836966514587
+    },
+    {
+      "crosswalk": "pdl_as_geographic_proxy",
+      "pointsToLegaFromM5s": 2,
+      "municipalMAE": 4.465943739092427,
+      "nationalResidualVotes": 0.001782808918505907
+    },
+    {
+      "crosswalk": "pdl_as_geographic_proxy",
+      "pointsToLegaFromM5s": 5,
+      "municipalMAE": 4.485591070074163,
+      "nationalResidualVotes": 0.0016340459696948528
+    }
+  ]
+}
