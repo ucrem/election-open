@@ -1165,8 +1165,9 @@
       "validatedAt": "2026-12-08T22:45:46.72961+00:00",
       "question": {
         "type": "party-vote",
-        "text": null,
-        "sourcePage": null,
+        "text": "Si les élections législatives avaient lieu dimanche prochain, pour quel parti ou quelle liste voteriez-vous ?",
+        "sourcePage": 5,
+        "sourceUrl": "https://cluster17.com/wp-content/uploads/2026/10/Intenzioni_vote_Italia_Cluster17_FR.pdf#page=5",
         "scenarioId": null,
         "denominator": null,
         "effectiveSampleSize": null,
