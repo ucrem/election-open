@@ -427,6 +427,30 @@ test("votes distinguish the group breakdown, overall result and executive acts",
   );
 });
 
+test("the electoral law keeps its three confidence votes on separate articles", async ({
+  page,
+}) => {
+  await page.goto("/it/programs/?view=votes&vote=legge-1920260180");
+
+  for (const [article, count] of [
+    [1, 226],
+    [2, 227],
+    [3, 228],
+  ]) {
+    const vote = page.locator(".program-vote-result").filter({
+      hasText: `Voto di fiducia sull’articolo ${article}`,
+    });
+    await expect(vote).toHaveCount(1);
+    await vote.getByText("Voti per parlamentare", { exact: true }).click();
+    await expect(
+      vote.getByRole("heading", { name: `Favorevoli (${count})` }),
+    ).toBeVisible();
+    await expect(
+      vote.getByRole("heading", { name: "Astenuti (3)" }),
+    ).toBeVisible();
+  }
+});
+
 test("the recovered votes show committee records and official Senate attendance", async ({
   page,
 }) => {
@@ -457,7 +481,10 @@ test("the recovered votes show committee records and official Senate attendance"
   const camera = page.locator(".program-vote-result").filter({
     has: page.getByRole("heading", { name: "Camera", exact: true }),
   });
-  await camera.getByText("Voti per parlamentare", { exact: true }).click();
+  await camera
+    .getByText("Voti per parlamentare · nominativi parziali", { exact: true })
+    .click();
+  await expect(camera.getByText("Nominativi non riportati")).toBeVisible();
   await expect(
     camera.getByRole("heading", { name: "Favorevoli (20)" }),
   ).toBeVisible();

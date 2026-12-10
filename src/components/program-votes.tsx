@@ -13,18 +13,17 @@ import {
   type ProgramVoteMeasure,
 } from "@/lib/program-votes";
 
+function voteKey(vote: ParliamentaryVote) {
+  return `${vote.chamber}|${vote.date}|${vote.stage}|${vote.act}|${vote.article ?? ""}`;
+}
+
 function mergeMeasureVotes(
   measure: Extract<ProgramVoteMeasure, { kind: "parliamentary" }>,
   archive: ParliamentaryVote[] = [],
 ) {
-  const values = new Map(
-    archive.map((vote) => [
-      `${vote.chamber}|${vote.date}|${vote.stage}|${vote.act}`,
-      vote,
-    ]),
-  );
+  const values = new Map(archive.map((vote) => [voteKey(vote), vote]));
   for (const vote of measure.votes) {
-    const key = `${vote.chamber}|${vote.date}|${vote.stage}|${vote.act}`;
+    const key = voteKey(vote);
     const verified = values.get(key);
     values.set(
       key,
@@ -67,6 +66,7 @@ export const programVotesCopy = {
     committee: "Voto finale in commissione",
     reading: "Esito della lettura",
     confidence: "Voto di fiducia sull’articolo unico",
+    confidenceArticle: "Voto di fiducia sull’articolo",
     session: "Seduta",
     readingNumber: "Lettura",
     secretVote: "Scrutinio segreto",
@@ -88,6 +88,7 @@ export const programVotesCopy = {
     group: "Gruppo",
     details: "Voti per gruppo",
     individuals: "Voti per parlamentare",
+    partialIndividuals: "Voti per parlamentare · nominativi parziali",
     unknownGroup: "Gruppo non riportato",
     loadingVotes: "Caricamento delle votazioni…",
     voteDataCredit: "Dati aperti di Camera e Senato tramite Hanno votato",
@@ -135,6 +136,7 @@ export const programVotesCopy = {
     committee: "Final vote in committee",
     reading: "Outcome of this reading",
     confidence: "Confidence vote on the sole article",
+    confidenceArticle: "Confidence vote on Article",
     session: "Sitting",
     readingNumber: "Reading",
     secretVote: "Secret ballot",
@@ -156,6 +158,7 @@ export const programVotesCopy = {
     group: "Group",
     details: "Votes by group",
     individuals: "Individual votes",
+    partialIndividuals: "Individual votes · partial list of names",
     unknownGroup: "Group not reported",
     loadingVotes: "Loading votes…",
     voteDataCredit: "Chamber of Deputies and Senate open data via Hanno votato",
@@ -257,6 +260,10 @@ function VoteResult({
   people: string[];
 }) {
   const copy = programVotesCopy[locale];
+  const stage =
+    vote.stage === "confidence" && vote.article
+      ? `${copy.confidenceArticle} ${vote.article}`
+      : copy[vote.stage];
   const counts = { ...vote.totals, ...vote.summary };
   const summaryColumns = (
     ["present", "voting", "abstained", "majority", "for", "against"] as const
@@ -273,8 +280,7 @@ function VoteResult({
     <li className="program-vote-result">
       <h5>{copy[vote.chamber]}</h5>
       <p className="program-vote-meta">
-        {vote.act} · {copy[vote.stage]} ·{" "}
-        <VoteDate date={vote.date} locale={locale} />
+        {vote.act} · {stage} · <VoteDate date={vote.date} locale={locale} />
         {vote.reading && ` · ${copy.readingNumber} ${vote.reading}`}
         {vote.session && ` · ${copy.session} ${vote.session}`}
         {vote.scrutiny === "secret" && ` · ${copy.secretVote}`}
@@ -340,7 +346,15 @@ function VoteResult({
       )}
       {vote.individualVotes && (
         <details className="program-vote-breakdown program-vote-individuals">
-          <summary>{copy.individuals}</summary>
+          <summary>
+            {voteColumns.some(
+              (column) =>
+                (vote.totals?.[column] ?? 0) >
+                (vote.individualVotes?.[column]?.length ?? 0),
+            )
+              ? copy.partialIndividuals
+              : copy.individuals}
+          </summary>
           <div className="program-vote-people">
             {voteColumns.map((column) => {
               const voters = vote.individualVotes?.[column];
@@ -388,7 +402,7 @@ function VoteResults({
     <ul className="program-vote-results">
       {votes.map((vote) => (
         <VoteResult
-          key={vote.chamber}
+          key={vote.eventId ?? `${voteKey(vote)}:${vote.source}`}
           vote={vote}
           locale={locale}
           people={people}
