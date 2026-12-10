@@ -37,6 +37,7 @@ export type PollKind = z.infer<typeof pollKindSchema>;
 const reviewSchema = z
   .strictObject({
     checkedAt: z.iso.datetime({ offset: true }).nullable(),
+    discoveryThrough: z.iso.date().optional(),
     generalCheckedAt: z.iso.datetime({ offset: true }).nullable().optional(),
     sourceArchiveCheck: z
       .object({

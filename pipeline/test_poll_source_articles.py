@@ -79,6 +79,32 @@ def test_discovery_reads_recent_unseen_articles_without_backfilling():
     assert [call.args[0] for call in fetch.call_args_list] == [listing, new]
 
 
+def test_only_numbers_source_records_the_lists_and_dates_without_assuming_the_sample():
+    rows = (
+        ("Fratelli d’Italia-Giorgia Meloni", 28), ("Partito Democratico", 20),
+        ("Movimento 5 Stelle", 15), ("Forza Italia–Berlusconi", 9),
+        ("Lega – Italia Federale", 8), ("Alleanza Verdi e Sinistra", 7),
+        ("Futuro Nazionale", 7), ("Altri", 6),
+    )
+    ballot = "".join(f"<li>{label}: {share}% (+0,1)</li>" for label, share in rows)
+    page = (
+        '<meta property="article:published_time" content="2026-12-09T08:22:46Z">'
+        '<div class="the_content_wrapper"><h1>Sondaggio Only Numbers per Realpolitik</h1>'
+        f"<p><span><strong>Intenzioni di voto</strong></span></p><ul>{ballot}</ul>"
+        "<p>Indecisi e astenuti: 40,6%.</p>"
+        "<p>Fonte: Only Numbers per Realpolitik, rilevazione del 2-3 dicembre 2026.</p></div>"
+    )
+    channel = {"require": "only numbers", "alsoRequire": "realpolitik", "explicitBallot": True}
+    report = parse_article("https://example.com/sondaggio-only-numbers", page, channel, date(2026, 12, 10))
+    assert report["surveyDate"] == "2026-12-03"
+    assert report["fieldworkStart"] == "2026-12-02"
+    assert report["publishedOn"] == "2026-12-09"
+    assert report["nonExpressedShare"] == 40.6
+    assert report["results"] == [{"label": label, "share": share} for label, share in rows]
+    assert report["transcription"] == "needs-review"
+    assert "sampleSize" not in report
+
+
 def test_linked_ixe_report_imports_the_current_estimates_without_approving(monkeypatch):
     channel = {"nationalReport": r"/Ixe-Politico[^/]*\.pdf$"}
     article = """

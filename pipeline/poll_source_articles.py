@@ -34,7 +34,7 @@ OPTIONS = {
     "Ora!": r"ora!",
     "Avanti PSI": r"avanti psi",
     "Altri centrosinistra": r"altri (?:centro\s*sinistra|di csx)",
-    "Altre liste": r"altr[ei] (?:liste|partiti)(?! di)|altr[ao] (?:lista|partito)|un autre parti\s*/\s*une autre liste",
+    "Altre liste": r"altr[ei] (?:liste|partiti)(?! di)|altr[ao] (?:lista|partito)|altri(?=\s*:)|un autre parti\s*/\s*une autre liste",
     "UDC": r"udc",
 }
 MAJOR = {"Fratelli d’Italia", "Partito Democratico", "Movimento 5 Stelle", "Forza Italia"}
@@ -109,7 +109,7 @@ def poll_details(content):
     if modes:
         details["mode"] = "/".join(dict.fromkeys(mode.upper() for mode in modes))
     fieldwork = re.search(
-        rf"(?:tra il|dal|il|esecuzione:|interviste:|field:)\s+(\d{{1,2}})[°º]?(?:\s+({'|'.join(MONTHS)}))?"
+        rf"(?:tra il|dal|rilevazion[ei] del|il|esecuzione:|interviste:|field:)\s+(\d{{1,2}})[°º]?(?:\s+({'|'.join(MONTHS)}))?"
         rf"\s*(?:[-–]|e il|al)\s*{ITALIAN_DATE}", text, re.I,
     )
     if fieldwork:
@@ -159,10 +159,37 @@ def structured_rows(text, *, prose=False, partial=False):
     return []
 
 
+def listed_ballot(content):
+    for heading in content.select("h2, h3, h4, strong, b"):
+        if not BALLOT_SECTION.fullmatch(plain_text(heading)):
+            continue
+        paragraph = heading.find_parent("p")
+        if paragraph is not None and plain_text(paragraph) == plain_text(heading):
+            heading = paragraph
+        ballot = heading.find_next_sibling()
+        if ballot is None or ballot.name not in {"ul", "ol"}:
+            continue
+        rows = []
+        for item in ballot.find_all("li", recursive=False):
+            match = re.match(rf"([^:]+):\s*{SHARE}", plain_text(item))
+            if not match:
+                return []
+            rows.append({"label": match[1].strip(), "share": float(match[2].replace(",", "."))})
+        labels = {row["label"].casefold() for row in rows}
+        if (
+            len(rows) >= 8 and len(labels) == len(rows) and abs(total(rows) - 100) <= 0.21
+            and all(any(re.match(OPTIONS[party], label, re.I) for label in labels) for party in MAJOR)
+        ):
+            return rows
+    return []
+
+
 def ballot_rows(content, channel=None):
     settings = channel or {}
     if settings.get("scenario"):
         return []
+    if settings.get("explicitBallot") and (rows := listed_ballot(content)):
+        return rows
     base = plain_text(content)
     if start := settings.get("ballotStart"):
         segment = re.search(start, base, re.I)
@@ -204,7 +231,7 @@ def parse_article(url, page, channel, today, *, historical=False, recent=False):
         return None
     title = plain_text(heading) if heading else meta["content"]
     content = article.select_one(
-        '[itemprop="articleBody"], .entry-content, .article__body, .ifq-post__content, .wp-block-post-content'
+        '[itemprop="articleBody"], .entry-content, .article__body, .ifq-post__content, .wp-block-post-content, .the_content_wrapper'
     ) or article.select_one("main, [role=main]") or article.body or article
     for item in content.select("script, style, nav, aside, footer, [aria-hidden=true]"):
         item.decompose()

@@ -551,11 +551,11 @@ function ArchivePollButton({
               ? "Aggiungi gli scenari allo storico"
               : automatic
                 ? publishOnline
-                  ? "Valida i dati e pubblica sul sito"
-                  : "Valida i dati e pubblica in locale"
+                  ? "Valida e aggiungi alla versione candidata"
+                  : "Valida e aggiungi all’archivio locale"
                 : publishOnline
-                  ? "Pubblica sul sito"
-                  : "Pubblica in locale"}
+                  ? "Aggiungi alla versione candidata"
+                  : "Aggiungi all’archivio locale"}
         </button>
       )}
       {error && (
@@ -765,8 +765,8 @@ function DepositReviewContent({
           {inHistory && (
             <p className="admin-review-note">
               {actions.publishOnline
-                ? "Pubblicato sul sito"
-                : "Pubblicato in locale"}
+                ? "Nell’archivio per la pubblicazione. Verifica lo stato in «Pubblicazione dei dati»."
+                : "Nell’archivio locale"}
             </p>
           )}
           {inScenarioHistory && (
