@@ -24,8 +24,13 @@ ATTACHMENT_ROW = re.compile(rf"\s+(\S.*?)\s{{2,}}({NUMBER}\s*%)$")
 STANDALONE_PERCENT = re.compile(rf"({NUMBER})\s*%$")
 MISSING_ROW = re.compile(r"(.+?)\s*(?::\s*%?|[—–]|%)$")
 NON_PARTY_INDICATOR = re.compile(
-    r"^(?:affluenza(?:\s+(?:stimata|prevista))?|bianche\s*/\s*nulle)\s*:?\s*\d", re.I
+    r"^(?:(?:affluenza(?:\s+(?:stimata|prevista))?|bianche\s*/\s*nulle)\s*:?\s*\d|"
+    r"La voce «Altri» comprende i partiti al di sotto del\s+\d+(?:[,.]\d+)?\s*%\s*\.?$)", re.I
 )
+VOTE_BASE_NON_EXPRESSION = re.compile(
+    rf"Base:\s*esprimono un['’]intenzione di voto\s*\(indecisi\s*[-–]\s*astenuti\s+({NUMBER})\s*%\)", re.I,
+)
+CHANGE_SUFFIX = re.compile(rf"\s+\([+-]{NUMBER}\s*%?\)$")
 DATE = r"(\d{1,2}[-/]\d{1,2}[-/]\d{4})"
 MODE = r"\b(CATI|CAMI|CAWI|CAPI)\b"
 REQUIRED_PARTIES = {"it-ir-04", "it-ir-29", "it-ir-63", "it-ir-20"}
@@ -62,6 +67,7 @@ def is_party_question(question):
     return key in PARTY_QUESTION | {
         "INTENZIONIDIVOTOAIPARTITI", "INTENZIONIDIVOTOHAIPARTITI",
         "INTENZIONIDIVOTOPERLISTA", "INTENZIONIDIVOTOALLEPOLITICHE",
+        "QUALISONOLEINTENZIONIDIVOTO",
     } or (
         any(target in key for target in (
             "ELEZIONIPOLITICHE", "ELEZIONINAZIONALI", "CAMERADEIDEPUTATI", "PARLAMENTOITALIANO", "SESITORNASSEAVOTAREABREVE",
@@ -276,8 +282,11 @@ def read_rows(lines, *, attachment=False):
     for page, text in (attachment_vote_rows(lines) if attachment else lines):
         text = text.strip()
         key = normalize(text)
-        if key.startswith("AREAPOLITICAINTENZIONIDIVOTO"):
+        if key == "CONCLUSIONI" or key.startswith("AREAPOLITICAINTENZIONIDIVOTO"):
             break
+        if base := VOTE_BASE_NON_EXPRESSION.fullmatch(text):
+            undecided.append((float(base[1].replace(",", ".")), "INDECISIEASTENUTI"))
+            continue
         if NON_PARTY_INDICATOR.match(text):
             continue
         if key.startswith("STIMASUTOTALE") or "ELETTRICIELETTORI" in key:
@@ -287,7 +296,7 @@ def read_rows(lines, *, attachment=False):
             conditional_base = True
             if not any(stem in key for stem in ("INDECIS", "ASTENSION")):
                 continue
-        match = ROW.fullmatch(text)
+        match = ROW.fullmatch(CHANGE_SUFFIX.sub("", text))
         if not match:
             standalone = STANDALONE_PERCENT.fullmatch(text)
             if attachment and rows and standalone:
@@ -311,6 +320,8 @@ def read_rows(lines, *, attachment=False):
         key = normalize(label)
         if key in {"TOTALE", "TOTALEDICHIARAZIONIVALIDE"}:
             totals.append(share)
+        elif key in {"CENTRODESTRA", "CENTROSINISTRA", "CAMPOLARGO"}:
+            continue
         elif key in NON_EXPRESSED or key.startswith(("INDECISIASTENSIONE", "INDECISITRACHIANDREBBEAVOTARE")) or key in {"INDECISI", "INDECISINONVOTO"}:
             undecided.append((share, key))
             if conditional_base:
@@ -332,11 +343,15 @@ def field(text, label):
 def report_metadata(header):
     sample = field(header, "Consistenza numerica campione intervistati")
     sample_pattern = re.compile(
-        r"\b(?:totale\s+)?interviste\s*(?:valide\s*)?:\s*([\d.]+)\b|"
+        r"\b(?:(?:totale\s+)?interviste\s*(?:valide\s*)?|totale\s+complete)\s*:\s*([\d.]+)\b|"
         r"\b([\d.]+)\s+(?:interviste|intervistati|casi)\b",
         re.I,
     )
     sample_count = sample_pattern.search(sample)
+    if not sample_count and re.search(r"^Consistenza numerica campione intervistati:", header, re.I | re.M):
+        complete_totals = re.findall(r"^totale complete:\s*[\d.]+\s*$", header, re.I | re.M)
+        if len(complete_totals) == 1:
+            sample_count = sample_pattern.search(complete_totals[0])
     if not sample_count:
         swapped = re.search(
             r"^Rappresentatività del campione:[ \t]*\n?"
@@ -479,6 +494,15 @@ def classify_pdf(content):
         return classify_pages(pdf_pages(content))
     except PDF_READ_ERRORS:
         return "unclassified"
+
+
+def inspect_pdf(content):
+    try:
+        pages = pdf_pages(content)
+    except PDF_READ_ERRORS:
+        return "unclassified", None
+    kind = classify_pages(pages)
+    return kind, extract_pages(pages) if kind == "standard" else None
 
 
 def extract_pdf(content):

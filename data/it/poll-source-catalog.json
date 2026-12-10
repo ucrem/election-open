@@ -243,6 +243,18 @@
       }
     },
     {
+      "id": "bidimedia-only-numbers-rti",
+      "series": "only-numbers-rti",
+      "name": "BiDiMedia · Only Numbers",
+      "role": "Ripresa con dati",
+      "url": "https://sondaggibidimedia.com/blog/",
+      "links": "^/sondaggio-only-numbers-",
+      "candidate": "only.numbers",
+      "require": "only numbers",
+      "alsoRequire": "realpolitik",
+      "explicitBallot": true
+    },
+    {
       "id": "tg3-emg",
       "series": "emg-tg3",
       "name": "RaiNews · TG3",

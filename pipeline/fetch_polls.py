@@ -128,13 +128,15 @@ def review_pdf_fingerprint(pdf):
 
 
 class PollReview:
-    def __init__(self, *, documents_only=False, sources_only=False, source_query=None):
+    def __init__(self, *, documents_only=False, sources_only=False, source_query=None, capture_data=False):
         self.documents_only = documents_only
         self.sources_only = sources_only
         self.source_query = source_query
+        self.capture_data = capture_data
         self.source_historical_checks = {}
         self.deadline = monotonic() + 75
         self.deposits = {}
+        self.drafts = []
         self.pdfs = {}
         self.unavailable = []
         self.warnings = []
@@ -150,13 +152,23 @@ class PollReview:
     def add(self, pdf, **deposit):
         if len(pdf) > 16 * 1024 * 1024:
             raise UnsupportedReport("Official PDF exceeds the local review size limit")
-        from pipeline.extract_poll_pdf import classify_pdf
+        from pipeline.extract_poll_pdf import classify_pdf, inspect_pdf
 
         digest = sha256(pdf).hexdigest()
+        kind, extracted = inspect_pdf(pdf) if self.capture_data else (classify_pdf(pdf), None)
         self.pdfs[digest] = pdf
         self.deposits[deposit["documentId"]] = {
-            **deposit, "pdfSha256": digest, "pollKind": classify_pdf(pdf),
+            **deposit, "pdfSha256": digest, "pollKind": kind,
         }
+        if extracted and extracted["status"] == "ready":
+            poll = extracted["poll"]
+            if not deposit["publishedAt"] or deposit["publishedAt"] == poll["publishedAt"]:
+                self.drafts.append({
+                    **{key: deposit[key] for key in ("documentId", "title", "pollster", "commissioner")},
+                    **poll, "pdfSha256": digest, "averagePolicy": extracted["averagePolicy"],
+                    "questionType": "party-vote",
+                    "transcription": {"page": extracted["sourcePage"], "question": extracted["question"]},
+                })
 
     def fail(self, message):
         self.complete = False
@@ -692,7 +704,7 @@ def main():
                               target=(args.source_series, args.source_date.isoformat()))
         return
     if args.review or args.review_db:
-        review = PollReview(documents_only=args.review_db, sources_only=args.sources_only)
+        review = PollReview(documents_only=args.review_db, sources_only=args.sources_only, capture_data=args.discover)
         polls = []
         previous = database.get("review") if args.review_db else None
         existing_ids = known_ids | {deposit["documentId"] for deposit in (previous or {}).get("deposits", [])}
@@ -702,6 +714,7 @@ def main():
             polls.extend(scan(scan_ids.copy(), today, since, args.pages, review, **scan_options))
         except (URLError, TimeoutError, RuntimeError) as error:
             review.fail(f"Controllo interrotto dall’archivio ufficiale ({error}).")
+        polls.extend(review.drafts)
         if args.review_db:
             review.reuse_equivalent_pdfs(previous, polls, load_pdf)
             save_review(review.result(since, polls, known_ids, previous, archive_only=scoped, discovery=args.discover),

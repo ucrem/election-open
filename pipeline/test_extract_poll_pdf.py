@@ -41,6 +41,36 @@ def test_extracts_only_the_national_ballot_and_preserves_percentages():
     assert [row["share"] for row in poll["results"]] == [30.25, 25.75, 20, 14, 10]
 
 
+def test_extracts_national_vote_worded_as_a_question_with_an_other_lists_note():
+    header = HEADER.replace("Only Numbers", "Emg")
+    page = f"{header}\nDomanda:\nQuali sono le intenzioni di voto?\nRisposta:\n{RESULTS}\n"
+    page += "La voce «Altri» comprende i partiti al di sotto del 2%.\nDomanda:\nQuanto si fida del governo?"
+    result = extract_pages([page])
+    assert classify_pages([page]) == "standard"
+    assert result["status"] == "ready"
+    assert result["averagePolicy"] == "requires-review"
+    assert result["poll"]["nonExpressedShare"] is None
+
+
+def test_extracts_split_piepoli_ballot_without_subtotals_and_metadata_rows():
+    header = HEADER.replace("Only Numbers", "Istituto Piepoli").replace(
+        "1.000 interviste valide",
+        "interviste complete metodologia C.A.T.I.: 357\n"
+        "interviste complete metodologia C.A.W.I.: 156\n"
+        "totale complete: 513",
+    )
+    result = extract_pages([
+        f"{header}\nDomanda:\nINTENZIONI DI VOTO\nRisposta:\nCENTRO DESTRA 44,6%\nCAMPO LARGO 44,5%",
+        RESULTS.replace("Movimento 5 Stelle 20", "Movimento 5 Stelle 20 (+0,5)")
+        + "\nBase: esprimono un’intenzione di voto (indecisi-astenuti 27%)"
+        + "\nConclusioni:\nCampione 513",
+    ])
+    assert result["status"] == "ready"
+    assert result["poll"]["sampleSize"] == 513
+    assert result["poll"]["nonExpressedShare"] == 27
+    assert len(result["poll"]["results"]) == 5
+
+
 def test_uses_the_attachment_page_and_excludes_a_historical_sample():
     result = extract_pages([
         f"{HEADER}\nRappresentatività del campione:\nLa stima usa un archivio di circa 5.000 interviste.\n{QUESTION}",
