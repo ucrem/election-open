@@ -298,7 +298,9 @@ export default async function PollsPage({ params }: Props) {
               aria-labelledby="poll-unexpressed-title"
             >
               <div>
-                <h3 id="poll-unexpressed-title">{text.pollUnexpressed}</h3>
+                <h3 id="poll-unexpressed-title">
+                  {text.pollUnexpressedAverage.title}
+                </h3>
                 <p>{text.pollUnexpressedAverage.description}</p>
                 <p>
                   {unexpressed

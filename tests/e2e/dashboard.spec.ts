@@ -37,6 +37,34 @@ const ranked = [...partyPolling].sort(
   ([, a], [, b]) => b.current.share - a.current.share,
 );
 
+test("the polling average includes SWG and the archive preserves its wording", async ({
+  page,
+}) => {
+  await page.goto("/it/polls/");
+  const average = page.getByRole("region", {
+    name: "Senza una scelta di voto",
+  });
+  await expect(average).toContainText(
+    "3 rilevazioni · Only Numbers · SWG · YouTrend",
+  );
+  await expect(average).toContainText("34,3%");
+
+  const archive = page.getByRole("region", {
+    name: "Archivio delle rilevazioni",
+  });
+  const swg = archive.locator("details").filter({
+    has: page.locator('summary time[datetime="2026-11-30"]'),
+    hasText: "SWG",
+  });
+  await swg.locator("summary").click();
+  await expect(
+    swg.locator("dt", { hasText: "Non si esprime (dato della fonte)" }),
+  ).toBeVisible();
+  await expect(
+    swg.locator("dt", { hasText: "Indecisi e astenuti" }),
+  ).toHaveCount(0);
+});
+
 test("the public manifest identifies the datasets served by the export", async ({
   request,
 }) => {

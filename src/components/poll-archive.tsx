@@ -161,7 +161,9 @@ export function PollArchive({
                     <dt>
                       {poll.nonExpressedBase === "intending-to-vote"
                         ? text.pollUndecidedAmongLikelyVoters
-                        : text.pollUnexpressed}
+                        : poll.nonExpressedKind === "undecided-and-abstention"
+                          ? text.pollUndecidedAndAbstention
+                          : text.pollUnexpressed}
                     </dt>
                     <dd>
                       {poll.nonExpressedShare === null

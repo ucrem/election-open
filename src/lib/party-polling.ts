@@ -175,12 +175,17 @@ export function pollingWindowStart(asOf: string) {
     .slice(0, 10);
 }
 
+function canonicalPollster(pollster: string) {
+  const aliases: Record<string, string> = pollsterAliases;
+  const label = normalizeLabel(pollster);
+  return aliases[label] ?? label;
+}
+
 export function latestPollsAt<Poll extends Survey>(
   polls: Poll[],
   asOf: string,
 ) {
   const firstDay = pollingWindowStart(asOf);
-  const aliases: Record<string, string> = pollsterAliases;
   const byPollster = new Map<string, Poll>();
   for (const poll of polls.toSorted(compareFieldwork)) {
     if (
@@ -188,11 +193,19 @@ export function latestPollsAt<Poll extends Survey>(
       firstDay <= poll.fieldworkEnd &&
       poll.fieldworkEnd <= asOf
     ) {
-      const label = normalizeLabel(poll.pollster);
-      byPollster.set(aliases[label] ?? label, poll);
+      byPollster.set(canonicalPollster(poll.pollster), poll);
     }
   }
   return [...byPollster.values()];
+}
+
+function isSwgLa7VoteScenario(poll: Survey) {
+  // The routine SWG/La7 ballot reports this share as "Non si esprime".
+  return (
+    poll.questionType === "party-vote-in-coalition-scenario" &&
+    canonicalPollster(poll.pollster) === "SWG" &&
+    /^(?:TG)?LA7$/.test(normalizeLabel(poll.commissioner))
+  );
 }
 
 export function unexpressedVoteAverage(polls: Survey[], asOf: string) {
@@ -200,8 +213,9 @@ export function unexpressedVoteAverage(polls: Survey[], asOf: string) {
     polls.filter(
       (poll): poll is Survey & { nonExpressedShare: number } =>
         poll.nonExpressedShare !== null &&
-        poll.nonExpressedKind === "undecided-and-abstention" &&
-        poll.nonExpressedBase !== "intending-to-vote",
+        poll.nonExpressedBase !== "intending-to-vote" &&
+        (poll.nonExpressedKind === "undecided-and-abstention" ||
+          isSwgLa7VoteScenario(poll)),
     ),
     asOf,
   );
