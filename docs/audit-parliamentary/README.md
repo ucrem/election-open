@@ -55,3 +55,11 @@ Per tutti i 33 eventi, i nominativi con l'opzione di voto riconciliano con i tot
 ## Modalità dei voti del Senato
 
 Le schede ufficiali di trattazione identificano 12 approvazioni per alzata di mano e 18 voti di fiducia con appello nominale tra gli eventi già pubblicati senza nominativi. Le 18 fiducie riportano i totali ufficiali. Per le alzate di mano è documentato l'esito, con l'unanimità quando il Senato la dichiara. Ogni caso compare una volta nel proprio iter. Il catalogo conserva 674 eventi. Dei 47 eventi privi di voti individuali, 19 sono non nominali, 18 sono fiducie per le quali restano da acquisire le liste individuali e 10 riguardano commissioni per le quali la documentazione acquisita è insufficiente a pubblicare i nominativi. [Registro](senato-modalita.csv)
+
+## Nominativi delle 18 fiducie
+
+I tabulati ufficiali delle votazioni qualificate, le risorse RDF e il resoconto stenografico restituiscono 2.974 scelte nominali su 18 fiducie già presenti. Quindici corrispondenze usano la risorsa RDF e il tabulato. Per le sedute 123 e 161, la stessa numerazione nel catalogo RDF rinvia a un altro voto. Fanno fede il tabulato per quella seduta, la sua colonna e l'anagrafe ufficiale dei senatori. Il resoconto della seduta 90 registra a mano tutte le opzioni per A.S. 803 dopo un guasto. Il registro conserva l'impronta di ogni fonte e delle affiliazioni usate, riferite alla data dello scrutinio. [Evidenze](senato-fiducie.csv) · [Seduta 90, verbale ufficiale](https://www.senato.it/service/PDF/PDFServer/BGT/1383574.pdf#page=40)
+
+Il finale dell'A.S. 957 aggiunge un evento già riconciliato all'iter della legge 144/2025. I 130 voti e nove gruppi datati riconciliano con il tabulato della seduta 344. Il voto comprende gli atti assorbiti S. 956 e S. 1237. [Riscontro](finali-integrati.csv) · [Tabulato della seduta](https://www.senato.it/service/PDF/PDFServer/DF/444572.pdf#page=88)
+
+Il catalogo raggiunge 675 eventi. La copertura attesa dopo la pubblicazione è di 643 scrutini con nominativi completi, 3 parziali e 29 atti senza nominativi. Delle 29 assenze, 19 derivano dalla modalità di voto e 10 riguardano fonti di commissione. La suite verifica la riconciliazione per opzione e gruppo di tutti i nuovi scrutini, l'unicità di ogni evento nell'iter e la protezione degli scrutini per alzata di mano e segreti.
