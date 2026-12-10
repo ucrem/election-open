@@ -64,16 +64,15 @@
       "status": "proposal",
       "topics": [
         "energy",
-        "foreign",
         "infrastructure"
       ],
       "title": {
-        "it": "Piano europeo per energia pulita e reti",
-        "en": "European plan for clean energy and grids"
+        "it": "Energia e reti elettriche",
+        "en": "Energy and electricity grids"
       },
       "summary": {
-        "it": "Il manifesto propone procedure più semplici per gli impianti a basse emissioni, incentivi europei stabili per le rinnovabili e investimenti per potenziare e digitalizzare le reti elettriche.\n\nGli impianti e le reti richiedono interventi distinti. I primi aumentano la produzione, le seconde servono a integrare nuove fonti e gestire meglio la variabilità della generazione.",
-        "en": "The manifesto proposes simpler approvals for low-emission plants, stable European incentives for renewables, and investment to expand and digitise power grids.\n\nGeneration and grids require different kinds of investment. New plants increase production, while grids help integrate energy sources and manage variability."
+        "it": "Il manifesto propone di sostenere la produzione da fonti rinnovabili e le comunità energetiche rinnovabili con procedure più semplici. Include una maggiore integrazione e resilienza delle reti elettriche nel piano energetico nazionale.",
+        "en": "The manifesto proposes supporting renewable generation and renewable energy communities through simpler procedures. It includes better integration and resilience of electricity grids in the national energy plan."
       },
       "sources": [
         {
@@ -5963,7 +5962,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-10",
       "id": "gov-impegno-cuneo-fiscale",
       "status": "implementation",
       "topics": [
@@ -5980,12 +5979,13 @@
       },
       "commitment": {
         "chapter": 8,
-        "progress": "fulfilled",
+        "progress": "in_progress",
         "pledge": {
           "it": "Ridurre il cuneo fiscale sul lavoro. La verifica riguarda le misure per i lavoratori dipendenti.",
           "en": "Reduce the tax wedge on work. This assessment covers measures for employees."
         }
       },
+      "date": "2025-01-01",
       "sources": [
         {
           "kind": "archive",
@@ -5998,6 +5998,13 @@
           "label": "Camera · dichiarazioni programmatiche per la fiducia",
           "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0004/stenografico.htm",
           "date": "2022-10-25"
+        },
+        {
+          "kind": "official_gazette",
+          "label": "Gazzetta Ufficiale · legge 207/2024",
+          "url": "https://www.gazzettaufficiale.it/eli/id/2024/12/31/24G00229/SG",
+          "date": "2024-12-30",
+          "locator": "Articolo 1, commi 4–9"
         },
         {
           "kind": "government",
