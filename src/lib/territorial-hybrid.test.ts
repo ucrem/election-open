@@ -14,7 +14,7 @@ describe("versioned territorial preview", () => {
     const targets = [0.47, 0.41, 0.12, 0];
     const fit = fitNationalTotals(targets, rows, 2);
     const fitted = rows.map((row) => fittedMunicipalVotes(row, fit));
-    const withNoProxy = rows.map(([total, a, b, _, c]) => [total, a, b, 0, c]);
+    const withNoProxy = rows.map(([total, a, b, , c]) => [total, a, b, 0, c]);
     expect(fitted).toEqual(
       withNoProxy.map((row) => fittedMunicipalVotes(row, fit)),
     );
