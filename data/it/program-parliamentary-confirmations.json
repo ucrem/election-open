@@ -52,12 +52,7 @@
           "Vietri",
           "Zanella"
         ],
-        "abstained": [
-          "Amato",
-          "Caso",
-          "Quartini",
-          "Marianna Ricciardi"
-        ]
+        "abstained": ["Amato", "Caso", "Quartini", "Marianna Ricciardi"]
       }
     },
     {
@@ -313,11 +308,7 @@
           "Speranza",
           "Tassinari"
         ],
-        "abstained": [
-          "Amato",
-          "Caso",
-          "Orrico"
-        ]
+        "abstained": ["Amato", "Caso", "Orrico"]
       }
     },
     {
@@ -433,9 +424,7 @@
           "Simiani",
           "Coin"
         ],
-        "abstained": [
-          "Ruffino"
-        ]
+        "abstained": ["Ruffino"]
       }
     },
     {
@@ -485,13 +474,7 @@
           "Sasso",
           "Tassinari"
         ],
-        "abstained": [
-          "Amato",
-          "Berruto",
-          "Caso",
-          "Manzi",
-          "Piccolotti"
-        ]
+        "abstained": ["Amato", "Berruto", "Caso", "Manzi", "Piccolotti"]
       }
     },
     {
@@ -1094,9 +1077,7 @@
           "Sasso",
           "Tassinari"
         ],
-        "abstained": [
-          "Piccolotti"
-        ]
+        "abstained": ["Piccolotti"]
       }
     },
     {
@@ -1793,10 +1774,7 @@
           "Filiberto Zaratti",
           "Nicola Zingaretti"
         ],
-        "abstained": [
-          "Franco Manes",
-          "Dieter Steger"
-        ]
+        "abstained": ["Franco Manes", "Dieter Steger"]
       },
       "groups": [
         {
@@ -5643,9 +5621,7 @@
           "Vita Maria Nocco",
           "Ylenia Zambito"
         ],
-        "against": [
-          "Claudio Lotito"
-        ],
+        "against": ["Claudio Lotito"],
         "abstained": []
       }
     }
@@ -6255,9 +6231,7 @@
           "Vita Maria Nocco",
           "Ylenia Zambito"
         ],
-        "against": [
-          "Lorenzo Basso"
-        ],
+        "against": ["Lorenzo Basso"],
         "abstained": []
       }
     },
@@ -6878,10 +6852,7 @@
           "Ylenia Zambito"
         ],
         "against": [],
-        "abstained": [
-          "Aurora Floridia",
-          "Peppe De Cristofaro"
-        ]
+        "abstained": ["Aurora Floridia", "Peppe De Cristofaro"]
       }
     }
   ],
@@ -7299,9 +7270,7 @@
           "Walter Verini",
           "Ylenia Zambito"
         ],
-        "abstained": [
-          "Meinhard Durnwalder"
-        ]
+        "abstained": ["Meinhard Durnwalder"]
       }
     }
   ],
@@ -7536,10 +7505,7 @@
           "Walter Verini",
           "Ylenia Zambito"
         ],
-        "abstained": [
-          "Julia Unterberger",
-          "Meinhard Durnwalder"
-        ]
+        "abstained": ["Julia Unterberger", "Meinhard Durnwalder"]
       }
     },
     {
@@ -7941,11 +7907,7 @@
           "Filiberto Zaratti",
           "Edoardo Ziello"
         ],
-        "abstained": [
-          "Renate Gebhard",
-          "Manfred Schullian",
-          "Dieter Steger"
-        ]
+        "abstained": ["Renate Gebhard", "Manfred Schullian", "Dieter Steger"]
       }
     },
     {
@@ -8350,11 +8312,7 @@
           "Filiberto Zaratti",
           "Edoardo Ziello"
         ],
-        "abstained": [
-          "Renate Gebhard",
-          "Manfred Schullian",
-          "Dieter Steger"
-        ]
+        "abstained": ["Renate Gebhard", "Manfred Schullian", "Dieter Steger"]
       }
     },
     {
@@ -8755,11 +8713,7 @@
           "Filiberto Zaratti",
           "Edoardo Ziello"
         ],
-        "abstained": [
-          "Renate Gebhard",
-          "Franco Manes",
-          "Dieter Steger"
-        ]
+        "abstained": ["Renate Gebhard", "Franco Manes", "Dieter Steger"]
       }
     },
     {
@@ -9392,11 +9346,7 @@
           "Luana Zanella",
           "Filiberto Zaratti"
         ],
-        "abstained": [
-          "Renate Gebhard",
-          "Franco Manes",
-          "Dieter Steger"
-        ]
+        "abstained": ["Renate Gebhard", "Franco Manes", "Dieter Steger"]
       },
       "groups": [
         {
@@ -9619,9 +9569,7 @@
           "Gianpiero Zinzi",
           "Immacolata Zurzolo"
         ],
-        "against": [
-          "Raffaele Nevi"
-        ],
+        "against": ["Raffaele Nevi"],
         "abstained": [
           "Davide Aiello",
           "Enrica Alifano",
@@ -10437,10 +10385,7 @@
           "Stefano Vaccari",
           "Luana Zanella"
         ],
-        "abstained": [
-          "Francesco Gallo",
-          "Luigi Marattin"
-        ]
+        "abstained": ["Francesco Gallo", "Luigi Marattin"]
       },
       "groups": [
         {
@@ -12305,9 +12250,7 @@
           "Tilde Minasi",
           "Vita Maria Nocco"
         ],
-        "against": [
-          "Elena Sironi"
-        ],
+        "against": ["Elena Sironi"],
         "abstained": [
           "Ada Lopreiato",
           "Alberto Losacco",
