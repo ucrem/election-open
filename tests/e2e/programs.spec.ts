@@ -503,10 +503,19 @@ test("the recovered votes show committee records and official Senate attendance"
     .getByRole("combobox", { name: "Provvedimento" })
     .selectOption("legge-1920230006");
   await expect(
-    senate.getByText(/A\.S\. 345 · Esito della lettura/),
+    senate.getByText(/A\.S\. 345 · Voto di fiducia sull’articolo unico/),
   ).toBeVisible();
   await expect(senate.getByText("Approvato", { exact: true })).toBeVisible();
+  await expect(senate.locator('[data-vote="for"] dd')).toHaveText("105");
   await expect(senate.getByRole("table")).toHaveCount(0);
+
+  await page
+    .getByRole("combobox", { name: "Provvedimento" })
+    .selectOption("legge-1920230141");
+  await expect(
+    senate.getByText(/A\.S\. 541.*Per alzata di mano/),
+  ).toBeVisible();
+  await expect(senate.locator("[data-vote]")).toHaveCount(0);
 });
 
 test("archived party proposals stay out of programs, even on old links", async ({
