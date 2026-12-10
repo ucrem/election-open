@@ -17,6 +17,7 @@ import { methodologyHref } from "@/lib/methodology";
 type Props = {
   locale: Locale;
   pollDate: string;
+  basisLabel: string;
   lists: { id: string; name: string; share: number; color: string }[];
   text: Messages;
 };
@@ -24,7 +25,13 @@ type Props = {
 type Chamber = keyof typeof chambers;
 const chamberOptions: Chamber[] = ["camera", "senato"];
 
-export function ElectionExplorer({ locale, pollDate, lists, text }: Props) {
+export function ElectionExplorer({
+  locale,
+  pollDate,
+  basisLabel,
+  lists,
+  text,
+}: Props) {
   const initial = lists.map((list) => list.share);
   const [weights, setWeights] = useState(() => initial.map(String));
   const [chamber, setChamber] = useState<Chamber>("camera");
@@ -70,7 +77,7 @@ export function ElectionExplorer({ locale, pollDate, lists, text }: Props) {
                 className="seat-source"
                 href={methodologyHref(locale, "map-projection")}
               >
-                {text.simulatorPolling}{" "}
+                {text.simulatorPolling} {basisLabel} ·{" "}
                 <time dateTime={pollDate}>
                   {formatDate(text.snapshotDateFormat, pollDate, {
                     dateStyle: "long",

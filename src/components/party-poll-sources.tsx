@@ -4,15 +4,17 @@ import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { nationalPollingPath } from "@/lib/party-polling";
+import { nationalPollingPath, type Survey } from "@/lib/party-polling";
 import { sitePolling } from "@/lib/site-polling";
 
 export async function PartyPollSources({
   locale,
   text,
+  polls,
 }: {
   locale: Locale;
   text: Messages;
+  polls: Survey[];
 }) {
   const { current: nationalPolling } = await sitePolling();
   const regionalLocale = text.snapshotDateFormat;
@@ -25,7 +27,6 @@ export async function PartyPollSources({
       <div className="card-heading method-heading">
         <div>
           <h2 id="party-poll-sources-title">{text.partyPollSources}</h2>
-          <p>{text.partyPollMethod}</p>
         </div>
         <a className="quiet-button" href={nationalPollingPath} download>
           <ArrowDownToLine size={16} aria-hidden="true" />{" "}
@@ -50,9 +51,12 @@ export async function PartyPollSources({
             </tr>
           </thead>
           <tbody>
-            {nationalPolling.polls
-              .slice(-10)
-              .toReversed()
+            {polls
+              .toSorted(
+                (a, b) =>
+                  b.publishedAt.localeCompare(a.publishedAt) ||
+                  a.pollster.localeCompare(b.pollster),
+              )
               .map((poll) => (
                 <tr key={poll.documentId} title={poll.title}>
                   <th scope="row">

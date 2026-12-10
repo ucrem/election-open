@@ -1,3 +1,4 @@
+import type { MunicipalVotes, ProjectionFit } from "./projection-fit";
 import { electoralLists } from "./electoral-lists";
 import type { Messages } from "./messages";
 import { partyProfiles } from "./party-profiles";
@@ -28,13 +29,25 @@ export type MunicipalProjection = {
   asOf: string;
   baselineDate: string;
   baselineCatalog: string;
+  ballotsSha256: string;
+  geographySha256: string;
   groups: string[];
+  polls: number[];
   targets: number[];
+  fit?: ProjectionFit;
   municipalityCount: number;
   projectedMunicipalityCount: number;
   regions: Partial<Record<number, AreaResults>>;
   provinces: Partial<Record<number, AreaResults>>;
 };
+
+export const municipalVotesPath = "/data/v1/it/municipal-votes-2022.json";
+
+export async function readMunicipalVotes(): Promise<MunicipalVotes> {
+  const response = await fetch(municipalVotesPath);
+  if (!response.ok) throw new Error("Missing municipal vote counts");
+  return response.json();
+}
 
 export const municipalMapPath = "/data/v1/it/municipal-projection.json";
 

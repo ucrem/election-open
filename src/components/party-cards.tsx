@@ -5,14 +5,17 @@ import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import { pollingOptions } from "@/lib/polling-options";
+import { ballotOptionId, normalizeLabel } from "@/lib/electoral-lists";
+import type { Survey } from "@/lib/party-polling";
 import { sitePolling } from "@/lib/site-polling";
 
 type Props = {
   locale: Locale;
   text: Messages;
+  poll?: Survey;
 };
 
-export async function PartyCards({ locale, text }: Props) {
+export async function PartyCards({ locale, text, poll }: Props) {
   const {
     analytics: { averages, annual },
   } = await sitePolling();
@@ -26,11 +29,38 @@ export async function PartyCards({ locale, text }: Props) {
     maximumFractionDigits: 1,
     signDisplay: "exceptZero",
   });
-  const cards = pollingOptions
-    .flatMap((party) => {
-      const polling = averages.get(party.id);
-      return polling ? [{ party, polling }] : [];
-    })
+  const cards = (
+    poll
+      ? poll.results
+          .filter(
+            (row) =>
+              !/^(ALTR[IE]|ALTREL|RESTO)/.test(normalizeLabel(row.label)),
+          )
+          .map((row) => {
+            const id = ballotOptionId(row, poll.fieldworkEnd);
+            const party = pollingOptions.find((option) => option.id === id) ?? {
+              id: row.label,
+              name: row.label,
+              logo: undefined,
+              alignment: undefined,
+            };
+            return {
+              party,
+              polling: {
+                current: {
+                  share: row.share,
+                  date: poll.publishedAt,
+                  documents: [poll.documentId],
+                },
+                trend: [],
+              },
+            };
+          })
+      : pollingOptions.flatMap((party) => {
+          const polling = averages.get(party.id);
+          return polling ? [{ party, polling }] : [];
+        })
+  )
     .sort((a, b) => b.polling.current.share - a.polling.current.share)
     .slice(0, 8);
 
@@ -48,7 +78,7 @@ export async function PartyCards({ locale, text }: Props) {
         </a>
       </div>
       <p className="sr-only" id="party-cards-description">
-        {text.partyCardDetails}
+        {poll ? text.homePolling.latestLists : text.partyCardDetails}
       </p>
       <ol
         className="party-cards"
@@ -92,36 +122,40 @@ export async function PartyCards({ locale, text }: Props) {
                   <strong>
                     <a
                       href="#party-polls"
-                      title={`${text.partyPollAverage} · ${formatDate(text.snapshotDateFormat, polling.current.date, { dateStyle: "medium" })}`}
+                      title={`${poll ? poll.pollster : text.partyPollAverage} · ${formatDate(text.snapshotDateFormat, polling.current.date, { dateStyle: "medium" })}`}
                     >
                       {percentage.format(polling.current.share / 100)}
                     </a>
                   </strong>
-                  <span>
-                    {text.pollContributorCount.replace(
-                      "{count}",
-                      String(polling.current.documents.length),
-                    )}
-                  </span>
+                  {!poll && (
+                    <span>
+                      {text.pollContributorCount.replace(
+                        "{count}",
+                        String(polling.current.documents.length),
+                      )}
+                    </span>
+                  )}
                 </p>
               </div>
-              <div className="tile-trend">
-                <AnnualPartyTrend
-                  partyId={party.id}
-                  text={text}
-                  annual={annual}
-                  fillId={`overview-trend-fill-${party.id}`}
-                />
-                {previous && (
-                  <span
-                    className="tile-change"
-                    data-direction={direction}
-                    title={`${text.partyPollChange} · ${formatDate(text.snapshotDateFormat, previous.date, { dateStyle: "medium" })}`}
-                  >
-                    {percentagePoints.format(change)} {text.percentagePoints}
-                  </span>
-                )}
-              </div>
+              {!poll && (
+                <div className="tile-trend">
+                  <AnnualPartyTrend
+                    partyId={party.id}
+                    text={text}
+                    annual={annual}
+                    fillId={`overview-trend-fill-${party.id}`}
+                  />
+                  {previous && (
+                    <span
+                      className="tile-change"
+                      data-direction={direction}
+                      title={`${text.partyPollChange} · ${formatDate(text.snapshotDateFormat, previous.date, { dateStyle: "medium" })}`}
+                    >
+                      {percentagePoints.format(change)} {text.percentagePoints}
+                    </span>
+                  )}
+                </div>
+              )}
             </li>
           );
         })}

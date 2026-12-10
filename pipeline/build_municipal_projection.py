@@ -29,6 +29,7 @@ from pipeline.poll_identity import electoral_list_id, pollster_key
 OUTPUT = DATA / "municipal-projection.json"
 COMPRESSED = DATA / "municipal-projection.json.gz"
 SUMMARY = DATA / "municipal-projection-summary.json"
+BASELINE = DATA / "municipal-votes-2022.json"
 MUNICIPALITIES = "Com01012026_g/Com01012026_g_WGS84"
 PROJECTION_OPTIONS = json.loads((ROOT / "data/it/projection-groups.json").read_bytes())["centre-lists"]
 WINDOW_DAYS = 21
@@ -157,6 +158,37 @@ def municipal_boundaries(archive_bytes):
     return width, height, sorted(areas, key=lambda area: area["id"])
 
 
+def grouped_votes(votes):
+    grouped = Counter()
+    for name, count in votes.items():
+        grouped[LIST_GROUPS_2022.get(name, OTHER)] += count
+    grouped[NEW_PARTY] = (grouped["it-ir-04"] + grouped["it-ir-41"]) / 2
+    return [grouped[group] for group in GROUPS]
+
+
+def write_baseline(election, archive, geography, check=False):
+    _, votes = import_votes(election, archive, geography)
+    content = {
+        "ballotsSha256": sha256(election).hexdigest(),
+        "geographySha256": sha256(archive).hexdigest(),
+        "groups": list(GROUPS),
+        "areas": [
+            [area["id"], area["provinceId"]]
+            for area in municipal_boundaries(archive)[2] if area["id"] in votes
+        ],
+        "municipalities": {
+            code: [rows.total(), *grouped_votes(rows)]
+            for code, rows in sorted(votes.items())
+        },
+    }
+    encoded = (json.dumps(content, separators=(",", ":")) + "\n").encode()
+    if check:
+        if BASELINE.read_bytes() != encoded:
+            raise ValueError(f"{BASELINE} differs from the official municipal baseline")
+    else:
+        BASELINE.write_bytes(encoded)
+
+
 def build(election, archive, geography, snapshot):
     national = national_targets(snapshot)
     if national is None:
@@ -172,13 +204,9 @@ def build(election, archive, geography, snapshot):
     turnout = []
     for area in matched:
         votes = municipal_votes[area["id"]]
-        grouped = Counter()
-        for name, count in votes.items():
-            grouped[LIST_GROUPS_2022.get(name, OTHER)] += count
         turnout.append(votes.total())
-        grouped[NEW_PARTY] = (grouped["it-ir-04"] + grouped["it-ir-41"]) / 2
         # A weak national prior keeps a historical zero from being treated as impossible.
-        seed.append(np.array([grouped[group] for group in GROUPS]) + targets)
+        seed.append(np.array(grouped_votes(votes)) + targets)
 
     fitted = fit_projection(np.array(seed), np.array(turnout), targets)
     projections = {"regions": defaultdict(lambda: np.zeros(len(GROUPS))),
@@ -238,6 +266,7 @@ def main():
     mode.add_argument("--download", action="store_true", help="Download the pinned official baseline")
     mode.add_argument("--compress-only", action="store_true", help="Refresh the compressed static asset")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--baseline-only", action="store_true", help="Export the reusable municipal vote counts")
     args = parser.parse_args()
     if args.compress_only:
         write_compressed(OUTPUT.read_bytes(), args.check)
@@ -248,7 +277,7 @@ def main():
         parser.error("Provide both baseline files or use --download")
 
     snapshot = json.loads((DATA / "national-polls.json").read_bytes())
-    if national_targets(snapshot) is None:
+    if not args.baseline_only and national_targets(snapshot) is None:
         print("No comparable national ballots in the current window; keeping the last projection")
         write_compressed(OUTPUT.read_bytes(), args.check)
         return
@@ -260,12 +289,11 @@ def main():
     else:
         election = args.election_csv.read_bytes()
         archive = args.istat_archive.read_bytes()
-    result = build(
-        election,
-        archive,
-        json.loads((DATA / "boundaries-2026.json").read_bytes()),
-        snapshot,
-    )
+    geography = json.loads((DATA / "boundaries-2026.json").read_bytes())
+    if args.baseline_only:
+        write_baseline(election, archive, geography, args.check)
+        return
+    result = build(election, archive, geography, snapshot)
     municipalities = {key: result.pop(key) for key in ("width", "height", "municipalities")}
     for path, data in ((SUMMARY, result), (OUTPUT, municipalities)):
         content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()

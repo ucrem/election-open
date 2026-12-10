@@ -199,6 +199,13 @@ export function latestPollsAt<Poll extends Survey>(
   return [...byPollster.values()];
 }
 
+export function latestPublishedPoll(polls: readonly Survey[]) {
+  return polls.toSorted(
+    (a, b) =>
+      b.publishedAt.localeCompare(a.publishedAt) || compareFieldwork(b, a),
+  )[0];
+}
+
 function isSwgLa7VoteScenario(poll: Survey) {
   // The routine SWG/La7 ballot reports this share as "Non si esprime".
   return (

@@ -12,9 +12,11 @@ import {
   type MunicipalProjection,
   projectionLabel,
   readMunicipalMap,
+  readMunicipalVotes,
   type MunicipalArea,
   type MunicipalMapData,
 } from "@/lib/municipal-projection-client";
+import { fittedMunicipalVotes, projectedResult } from "@/lib/projection-fit";
 import { partyProfiles } from "@/lib/party-profiles";
 import type { territorialPolling as territorialPollingData } from "@/lib/territorial-polling";
 
@@ -42,16 +44,20 @@ function searchKey(name: string) {
 export function ElectionMap({
   locale,
   text,
+  basisLabel,
   municipalProjection,
   territorialPolling,
 }: {
   locale: Locale;
   text: Messages;
+  basisLabel: string;
   municipalProjection: MunicipalProjection;
   territorialPolling: typeof territorialPollingData;
 }) {
   const unavailablePattern = useId();
-  const [view, setView] = useState<View>("mapProjection");
+  const [view, setView] = useState<View>(
+    municipalProjection.fit ? "mapProjection" : "mapHistorical",
+  );
   const [level, setLevel] = useState<Level>("regions");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [query, setQuery] = useState("");
@@ -87,13 +93,42 @@ export function ElectionMap({
     }
     setLoadState("loading");
     try {
-      const data = await readMunicipalMap();
+      const [data, baseline] = await Promise.all([
+        readMunicipalMap(),
+        municipalProjection.fit ? readMunicipalVotes() : undefined,
+      ]);
       if (
         data.municipalities?.length !== municipalProjection.municipalityCount
       ) {
         throw new Error("Incomplete municipal projection");
       }
-      setMunicipalData(data);
+      if (baseline && municipalProjection.fit) {
+        const fit = municipalProjection.fit;
+        const { groups } = municipalProjection;
+        if (
+          baseline.ballotsSha256 !== municipalProjection.ballotsSha256 ||
+          baseline.geographySha256 !== municipalProjection.geographySha256 ||
+          baseline.groups.join() !== groups.join() ||
+          Object.keys(baseline.municipalities).length !==
+            municipalProjection.projectedMunicipalityCount
+        ) {
+          throw new Error("Incompatible municipal vote counts");
+        }
+        setMunicipalData({
+          ...data,
+          municipalities: data.municipalities.map((area) => {
+            const row = baseline.municipalities[area.id];
+            return {
+              ...area,
+              projected: row
+                ? projectedResult(groups, fittedMunicipalVotes(row, fit))
+                : undefined,
+            };
+          }),
+        });
+      } else {
+        setMunicipalData(data);
+      }
       setLoadState("idle");
     } catch {
       setLoadState("error");
@@ -211,7 +246,7 @@ export function ElectionMap({
                 : text.mapHistoricalDescription}
             {!observed && (
               <>
-                {projected ? " " : " · "}
+                {projected ? <> {basisLabel} · </> : " · "}
                 <time
                   dateTime={
                     projected
@@ -260,23 +295,28 @@ export function ElectionMap({
         </div>
         <div className="map-controls">
           <div className="range-control" role="group" aria-label={text.mapView}>
-            {views.map((option) => (
-              <button
-                type="button"
-                key={option}
-                aria-pressed={option === view}
-                onClick={() => {
-                  if (option === view) return;
-                  setView(option);
-                  if (option === "mapObserved" && municipal) {
-                    chooseArea(null);
-                    setLevel("regions");
-                  }
-                }}
-              >
-                {text[option]}
-              </button>
-            ))}
+            {views
+              .filter(
+                (option) =>
+                  municipalProjection.fit || option !== "mapProjection",
+              )
+              .map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  aria-pressed={option === view}
+                  onClick={() => {
+                    if (option === view) return;
+                    setView(option);
+                    if (option === "mapObserved" && municipal) {
+                      chooseArea(null);
+                      setLevel("regions");
+                    }
+                  }}
+                >
+                  {text[option]}
+                </button>
+              ))}
           </div>
           <div
             className="range-control"
@@ -299,25 +339,28 @@ export function ElectionMap({
         </div>
         <div className="map-key">
           {legend.size > 0 && (
-            <ul className="legend map-legend">
-              {legendOrder
-                .filter((key) => legend.has(key))
-                .map((key) => (
-                  <li key={key}>
-                    <span
-                      className="list-dot map-political-color"
-                      data-unavailable={key === "unavailable" || undefined}
-                      data-alignment={key}
-                      aria-hidden="true"
-                    />
-                    {key === "unavailable"
-                      ? noData
-                      : key === "other"
-                        ? text.mapOtherList
-                        : text.partyAlignment[key]}
-                  </li>
-                ))}
-            </ul>
+            <>
+              <small className="map-credit">{text.mapLegend}</small>
+              <ul className="legend map-legend" aria-label={text.mapLegend}>
+                {legendOrder
+                  .filter((key) => legend.has(key))
+                  .map((key) => (
+                    <li key={key}>
+                      <span
+                        className="list-dot map-political-color"
+                        data-unavailable={key === "unavailable" || undefined}
+                        data-alignment={key}
+                        aria-hidden="true"
+                      />
+                      {key === "unavailable"
+                        ? noData
+                        : key === "other"
+                          ? text.mapOtherList
+                          : text.partyAlignment[key]}
+                    </li>
+                  ))}
+              </ul>
+            </>
           )}
           <small className="map-credit">
             {projected && (

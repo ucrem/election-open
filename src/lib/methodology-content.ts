@@ -63,7 +63,7 @@ const en = {
   trendsCoverage:
     "The pollster comparison shows individual survey figures, with their dates. The monthly chart counts published reports in the 12-month archive. Its first and last months may be partial.",
   projection:
-    "The projection starts from municipal list votes in 2022 and adjusts the local profiles to match the national polling snapshot dated on the map. This snapshot can precede the latest national averages. The adjustment preserves the 2022 municipal vote totals as weights. Regions and provinces are obtained by aggregating the fitted municipal totals. The map colour represents the political orientation of the leading list in the selected view.",
+    "The projection starts from municipal list votes in 2022 and adjusts the local profiles to the national polling view selected on the homepage. It weights every selected poll by sample size, groups lists for which a common territorial baseline is available, and retains other lists in a residual category. It preserves 2022 municipal vote totals as weights. Regions and provinces aggregate the fitted municipal totals. The colour represents the political orientation of the leading list.",
   territorial:
     "This view uses directly published local polls where available. Each area uses the most recent eligible local survey and shows its fieldwork dates. Grey areas have no poll in the selected geographic level.",
   results:
@@ -71,9 +71,9 @@ const en = {
   seatModel:
     "The seat simulator is a nationwide proportional scenario. It starts with the same national shares as the map. It allocates each list’s integer seat quota, then assigns the remaining seats in order of largest fractional remainder. The scenario uses 400 Chamber seats or 200 elected Senate seats and applies no constituency or coalition rules.",
   coalition:
-    "The coalition card uses a separate national coalition question from the last 21 days of fieldwork. It checks the vote requirements for the governability bonus under Law no. 180/2026 by applying the same point estimates to both chambers. The publication linked in the card is the reference for the question and its options.",
+    "The bonus scenario uses the coalition shares shown at the top of the selected homepage view. It applies the same estimates to both chambers to illustrate the vote requirements under Law no. 180/2026. A residual share large enough to lead makes the scenario indeterminate.",
   coalitionRounding:
-    "The displayed shares are normalised to exactly 100.00%. The threshold check uses the original published shares.",
+    "The threshold check uses unrounded estimates. These point estimates carry polling uncertainty.",
   lawGuide: "Read the electoral law guide",
   officialLaw: "Official text of Law no. 180/2026",
   parliamentSeats: "Chamber of Deputies · chamber sizes",
@@ -83,7 +83,8 @@ const en = {
     national: "Current national polls",
     history: "Historical national polls",
     territorial: "Territorial polls",
-    projection: "Municipal projections and map data",
+    projection: "Archived projection and municipal boundaries",
+    projectionBaseline: "Municipal list-vote counts used by the projection",
     results: "Official 2022 results, processed",
     parties: "Political party register",
   },
@@ -156,7 +157,7 @@ const it: typeof en = {
   trendsCoverage:
     "Il confronto fra istituti riporta i valori e le date delle singole rilevazioni. Il grafico mensile conta i rapporti pubblicati nell’archivio dei 12 mesi. Il primo e l’ultimo mese possono essere parziali.",
   projection:
-    "La stima parte dai voti di lista nei comuni nel 2022 e adatta i profili locali alle quote dei sondaggi nazionali disponibili alla data indicata sulla mappa. Questa data può precedere quella delle medie nazionali in home. Il calcolo mantiene come pesi i totali dei voti comunali del 2022. Province e regioni si ottengono aggregando i risultati comunali stimati. Il colore rappresenta l’orientamento della lista in testa nella vista selezionata.",
+    "La stima parte dai voti di lista nei comuni nel 2022 e adatta i profili locali alla base nazionale selezionata in Home. Il modello pondera ogni rilevazione selezionata per campione, raggruppa le liste per cui è disponibile una base territoriale comune e conserva le altre nel residuo. Mantiene come pesi i totali dei voti comunali del 2022. Province e regioni aggregano le stime comunali. Il colore rappresenta l’orientamento della lista in testa.",
   territorial:
     "Questa vista usa i sondaggi locali pubblicati, dove disponibili. Ogni area mostra la rilevazione locale più recente disponibile con le date delle interviste. Le aree grigie sono prive di rilevazioni per il livello geografico selezionato.",
   results:
@@ -164,9 +165,9 @@ const it: typeof en = {
   seatModel:
     "Il simulatore applica uno scenario proporzionale nazionale. Parte dalle stesse quote nazionali della mappa. Assegna la parte intera dei seggi spettanti a ciascuna lista e distribuisce quelli rimasti in ordine di resto decimale. Lo scenario usa 400 seggi per la Camera o 200 senatori elettivi e prescinde dalle regole sui collegi e sulle coalizioni.",
   coalition:
-    "La scheda usa un quesito nazionale diretto sulle coalizioni con rilevazione conclusa negli ultimi 21 giorni. Verifica i requisiti di voto per il premio della legge 180/2026 applicando le stesse stime puntuali a entrambe le Camere. La pubblicazione indicata nella scheda documenta il quesito e le sue opzioni.",
+    "Lo scenario del premio usa le quote delle coalizioni mostrate in alto nella vista selezionata in Home. Applica le stesse stime a entrambe le Camere per illustrare i requisiti di voto previsti dalla legge 180/2026. Un residuo che potrebbe arrivare primo rende lo scenario indeterminato.",
   coalitionRounding:
-    "Le quote mostrate sono normalizzate al 100,00%. La verifica della soglia usa le quote originali pubblicate.",
+    "La verifica della soglia usa le stime prima dell’arrotondamento. Alle stime puntuali si applica l’incertezza dei sondaggi.",
   lawGuide: "Leggi la guida alla legge elettorale",
   officialLaw: "Testo ufficiale della legge n. 180/2026",
   parliamentSeats: "Camera dei deputati · composizione delle Camere",
@@ -176,7 +177,8 @@ const it: typeof en = {
     national: "Sondaggi nazionali correnti",
     history: "Storico dei sondaggi nazionali",
     territorial: "Sondaggi territoriali",
-    projection: "Proiezioni comunali e dati della mappa",
+    projection: "Proiezione archiviata e confini comunali",
+    projectionBaseline: "Voti di lista comunali usati nella proiezione",
     results: "Risultati ufficiali 2022 elaborati",
     parties: "Registro dei partiti politici",
   },
