@@ -19,6 +19,14 @@
     "quorum-sky22.html": [
       "https://tg24.sky.it/politica/2022/09/09/sondaggi-politici-oggi-elezioni",
       "eebdd7e63ea9bc9c14cf32caa8811615b1887724203d0dba51f598547a0ea4f6"
+    ],
+    "quorum-sky24.html": [
+      "https://tg24.sky.it/politica/2024/05/24/sondaggi-politici-elezioni-europee",
+      "19b38056078d20978af81f13ff27f3952cb6fefe60cd0fc9ce6b41cb527baafd"
+    ],
+    "quorum-ansa24.html": [
+      "https://www.ansa.it/sito/notizie/politica/2024/05/24/fdi-ha-7-punti-di-vantaggio-sul-pd-la-lega-ancora-sopra-fi_61a43f21-93c3-4235-ac7c-d6164e3fe4ea.html",
+      "9076d54363baf1a1667fd3df04834630670882a3eeaa6efd34101fa67ba89707"
     ]
   },
   "additionalPolls": [
@@ -44,5 +52,35 @@
         "up": 1
       }
     }
-  ]
+  ],
+  "europePollTarget": {
+    "pollWindow": {
+      "startsOn": "2024-05-04",
+      "cutoff": "2024-05-24"
+    },
+    "polls": [
+      {
+        "institute": "Quorum/YouTrend",
+        "source": "quorum-sky24.html",
+        "corroboratingSource": "quorum-ansa24.html",
+        "fieldworkStart": "2024-05-21",
+        "fieldworkEnd": "2024-05-22",
+        "publishedAt": "2024-05-24",
+        "sample": 1604,
+        "listShares": {
+          "fdi": 27.2,
+          "pd": 20.3,
+          "m5s": 15.9,
+          "lega": 9.0,
+          "fi-nm": 8.5,
+          "avs": 4.9,
+          "azione": 3.9,
+          "sue": 4.1,
+          "liberta": 0.9,
+          "ptd": 1.9,
+          "ap": 0.5
+        }
+      }
+    ]
+  }
 }

@@ -135,6 +135,10 @@ def compare(config, analysis, inputs, output):
                 {**config, "polls": [*config["polls"], *analysis["additionalPolls"]]},
                 cohort.groups,
             )
+        else:
+            targets["europe_pre_election_poll"] = poll_target(
+                analysis["europePollTarget"], cohort.groups,
+            )
         for scenario, target in targets.items():
             turnout = cohort.seed.sum(axis=1)
             for name, prediction, iterations, residual in estimates(cohort, target, analysis["donors"][contest], analysis):
