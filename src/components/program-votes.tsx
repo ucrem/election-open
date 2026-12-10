@@ -88,6 +88,7 @@ export const programVotesCopy = {
     group: "Gruppo",
     details: "Voti per gruppo",
     individuals: "Voti per parlamentare",
+    partialIndividuals: "Voti per parlamentare · nominativi parziali",
     unknownGroup: "Gruppo non riportato",
     loadingVotes: "Caricamento delle votazioni…",
     voteDataCredit: "Dati aperti di Camera e Senato tramite Hanno votato",
@@ -156,6 +157,7 @@ export const programVotesCopy = {
     group: "Group",
     details: "Votes by group",
     individuals: "Individual votes",
+    partialIndividuals: "Individual votes · partial list of names",
     unknownGroup: "Group not reported",
     loadingVotes: "Loading votes…",
     voteDataCredit: "Chamber of Deputies and Senate open data via Hanno votato",
@@ -340,7 +342,15 @@ function VoteResult({
       )}
       {vote.individualVotes && (
         <details className="program-vote-breakdown program-vote-individuals">
-          <summary>{copy.individuals}</summary>
+          <summary>
+            {voteColumns.some(
+              (column) =>
+                (vote.totals?.[column] ?? 0) >
+                (vote.individualVotes?.[column]?.length ?? 0),
+            )
+              ? copy.partialIndividuals
+              : copy.individuals}
+          </summary>
           <div className="program-vote-people">
             {voteColumns.map((column) => {
               const voters = vote.individualVotes?.[column];
@@ -388,7 +398,10 @@ function VoteResults({
     <ul className="program-vote-results">
       {votes.map((vote) => (
         <VoteResult
-          key={vote.chamber}
+          key={
+            vote.eventId ??
+            `${vote.chamber}:${vote.act}:${vote.date}:${vote.stage}:${vote.source}`
+          }
           vote={vote}
           locale={locale}
           people={people}
