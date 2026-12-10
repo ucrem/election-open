@@ -1,7 +1,7 @@
 from datetime import date
 from unittest.mock import Mock
 
-from pipeline.poll_source_articles import parse_article, published_ballot
+from pipeline.poll_source_articles import article_reports, parse_article, published_ballot
 from pipeline.poll_source_catalog import archive_series
 
 
@@ -58,6 +58,25 @@ def test_aggregation_does_not_open_a_poll_draft():
         "<main><h1>Supermedia sulle intenzioni di voto</h1>" + BALLOT + "</main>",
         {}, date(2026, 12, 8),
     ) is None
+
+
+def test_discovery_reads_recent_unseen_articles_without_backfilling():
+    listing = "https://example.com/sondaggi/"
+    new = "https://example.com/2026/12/10/sondaggio"
+    known = "https://example.com/2026/12/08/sondaggio"
+    old = "https://example.com/2026/11/01/sondaggio"
+    historical = "https://example.com/sondaggio-storico"
+    aggregate = "https://example.com/2026/12/10/supermedia"
+    links = "".join(f'<a href="{url}">Sondaggio</a>' for url in (known, old, aggregate, new))
+    article = f"<main><h1>Sondaggio sulle intenzioni di voto</h1>{BALLOT}</main>"
+    fetch = Mock(side_effect={listing: links, new: article}.__getitem__)
+    channel = {"url": listing, "candidate": "sondaggio", "examples": [historical]}
+
+    reports = list(article_reports(
+        channel, date(2026, 12, 10), fetch, Mock(), known_urls={known},
+    ))
+    assert [report["url"] for report in reports] == [new]
+    assert [call.args[0] for call in fetch.call_args_list] == [listing, new]
 
 
 def test_linked_ixe_report_imports_the_current_estimates_without_approving(monkeypatch):

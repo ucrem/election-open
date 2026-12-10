@@ -196,7 +196,7 @@ def ballot_rows(content, channel=None):
     )
 
 
-def parse_article(url, page, channel, today, *, historical=False):
+def parse_article(url, page, channel, today, *, historical=False, recent=False):
     article = BeautifulSoup(page, "html.parser")
     heading = article.select_one("h1, h2.entry_title")
     meta = article.select_one('meta[property="og:title"]')
@@ -235,7 +235,8 @@ def parse_article(url, page, channel, today, *, historical=False):
             published, timestamp = None, None
     end = details.get("fieldworkEnd")
     observed_date = published or (date.fromisoformat(end) if end else None)
-    if not observed_date or not today - timedelta(days=180 if historical else 42) <= observed_date <= today:
+    lookback = 180 if historical else 14 if recent else 42
+    if not observed_date or not today - timedelta(days=lookback) <= observed_date <= today:
         return None
     if end and ((published and date.fromisoformat(end) > published) or details.get("fieldworkStart", end) > end):
         details.pop("fieldworkEnd", None)
@@ -342,7 +343,7 @@ def published_ballot(report, fetch, chart_text, channel):
             return
 
 
-def article_reports(channel, today, fetch, chart_text):
+def article_reports(channel, today, fetch, chart_text, *, include_history=False, known_urls=frozenset(), known_waves=frozenset()):
     listing_url = channel["url"]
     errors = []
     try:
@@ -351,10 +352,11 @@ def article_reports(channel, today, fetch, chart_text):
         errors.append(error)
         page = None
     if channel.get("adapter") == "rolling":
-        if page and (report := parse_article(listing_url, page, channel, today)):
-            if not report.get("results"):
-                published_ballot(report, fetch, chart_text, channel)
-            yield report
+        if page and (report := parse_article(listing_url, page, channel, today, recent=not include_history)):
+            if include_history or report["surveyDate"] not in known_waves:
+                if not report.get("results"):
+                    published_ballot(report, fetch, chart_text, channel)
+                yield report
         if errors:
             raise errors[0]
         return
@@ -367,15 +369,22 @@ def article_reports(channel, today, fetch, chart_text):
                 continue
             if channel.get("links") and not re.search(channel["links"], location.path, re.I):
                 continue
+            if not include_history:
+                date_path = re.match(r"/\d{4}/\d{2}/\d{2}/", location.path)
+                if date_path and parse_date(date_path[0]) < today - timedelta(days=14):
+                    continue
+                if url in known_urls:
+                    continue
             label = plain_text(link) + " " + location.path.replace("-", " ")
             if re.search(channel["candidate"], label, re.I) and not EXCLUDED.search(label):
                 candidates[url] = False
             if len(candidates) >= 4:
                 break
-    candidates.update((url, True) for url in channel.get("examples", []))
+    if include_history:
+        candidates.update((url, True) for url in channel.get("examples", []))
     for url, historical in candidates.items():
         try:
-            if report := parse_article(url, fetch(url), channel, today, historical=historical):
+            if report := parse_article(url, fetch(url), channel, today, historical=historical, recent=not include_history):
                 if not channel.get("scenario") and (not report.get("results") or report.get("transcription") == "partial"):
                     published_ballot(report, fetch, chart_text, channel)
                 yield report

@@ -49,6 +49,31 @@ def test_historical_source_search_uses_fieldwork_or_the_original_release_date():
     assert not query.matches("lab21-riformista", published, end)
 
 
+def test_incomplete_or_historical_scan_does_not_advance_the_discovery_cursor():
+    previous = {"deposits": [], "polls": [], "discoveryThrough": "2026-12-08"}
+    since = date(2026, 12, 8)
+    review = fetch_polls.PollReview(documents_only=True)
+    review.latest_deposit_on = date(2026, 12, 10)
+    review.fail("Partial check")
+    partial = review.result(since, [], set(), previous, discovery=True)
+    assert partial["discoveryThrough"] == "2026-12-08"
+    assert partial["sourceArchiveCheck"]["complete"] is False
+
+    review = fetch_polls.PollReview(documents_only=True)
+    review.latest_deposit_on = date(2026, 12, 10)
+    complete = review.result(since, [], set(), previous, discovery=True)
+    assert complete["discoveryThrough"] == "2026-12-10"
+    assert complete["sourceArchiveCheck"]["checkedAt"] == complete["checkedAt"]
+
+    historical = fetch_polls.PollReview(
+        documents_only=True, sources_only=True,
+        source_query=fetch_polls.SourceArchiveQuery("youtrend-sky", since, since, True),
+    )
+    result = historical.result(since, [], set(), complete, archive_only=True)
+    assert result["discoveryThrough"] == "2026-12-10"
+    assert result["sourceArchiveCheck"] == complete["sourceArchiveCheck"]
+
+
 def test_swg_subtotals_and_joint_lists_do_not_enter_party_results_twice():
     rows, non_expressed, kind = vote_rows(
         answer(

@@ -167,7 +167,7 @@ def la7_report(url, today):
     }
 
 
-def la7_reports(today):
+def la7_reports(today, *, known_urls=frozenset()):
     listing = BeautifulSoup(fetch(LA7), "html.parser")
     links = list(dict.fromkeys(
         urljoin(LA7, link["href"]) for link in listing.select('a[href*="/sondaggi/sondaggio-politico"]')
@@ -177,16 +177,19 @@ def la7_reports(today):
     if not links:
         raise ValueError("Elenco dei sondaggi La7 non riconosciuto.")
     for url in links:
-        if report := la7_report(url, today):
+        if url not in known_urls and (report := la7_report(url, today)):
             yield report
 
 
-def swg_reports(today):
+def swg_reports(today, *, known_urls=frozenset()):
     listing = BeautifulSoup(fetch(SWG), "html.parser")
     link = listing.select_one('a[href*="/pa/attachment/"][href*="Radar"][href$=".pdf"]')
     if not link:
         raise ValueError("Il PDF Radar non è stato trovato.")
     url = urljoin(SWG, link["href"])
+    url = quote(url, safe=":/?%&=.-_#")
+    if url in known_urls:
+        return
     pdf = PdfReader(BytesIO(fetch(url)))
     for page in pdf.pages:
         text = page.extract_text()
@@ -221,15 +224,16 @@ def check_source(read, today):
         return reports, "Controllo parziale o fonte non raggiungibile."
 
 
-def source_transcriptions(channel, reports):
+def source_transcriptions(channel, reports, *, include_history=True):
     complete = []
     for transcription in TRANSCRIPTIONS:
         if transcription["source"] != channel:
             continue
         url = transcription["url"]
         record = {key: value for key, value in transcription.items() if key != "source"}
-        observation = next((item for item in reports if item["url"] == url), {})
-        complete.append({**observation, **record})
+        observation = next((item for item in reports if item["url"] == url), None)
+        if observation is not None or include_history:
+            complete.append({**(observation or {}), **record})
     urls = {item["url"] for item in complete}
     return [*complete, *(item for item in reports if item["url"] not in urls)]
 
@@ -240,6 +244,7 @@ def main():
     parser.add_argument("--status-report")
     parser.add_argument("--record", action="store_true", help="Save observations in the configured Supabase project.")
     parser.add_argument("--channel", choices=CHANNELS, nargs="+", help="Check only these configured channels")
+    parser.add_argument("--include-history", action="store_true", help="Revisit known articles and load historical examples and transcriptions")
     args = parser.parse_args()
     try:
         today = datetime.now(ZoneInfo("Europe/Rome")).date()
@@ -249,27 +254,41 @@ def main():
     from pipeline.poll_source_articles import article_reports
 
     channel_ids = list(dict.fromkeys(args.channel or CHANNELS))
+    known_urls = {channel: set() for channel in channel_ids}
+    known_waves = {channel: set() for channel in channel_ids}
     if args.record:
         rpc("configure_poll_source_series", {"p_series": list(SERIES.values())})
+        if not args.include_history:
+            for wave in rpc("admin_poll_sources")["waves"]:
+                for publication in wave["publications"]:
+                    channel = publication["source"]
+                    if channel in known_urls:
+                        known_urls[channel].add(publication["url"])
+                        known_waves[channel].add(wave["surveyDate"])
     specialized = {"la7": la7_reports, "swg": swg_reports}
     errors = review = 0
     with ThreadPoolExecutor(max_workers=10) as pool:
         checks = {}
         for channel in channel_ids:
             definition = CHANNELS[channel]
-            read = specialized.get(definition.get("adapter")) or partial(
-                article_reports, definition, fetch=fetch, chart_text=tesseract_text,
-            )
+            adapter = specialized.get(definition.get("adapter"))
+            if adapter:
+                read = adapter if args.include_history else partial(adapter, known_urls=known_urls[channel])
+            else:
+                read = partial(
+                    article_reports, definition, fetch=fetch, chart_text=tesseract_text,
+                    include_history=args.include_history, known_urls=known_urls[channel], known_waves=known_waves[channel],
+                )
             checks[pool.submit(check_source, read, today)] = channel
         for future in as_completed(checks):
             channel = checks[future]
             reports, error = future.result()
             errors += bool(error)
             review += len(reports)
-            if channel == "la7":
+            if channel == "la7" and args.include_history:
                 reports = [report for report in reports if report["surveyDate"] != PILOT["surveyDate"]]
                 reports.append(PILOT)
-            reports = source_transcriptions(channel, reports)
+            reports = source_transcriptions(channel, reports, include_history=args.include_history)
             reports = list({report["surveyDate"]: report for report in reversed(reports)}.values())
             if args.record:
                 rpc("save_poll_source_check", {
@@ -278,7 +297,8 @@ def main():
                     "p_error": error,
                 })
             print(f"{channel}: {[(row['surveyDate'], len(row.get('results', []))) for row in reports]}", flush=True)
-    write_acquisition_status(args.status_report, complete=not errors, errors=errors, new=None, review=review)
+    write_acquisition_status(args.status_report, complete=not errors, errors=errors,
+                             new=None if args.include_history else review, review=review)
 
 
 if __name__ == "__main__":

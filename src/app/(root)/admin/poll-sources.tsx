@@ -100,8 +100,22 @@ function missingData(wave: SurveyWave) {
 function checkNotice(data: PollSourcesWorkspace) {
   return data.archive.complete === false ||
     data.checks.some(({ error }) => error)
-    ? "Controllo completato con alcuni esiti parziali."
-    : "Controllo completato.";
+    ? "Ricerca completata con alcuni esiti parziali. Controlla lo stato delle fonti."
+    : "Ricerca completata. Le rilevazioni e i depositi disponibili sono aggiornati.";
+}
+
+async function waitForCheck(response: Response) {
+  const { runId } = await response.json();
+  for (const delay of [8, 12, 20, 30, 45, 60]) {
+    await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+    const status = await fetch(`${endpoint}?run=${runId}`, {
+      cache: "no-store",
+    });
+    if (!status.ok) continue;
+    const { state } = await status.json();
+    if (state === "success" || state === "failed") return state;
+  }
+  return "pending";
 }
 
 function DateValue({
@@ -151,29 +165,27 @@ export function PollSources({
         cache: "no-store",
       });
       if (!response.ok) return "Il controllo delle fonti non è stato avviato.";
-      const previous: PollSourcesWorkspace = await response.json();
-      setData(previous);
-      if (response.status !== 202) return checkNotice(previous);
-
-      for (let attempt = 0; attempt < 90; attempt++) {
-        await new Promise((resolve) => setTimeout(resolve, 3_000));
-        const status = await fetch(endpoint, { cache: "no-store" });
-        if (!status.ok) continue;
-        const next: PollSourcesWorkspace = await status.json();
+      if (response.status !== 202) {
+        const next: PollSourcesWorkspace = await response.json();
         setData(next);
-        const allChecked = catalog.channels.every(({ id }) =>
-          next.checks.some(
-            (item) =>
-              item.source === id &&
-              item.checkedAt !==
-                previous.checks.find((old) => old.source === item.source)
-                  ?.checkedAt,
-          ),
-        );
-        if (allChecked && next.archive.checkedAt !== previous.archive.checkedAt)
+        return checkNotice(next);
+      }
+      const state = await waitForCheck(response);
+      if (state === "pending")
+        return "Ricerca ancora in corso. Aggiorna la pagina tra poco.";
+      const refreshed = await fetch(endpoint, { cache: "no-store" });
+      if (refreshed.ok) {
+        const next: PollSourcesWorkspace = await refreshed.json();
+        setData(next);
+        if (
+          state === "success" &&
+          next.archive.checkedAt !== data.archive.checkedAt
+        )
           return checkNotice(next);
       }
-      return "Controllo avviato. Aggiorna la pagina per vedere l’esito.";
+      return state === "failed"
+        ? "La ricerca è terminata con un errore. Verifica gli esiti disponibili e riprova."
+        : "La ricerca è terminata. Aggiorna la pagina per vedere l’esito.";
     } catch {
       return "Il controllo si è interrotto. Riprova.";
     }
@@ -187,13 +199,13 @@ export function PollSources({
           <form action={check}>
             <button className="admin-primary" disabled={pending}>
               <RefreshCw size={17} aria-hidden="true" />
-              {pending ? "Controllo in corso…" : "Controlla fonti e depositi"}
+              {pending ? "Ricerca in corso…" : "Cerca nuovi sondaggi"}
             </button>
           </form>
         </div>
         <p className={styles.notice} role="status">
           {pending
-            ? "Ricerca sulle fonti e nell’archivio della Presidenza."
+            ? "Ricerca di nuove pubblicazioni sulle fonti monitorate e di nuovi depositi ufficiali."
             : notice}
         </p>
         <div className={styles.tableToolbar}>
@@ -571,7 +583,6 @@ function SurveyBallot({
       });
       if (!response.ok)
         return "Impossibile completare la ricerca del deposito.";
-      const previous: PollSourcesWorkspace = await response.json();
       const findWave = (data: PollSourcesWorkspace) =>
         data.waves.find(
           (item) =>
@@ -580,26 +591,22 @@ function SurveyBallot({
               (publication) => publication.url === values.url,
             ),
         );
-      const key = waveKey(wave);
       if (response.status !== 202) {
-        onUpdate(previous, findWave(previous));
+        const next: PollSourcesWorkspace = await response.json();
+        onUpdate(next, findWave(next));
         return "";
       }
 
-      for (let attempt = 0; attempt < 90; attempt++) {
-        await new Promise((resolve) => setTimeout(resolve, 3_000));
-        const status = await fetch(endpoint, { cache: "no-store" });
-        if (!status.ok) continue;
-        const next: PollSourcesWorkspace = await status.json();
-        if (
-          next.historicalChecks[key]?.checkedAt !==
-          previous.historicalChecks[key]?.checkedAt
-        ) {
-          onUpdate(next, findWave(next));
-          return "";
-        }
-      }
-      return "Ricerca avviata. Aggiorna la pagina per vedere l’esito.";
+      const state = await waitForCheck(response);
+      if (state === "pending")
+        return "Ricerca ancora in corso. Aggiorna la pagina tra poco.";
+      if (state === "failed")
+        return "La ricerca del deposito è terminata con un errore.";
+      const refreshed = await fetch(endpoint, { cache: "no-store" });
+      if (!refreshed.ok) return "Aggiorna la pagina per vedere l’esito.";
+      const next: PollSourcesWorkspace = await refreshed.json();
+      onUpdate(next, findWave(next));
+      return "";
     } catch {
       return "Impossibile completare la ricerca del deposito.";
     }
@@ -770,7 +777,7 @@ function SurveyBallot({
                 </p>
                 <form className={styles.actions} action={lookup}>
                   <button className="admin-secondary" disabled={lookingUp}>
-                    Cerca il deposito
+                    Cerca il deposito nello storico
                   </button>
                 </form>
               </>
