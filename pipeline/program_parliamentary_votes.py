@@ -27,6 +27,10 @@ CAMERA_NUMBERS = {"PRESENTI": "present", "VOTANTI": "voting", "MAGGIORANZA": "ma
                   "FAVOREVOLI": "for", "CONTRARI": "against", "ASTENUTI": "abstained"}
 CAMERA_BILL = re.compile(r"\b[DP]DL\s+(?:n\.\s*)?(\d+(?:-[A-Z]+)?)\b", re.I)
 SENATE_OFFICIAL_VOTE = re.compile(r"https://dati\.senato\.it/votazione/19-\d+-\d+\.html")
+SENATE_CONFIDENCE_SOURCE = re.compile(
+    r"https://www\.senato\.it/(?:leg/19/BGT/Schede/Votel/\d{4}/vot_\d+\.htm|"
+    r"service/PDF/PDFServer/BGT/\d+\.pdf#page=\d+)"
+)
 SENATE_BILL = re.compile(r"^Votazione finale:\s*S\.\s*(\d+(?:-\d+)*(?:-[A-Z]+)?)\b", re.I)
 SENATE_PRESENT = {
     "ITSENATE-19-4780060": (128, "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl/votazione?did=60495&sessionId=478&voteId=60"),
@@ -279,10 +283,13 @@ def apply_senate_groups(records):
     official_ids = set()
     for entry in json.loads(SENATE_GROUPS.read_bytes()):
         source = entry["source"]
-        if not SENATE_OFFICIAL_VOTE.fullmatch(source) or source in official_ids:
+        stage = entry.get("stage", "final")
+        official_source = SENATE_OFFICIAL_VOTE.fullmatch(source) or (
+            stage == "confidence" and SENATE_CONFIDENCE_SOURCE.fullmatch(source)
+        )
+        if not official_source or source in official_ids:
             raise ValueError(f"Missing or repeated official Senate vote identifier: {source}")
         official_ids.add(source)
-        stage = entry.get("stage", "final")
         matches = [
             vote for vote in records.get(int(entry["lawId"]), [])
             if vote["chamber"] == "senate" and vote["stage"] == stage
