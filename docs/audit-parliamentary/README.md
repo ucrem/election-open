@@ -35,3 +35,9 @@ python -m pipeline.audit_parliamentary_coverage --cache .local/camera-source --s
 ```
 
 Gli hash dei cinque indici Camera e della risposta SPARQL indicano le catture di questa sessione. Gli archivi ufficiali sono aggiornati nel tempo. Lo script espone i disallineamenti nel report e non modifica il dataset dei voti.
+
+## Finali dell'archivio oltre il confronto iniziale
+
+Il [registro da riconciliare](finali-da-riconciliare.csv) espone 46 identificativi Camera e 49 Senato assenti dal confronto iniziale dei finali. Le associazioni multiple del Senato sono riunite sotto lo stesso ID di voto. L'elenco del Senato delle leggi approvate collega 36 eventi a un solo iter del catalogo. Per cinque di questi il catalogo registra già una lettura dello stesso atto e data, senza totali. Per due voti Camera l'elenco indica più leggi candidate a partire dallo stesso atto. Restano 57 eventi senza un iter identificato. Si è usato il titolo costituzionale per distinguere i due provvedimenti numerati 1/2026. La verifica puntuale dell'esito e della fase rimane necessaria per ogni nuovo evento. [Elenco ufficiale delle leggi](https://www.senato.it/leggi-e-documenti/statistiche/statistiche-sullattivita-legislativa/leggi-distinte-per-natura/dettaglio) · [Esempio del testo unificato A.S. 317](https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=56050&tab=datiGenerali)
+
+Le due fonti del confronto iniziale sono identificate in [comparison.json](comparison.json). Il SHA-256 della cattura HTML aggiuntiva dell'elenco del Senato è `433b5068f1caeba0588b1efaf7095549178e93ef9055bc0839355546c3858982`. Il confronto usa gli atti nell'iter dell'elenco ufficiale e conserva separatamente i candidati ricavati dal numero dell'atto nel catalogo.
