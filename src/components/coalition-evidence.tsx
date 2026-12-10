@@ -37,8 +37,8 @@ export function CoalitionEvidence({
           <p>{text.coalitionAverage.method}</p>
           <p>
             {it
-              ? "Ogni scheda riporta una composizione dello scenario di voto pubblicato per quell’istituto. La composizione può variare tra rilevazioni e l’eventuale alleanza elettorale formale va accertata separatamente. Le quote dei singoli partiti usano invece i denominatori disponibili per ciascuna lista. I quesiti diretti sulle coalizioni raccolgono risposte a una domanda distinta."
-              : "Each ballot uses the voting scenario published for that pollster. Compositions can vary by survey and any formal electoral alliance requires separate evidence. Individual party averages use the denominator available for each list. Direct coalition polls are responses to a separate question."}
+              ? "Ogni scheda riporta una composizione dello scenario di voto pubblicato per quell’istituto. La composizione può variare tra rilevazioni e l’eventuale alleanza elettorale formale va accertata separatamente. La somma delle medie dei partiti è un altro calcolo, poiché ciascuna lista può avere istituti e pesi diversi. I quesiti diretti raccolgono risposte a una domanda distinta. La classificazione per orientamento politico e lo scenario sul premio di governabilità sono presentati nelle relative sezioni."
+              : "Each ballot uses the voting scenario published for that pollster. Compositions can vary by survey and any formal electoral alliance requires separate evidence. Adding the party averages is a separate calculation because pollsters and weights can differ by list. Direct coalition polls use a separate question. The political-orientation breakdown and the governability bonus scenario are presented in their own sections."}
           </p>
           <p>
             {it

@@ -85,7 +85,15 @@ export default async function DataQualityPage({ params }: Props) {
         : undefined)
     );
   };
-  const sourceRows = history.polls.filter(sourceRecord).length;
+  const sourceRows = history.polls
+    .map(sourceRecord)
+    .filter((row) => row !== undefined);
+  const knownQuestionTexts = sourceRows.filter(({ question }) =>
+    Boolean(question.text),
+  ).length;
+  const knownQuestionSamples = sourceRows.filter(
+    ({ question }) => question.effectiveSampleSize !== null,
+  ).length;
   const official = history.polls.filter(
     ({ documentId, sourcePublication }) =>
       documentId > 0 || sourcePublication?.depositId !== undefined,
@@ -156,7 +164,19 @@ export default async function DataQualityPage({ params }: Props) {
       it
         ? "Rilevazioni con metadati editoriali V1"
         : "Polls with V1 editorial metadata",
-      `${sourceRows}/${history.polls.length}`,
+      `${sourceRows.length}/${history.polls.length}`,
+    ],
+    [
+      it
+        ? "Quesiti con testo documentato"
+        : "Polls with documented question wording",
+      `${knownQuestionTexts}/${history.polls.length}`,
+    ],
+    [
+      it
+        ? "Quesiti con campione effettivo dichiarato"
+        : "Polls with a reported question sample",
+      `${knownQuestionSamples}/${history.polls.length}`,
     ],
   ];
   const labels = {
@@ -176,8 +196,8 @@ export default async function DataQualityPage({ params }: Props) {
       ? "Unicità dei depositi PCM noti"
       : "Uniqueness of known PCM deposits",
     rectifiedFieldwork: it
-      ? "Assenza di date superate dal registro delle rettifiche"
-      : "No fieldwork dates superseded by the corrections ledger",
+      ? "Date di fine campo conformi al registro delle rettifiche"
+      : "Fieldwork end dates match the corrections ledger",
   };
   const automatic = active
     ? Object.entries(checkPublicationDocuments(active)).map(

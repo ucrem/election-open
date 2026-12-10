@@ -414,8 +414,18 @@ export default async function MethodologyPage({ params }: Props) {
                 <p>{copy.projection}</p>
                 <p>
                   {locale === "it"
-                    ? "Il riallineamento ai target nazionali è un vincolo del modello. L’accuratezza a livello locale non è ancora misurata e il modello non stima l’incertezza comunale. Voti, affluenza e distribuzione geografica del 2022 possono cambiare. Il profilo iniziale di Futuro Nazionale deriva da Fratelli d’Italia e Lega."
-                    : "Matching national targets is a model constraint. Local accuracy has yet to be measured and the model has no municipal uncertainty estimates. Votes, turnout and their geographic distribution can change from 2022. The starting profile for Futuro Nazionale is derived from Fratelli d’Italia and Lega."}
+                    ? "Il riallineamento ai target nazionali è un vincolo del modello. Il backtest storico Camera 2018–2022 misura il comportamento del modello con due sondaggi pre-elettorali. L’accuratezza della proiezione corrente e l’incertezza comunale restano sconosciute. Voti, affluenza e distribuzione geografica del 2022 possono cambiare. Il profilo iniziale di Futuro Nazionale deriva da Fratelli d’Italia e Lega."
+                    : "Matching national targets is a model constraint. The 2018–2022 Chamber backtest measures model performance using two pre-election polls. Accuracy and municipal uncertainty for the current projection remain unknown. Votes, turnout and their geographic distribution can change from 2022. The starting profile for Futuro Nazionale is derived from Fratelli d’Italia and Lega."}
+                </p>
+                <p className="methodology-detail-links">
+                  <OutboundLink
+                    className="law-link"
+                    href="https://github.com/ucrem/election-open/blob/4ba5cc33afeba77753c8c0d39db2eeb4166c8884/docs/territorial-backtest/README.md"
+                  >
+                    {locale === "it"
+                      ? "Risultati del backtest territoriale"
+                      : "Territorial backtest results"}
+                  </OutboundLink>
                 </p>
                 <ul>
                   <li>

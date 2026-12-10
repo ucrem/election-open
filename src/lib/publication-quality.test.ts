@@ -41,6 +41,20 @@ describe("publication data quality", () => {
     );
   });
 
+  it("rejects a third fieldwork date for a corrected archived deposit", () => {
+    const tampered = history.polls.map((poll) =>
+      poll.documentId === 13730
+        ? { ...poll, fieldworkEnd: "2025-12-07" }
+        : poll,
+    );
+    const checks = checkPublicationDocuments({
+      ...documents,
+      history: { ...history, polls: tampered },
+    });
+    expect(checks.pollingSchema).toBe(true);
+    expect(checks.rectifiedFieldwork).toBe(false);
+  });
+
   it("detects the same deposit in a direct-source and official ballot", () => {
     const poll = history.polls.find((row) => row.documentId > 0)!;
     const duplicate = {

@@ -21,9 +21,11 @@ export function checkPublicationDocuments({
     const deposit = poll.sourcePublication?.depositId ?? poll.documentId;
     return deposit > 0 ? [deposit] : [];
   });
-  const correctedDateConflicts = ledger.corrections.filter(
-    ({ documentId, previousValue }) =>
-      historical.get(documentId)?.fieldworkEnd === previousValue,
+  const rectifiedFieldwork = ledger.corrections.every(
+    ({ documentId, value }) => {
+      const poll = historical.get(documentId);
+      return !poll || poll.fieldworkEnd === value;
+    },
   );
   return {
     pollingSchema:
@@ -42,7 +44,7 @@ export function checkPublicationDocuments({
         averagePolicy === undefined || averagePolicy === "eligible",
     ),
     distinctDeposits: new Set(deposits).size === deposits.length,
-    rectifiedFieldwork: correctedDateConflicts.length === 0,
+    rectifiedFieldwork,
   };
 }
 
