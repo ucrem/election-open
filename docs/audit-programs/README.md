@@ -43,4 +43,8 @@ Tra le schede già datate la candidata corregge anche Il Centro di Azione. L'ann
 
 Per ciascuna scheda sono stati riscontrati la data, il contenuto sostanziale, le versioni IT/EN e lo stadio documentato. Le 25 schede riguardano proposte e voti di consultazione. La scheda M5S sul salario minimo distingue il voto NOVA dall'articolo aggiuntivo 47.023, che propone 10 euro lordi. Restano parziali l'attribuzione formale della linea sulla difesa comune ad AVS e la finalità specifica del fondo M5S rispetto alle ondate di calore. La tranche aggiorna gli stati documentali. Il registro conserva i riscontri e le impronte delle cinque fonti. [Registro](registro.csv) · [Esiti NOVA](https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Risultati-votazioni-NOVA-2026.pdf) · [PSI](https://www.partitosocialista.it/idee-prima-delle-formule-il-contributo-socialista-al-centrosinistra/)
 
-Il registro complessivo conta 406 schede, di cui 38 verificate, 52 parziali, 315 ancora da esaminare e una con l'originale inaccessibile.
+## Programmi depositati per le politiche 2022
+
+Per 30 schede già parziali sono state confrontate le intestazioni, le copertine e, dove necessarie, le dichiarazioni dei depositanti con la voce del Viminale e con la scheda pubblica in italiano e inglese. A tre file è servita una riacquisizione completa prima di poterli leggere. Le schede verificano l'identità del documento d'archivio e la consultazione a cui è associato. Il registro conserva l'impronta di ogni PDF e distingue la data delle elezioni dalla data individuale di deposito, che resta ignota. Il file originale del Partito Comunista dei Lavoratori resta inaccessibile. [Archivio del Viminale](https://dait.interno.gov.it/elezioni/trasparenza/elezioni-politiche-2022) · [Registro individuale](registro.csv)
+
+Il registro complessivo conta 406 schede, di cui 68 verificate, 22 parziali, 315 ancora da esaminare e una con l'originale inaccessibile.

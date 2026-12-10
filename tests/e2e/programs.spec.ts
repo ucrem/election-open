@@ -762,7 +762,7 @@ test("programme documentary review is visible in both locales", async ({
     await page.goto(`/${locale}/data-quality/`);
     await expect(
       page.locator('[data-document-review-count="verified"] dd'),
-    ).toHaveText("38");
+    ).toHaveText("68");
     await expect(
       page.locator('[data-document-review-count="in-review"] dd'),
     ).toHaveText("315");
