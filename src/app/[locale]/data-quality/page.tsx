@@ -57,12 +57,34 @@ export default async function DataQualityPage({ params }: Props) {
       .filter(({ documentId }) => documentId === null)
       .map((row) => [row.sourceUrl, row]),
   );
+  const metadataByDeposit = new Map(
+    sourceMetadata.polls
+      .filter(
+        ({ documentId, depositId }) =>
+          documentId === null && depositId !== null,
+      )
+      .map((row) => [row.depositId, row]),
+  );
   const sourceRecord = ({
     documentId,
     publicationUrl,
-  }: (typeof history.polls)[number]) =>
-    metadataById.get(documentId) ??
-    (publicationUrl ? metadataBySource.get(publicationUrl) : undefined);
+    fieldworkEnd,
+    sampleSize,
+    questionType,
+  }: (typeof history.polls)[number]) => {
+    const linked =
+      metadataById.get(documentId) ??
+      (publicationUrl ? metadataBySource.get(publicationUrl) : undefined);
+    const deposit = metadataByDeposit.get(documentId);
+    return (
+      linked ??
+      (deposit?.validThrough === fieldworkEnd &&
+      deposit.question.declaredSampleSize === sampleSize &&
+      deposit.question.type === questionType
+        ? deposit
+        : undefined)
+    );
+  };
   const sourceRows = history.polls.filter(sourceRecord).length;
   const official = history.polls.filter(
     ({ documentId, sourcePublication }) =>
