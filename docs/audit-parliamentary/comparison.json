@@ -37,5 +37,17 @@
     "complete": 591,
     "absent": 47,
     "partial": 3
+  },
+  "consolidation": {
+    "catalogLaws": 381,
+    "events": 675,
+    "nominalCoverage": {
+      "complete": 643,
+      "absent": 29,
+      "partial": 3
+    },
+    "newDocumentedReadingsAndFinals": 34,
+    "senateScrutinyConfirmed": 30,
+    "senateConfidenceNominallyReconciled": 18
   }
 }
