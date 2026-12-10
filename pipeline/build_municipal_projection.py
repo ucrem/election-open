@@ -32,6 +32,7 @@ SUMMARY = DATA / "municipal-projection-summary.json"
 BASELINE = DATA / "municipal-votes-2022.json"
 MUNICIPALITIES = "Com01012026_g/Com01012026_g_WGS84"
 PROJECTION_OPTIONS = json.loads((ROOT / "data/it/projection-groups.json").read_bytes())["centre-lists"]
+HYBRID = json.loads((ROOT / "data/it/territorial-hybrid-model.json").read_bytes())
 WINDOW_DAYS = 21
 GEOMETRY_SCALE = 4
 OTHER = "other"
@@ -189,7 +190,20 @@ def write_baseline(election, archive, geography, check=False):
         BASELINE.write_bytes(encoded)
 
 
-def build(election, archive, geography, snapshot):
+def hybrid_seed(votes, turnout, targets):
+    """Apply the fixed exploratory blend to actual vote counts before fitting."""
+    unobserved = GROUPS.index(HYBRID["unobservedList"])
+    actual = votes.copy()
+    actual[:, unobserved] = 0
+    if not np.allclose(actual.sum(axis=1), turnout, atol=1e-8, rtol=0):
+        raise ValueError("The historical counts do not match the municipal totals")
+    national = actual.sum(axis=0) / turnout.sum()
+    swing = np.maximum(0, actual / turnout[:, None] + targets - national)
+    swing /= swing.sum(axis=1, keepdims=True)
+    return ((1 - HYBRID["nationalBlend"]) * swing + HYBRID["nationalBlend"] * targets) * turnout[:, None]
+
+
+def build(election, archive, geography, snapshot, candidate=False):
     national = national_targets(snapshot)
     if national is None:
         return None
@@ -205,10 +219,13 @@ def build(election, archive, geography, snapshot):
     for area in matched:
         votes = municipal_votes[area["id"]]
         turnout.append(votes.total())
-        # A weak national prior keeps a historical zero from being treated as impossible.
-        seed.append(np.array(grouped_votes(votes)) + targets)
+        seed.append(grouped_votes(votes))
 
-    fitted = fit_projection(np.array(seed), np.array(turnout), targets)
+    totals = np.array(turnout)
+    historical_votes = np.array(seed)
+    # The published IPF initializes historical zeros with one vote shared nationally.
+    starting = hybrid_seed(historical_votes, totals, targets) if candidate else historical_votes + targets
+    fitted = fit_projection(starting, totals, targets)
     projections = {"regions": defaultdict(lambda: np.zeros(len(GROUPS))),
                    "provinces": defaultdict(lambda: np.zeros(len(GROUPS)))}
     for area, counts in zip(matched, fitted, strict=True):
@@ -219,6 +236,7 @@ def build(election, archive, geography, snapshot):
 
     return {
         "schemaVersion": 1,
+        **({"modelVersion": HYBRID["version"]} if candidate else {}),
         "asOf": as_of,
         "baselineDate": "2022-09-25",
         "baselineCatalog": ELECTION_CATALOG,
@@ -266,8 +284,17 @@ def main():
     mode.add_argument("--download", action="store_true", help="Download the pinned official baseline")
     mode.add_argument("--compress-only", action="store_true", help="Refresh the compressed static asset")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--hybrid-preview-output", type=Path, help="Write the versioned candidate outside the public data directory")
     parser.add_argument("--baseline-only", action="store_true", help="Export the reusable municipal vote counts")
     args = parser.parse_args()
+    destination = args.hybrid_preview_output
+    if destination:
+        if args.compress_only or args.baseline_only:
+            parser.error("Choose either candidate output or the legacy export mode")
+        destination = destination.resolve()
+        if destination.is_relative_to(DATA.parent.parent.parent.resolve()):
+            parser.error("The candidate output must be outside public/")
+        destination.mkdir(parents=True, exist_ok=True)
     if args.compress_only:
         write_compressed(OUTPUT.read_bytes(), args.check)
         return
@@ -278,6 +305,8 @@ def main():
 
     snapshot = json.loads((DATA / "national-polls.json").read_bytes())
     if not args.baseline_only and national_targets(snapshot) is None:
+        if destination:
+            parser.exit(1, "The candidate requires a comparable national snapshot\n")
         print("No comparable national ballots in the current window; keeping the last projection")
         write_compressed(OUTPUT.read_bytes(), args.check)
         return
@@ -293,15 +322,26 @@ def main():
     if args.baseline_only:
         write_baseline(election, archive, geography, args.check)
         return
-    result = build(election, archive, geography, snapshot)
+    result = build(election, archive, geography, snapshot, candidate=destination is not None)
     municipalities = {key: result.pop(key) for key in ("width", "height", "municipalities")}
     for path, data in ((SUMMARY, result), (OUTPUT, municipalities)):
+        if destination:
+            path = destination / path.name
         content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
         if args.check:
             if path.read_bytes() != content:
                 parser.exit(1, f"{path} differs from the generated projection\n")
         else:
             path.write_bytes(content)
+    if destination:
+        encoded = gzip.compress((destination / OUTPUT.name).read_bytes(), compresslevel=9, mtime=0)
+        compressed_file = destination / COMPRESSED.name
+        if args.check:
+            if compressed_file.read_bytes() != encoded:
+                parser.exit(1, f"{compressed_file} differs from the generated gzip asset\n")
+        else:
+            compressed_file.write_bytes(encoded)
+        return
     write_compressed(OUTPUT.read_bytes(), args.check)
 
 

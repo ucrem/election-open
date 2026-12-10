@@ -1,3 +1,4 @@
+import hybrid from "../../data/it/territorial-hybrid-model.json";
 import projectionGroups from "../../data/it/projection-groups.json";
 import baseline from "../../public/data/v1/it/municipal-votes-2022.json";
 import { ballotOptionId, normalizeLabel } from "./electoral-lists";
@@ -7,6 +8,7 @@ import type { MunicipalProjection } from "./municipal-projection-client";
 import type { Survey } from "./party-polling";
 import {
   fittedMunicipalVotes,
+  hybridOriginShares,
   projectedResult,
   type ProjectionFit,
 } from "./projection-fit";
@@ -61,13 +63,19 @@ function projectionTargets(polls: readonly Survey[]) {
   return weighted.map((weight) => weight / sample);
 }
 
-function fitNationalTotals(targets: number[], rows: number[][]): ProjectionFit {
+export function fitNationalTotals(
+  targets: number[],
+  rows: number[][],
+  unobserved?: number,
+): ProjectionFit {
   const turnout = rows.reduce((sum, row) => sum + row[0], 0);
   const desired = targets.map((target) => target * turnout);
   const factors = targets.map((target) => Number(target > 0));
-  const fit = { targets, factors };
+  const fit: ProjectionFit = { targets, factors };
+  if (unobserved !== undefined)
+    fit.hybrid = { origin: hybridOriginShares(rows, unobserved), unobserved };
   for (let iteration = 0; iteration < 500; iteration += 1) {
-    const totals = groups.map(() => 0);
+    const totals = targets.map(() => 0);
     for (const row of rows) {
       fittedMunicipalVotes(row, fit).forEach((vote, index) => {
         totals[index] += vote;
@@ -92,7 +100,14 @@ export function dashboardProjection(
   asOf: string,
 ): MunicipalProjection {
   const targets = projectionTargets(polls);
-  const fit = fitNationalTotals(targets, Object.values(municipalities));
+  const candidateEnabled =
+    process.env.VERCEL_ENV === "preview" &&
+    process.env.ELECTIONOPEN_TERRITORIAL_MODEL === hybrid.version;
+  const fit = fitNationalTotals(
+    targets,
+    Object.values(municipalities),
+    candidateEnabled ? groupIndexes.get(hybrid.unobservedList)! : undefined,
+  );
   const provinceTotals = new Map<number, number[]>();
   const regionTotals = new Map<number, number[]>();
   function add(totals: Map<number, number[]>, id: number, votes: number[]) {
@@ -134,6 +149,7 @@ export function dashboardProjection(
     groups,
     polls: polls.map(({ documentId }) => documentId).sort((a, b) => a - b),
     targets: targets.map((target) => target * 100),
+    ...(candidateEnabled ? { modelVersion: hybrid.version } : {}),
     fit,
     regions: combine("regions", regionTotals),
     provinces: combine("provinces", provinceTotals),

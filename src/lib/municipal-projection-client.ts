@@ -29,6 +29,7 @@ export type MunicipalProjection = {
   asOf: string;
   baselineDate: string;
   baselineCatalog: string;
+  modelVersion?: string;
   ballotsSha256: string;
   geographySha256: string;
   groups: string[];
