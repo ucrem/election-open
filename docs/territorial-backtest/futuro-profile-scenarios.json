@@ -6,12 +6,7 @@
     "municipal-projection": "5e84374e7195f2b8a5d388f9bae69797b1ec6c718b626c613f66b5cddac765c4",
     "national-polls-history": "01bce2754ccc7ac0929c002d68b6bc1b312f106dc8f0027929635c6623f13e88"
   },
-  "polls": [
-    14464,
-    14477,
-    14480,
-    14482
-  ],
+  "polls": [14464, 14477, 14480, 14482],
   "asOf": "2026-12-02",
   "municipalities": 7822,
   "municipalitiesUnder500ValidVotes": 2085,

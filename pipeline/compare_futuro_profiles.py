@@ -112,12 +112,12 @@ def main():
     parser.add_argument("snapshot", type=Path, help="directory with the four Italian public assets")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    result = json.dumps(scenarios(args.snapshot), ensure_ascii=False, indent=2) + "\n"
+    result = scenarios(args.snapshot)
     if args.check:
-        if OUTPUT.read_bytes() != result.encode():
+        if json.loads(OUTPUT.read_bytes()) != result:
             raise SystemExit(f"{OUTPUT} differs from the computed scenario comparison")
     else:
-        OUTPUT.write_bytes(result.encode())
+        OUTPUT.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
 
 
 if __name__ == "__main__":
