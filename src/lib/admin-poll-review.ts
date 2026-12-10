@@ -556,14 +556,7 @@ export async function fetchPollSources() {
   );
   await execute(
     localPython(),
-    [
-      "-m",
-      "pipeline.fetch_polls",
-      "--review-db",
-      "--sources-only",
-      "--pages",
-      "5",
-    ],
+    ["-m", "pipeline.fetch_polls", "--review-db", "--discover"],
     options,
   );
 }
@@ -628,7 +621,7 @@ export function fetchPollReview() {
 
   pendingReview ??= execute(
     localPython(),
-    ["-m", "pipeline.fetch_polls", "--review-db", "--pages", "2"],
+    ["-m", "pipeline.fetch_polls", "--review-db", "--discover"],
     {
       cwd: process.cwd(),
       timeout: 90_000,

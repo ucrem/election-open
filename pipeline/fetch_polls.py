@@ -182,7 +182,7 @@ class PollReview:
             if digest in self.pdfs
         }
 
-    def result(self, since, polls, published_ids, previous, *, archive_only=False):
+    def result(self, since, polls, published_ids, previous, *, archive_only=False, discovery=False):
         previous = previous or {"deposits": [], "polls": []}
         deposits = {
             item["documentId"]: item for item in previous["deposits"]
@@ -235,6 +235,17 @@ class PollReview:
                 result.update(since=None, latestDepositOn=None, complete=False, unavailable=[], warnings=[])
         elif "sourceArchiveCheck" in previous:
             result["sourceArchiveCheck"] = previous["sourceArchiveCheck"]
+        if "discoveryThrough" in previous:
+            result["discoveryThrough"] = previous["discoveryThrough"]
+        if discovery:
+            result["sourceArchiveCheck"] = {
+                key: result[key] for key in ("checkedAt", "latestDepositOn", "complete")
+            }
+            result["sourceArchiveCheck"]["newDepositIds"] = sorted(
+                self.deposits.keys() - previous_deposits.keys(), reverse=True,
+            )
+            if self.complete and self.latest_deposit_on and self.latest_deposit_on >= since:
+                result["discoveryThrough"] = self.latest_deposit_on.isoformat()
         history_checks = {**previous.get("sourceHistoricalChecks", {}), **self.source_historical_checks}
         if history_checks:
             result["sourceHistoricalChecks"] = history_checks
@@ -639,6 +650,7 @@ def main():
     parser.add_argument("--since", type=date.fromisoformat)
     parser.add_argument("--swg-only", action="store_true", help="Use the official author filter to look for SWG/La7 deposits")
     parser.add_argument("--sources-only", action="store_true", help="Look for official deposits for monitored source series")
+    parser.add_argument("--discover", action="store_true", help="Find recent deposits from the last successful discovery")
     parser.add_argument("--source-series", choices=SERIES)
     parser.add_argument("--source-date", type=date.fromisoformat)
     parser.add_argument("--status-report")
@@ -652,6 +664,8 @@ def main():
         parser.error("--pages must be positive")
     if (args.swg_only or args.sources_only) and not args.review_db:
         parser.error("--swg-only and --sources-only require --review-db")
+    if args.discover and (not args.review_db or args.sources_only or args.swg_only):
+        parser.error("--discover requires --review-db and the unfiltered archive")
     if bool(args.source_series) != bool(args.source_date) or (args.source_series and not args.sources_only):
         parser.error("--source-series and --source-date must be used together with --sources-only")
     today = datetime.now(timezone.utc).date()
@@ -664,7 +678,11 @@ def main():
         snapshot = json.loads(SNAPSHOT.read_bytes())
         history = json.loads(HISTORY.read_bytes())
     scoped = args.swg_only or args.sources_only
-    if scoped:
+    if args.discover:
+        through = (database.get("review") or {}).get("discoveryThrough")
+        # Include the last day to catch deposits added later on that same date.
+        since = args.since or (date.fromisoformat(through) if through else today - timedelta(days=7))
+    elif scoped:
         since = args.since or today - timedelta(days=14)
     else:
         since = args.since or date.fromisoformat(snapshot["retrievedOn"]) - timedelta(days=7)
@@ -673,21 +691,20 @@ def main():
         search_source_history(rpc, load_pdf, save_review, known_ids, today, args.pages,
                               target=(args.source_series, args.source_date.isoformat()))
         return
-    if args.sources_only:
-        search_source_history(rpc, load_pdf, save_review, known_ids, today, args.pages)
-        database = rpc("admin_poll_datasets")
     if args.review or args.review_db:
         review = PollReview(documents_only=args.review_db, sources_only=args.sources_only)
         polls = []
+        previous = database.get("review") if args.review_db else None
+        existing_ids = known_ids | {deposit["documentId"] for deposit in (previous or {}).get("deposits", [])}
         try:
             scan_options = {"archive_author": "SWG"} if args.swg_only else {}
-            polls.extend(scan(known_ids.copy(), today, since, args.pages, review, **scan_options))
+            scan_ids = existing_ids if args.discover else known_ids
+            polls.extend(scan(scan_ids.copy(), today, since, args.pages, review, **scan_options))
         except (URLError, TimeoutError, RuntimeError) as error:
             review.fail(f"Controllo interrotto dall’archivio ufficiale ({error}).")
         if args.review_db:
-            previous = database.get("review")
             review.reuse_equivalent_pdfs(previous, polls, load_pdf)
-            save_review(review.result(since, polls, known_ids, previous, archive_only=scoped),
+            save_review(review.result(since, polls, known_ids, previous, archive_only=scoped, discovery=args.discover),
                         review.pdfs, previous)
         else:
             review.save(since, polls, known_ids)
@@ -698,7 +715,7 @@ def main():
         print(f"{len(review.deposits)} official reports downloaded for local review")
         write_acquisition_status(
             args.status_report, complete=review.complete, errors=len(review.unavailable),
-            new=len(review.deposits.keys() - known_ids),
+            new=len(review.deposits.keys() - existing_ids),
             review=len(review.deposits),
         )
         return
@@ -727,38 +744,26 @@ def main():
         temporary.replace(SNAPSHOT)
 
 
-def search_source_history(rpc, load_pdf, save_review, known_ids, today, pages, *, target=None):
+def search_source_history(rpc, load_pdf, save_review, known_ids, today, pages, *, target):
     waves = rpc("admin_poll_sources")["waves"]
-    previous = rpc("admin_poll_datasets").get("review") or {}
-    checks = previous.get("sourceHistoricalChecks", {})
-    if target:
-        waves = [wave for wave in waves if (wave["series"], wave["surveyDate"]) == target]
-        if not waves:
-            raise RuntimeError("The source wave is no longer available")
-    else:
-        cutoff = (today - timedelta(days=14)).isoformat()
-        retry_before = (today - timedelta(days=7)).isoformat()
-        waves = [
-            wave for wave in waves if not wave["deposits"] and wave["surveyDate"] < cutoff
-            and checks.get(f'{wave["series"]}:{wave["surveyDate"]}', {}).get("checkedAt", "") < retry_before
-        ][:2]
-
-    for wave in waves:
-        query = SourceArchiveQuery.from_wave(wave)
-        review = PollReview(documents_only=True, sources_only=True, source_query=query)
-        review.deadline = monotonic() + 30
-        try:
-            list(scan(known_ids.copy(), today, date.min, pages, review))
-        except (URLError, TimeoutError, RuntimeError) as error:
-            review.fail(f"Ricerca storica interrotta dall’archivio ufficiale ({error}).")
-        review.source_historical_checks[query.key] = {
-            "checkedAt": datetime.now(timezone.utc).isoformat(),
-            "complete": review.complete,
-        }
-        previous = rpc("admin_poll_datasets").get("review")
-        review.reuse_equivalent_pdfs(previous, [], load_pdf)
-        save_review(review.result(query.start, [], known_ids, previous, archive_only=True), review.pdfs, previous)
-        print(f"{query.key}: {len(review.deposits)} reports, complete={review.complete}")
+    wave = next((wave for wave in waves if (wave["series"], wave["surveyDate"]) == target), None)
+    if wave is None:
+        raise RuntimeError("The source wave is no longer available")
+    query = SourceArchiveQuery.from_wave(wave)
+    review = PollReview(documents_only=True, sources_only=True, source_query=query)
+    review.deadline = monotonic() + 30
+    try:
+        list(scan(known_ids.copy(), today, date.min, pages, review))
+    except (URLError, TimeoutError, RuntimeError) as error:
+        review.fail(f"Ricerca storica interrotta dall’archivio ufficiale ({error}).")
+    review.source_historical_checks[query.key] = {
+        "checkedAt": datetime.now(timezone.utc).isoformat(),
+        "complete": review.complete,
+    }
+    previous = rpc("admin_poll_datasets").get("review")
+    review.reuse_equivalent_pdfs(previous, [], load_pdf)
+    save_review(review.result(query.start, [], known_ids, previous, archive_only=True), review.pdfs, previous)
+    print(f"{query.key}: {len(review.deposits)} reports, complete={review.complete}")
 
 
 if __name__ == "__main__":

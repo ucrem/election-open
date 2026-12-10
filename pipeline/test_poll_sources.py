@@ -49,7 +49,7 @@ def test_source_error_keeps_successful_observations_and_the_verified_pilot():
         patch.object(poll_sources, "la7_reports", broken_listing),
         patch.object(poll_sources, "swg_reports", lambda _: []),
         patch.object(poll_sources, "rpc") as record,
-        patch("sys.argv", ["poll_sources", "--record", "--channel", "la7", "swg"]),
+        patch("sys.argv", ["poll_sources", "--record", "--include-history", "--channel", "la7", "swg"]),
     ):
         poll_sources.main()
 

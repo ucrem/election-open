@@ -15,6 +15,7 @@ import {
 } from "@/lib/admin-poll-sources";
 import {
   dispatchProductionPollJob,
+  productionPollJobStatus,
   usesProductionPollJobs,
 } from "@/lib/production-poll-jobs";
 
@@ -25,17 +26,24 @@ const sourceReviewSchema = z.union([
   sourceRevocationSchema,
 ]);
 
-async function respond(check: boolean) {
+async function respond(check: boolean, run?: string | null) {
   const client = await adminClient(true);
   if (!client || (await adminAccess(client)) !== "allowed")
     return new Response(null, { status: 403, headers });
   if (!pollReviewEnabled()) return new Response(null, { status: 404, headers });
 
   try {
+    if (run != null) {
+      if (!/^[1-9]\d{0,15}$/.test(run) || !usesProductionPollJobs())
+        return new Response(null, { status: 400, headers });
+      const state = await productionPollJobStatus(run);
+      return state
+        ? Response.json({ state }, { headers })
+        : new Response(null, { status: 404, headers });
+    }
     if (check && usesProductionPollJobs()) {
-      const current = await adminPollSources();
-      await dispatchProductionPollJob("sources");
-      return Response.json(current, { status: 202, headers });
+      const runId = await dispatchProductionPollJob("sources");
+      return Response.json({ runId }, { status: 202, headers });
     }
     if (check) await fetchPollSources();
     return Response.json(await adminPollSources(), { headers });
@@ -45,8 +53,8 @@ async function respond(check: boolean) {
   }
 }
 
-export function GET() {
-  return respond(false);
+export function GET(request: Request) {
+  return respond(false, new URL(request.url).searchParams.get("run"));
 }
 
 export function POST(request: Request) {
@@ -104,8 +112,11 @@ export async function PUT(request: Request) {
     )
       return Response.json(current, { status: 409, headers });
     if (usesProductionPollJobs()) {
-      await dispatchProductionPollJob("source-history", input.data);
-      return Response.json(current, { status: 202, headers });
+      const runId = await dispatchProductionPollJob(
+        "source-history",
+        input.data,
+      );
+      return Response.json({ runId }, { status: 202, headers });
     }
     await searchOfficialSourceDeposit(series, surveyDate);
     return Response.json(await adminPollSources(), { headers });
