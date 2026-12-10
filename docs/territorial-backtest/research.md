@@ -38,3 +38,22 @@ python -m pipeline.research_territorial --inputs .local/backtest --output .local
 ```
 
 [Configurazione](research-config.json) · [Metriche dei modelli](research-models.csv) · [Metriche per lista](research-lists.csv) · [Fasce e regioni](research-subgroups.csv) · [Target nazionali](research-national.csv)
+
+## Verifica su una tornata separata
+
+Il test 2013 → 2018 usa i risultati comunali del Ministero armonizzati da Electio sulla stessa geografia 2021 e le intenzioni di voto Demos del 12–14 febbraio 2018. Il campione dichiarato è di 1.014 persone e il confronto comprende 7.816 comuni. Per F è rimasto il peso scelto in ricerca del 75% per lo swing e del 25% per il livello nazionale. Il test è fuori dalle tornate 2022 e 2024 usate per il confronto esplorativo. È retrospettivo e usa una sola onda preelettorale del 2018. [Demos](https://www.demos.it/2018/pdf/4677ap72_20180216.pdf#page=7) · [Electio 2013](https://electio-org.github.io/italia/elezioni/camera-2013/) · [Electio 2018](https://electio-org.github.io/italia/elezioni/camera-2018/)
+
+| Corrispondenza tra liste                          | IPF in uso | Swing | Swing riequilibrato | Pseudovoto proporzionale |    F |
+| ------------------------------------------------- | ---------: | ----: | ------------------: | -----------------------: | ---: |
+| Solo liste con continuità identificata            |      11,60 |  4,88 |                4,85 |                     4,77 | 4,82 |
+| Sensibilità con PdL come profilo geografico di FI |       8,91 |  4,65 |                4,65 |                     4,60 | 4,56 |
+
+Le cifre sono MAE comunali in punti percentuali. Nella specifica principale D precede F. F ha un piccolo vantaggio medio sullo swing, ma identifica la prima lista nel 55,49% dei comuni eleggibili contro il 58,32% dello swing. La specifica con PdL prova una sensibilità a un legame storico documentato dall'evoluzione dei gruppi parlamentari. Le due sigle rimangono distinte e i dati aggregati non identificano trasferimenti individuali. [Camera, variazioni del 19 novembre 2013](https://www.camera.it/Leg17/1083)
+
+Un secondo calcolo in aritmetica decimale ricalcola l'inizializzazione e il riequilibrio su tutti i comuni del test. Le quote sono finite e non negative. I totali comunali, provinciali e regionali riconciliano con il totale nazionale. Gli otto stress test spostano 2 o 5 punti fra Lega e M5S nei due crosswalk. L'errore comunale di F nella specifica principale varia fra 4,73 e 5,31 punti e il residuo nazionale rimane inferiore a 0,01 voti. [Configurazione](holdout-2018.json) · [Risultati completi](holdout-2018-results.json)
+
+La ricerca sostiene un collaudo di F su dati indipendenti, con D e swing come confronti obbligati. La sensibilità al crosswalk, alle metriche e alle quote nazionali, insieme alla mancanza di un esito osservato per Futuro Nazionale, non supporta ancora l'adozione.
+
+```sh
+python -m pipeline.validate_territorial_candidate --inputs .local/backtest --output .local/backtest/holdout-2018-results.json --download
+```
