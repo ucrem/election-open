@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from pipeline.program_parliamentary_votes import INDEX, OUTPUT, camera_final_votes
+from pipeline.program_parliamentary_votes import CONFIRMED, INDEX, OUTPUT, camera_final_votes
 
 DETAIL_CONFIRMATIONS = {
     # The index abbreviates the bill. The detail page and the session record include the suffix.
@@ -39,6 +39,13 @@ def write_csv(path, rows):
 def main(cache, out):
     index = json.loads(INDEX.read_bytes())
     snapshot = json.loads(OUTPUT.read_bytes())
+    reviewed = json.loads(CONFIRMED.read_bytes())
+    confidence_sources = {
+        event["eventId"]: event["source"]
+        for events in reviewed.values()
+        for event in events
+        if event["chamber"] == "chamber" and event["stage"] == "confidence" and "names" in event
+    }
     laws = index["laws"]
     years = sorted({law["date"][:4] for law in laws})
     cache.mkdir(parents=True, exist_ok=True)
@@ -74,9 +81,13 @@ def main(cache, out):
             compared = chamber == "chamber" and stage == "final"
             official_event = sources.get(reference) if compared else None
             confirmed = official_event and matches(official_event, row, reference)
+            confidence_confirmed = confidence_sources.get(row.get("eventId")) == row["source"]
+            confirmed = confirmed or confidence_confirmed
             status = "Parzialmente verificato" if confirmed else "In revisione"
             finding = "Data, suffisso dell'atto e totali riscontrati nell'archivio Camera."
-            if reference in DETAIL_CONFIRMATIONS and confirmed:
+            if confidence_confirmed:
+                finding = "Articolo, seduta, totali e nominativi riscontrati nel resoconto stenografico Camera."
+            elif reference in DETAIL_CONFIRMATIONS and confirmed:
                 finding = "Il dettaglio Camera 739/14 documenta il suffisso -A assente dall'indice."
             elif compared and not confirmed:
                 finding = "Scarto o identificativo non trovato nell'indice acquisito."
@@ -97,7 +108,8 @@ def main(cache, out):
                     nominal_coverage = "partial" if any(differences) else "complete"
             event_rows.append({
                 "lawId": law_id, "chamber": chamber, "stage": stage, "act": row["act"],
-                "voteDate": row["date"], "voteId": reference or "", "recordedSource": row["source"],
+                "voteDate": row["date"], "voteId": reference or row.get("eventId", ""),
+                "article": row.get("article", ""), "recordedSource": row["source"],
                 "for": row.get("totals", {}).get("for", ""), "against": row.get("totals", {}).get("against", ""),
                 "abstained": row.get("totals", {}).get("abstained", ""),
                 "scrutiny": row.get("scrutiny", ""), "reading": row.get("reading", ""),
@@ -114,7 +126,12 @@ def main(cache, out):
         },
         "catalogLaws": len(coverage),
         "events": len(event_rows),
-        "chamberFinalWithPrimaryCrosscheck": sum(row["primaryComparison"] for row in event_rows),
+        "chamberFinalWithPrimaryCrosscheck": sum(
+            row["stage"] == "final" and row["primaryComparison"] for row in event_rows
+        ),
+        "chamberConfidenceWithPrimaryCrosscheck": sum(
+            row["stage"] == "confidence" and row["primaryComparison"] for row in event_rows
+        ),
         "chamberFinalsWithDiscrepancy": [
             {"lawId": row["lawId"], "voteId": row["voteId"], "act": row["act"]}
             for row in event_rows

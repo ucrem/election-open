@@ -22,11 +22,12 @@
     }
   },
   "catalogLaws": 381,
-  "events": 638,
+  "events": 641,
   "chamberFinalWithPrimaryCrosscheck": 359,
+  "chamberConfidenceWithPrimaryCrosscheck": 3,
   "chamberFinalsWithDiscrepancy": [],
   "nominalCoverage": {
-    "complete": 581,
+    "complete": 584,
     "absent": 54,
     "partial": 3
   }

@@ -23,6 +23,7 @@ export type ParliamentaryVote = {
   eventId?: string;
   session?: number;
   reading?: number;
+  article?: number;
   scrutiny?: "secret" | "nominal";
   date: string;
   outcome: "approved" | "rejected";
