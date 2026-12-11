@@ -3055,6 +3055,38 @@
       "label": "MUR · riparto delle borse di specializzazione sanitaria non medica",
       "url": "https://www.mur.gov.it/it/news/venerdi-31072026/universita-da-mur-1520-borse-di-specializzazione-area-sanitaria-non-medica",
       "date": "2026-07-31"
+    },
+    "govAuditFamilyFund2026": {
+      "kind": "government",
+      "label": "Dipartimento per le politiche della famiglia · riparto 2026",
+      "url": "https://www.famiglia.governo.it/it/politiche-e-attivita/comunicazione/notizie/fondo-per-le-politiche-per-la-famiglia-2026-pubblicato-il-decreto-di-riparto/",
+      "date": "2026-07-24"
+    },
+    "govAuditEsspros2024": {
+      "kind": "statistics",
+      "label": "Eurostat · prestazioni sociali 2024 per funzione",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/121529.pdf#page=4"
+    },
+    "govAuditInailFinalRate": {
+      "kind": "government",
+      "label": "Ministero del Lavoro · decreto interministeriale del 2 aprile 2026",
+      "url": "https://lavoro.gov.it/temi-e-priorita-salute-e-sicurezza/normativa/decreto-interministeriale-del-2-aprile-2026.pdf#page=3",
+      "date": "2026-04-02"
+    },
+    "govAuditIstatResearchEU": {
+      "kind": "statistics",
+      "label": "Istat · intensità di ricerca e sviluppo in Italia e nell’UE",
+      "url": "https://noi-italia.istat.it/pagina.php?L=0&action=show&categoria=14&id=3"
+    },
+    "govAuditMurResearchProjects": {
+      "kind": "government",
+      "label": "MUR · elenco degli interventi PNRR finanziati",
+      "url": "https://www.mur.gov.it/it/pnrr/siti-web-e-iniziative-finanziate"
+    },
+    "govAuditIndustrialCrisisDossier": {
+      "kind": "government",
+      "label": "Senato · estensione a Caivano del regime di aiuti per le aree di crisi",
+      "url": "https://www.senato.it/show-doc?id=1438249&leg=19&part=dossier_dossier1&tipodoc=DOSSIER"
     }
   },
   "groups": [
@@ -9023,10 +9055,10 @@
             "en": "Bring family and child spending to the EU average"
           },
           "summary": {
-            "it": "Sono stati aumentati alcuni stanziamenti per famiglie e minori. Le fonti sui singoli fondi non bastano a verificare il raggiungimento della media europea.",
-            "en": "Funding for selected family and child programmes increased. Individual funding measures do not establish that spending reached the EU average."
+            "it": "Il decreto di riparto del Fondo per le politiche della famiglia assegna 89,15 milioni di euro per il 2026 a interventi statali, regionali e locali. Nei dati preliminari Eurostat sulle prestazioni sociali per famiglie e minori, la spesa 2024 era pari all’1,6% del PIL in Italia e al 2,4% nell’UE. Il confronto riguarda il 2024, mentre il riparto riguarda il bilancio del 2026.",
+            "en": "The decree allocating the Family Policy Fund assigns €89.15 million in 2026 to national, regional and local measures. Eurostat’s preliminary figures put 2024 social protection spending on families and children at 1.6% of GDP in Italy and 2.4% in the EU. The comparison covers 2024, while the allocation concerns the 2026 budget."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 5,
             "progress": "in_progress",
@@ -9053,7 +9085,9 @@
               "locator": "art. 1, cc. 759-763"
             },
             "govReview55d4a92954e656",
-            "govReview437d75e44227b4"
+            "govReview437d75e44227b4",
+            "govAuditFamilyFund2026",
+            "govAuditEsspros2024"
           ]
         },
         {
@@ -10392,10 +10426,10 @@
             "en": "Strengthen inspections and provide relief for workplace safety costs"
           },
           "summary": {
-            "it": "Sono stati introdotti controlli sulla regolarità della manodopera e misure sulla sicurezza negli appalti. Dal 1° gennaio 2026 l’INAIL applica le nuove riduzioni del premio per andamento infortunistico favorevole, inizialmente in via provvisoria. Le riduzioni riguardano il premio assicurativo.",
-            "en": "Checks on workforce compliance and procurement safety measures were introduced. From 1 January 2026 INAIL applies new insurance premium reductions for favourable accident records, initially on a provisional basis. The reductions apply to insurance premiums."
+            "it": "Il D.L. 19/2024 disciplina la verifica della congruità della manodopera negli appalti edili e introduce misure di sicurezza nei cantieri. Le nuove riduzioni dei premi INAIL per andamento infortunistico favorevole, applicate inizialmente in via provvisoria dal 1° gennaio 2026, sono state confermate con decreto interministeriale del 2 aprile.",
+            "en": "Decree-Law 19/2024 sets out checks on labour adequacy in construction contracts and introduces construction-site safety measures. New INAIL premium reductions for favourable accident records first applied provisionally from 1 January 2026 and were confirmed by an interministerial decree on 2 April."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 8,
             "progress": "in_progress",
@@ -10421,7 +10455,8 @@
               "source": "govReview29ddea8dd8659d",
               "locator": "art. 28, co. 1"
             },
-            "govAuditInailRate"
+            "govAuditInailRate",
+            "govAuditInailFinalRate"
           ]
         },
         {
@@ -10500,10 +10535,10 @@
             "en": "Support employers and supply chains with large workforces"
           },
           "summary": {
-            "it": "La legge di bilancio 2024 ha stanziato risorse per le aree di crisi industriale e il D.L. 4/2024 ha previsto misure per imprese dell’indotto. Invitalia documenta l’operatività degli sportelli e ha pubblicato, tra gli altri atti, la graduatoria dell’area di crisi di Trieste del novembre 2026.",
-            "en": "The 2024 budget allocated resources for industrial crisis areas and Decree-Law 4/2024 provided measures for firms in the supply chain. Invitalia documents the operation of the schemes and published, among other records, the November 2026 ranking for the Trieste industrial crisis area."
+            "it": "La legge di bilancio 2024 ha esteso a Caivano le agevolazioni per le aree di crisi industriale, destinando fino a 15 milioni di euro di risorse già disponibili. Il D.L. 4/2024 ha previsto misure per le imprese dell’indotto. Per Trieste, nel novembre 2026 Invitalia ha pubblicato una graduatoria di ammissione alla fase istruttoria.",
+            "en": "The 2024 budget extended industrial crisis area aid to Caivano, allocating up to €15 million from existing resources. Decree-Law 4/2024 introduced measures for supply-chain businesses. For Trieste, in November 2026 Invitalia published a ranking of applications admitted to the assessment stage."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 8,
             "progress": "fulfilled",
@@ -10525,7 +10560,8 @@
               "source": "govReview8a74a70a8d6bdb",
               "locator": "art. 2 quater, co. 4"
             },
-            "govAuditIndustrialSupport"
+            "govAuditIndustrialSupport",
+            "govAuditIndustrialCrisisDossier"
           ]
         },
         {
@@ -12276,10 +12312,10 @@
             "en": "Bring research spending into line with European levels"
           },
           "summary": {
-            "it": "Sono stati finanziati partenariati e infrastrutture di ricerca. Le statistiche ISTAT mantengono distinto il dato nazionale di spesa complessiva in ricerca e sviluppo.",
-            "en": "Research partnerships and facilities were funded. ISTAT’s statistics separately track overall national research and development spending."
+            "it": "Il MUR documenta i partenariati e le infrastrutture di ricerca finanziati dal PNRR. Secondo Istat, nel 2024 la spesa complessiva per ricerca e sviluppo era pari all’1,40% del PIL in Italia e al 2,26% nell’UE. Il confronto riguarda la spesa totale rilevata, che comprende anche imprese, università e istituzioni di ricerca.",
+            "en": "The Ministry of Universities lists the research partnerships and infrastructure financed by the National Recovery and Resilience Plan. According to Istat, total research and development expenditure in 2024 was 1.40% of GDP in Italy and 2.26% in the EU. The comparison covers measured total spending, including expenditure by businesses, universities and research institutions."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 14,
             "progress": "in_progress",
@@ -12306,7 +12342,9 @@
               "locator": "art. 1, co. 894"
             },
             "govReview64be06d52cdfc5",
-            "govReview1dd7d0adcfee59"
+            "govReview1dd7d0adcfee59",
+            "govAuditIstatResearchEU",
+            "govAuditMurResearchProjects"
           ]
         },
         {
