@@ -357,6 +357,11 @@ export default async function MethodologyPage({ params }: Props) {
                     ? "La descrizione scelta dal partito ha una fonte e una data. La macroarea del grafico è un raggruppamento editoriale. Ideologia, adesione elettorale, collaborazione programmatica, gruppo parlamentare e partecipazione alla maggioranza richiedono evidenze proprie con una validità temporale. Per il M5S, «Progressista indipendente» è un’autodefinizione documentata dal 19 ottobre 2026."
                     : "A party's own description has a source and date. The chart’s broad grouping is an editorial classification. Ideology, electoral alliances, policy cooperation, parliamentary groups and government participation require separate dated evidence. For M5S, “Independent progressive” is a documented self-description from 19 October 2026."}
                 </p>
+                <p>
+                  {locale === "it"
+                    ? "La mozione di Forza Italia del 2024 descrive il partito come forza di centro alleata della destra democratica. Il grafico la raggruppa nell’area di destra. Per la Lega, la fonte citata è il programma elettorale del 2022 e l’evidenza per la collocazione corrente è in revisione."
+                    : "Forza Italia’s 2024 motion describes it as a centrist party allied with the democratic right. The chart groups it in the right bloc. The source cited for the League is its 2022 election programme, and the evidence for its current classification is under review."}
+                </p>
                 <ul className="methodology-orientation-sources">
                   {pollingOptions.flatMap(({ id, name }) => {
                     const rule = orientationRules[id];
