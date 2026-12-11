@@ -2358,7 +2358,7 @@
       "actor": "centrosinistra",
       "actorName": "Centrosinistra",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "centrosinistra-tavolo-abuso-potere",
       "status": "developing",
       "topics": [
@@ -2393,8 +2393,8 @@
           {
             "proponent": "Partito Democratico",
             "proposal": {
-              "it": "Serracchiani e altri deputati del PD avevano sostenuto in Parlamento una riscrittura della fattispecie per conservare una tutela contro gli abusi.",
-              "en": "Serracchiani and other PD deputies had previously backed rewriting the offence in Parliament to retain protection against misconduct."
+              "it": "Nel dibattito del 2024, Debora Serracchiani ha difeso il mantenimento della tutela contro l’abuso d’ufficio e ha espresso il voto contrario del PD sulla riscrittura proposta dall’emendamento Dori 1.3.",
+              "en": "In the 2024 debate, Debora Serracchiani argued for keeping safeguards against abuse of office and said the PD would vote against the rewrite proposed in Dori amendment 1.3."
             },
             "source": {
               "kind": "parliament",
@@ -3024,7 +3024,7 @@
       "actor": "centrosinistra",
       "actorName": "Centrosinistra",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "centrosinistra-tavolo-informazione-ia",
       "status": "developing",
       "topics": [
@@ -3060,8 +3060,8 @@
           {
             "proponent": "Partito Democratico",
             "proposal": {
-              "it": "Propone più controllo democratico e trasparenza nello sviluppo dell’IA, con la partecipazione dei lavoratori.",
-              "en": "Proposes greater democratic oversight and transparency in AI development, with worker participation."
+              "it": "Elly Schlein propone uno sviluppo dell’IA che tuteli i diritti dei lavoratori e resti soggetto a un confronto democratico.",
+              "en": "Elly Schlein calls for AI development that safeguards workers’ rights and remains subject to democratic debate."
             },
             "source": {
               "kind": "party",
@@ -3097,7 +3097,7 @@
       "actor": "centrosinistra",
       "actorName": "Centrosinistra",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "centrosinistra-tavolo-irpef",
       "status": "developing",
       "topics": [
@@ -3145,8 +3145,8 @@
           {
             "proponent": "Italia Viva",
             "proposal": {
-              "it": "Indica la Start Tax per favorire l’avvio di attività da parte dei giovani come contributo al programma.",
-              "en": "Puts forward the Start Tax to help young people set up businesses."
+              "it": "Maria Elena Boschi indica la Start Tax tra i contributi di Italia Viva per sostenere il reddito dei giovani e favorirne la permanenza in Italia.",
+              "en": "Maria Elena Boschi lists Start Tax among Italia Viva’s contributions to support young people’s incomes and encourage them to stay in Italy."
             },
             "source": {
               "kind": "party",
@@ -16017,7 +16017,7 @@
       "partyIds": [
         "it-ir-59"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "italexit-abolizione-pareggio-bilancio",
       "status": "historical",
       "topics": [
@@ -16029,8 +16029,8 @@
         "en": "Remove the constitutional balanced-budget rule"
       },
       "summary": {
-        "it": "Nel programma per le politiche del 2022 Italexit proponeva di abolire il vincolo costituzionale del pareggio di bilancio. L’obiettivo dichiarato era ampliare lo spazio per la spesa e gli investimenti pubblici. La scheda conserva questa proposta del 2022 come posizione storica.",
-        "en": "In its 2022 election programme Italexit proposed repealing the constitutional balanced-budget requirement. The stated aim was to create more room for public spending and investment. This entry records that 2022 proposal as a historical position."
+        "it": "Durante la campagna del 2022 Italexit sosteneva l’abolizione del vincolo costituzionale del pareggio di bilancio, secondo una ricostruzione contemporanea. Il passaggio corrispondente resta da riscontrare nel programma depositato.",
+        "en": "A contemporary report attributes to Italexit a call to remove the constitutional balanced-budget rule during the 2022 campaign. The corresponding passage in the filed programme remains unverified."
       },
       "date": "2022-09-14",
       "sources": [
@@ -16050,7 +16050,7 @@
       "partyIds": [
         "it-ir-59"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "italexit-azzurri-intesa-referendum",
       "status": "announced",
       "topics": [
@@ -16071,6 +16071,12 @@
           "kind": "party",
           "label": "Italexit per l’Italia e Azzurri · copia del comunicato congiunto",
           "url": "https://www.govserv.org/IT/Parma/100481468574268/Italexit-per-l%27Italia---Parma#:~:text=COMUNICATO%20STAMPA%20%2D%20ROMA%2022.04.2026",
+          "date": "2026-04-22"
+        },
+        {
+          "kind": "party",
+          "label": "Italexit · comunicato congiunto con Azzurri",
+          "url": "https://italexitperlitalia.it/notizie/20260422-italexit-azzurri",
           "date": "2026-04-22"
         }
       ]
@@ -16116,6 +16122,12 @@
           "kind": "party",
           "label": "Italexit per l’Italia e Azzurri · copia del comunicato congiunto",
           "url": "https://www.govserv.org/IT/Parma/100481468574268/Italexit-per-l%27Italia---Parma#:~:text=COMUNICATO%20STAMPA%20%2D%20ROMA%2022.04.2026",
+          "date": "2026-04-22"
+        },
+        {
+          "kind": "party",
+          "label": "Italexit · comunicato congiunto con Azzurri",
+          "url": "https://italexitperlitalia.it/notizie/20260422-italexit-azzurri",
           "date": "2026-04-22"
         }
       ]
@@ -17154,7 +17166,7 @@
       "partyIds": [
         "it-ir-14"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "maie-voto-estero-opt-in",
       "status": "announced",
       "date": "2026-02-24",
@@ -17176,6 +17188,12 @@
           "label": "MAIE · presentazione della riforma del voto all’estero",
           "url": "https://www.maiemondiale.com/index.php/2026/02/24/maie-svolta-sul-voto-estero-proposta-di-legge-per-piu-sicurezza-e-sostegno-al-si-al-referendum/",
           "date": "2026-02-24"
+        },
+        {
+          "kind": "parliament",
+          "label": "Camera · proposta A.C. 2802 Tirelli e Lupi",
+          "url": "https://documenti.camera.it/leg19/pdl/xhtml/leg.19.pdl.camera.2802.19PDL0183330.html",
+          "date": "2026-02-18"
         }
       ]
     },
@@ -17257,7 +17275,7 @@
       "partyIds": [
         "it-ir-56"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "nm-scuola-docenti-its",
       "status": "proposal",
       "topics": [
@@ -17265,18 +17283,23 @@
         "work"
       ],
       "title": {
-        "it": "Retribuzioni dei docenti e percorsi ITS",
-        "en": "Teacher pay and technical higher education"
+        "it": "Retribuzioni dei docenti e autonomia scolastica",
+        "en": "Teachers’ pay and school autonomy"
       },
       "summary": {
-        "it": "Noi Moderati propone di avvicinare gli stipendi degli insegnanti alla media europea, introdurre premi legati al merito e rafforzare l’autonomia scolastica. Il partito propone anche di sviluppare gli ITS, i percorsi tecnici superiori che collegano la formazione dopo il diploma con il lavoro.\n\nIl programma indica le direzioni di intervento. Tempi, criteri di valutazione e risorse richiedono misure di attuazione.",
-        "en": "Noi Moderati proposes bringing teachers’ pay closer to the European average, introducing merit-based rewards and strengthening school autonomy. It also calls for expanding ITS programmes, which link post-secondary technical training to employment.\n\nThe programme sets out the policy direction. Timelines, assessment criteria and funding would require implementing measures."
+        "it": "Noi Moderati propone di avvicinare gli stipendi degli insegnanti alla media europea, introdurre un sistema di premi e rafforzare l’autonomia scolastica. Il programma indica anche la parità scolastica e il raccordo fra scuola e lavoro.",
+        "en": "Noi Moderati proposes bringing teachers’ salaries closer to the European average, introducing a reward system and strengthening school autonomy. The programme also calls for parity for accredited independent schools and closer links between education and work."
       },
       "sources": [
         {
           "kind": "party",
           "label": "Noi Moderati · proposte di programma",
           "url": "https://www.noimoderati.it/"
+        },
+        {
+          "kind": "party",
+          "label": "Noi Moderati · programma, capitolo scuola",
+          "url": "https://www.noimoderati.it/programma"
         }
       ]
     },
@@ -17288,7 +17311,7 @@
       "partyIds": [
         "it-ir-09"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "patt-endoscopia-cavalese",
       "status": "proposal",
       "topics": [
@@ -17299,8 +17322,8 @@
         "en": "Restoring endoscopy in local hospitals"
       },
       "summary": {
-        "it": "In Consiglio provinciale Maria Bosin ha chiesto di ripristinare il servizio di endoscopia negli ospedali periferici, a partire da Cavalese. L’ordine del giorno propone di usare personale interno oppure un’équipe presente almeno una volta a settimana.",
-        "en": "In the Provincial Council, Maria Bosin called for endoscopy services to be restored in local hospitals, starting with Cavalese. Her motion proposes using in-house staff or a team on site at least once a week."
+        "it": "Il Consiglio provinciale ha approvato il 30 luglio l’ordine del giorno di Maria Bosin per rafforzare l’endoscopia digestiva negli ospedali di valle. Il testo chiede dotazioni adeguate e sedute almeno settimanali, compatibilmente con i volumi di attività e il fabbisogno di ciascun presidio. Bosin ha poi chiesto una data per la riattivazione del servizio a Cavalese.",
+        "en": "On 30 July the Provincial Council approved Maria Bosin’s motion to strengthen digestive endoscopy at valley hospitals. It calls for adequate equipment and at least weekly sessions, subject to activity levels and need at each site. Bosin later asked for a date for the service to resume in Cavalese."
       },
       "date": "2026-07-29",
       "sources": [
@@ -17309,6 +17332,12 @@
           "label": "Consiglio provinciale di Trento · Resoconto dell’assestamento",
           "url": "https://www25.consiglio.provincia.tn.it/news/giornale-online/pagine/articolo?uid=16253",
           "date": "2026-07-29"
+        },
+        {
+          "kind": "parliament",
+          "label": "Consiglio provinciale · ordine del giorno approvato nell’assestamento",
+          "url": "https://www25.consiglio.provincia.tn.it/news/giornale-online/pagine/articolo?uid=16254",
+          "date": "2026-07-30"
         }
       ]
     },
@@ -17757,7 +17786,7 @@
       "partyIds": [
         "it-ir-47"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "piueuropa-regolamentazione-cannabis",
       "status": "proposal",
       "topics": [
@@ -17771,8 +17800,8 @@
         "en": "Legalising and regulating cannabis"
       },
       "summary": {
-        "it": "Riccardo Magi propone di legalizzare la cannabis e tassarne la vendita per destinare nuove entrate a scuola e sanità. +Europa chiede che la misura entri nel programma comune del centrosinistra. La fonte documenta la proposta del partito.",
-        "en": "Riccardo Magi proposes legalising cannabis and taxing sales to raise revenue for education and healthcare. +Europa seeks to include the measure in the centre-left’s joint programme. The source documents the party’s proposal."
+        "it": "Riccardo Magi propone di legalizzare la cannabis e di portare la proposta nel programma comune del centrosinistra. Nella dichiarazione stima nuove entrate pubbliche che, secondo lui, potrebbero compensare i tagli a scuola e sanità che contesta nella manovra. Il comunicato lascia aperte le modalità per ricavare quelle entrate.",
+        "en": "Riccardo Magi proposes legalising cannabis and adding the proposal to the centre-left’s joint programme. He estimates it could generate public revenue to offset the education and healthcare cuts he criticises in the budget. The statement leaves open how the revenue would be raised."
       },
       "sources": [
         {
@@ -17946,7 +17975,7 @@
       "partyIds": [
         "it-ir-32"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "possibile-imposta-grandi-ricchezze",
       "status": "position",
       "date": "2026-11-02",
@@ -17958,8 +17987,8 @@
         "en": "Progressive tax on large fortunes"
       },
       "summary": {
-        "it": "Possibile propone di rafforzare la progressività fiscale e introdurre un’imposta sulle grandi ricchezze. La segretaria indica fra gli obiettivi finanziare scuola, sanità e transizione ecologica. Il comunicato di novembre formula il principio senza definire aliquote o soglie puntuali.",
-        "en": "Possibile calls for a more progressive tax system and a tax on large fortunes. Its leader identifies education, health and the green transition among the intended uses of revenue. The November statement sets out the principle without specifying rates or thresholds."
+        "it": "Possibile propone di ripristinare la progressività fiscale e introdurre un’imposta sulle grandi ricchezze dei plurimilionari. Nel comunicato del 2 novembre Francesca Druetti indica il principio generale e lascia aperte soglia, aliquote e destinazione delle entrate.",
+        "en": "Possibile proposes restoring tax progressivity and introducing a tax on the wealth of multimillionaires. In the 2 November statement, Francesca Druetti sets out the principle and leaves the threshold, rates and use of revenue open."
       },
       "sources": [
         {
@@ -18584,6 +18613,11 @@
           "kind": "party",
           "label": "Sud chiama Nord · linee programmatiche",
           "url": "https://sud-chiamanord.it/"
+        },
+        {
+          "kind": "party",
+          "label": "Sud chiama Nord · I dieci principi programmatici",
+          "url": "https://www.sud-chiamanord.it/documentazione/principi-programmatici"
         }
       ]
     },
@@ -18595,7 +18629,7 @@
       "partyIds": [
         "it-ir-44"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "si-classi-venti-alunni",
       "status": "proposal",
       "topics": [
@@ -18606,8 +18640,8 @@
         "en": "Classes with a maximum of 20 pupils"
       },
       "summary": {
-        "it": "Sinistra Italiana pubblica una proposta di iniziativa popolare che riduce il numero di studenti per classe. Per le classi iniziali propone un massimo di 20 alunni, con limiti di 18 o 15 a seconda di quanti studenti con disabilità sono presenti.\n\nIl testo affianca alla misura una revisione degli organici e dei criteri per l’autonomia scolastica.",
-        "en": "Sinistra Italiana publishes a citizens’ bill to reduce class sizes. It sets a proposed maximum of 20 for classes at the start of each school cycle, falling to 18 or 15 depending on how many pupils with disabilities are enrolled.\n\nThe bill also proposes revising staffing levels and the criteria for school autonomy."
+        "it": "La proposta di iniziativa popolare pubblicata da Sinistra Italiana prevede di norma da 14 a 20 alunni nelle classi iniziali e nelle sezioni dell’infanzia, elevabili a 21 se restano iscritti da assegnare. Il tetto scende a 18 in presenza di un alunno con disabilità e a 15 se gli alunni con disabilità sono più di uno o se è certificata una disabilità grave.",
+        "en": "The citizens’ initiative published by Sinistra Italiana generally proposes 14 to 20 pupils in entry-year classes and preschool groups, rising to 21 if pupils remain to be assigned. The cap falls to 18 with one pupil with a disability and to 15 if there is more than one pupil with a disability or one with a certified severe disability."
       },
       "sources": [
         {
@@ -18893,7 +18927,7 @@
       "partyIds": [
         "it-ir-08"
       ],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-12",
       "id": "stf-bilinguismo-servizio-pubblico",
       "status": "proposal",
       "date": "2025-11-07",
@@ -18906,8 +18940,8 @@
         "en": "Bilingual public offices and services"
       },
       "summary": {
-        "it": "Süd-Tiroler Freiheit propone di rafforzare l’uso del tedesco nei servizi pubblici altoatesini e rendere più mirate le indennità di bilinguismo. La mozione riguarda il diritto degli utenti di usare la propria lingua e l’organizzazione degli uffici, compresi quelli sanitari e amministrativi.",
-        "en": "Süd-Tiroler Freiheit proposes strengthening the use of German in South Tyrol’s public services and targeting bilingualism allowances more closely. The motion concerns people’s ability to use their language and how public bodies, including health services and administrative offices, are organised."
+        "it": "Con la mozione 343/25 Süd-Tiroler Freiheit proponeva di promuovere i diritti linguistici nei servizi pubblici altoatesini e rendere più mirate le indennità di bilinguismo. Il Consiglio provinciale ha respinto la mozione il 26 novembre 2025.",
+        "en": "In motion 343/25, Süd-Tiroler Freiheit proposed promoting language rights in South Tyrol’s public services and targeting bilingual allowances more closely. The Provincial Council rejected the motion on 26 November 2025."
       },
       "sources": [
         {
@@ -18915,6 +18949,12 @@
           "label": "Süd-Tiroler Freiheit · mozione di Hannes Rabensteiner",
           "url": "https://suedtiroler-freiheit.com/2025/11/11/foerderung-der-zweisprachigkeit-attraktivitaet-oeffentlicher-dienst/",
           "date": "2025-11-07"
+        },
+        {
+          "kind": "parliament",
+          "label": "Consiglio provinciale · mozione 343/25-XVII",
+          "url": "https://www.consiglio-bz.org/it/atti-politici/780423",
+          "date": "2025-11-26"
         }
       ]
     },
