@@ -3146,6 +3146,41 @@
       "label": "EUR-Lex · regolamento UE 2026/2280 sui rimpatri",
       "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32026R2280",
       "date": "2026-10-07"
+    },
+    "budget2027ParentalOfficial": {
+      "kind": "parliament",
+      "label": "Camera · disegno di legge di bilancio 2027, articoli 59 e 60",
+      "url": "https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.3174-bis.19PDL0221760.pdf#page=104",
+      "date": "2026-11-04"
+    },
+    "dl220HousingFund": {
+      "kind": "parliament",
+      "label": "Senato · D.L. 220/2026, rifinanziamento del fondo",
+      "url": "https://www.senato.it/service/PDF/PDFServer/BGT/1530431.pdf#page=90",
+      "date": "2026-11-30"
+    },
+    "budgetCreditAlternatives": {
+      "kind": "reporting",
+      "label": "LavoriPubblici · emendamenti all’articolo 37",
+      "url": "https://www.lavoripubblici.it/news/spalma-crediti-superbonus-emendamenti-segnalati-manovra-2027-39264"
+    },
+    "budgetCreditDecember10": {
+      "kind": "parliament",
+      "label": "Camera · V Commissione, emendamento governativo 37.43",
+      "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2026/12/10/leg.19.bol0777.data20261210.pdf#page=34",
+      "date": "2026-12-10"
+    },
+    "dl157Coordinated": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · D.L. 157/2026 coordinato con la legge 202/2026",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2026/11/09/26A05912/sg",
+      "date": "2026-11-09"
+    },
+    "nmCavoDigital669": {
+      "kind": "parliament",
+      "label": "Camera · intervento di Ilaria Cavo nella seduta 669",
+      "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0669/stenografico.htm",
+      "date": "2026-06-04"
     }
   },
   "groups": [
@@ -4117,10 +4152,11 @@
             "en": "Renewed funding for separated parents"
           },
           "summary": {
-            "it": "La Lega ha indicato il rifinanziamento del fondo fra le priorità da discutere durante la manovra. Il sostegno annunciato è rivolto ai genitori che, dopo separazione o divorzio, affrontano il costo di una nuova abitazione e continuano a mantenere i figli.\n\nIl settimanale del partito riferisce che la ricerca delle risorse è in corso. Il testo finale dovrebbe precisare dotazione, requisiti e importi per le famiglie.",
-            "en": "The League identified renewed funding for the scheme as a budget priority. The announced support is aimed at parents who face the cost of a new home after separation or divorce while continuing to support their children.\n\nThe party publication reports that work to find funding is ongoing. The final text would need to specify the budget, eligibility and amounts available to families."
+            "it": "L’8 novembre la Lega ha indicato il rifinanziamento fra le proprie priorità. Il decreto-legge 220/2026, pubblicato il 30 novembre e all’esame del Senato per la conversione, porta da 20 a 50 milioni di euro la dotazione del 2027. Il fondo sostiene l’affitto dei genitori separati o divorziati che non hanno ottenuto l’assegnazione della casa familiare e hanno figli a carico. Il decreto di settembre disciplina l’accesso per il 2026.",
+            "en": "On 8 November the League identified renewed funding as a priority. Decree-Law 220/2026, published on 30 November and before the Senate for conversion, raises the 2027 funding from €20 million to €50 million. The fund helps with rent for separated or divorced parents with dependent children who were not allocated the family home. The September decree sets eligibility for 2026."
           },
-          "sources": ["legaSeparatedParents"]
+          "sources": ["legaSeparatedParents", "dl220HousingFund"],
+          "checkedOn": "2026-12-12"
         },
         {
           "id": "lega-riduzione-canone-rai",
@@ -6048,48 +6084,46 @@
           "id": "centrodestra-manovra-crediti-superbonus",
           "status": "developing",
           "topics": ["housing", "tax", "industry"],
-          "date": "2026-12-07",
+          "date": "2026-12-10",
           "title": {
             "it": "Manovra, rateizzazione dei crediti Superbonus",
             "en": "Budget talks, phasing of Superbonus tax credits"
           },
           "summary": {
-            "it": "Il testo iniziale allunga la compensazione dei crediti Superbonus. Gli alleati hanno proposto correttivi con platee diverse.",
-            "en": "The initial bill extends the period for offsetting Superbonus tax credits. The governing parties proposed amendments covering different groups."
+            "it": "Il testo iniziale ripartisce in dieci anni la quota 2027 dei crediti Superbonus per spese del 2023, derivanti da cessioni o sconti in fattura. Il 10 dicembre il Governo ha depositato l’emendamento 37.43 per eliminare la rateizzazione prevista dal comma 1. L’esame in Commissione è stato rinviato.",
+            "en": "The initial bill spreads the 2027 instalment of Superbonus credits for 2023 expenses over ten years, where the credits arose from transfers or invoice discounts. On 10 December the government tabled amendment 37.43 to remove the rescheduling in paragraph 1. The committee deferred its consideration."
           },
-          "sources": ["majorityBudgetDecember", "budget2027Bill"],
+          "sources": [
+            "majorityBudgetDecember",
+            "budget2027Bill",
+            "budgetCreditAlternatives",
+            "budgetCreditDecember10"
+          ],
           "discussion": {
             "positions": [
               {
                 "proponent": "Forza Italia",
                 "proposal": {
-                  "it": "Propone di ridurre da dieci a cinque anni l’uso in compensazione dei crediti sotto 500.000 euro per le PMI.",
-                  "en": "Proposes reducing the offset period from ten to five years for SME credits below €500,000."
+                  "it": "L’emendamento 37.25 proponeva cinque anni di compensazione per le PMI con crediti fino a 500.000 euro.",
+                  "en": "Amendment 37.25 proposed a five-year offset period for SMEs with credits of up to €500,000."
                 },
-                "source": "bonusRai"
+                "source": "budgetCreditAlternatives"
               },
               {
-                "proponent": "Fratelli d’Italia",
+                "proponent": "Governo",
                 "proposal": {
-                  "it": "Propone di escludere dalla ripartizione decennale i crediti già acquisiti nel cassetto fiscale.",
-                  "en": "Proposes exempting credits already in taxpayers’ accounts from the ten-year schedule."
+                  "it": "L’emendamento 37.43 propone di sopprimere il comma 1 dell’articolo 37.",
+                  "en": "Amendment 37.43 proposes deleting paragraph 1 of Article 37."
                 },
-                "source": "bonusRai"
-              },
-              {
-                "proponent": "Governo · Giancarlo Giorgetti",
-                "proposal": {
-                  "it": "Il ministro ha annunciato che la misura iniziale sarà rivista.",
-                  "en": "The minister announced that the initial measure would be revised."
-                },
-                "source": "majorityBudgetDecember"
+                "source": "budgetCreditDecember10"
               }
             ],
             "outcome": {
-              "it": "Il 7 dicembre il ministro ha confermato il riesame della misura. Il testo in discussione può ancora cambiare.",
-              "en": "On 7 December the minister confirmed a review of the measure. The text under discussion may still change."
+              "it": "Il deposito del 10 dicembre è documentato. La Commissione ha rinviato il seguito dell’esame.",
+              "en": "The 10 December filing is documented. The committee deferred further consideration."
             }
-          }
+          },
+          "checkedOn": "2026-12-12"
         },
         {
           "id": "centrodestra-manovra-condono-edilizio",
@@ -6571,10 +6605,11 @@
             "en": "More months of paid parental leave"
           },
           "summary": {
-            "it": "Nella presentazione della manovra 2027, Giorgia Meloni ha indicato l’aumento dei mesi di congedo parentale indennizzati all’80%, con durata crescente in base al numero dei figli. Per gli autonomi che non accedono a quei congedi ha indicato un voucher fino a 500 euro per un massimo di tre mesi.\n\nLa scheda riporta le misure illustrate dal Governo sul sito del partito. Requisiti e decorrenza dipendono dal testo approvato.",
-            "en": "In presenting the 2027 budget, Giorgia Meloni described increasing the months of parental leave paid at 80%, with the duration rising with the number of children. She also described a voucher of up to €500 for up to three months for eligible self-employed people without access to that leave.\n\nThe entry summarises the government measures presented on the party’s website. Eligibility and start dates depend on the adopted text."
+            "it": "Nella presentazione della manovra 2027, Giorgia Meloni ha indicato l’aumento del congedo parentale indennizzato all’80%. Il disegno di legge prevede un mese aggiuntivo per il primo figlio, due per il secondo e tre per il terzo e ciascun successivo. Per i genitori autonomi iscritti alle gestioni INPS previste, propone in via sperimentale dal 2027 al 2029 un contributo alternativo al congedo per i servizi all’infanzia, fino a 500 euro al mese per un massimo di tre mesi.",
+            "en": "In presenting the 2027 budget, Giorgia Meloni described an increase in parental leave paid at 80%. The bill proposes one extra month for the first child, two for the second and three for the third and each subsequent child. For self-employed parents covered by the relevant INPS schemes, it proposes a trial childcare grant as an alternative to leave from 2027 to 2029, capped at €500 per month for up to three months."
           },
-          "sources": ["fdi-congedi-manovra-2027"]
+          "sources": ["fdi-congedi-manovra-2027", "budget2027ParentalOfficial"],
+          "checkedOn": "2026-12-12"
         },
         {
           "id": "fdi-nucleare-sostenibile",
@@ -12911,10 +12946,11 @@
             "en": "Children’s access to online platforms"
           },
           "summary": {
-            "it": "Noi Moderati propone di vietare l’accesso a piattaforme e social ai minori di 13 anni e di prevedere un regime protetto dai 13 ai 16 anni. La distinzione introdurrebbe due trattamenti per fasce d’età; la fonte non dettaglia come verificare l’età degli utenti né gli obblighi tecnici delle piattaforme.",
-            "en": "Noi Moderati proposes banning access to platforms and social networks for children under 13 and introducing special protections between 13 and 16. The policy would set different rules by age. The source does not specify how age would be checked or what technical duties would apply to platforms."
+            "it": "Noi Moderati propone di vietare l’accesso ai social ai minori di 13 anni e di prevedere profili protetti per la fascia dai 13 ai 16 anni. Alla Camera, Ilaria Cavo ha indicato fra le misure per quei profili la disabilitazione di alcuni sistemi di raccomandazione e l’introduzione di controlli parentali.",
+            "en": "Noi Moderati proposes banning access to social media for children under 13 and requiring protected profiles for ages 13 to 16. In the Chamber, Ilaria Cavo said these profiles would disable certain recommendation systems and provide parental controls."
           },
-          "sources": ["nm-minori-piattaforme-digitali"]
+          "sources": ["nm-minori-piattaforme-digitali", "nmCavoDigital669"],
+          "checkedOn": "2026-12-12"
         }
       ]
     },
@@ -12930,14 +12966,15 @@
           "date": "2026-12-04",
           "topics": ["energy", "industry"],
           "title": {
-            "it": "Rinnovabili al 75% entro il 2035",
-            "en": "75% renewables by 2035"
+            "it": "Il 75% dell’elettricità da rinnovabili entro il 2035",
+            "en": "75% of electricity from renewables by 2035"
           },
           "summary": {
-            "it": "Angelo Bonelli, co-portavoce di Europa Verde, ha indicato l’obiettivo del 75% di rinnovabili entro il 2035 in una dichiarazione a nome di AVS. Ha presentato l’aumento della produzione rinnovabile come uno degli strumenti per ridurre il costo dell’energia.\n\nIl comunicato fissa un obiettivo e una scadenza. La riduzione effettiva delle bollette dipenderebbe anche da come vengono prodotti, trasportati e venduti i diversi tipi di energia.",
-            "en": "Angelo Bonelli, Europa Verde’s co-spokesperson, set a 75% renewables target by 2035 in a statement on behalf of AVS. He presented increasing renewable generation as one way to reduce energy costs.\n\nThe statement sets a goal and a deadline. The actual change in bills would also depend on how different energy sources are produced, transmitted and sold."
+            "it": "Angelo Bonelli, co-portavoce di Europa Verde, ha proposto per AVS di portare al 75% entro il 2035 la quota di elettricità prodotta da fonti rinnovabili. Ha indicato la semplificazione delle autorizzazioni e gli investimenti negli accumuli come interventi a sostegno dell’obiettivo. La riduzione delle bollette è una finalità della proposta.",
+            "en": "Angelo Bonelli, co-spokesperson for Europa Verde, proposed on behalf of AVS that renewables generate 75% of electricity by 2035. He called for simpler permitting and investment in storage to support that target. The proposal aims to reduce electricity bills."
           },
-          "sources": ["ev-rinnovabili-2035"]
+          "sources": ["ev-rinnovabili-2035"],
+          "checkedOn": "2026-12-12"
         },
         {
           "id": "ev-trivellazioni-ruolo-territori",
@@ -12949,10 +12986,11 @@
             "en": "Opposition to new drilling and role of local authorities"
           },
           "summary": {
-            "it": "I co-portavoce di Europa Verde contestano l’articolo 2 della legge 202/2026, che nella loro lettura riduce lo spazio decisionale di Regioni e Comuni sull’estrazione. Indicano come alternative la produzione rinnovabile, gli accumuli e l’efficienza energetica.\n\nLa scheda attribuisce la valutazione ai co-portavoce, intervenuti come esponenti di AVS.",
-            "en": "Europa Verde’s co-spokespersons criticise Article 2 of Law 202/2026, arguing that it reduces regional and municipal input on extraction. They call instead for renewables, storage and energy efficiency.\n\nThe entry attributes this position to the co-spokespersons, who made the statement as AVS representatives."
+            "it": "Angelo Bonelli e Fiorella Zabatta, co-portavoce di Europa Verde ed esponenti di AVS, contestano l’articolo 2 del decreto-legge 157/2026, convertito dalla legge 202/2026. Secondo la loro valutazione, la disposizione riduce il peso di Regioni e Comuni nelle decisioni sull’estrazione. Indicano come alternative le rinnovabili, gli accumuli e l’efficienza energetica.",
+            "en": "Angelo Bonelli and Fiorella Zabatta, co-spokespeople for Europa Verde and members of AVS, oppose Article 2 of Decree-Law 157/2026, which was converted into law by Act 202/2026. In their view, the provision reduces the role of regions and municipalities in decisions on extraction. They propose renewables, storage and energy efficiency as alternatives."
           },
-          "sources": ["ev-trivellazioni-ruolo-territori"]
+          "sources": ["ev-trivellazioni-ruolo-territori", "dl157Coordinated"],
+          "checkedOn": "2026-12-12"
         }
       ]
     },
