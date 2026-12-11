@@ -780,10 +780,10 @@ test("programme documentary review is visible in both locales", async ({
     await page.goto(`/${locale}/data-quality/`);
     await expect(
       page.locator('[data-document-review-count="verified"] dd'),
-    ).toHaveText("320");
+    ).toHaveText("399");
     await expect(
       page.locator('[data-document-review-count="in-review"] dd'),
-    ).toHaveText("80");
+    ).toHaveText("0");
     const labels =
       locale === "it"
         ? [
