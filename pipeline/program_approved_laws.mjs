@@ -4,7 +4,21 @@ const source = "https://osservatorio-legislazione.camera.it/esplora/leggi/";
 const governmentStart = "2022-10-22";
 // The final Camera vote for A.C. 2957 took place after midnight on 6 August.
 // https://www.camera.it/leg19/126?idDocumento=2957&leg=19
-const finalApprovalDates = new Map([[1920260159, "2026-08-06"]]);
+const finalApprovalDates = new Map([
+  [1920260159, "2026-08-06"],
+  [1920260228, "2026-11-04"],
+]);
+// The Gazette and its parliamentary record cover laws awaiting the Camera index.
+const gazetteSupplements = [
+  // https://www.gazzettaufficiale.it/do/atto/vediLavoriPreparatori?atto.codiceRedazionale=26G00246&atto.dataPubblicazioneGazzetta=2026-12-09
+  {
+    id: 1920260228,
+    date: "2026-11-04",
+    publishedOn: "2026-12-09",
+    number: "228/2026",
+    title: "Misure di consolidamento e sviluppo del settore agricolo.",
+  },
+];
 const romeDate = new Intl.DateTimeFormat("sv-SE", {
   dateStyle: "short",
   timeZone: "Europe/Rome",
@@ -79,6 +93,10 @@ for (const item of items) {
         decree: `${conversion[2]}/${conversion[1]}`,
       }),
   });
+}
+for (const { publishedOn, ...law } of gazetteSupplements) {
+  if (!ids.has(law.id) && law.date >= governmentStart && publishedOn <= today)
+    laws.push(law);
 }
 if (!laws.length)
   throw new Error("No approved laws found in the government term");

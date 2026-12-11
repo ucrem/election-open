@@ -36,7 +36,7 @@ import {
   latestPollsAt,
 } from "@/lib/party-polling";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
-import { partyOrientations } from "@/lib/political-orientation";
+import { partyOrientationHistory } from "@/lib/political-orientation";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
@@ -125,7 +125,6 @@ export default async function MethodologyPage({ params }: Props) {
   );
   const exampleName =
     example && pollingOptions.find(({ id }) => id === example[0])?.name;
-  const orientationRules = { ...partyOrientations, ...electoralLists };
 
   return (
     <>
@@ -359,34 +358,38 @@ export default async function MethodologyPage({ params }: Props) {
                 </p>
                 <p>
                   {locale === "it"
-                    ? "La mozione di Forza Italia del 2024 descrive il partito come forza di centro alleata della destra democratica. Il grafico la raggruppa nell’area di destra. Per la Lega, la fonte citata è il programma elettorale del 2022 e l’evidenza per la collocazione corrente è in revisione."
-                    : "Forza Italia’s 2024 motion describes it as a centrist party allied with the democratic right. The chart groups it in the right bloc. The source cited for the League is its 2022 election programme, and the evidence for its current classification is under review."}
+                    ? "Dal 1º settembre 2026 il grafico colloca Forza Italia al centro sulla base dell’autodefinizione del suo segretario. Dal 1º novembre 2026 le quote della Lega rientrano nel residuo: lo statuto e il resoconto del congresso documentano la posizione federalista del partito. La collocazione sull’asse del grafico resta in revisione."
+                    : "From 1 September 2026, the chart places Forza Italia in the centre based on its secretary’s description of the party. From 1 November 2026, the League’s share is included in the unclassified total. Its statute and congress report document the party’s federalist position. Its place on the chart’s political axis remains under review."}
                 </p>
                 <ul className="methodology-orientation-sources">
                   {pollingOptions.flatMap(({ id, name }) => {
-                    const rule = orientationRules[id];
-                    return rule
-                      ? [
-                          <li key={id} id={`ballot-option-${id}`}>
-                            <OutboundLink
-                              className="law-link"
-                              href={rule.source}
-                            >
-                              {name}
-                            </OutboundLink>
-                            {" · "}
-                            {text.politicalOrientation[rule.bloc]}
-                            {" · "}
-                            <time dateTime={rule.validFrom}>
-                              {dates.format(new Date(rule.validFrom))}
-                            </time>
-                            {" – "}
-                            {rule.validThrough
-                              ? dates.format(new Date(rule.validThrough))
-                              : copy.orientationOngoing}
-                          </li>,
-                        ]
-                      : [];
+                    const list = electoralLists[id];
+                    const rules =
+                      partyOrientationHistory[id] ?? (list ? [list] : []);
+                    return rules.map((rule, index) => (
+                      <li
+                        key={`${id}-${rule.validFrom}`}
+                        id={
+                          index === rules.length - 1
+                            ? `ballot-option-${id}`
+                            : undefined
+                        }
+                      >
+                        <OutboundLink className="law-link" href={rule.source}>
+                          {name}
+                        </OutboundLink>
+                        {" · "}
+                        {text.politicalOrientation[rule.bloc]}
+                        {" · "}
+                        <time dateTime={rule.validFrom}>
+                          {dates.format(new Date(rule.validFrom))}
+                        </time>
+                        {" – "}
+                        {rule.validThrough
+                          ? dates.format(new Date(rule.validThrough))
+                          : copy.orientationOngoing}
+                      </li>
+                    ));
                   })}
                 </ul>
               </section>

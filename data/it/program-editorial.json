@@ -3025,6 +3025,18 @@
       "kind": "parliament",
       "label": "Camera · testo iniziale del C. 3174-bis, art. 9",
       "url": "https://documenti.camera.it/leg19/pdl/xhtml/leg.19.pdl.camera.3174-bis.19PDL0221760.html"
+    },
+    "budget2026Original": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · testo originario della legge 199/2025",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=25G00212&atto.dataPubblicazioneGazzetta=2025-12-30&atto.tipoProvvedimento=LEGGE",
+      "date": "2025-12-30"
+    },
+    "govAuditRecoveryCommission": {
+      "kind": "government",
+      "label": "Commissione europea · valutazione preliminare della decima richiesta PNRR",
+      "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2619/IP_26_2619_EN.pdf",
+      "date": "2026-11-30"
     }
   },
   "groups": [
@@ -4148,10 +4160,11 @@
             "en": "Biofuels for transport"
           },
           "summary": {
-            "it": "Il documento del dipartimento Ambiente di Forza Italia sostiene l’impiego dei biocarburanti tra le opzioni per ridurre le emissioni nei trasporti. La posizione riguarda il ruolo dei carburanti derivati da biomassa nelle scelte sulla mobilità e nella filiera industriale.\n\nLa scheda riporta l’indirizzo del partito. I risparmi di emissioni dipendono dalle materie prime, dal processo di produzione e dall’utilizzo.",
-            "en": "Forza Italia’s environment department supports including biofuels among the options for reducing transport emissions. Its position concerns the role of biomass-derived fuels in transport policy and the industrial supply chain.\n\nThe entry records the party’s policy position. Emissions savings depend on feedstocks, production processes and use."
+            "it": "Il documento Ambiente e Sicurezza Energetica di Forza Italia sostiene i biocarburanti come alternativa per la mobilità sostenibile e attribuisce alla filiera un ruolo industriale. La scheda riporta la posizione del partito.",
+            "en": "Forza Italia’s Environment and Energy Security paper backs biofuels as an option for sustainable transport and highlights their role in industry. This entry records the party’s position."
           },
-          "sources": ["fi-biocarburanti"]
+          "sources": ["fi-biocarburanti"],
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "fi-manifattura-piano-industriale",
@@ -7592,8 +7605,8 @@
             "en": "Flat-rate scheme threshold in the 2027 bill"
           },
           "summary": {
-            "it": "Il testo in esame prevede il passaggio da 85.000 a 100.000 euro per determinate imposte sui redditi e il regime contributivo agevolato. Il dossier distingue la soglia IVA.\n\nLa soglia proposta riguarda specifici trattamenti fiscali e contributivi. Il dossier parlamentare distingue questi casi dal trattamento IVA. Per capire come cambierebbe il regime per una singola partita IVA vanno letti entrambi i limiti e gli altri requisiti.",
-            "en": "The bill would raise the threshold from €85,000 to €100,000 for certain income taxes and contributions. The parliamentary briefing separately identifies the VAT threshold.\n\nThe proposed threshold concerns specific income-tax and social contribution treatments. The parliamentary briefing distinguishes those cases from VAT treatment. Assessing the implications for an individual business requires checking both limits and the other eligibility criteria."
+            "it": "L’articolo 9 del disegno di legge di bilancio porterebbe da 85.000 a 100.000 euro il limite per le imposte sui redditi, le addizionali e, secondo il dossier parlamentare, il regime contributivo agevolato. Il limite IVA resterebbe di 85.000 euro. L’uscita in corso d’anno scatterebbe oltre 115.000 euro per le imposte sui redditi e oltre 100.000 euro per l’IVA. Il testo in esame conferma inoltre per il 2027 la soglia separata di 35.000 euro per redditi da lavoro dipendente e assimilati.",
+            "en": "Article 9 of the budget bill would raise the threshold from €85,000 to €100,000 for income taxes, surtaxes and, according to the parliamentary briefing, reduced social security contributions. The VAT eligibility threshold would remain €85,000. The scheme would cease in the same year above €115,000 for income taxes and above €100,000 for VAT. The bill also extends the separate €35,000 threshold for employment and equivalent income to 2027."
           },
           "sources": [
             {
@@ -7602,7 +7615,8 @@
             },
             "budget2027iter"
           ],
-          "date": "2026-11-09"
+          "date": "2026-11-09",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "gov-premi-produttivita",
@@ -7634,17 +7648,21 @@
             "en": "Tax on increases under collective agreements"
           },
           "summary": {
-            "it": "Il bilancio 2026 prevede un’imposta sostitutiva del 5% su determinati aumenti contrattuali dei dipendenti privati che rispettano i requisiti di reddito.\n\nLa misura riguarda gli incrementi retributivi ammissibili derivanti da rinnovi contrattuali. Il 5% si applica a quella componente, mentre gli altri elementi della retribuzione seguono le regole ordinarie. La platea dipende dai requisiti previsti dalla norma.",
-            "en": "The 2026 budget sets a 5% substitute tax for eligible increases under private-sector collective agreements, subject to income requirements.\n\nThe measure concerns qualifying pay increases arising from contract renewals. The 5% rate applies to that component, while the rest of the salary follows ordinary rules. Eligibility depends on the statutory criteria."
+            "it": "Nel 2026 si applica un’imposta sostitutiva del 5% agli aumenti retributivi erogati in attuazione di rinnovi dei contratti sottoscritti dal 2024 al 2026. La misura riguarda i dipendenti del settore privato con reddito da lavoro dipendente nel 2025 fino a 33.000 euro, salva rinuncia scritta.",
+            "en": "In 2026 a 5% substitute tax applies to pay increases under collective agreements renewed from 2024 through 2026. Private-sector employees qualify if their 2025 employment income was no more than €33,000 and they did not opt out in writing."
           },
           "sources": [
-            "budget2026law",
+            {
+              "source": "budget2026Original",
+              "locator": "Articolo 1, comma 7"
+            },
             {
               "source": "budget2026",
               "locator": "Articolo 1, comma 7"
             }
           ],
-          "date": "2025-12-30"
+          "date": "2025-12-30",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "gov-turni",
@@ -7655,17 +7673,21 @@
             "en": "Night, holiday and shift work allowances"
           },
           "summary": {
-            "it": "Il bilancio 2026 prevede una tassazione sostitutiva del 15% su determinate indennità di lavoro, entro i limiti e secondo i requisiti indicati.\n\nIl trattamento agevolato si applica alle specifiche indennità previste dal bilancio entro i relativi limiti. Per valutare l’effetto in busta paga occorre distinguere le indennità ammissibili dalla retribuzione ordinaria.",
-            "en": "The 2026 budget sets a 15% substitute tax on eligible work allowances, within the statutory limits and conditions.\n\nPreferential treatment applies to the specific allowances listed in the budget within the applicable limits. Assessing the impact on take-home pay requires identifying the qualifying allowances separately from ordinary pay."
+            "it": "Per il 2026 la legge prevede un’imposta sostitutiva del 15% fino a 1.500 euro annui di maggiorazioni e indennità ammissibili per lavoro notturno, festivo, nei giorni di riposo o a turni. Si applica nel settore privato, con l’esclusione delle attività indicate al comma 18, a chi nel 2025 ha percepito fino a 40.000 euro di reddito da lavoro dipendente. Il lavoratore può rinunciare per iscritto.",
+            "en": "For 2026 the law sets a 15% substitute tax on up to €1,500 a year of eligible premiums and allowances for night work, holidays, weekly rest days or shift work. It applies in the private sector, subject to the exclusion in paragraph 18, to employees whose 2025 employment income was no more than €40,000. Employees can opt out in writing."
           },
           "sources": [
-            "budget2026law",
+            {
+              "source": "budget2026Original",
+              "locator": "Articolo 1, commi 10–11"
+            },
             {
               "source": "budget2026",
               "locator": "Articolo 1, commi 10–11"
             }
           ],
-          "date": "2025-12-30"
+          "date": "2025-12-30",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "gov-nucleare",
@@ -8116,10 +8138,10 @@
             "en": "Use the full recovery plan allocation"
           },
           "summary": {
-            "it": "Il 30 novembre 2026 la Struttura PNRR ha comunicato la valutazione positiva della Commissione sull’ultima rata da 28,4 miliardi. Il versamento era previsto entro fine anno. La dotazione complessiva è di 194,4 miliardi.",
-            "en": "On 30 November 2026 the national recovery plan office reported the Commission’s positive assessment of the final €28.4 billion instalment. Payment was expected by year-end. The total allocation is €194.4 billion."
+            "it": "Il 30 novembre 2026 la Commissione europea ha valutato positivamente in via preliminare la decima e ultima richiesta di pagamento del PNRR, pari a 28,4 miliardi di euro. Il versamento dipende dal parere del Comitato economico e finanziario e dalla decisione di pagamento della Commissione. La dotazione complessiva è di 194,4 miliardi. L’erogazione all’Italia e la spesa effettiva dei progetti sono rilevate separatamente.",
+            "en": "On 30 November 2026 the European Commission issued a positive preliminary assessment of Italy’s tenth and final recovery-plan payment request for €28.4 billion. Disbursement depends on the Economic and Financial Committee’s opinion and the Commission’s payment decision. The total allocation is €194.4 billion. Disbursements to Italy and actual project expenditure are tracked separately."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 2,
             "progress": "in_progress",
@@ -8147,7 +8169,15 @@
             },
             "govReview0dd40f35bb581d",
             "govReview4c3acca2971626",
-            "govAuditRecoveryFinalAssessment"
+            "govAuditRecoveryFinalAssessment",
+            {
+              "source": "govAuditRecoveryCommission",
+              "locator": "Pagine 1–2 · assessment e next steps"
+            },
+            {
+              "source": "govAuditRecoveryCommission",
+              "locator": "Pagine 1–2 · assessment e next steps"
+            }
           ]
         },
         {
