@@ -10102,7 +10102,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p07-v06",
       "status": "implementation",
       "topics": [
@@ -10113,8 +10113,8 @@
         "en": "Reform medical specialty training"
       },
       "summary": {
-        "it": "Sono state introdotte borse e nuove possibilità di impiego per i medici specializzandi. Il monitoraggio registra provvedimenti diversi per formazione e contratti.",
-        "en": "Grants and additional employment options were introduced for medical trainees. The tracker lists separate measures on training and contracts."
+        "it": "La legge di bilancio 2023 ha aumentato di 5 milioni di euro annui le risorse vincolate per ulteriori borse dei corsi di formazione in medicina generale. Separatamente, l’articolo 14 del D.L. 34/2023 ha modificato la disciplina delle assunzioni a tempo determinato e parziale dei medici specializzandi.",
+        "en": "The 2023 budget increased earmarked funding for additional general practice training scholarships by €5 million a year. Separately, Article 14 of Decree-Law 34/2023 amended the rules for fixed-term, part-time recruitment of doctors in specialist training."
       },
       "commitment": {
         "chapter": 7,
@@ -13303,7 +13303,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p14-v03",
       "status": "implementation",
       "topics": [
@@ -13314,8 +13314,8 @@
         "en": "Build and upgrade schools and expand university housing"
       },
       "summary": {
-        "it": "Il Ministero dell’Istruzione documenta opere concluse di nuova costruzione, come la primaria di Valmontone, e di messa in sicurezza e ammodernamento, come l’Istituto Catullo di Desenzano. Nel settembre 2026 il MUR ha comunicato il superamento del target PNRR sui nuovi posti letto universitari.",
-        "en": "The Education Ministry documents completed new schools, such as the primary school in Valmontone, and completed safety upgrades and modernisation, such as the Catullo Institute in Desenzano. In September 2026 the University Ministry reported exceeding the recovery-plan target for new student beds."
+        "it": "Il Ministero dell’Istruzione documenta la nuova scuola primaria di Valmontone e la riqualificazione dell’Istituto Catullo di Desenzano. Per le residenze universitarie, il MUR ha comunicato il 2 settembre 2026 oltre 63.200 posti complessivi nel Piano Housing. Di questi, circa 33.000 erano già realizzati e per altri 30.000 circa erano stati sottoscritti gli atti d’obbligo, con disponibilità prevista nel 2027.",
+        "en": "The Ministry of Education documents the new primary school in Valmontone and the refurbishment of the Catullo school in Desenzano. For university accommodation, on 2 September 2026 the Ministry of Universities reported more than 63,200 places covered by the Housing Plan. About 33,000 were already completed. Agreements were signed for around 30,000 more, due to become available in 2027."
       },
       "commitment": {
         "chapter": 14,
@@ -13424,7 +13424,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p14-v06",
       "status": "implementation",
       "topics": [
@@ -13435,8 +13435,8 @@
         "en": "Support university STEM education"
       },
       "summary": {
-        "it": "Sono aumentate le risorse per le specializzazioni scientifiche non mediche. Nel 2026 il Fondo giovani del MUR ha ripartito risorse per l’area STEAM.",
-        "en": "Funding increased for non-medical scientific specialisations. The ministry’s 2026 Youth Fund allocated resources to STEAM."
+        "it": "Il MUR ha ripartito le risorse del Fondo giovani 2026 per le discipline STEAM. Con un atto distinto ha ripartito 1.520 borse per l’accesso alle scuole di specializzazione dell’area sanitaria non medica nell’anno accademico 2025/2026. Si tratta di risorse e posti assegnati agli atenei.",
+        "en": "The Ministry of Universities allocated 2026 Youth Fund resources for STEAM subjects. In a separate measure, it allocated 1,520 scholarships for admission to non-medical health specialisation courses in the 2025/2026 academic year. These figures concern funding and places allocated to universities."
       },
       "commitment": {
         "chapter": 14,
@@ -13469,6 +13469,12 @@
           "kind": "government",
           "label": "MUR · riparto del Fondo giovani, tabella 7 ter",
           "url": "https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-982-del-29-07-2026"
+        },
+        {
+          "kind": "government",
+          "label": "MUR · riparto delle borse di specializzazione sanitaria non medica",
+          "url": "https://www.mur.gov.it/it/news/venerdi-31072026/universita-da-mur-1520-borse-di-specializzazione-area-sanitaria-non-medica",
+          "date": "2026-07-31"
         }
       ]
     },
