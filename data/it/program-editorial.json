@@ -2999,6 +2999,32 @@
       "label": "Gazzetta Ufficiale · legge 207/2024",
       "url": "https://www.gazzettaufficiale.it/eli/id/2024/12/31/24G00229/SG",
       "date": "2024-12-30"
+    },
+    "azioneMotion2025": {
+      "kind": "party",
+      "label": "Azione · mozione Nati per correre",
+      "url": "https://www.azione.it/mozione-nati-per-correre/",
+      "date": "2025-02-07"
+    },
+    "govAutonomySequence2026": {
+      "kind": "parliament",
+      "label": "Camera · cronologia dell’autonomia differenziata",
+      "url": "https://temi.camera.it/leg19/temi/19_tl18_regioni_e_finanza_regionale"
+    },
+    "govAutonomyVenetoDecember": {
+      "kind": "parliament",
+      "label": "Camera · esame del C. 3164 del 1º dicembre",
+      "url": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/html/2026/12/01/01/comunic.htm"
+    },
+    "irpefLaw199": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 199/2025, art. 1, comma 3",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=25G00212&atto.dataPubblicazioneGazzetta=2025-12-30&atto.tipoProvvedimento=LEGGE"
+    },
+    "irpefBudget2027Bill": {
+      "kind": "parliament",
+      "label": "Camera · testo iniziale del C. 3174-bis, art. 9",
+      "url": "https://documenti.camera.it/leg19/pdl/xhtml/leg.19.pdl.camera.3174-bis.19PDL0221760.html"
     }
   },
   "groups": [
@@ -4054,10 +4080,11 @@
             "en": "Return to nuclear energy and energy costs"
           },
           "summary": {
-            "it": "Azione include il ritorno alla produzione nucleare con tecnologie avanzate tra le proprie priorità. Lo collega alla sicurezza degli approvvigionamenti e alla riduzione dei costi dell’energia, per le famiglie e per le attività produttive.\n\nRiavviare la produzione richiederebbe scelte su autorizzazioni, siti, costi e tempi di costruzione. Il documento indica l’indirizzo politico del partito.",
-            "en": "Azione includes a return to nuclear power using advanced technologies among its priorities. It links this to security of supply and lower energy costs for households and businesses.\n\nRestarting production would require decisions about permits, sites, costs and construction timelines. The document sets out the party’s policy position."
+            "it": "La mozione per il Congresso 2025, pubblicata sul sito di Azione il 7 febbraio, propone il ritorno al nucleare con tecnologie avanzate per la sicurezza degli approvvigionamenti e interventi per ridurre i costi dell’energia.",
+            "en": "The motion for the 2025 congress, published on Azione’s website on 7 February, calls for a return to nuclear power using advanced technology to improve security of supply, and proposes measures to reduce energy costs."
           },
-          "sources": ["azione-nucleare-bollette"]
+          "sources": ["azione-nucleare-bollette", "azioneMotion2025"],
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "azione-difesa-comune",
@@ -4068,10 +4095,11 @@
             "en": "Common European defence and foreign policy"
           },
           "summary": {
-            "it": "Azione indica una politica estera europea più coordinata e un rafforzamento della difesa comune. Il documento programmatico collega queste scelte alla capacità dell’Unione di intervenire insieme nelle crisi internazionali.\n\nSi tratta di un indirizzo per l’integrazione europea. Le competenze, il finanziamento e la partecipazione dei singoli Stati dipenderebbero dagli accordi successivi.",
-            "en": "Azione calls for a more coordinated European foreign policy and stronger common defence. Its policy document links these choices to the EU’s ability to act jointly in international crises.\n\nIt sets a direction for European integration. Powers, funding and the participation of individual states would depend on later agreements."
+            "it": "La mozione per il Congresso 2025, pubblicata sul sito di Azione il 7 febbraio, propone una politica estera europea comune e capacità di difesa integrate per agire insieme nelle crisi internazionali.",
+            "en": "The motion for the 2025 congress, published on Azione’s website on 7 February, proposes a common EU foreign policy and integrated defence capabilities for joint action in international crises."
           },
-          "sources": ["azione-difesa-comune"]
+          "sources": ["azione-difesa-comune", "azioneMotion2025"],
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "azione-ssn-livelli-assistenza",
@@ -4082,10 +4110,11 @@
             "en": "Health funding tied to essential services"
           },
           "summary": {
-            "it": "Azione propone una soglia minima di finanziamento del Servizio sanitario nazionale calcolata sui livelli essenziali di assistenza, cioè le prestazioni che il servizio pubblico deve garantire. Affianca alla soglia un piano straordinario per assumere medici e infermieri e indica telemedicina e digitalizzazione tra gli strumenti per ampliare l’accesso alle cure.",
-            "en": "Azione proposes a minimum funding level for the National Health Service tied to the essential services it must provide. It combines the funding floor with an extraordinary recruitment plan for doctors and nurses and identifies digitisation and telemedicine as ways to expand access to care."
+            "it": "La mozione per il Congresso 2025, pubblicata sul sito di Azione il 7 febbraio, propone di legare con una modifica costituzionale il finanziamento minimo del Servizio sanitario nazionale ai livelli essenziali di assistenza. Prevede inoltre un piano straordinario di assunzioni per medici e infermieri e indica digitalizzazione e telemedicina.",
+            "en": "The motion for the 2025 congress, published on Azione’s website on 7 February, proposes a constitutional amendment tying minimum National Health Service funding to the essential services it must provide. It also calls for an extraordinary recruitment plan for doctors and nurses, digitisation and telemedicine."
           },
-          "sources": ["azione-ssn-livelli-assistenza"]
+          "sources": ["azione-ssn-livelli-assistenza", "azioneMotion2025"],
+          "checkedOn": "2026-12-11"
         }
       ]
     },
@@ -6552,10 +6581,10 @@
             "en": "Cut income tax in the second bracket"
           },
           "summary": {
-            "it": "La legge di bilancio 2026 ha ridotto dal 35% al 33% l’aliquota sullo scaglione oltre 28.000 e fino a 50.000 euro. La misura è in vigore. L’estensione fino a 55.000 euro per il 2027 è prevista dal disegno di legge di bilancio in esame.",
-            "en": "The 2026 budget cut the rate on the bracket above €28,000 and up to €50,000 from 35% to 33%. The measure is in force. An extension of the bracket to €55,000 for 2027 is included in the budget bill under consideration."
+            "it": "Dal 1º gennaio 2026 la legge 199/2025 ha ridotto dal 35% al 33% l’aliquota IRPEF sulla quota di reddito oltre 28.000 e fino a 50.000 euro. Il testo iniziale del disegno di legge di bilancio 2027 propone di portare il limite superiore a 55.000 euro per il solo 2027.",
+            "en": "From 1 January 2026, Law 199/2025 cut the personal income tax rate on income above €28,000 and up to €50,000 from 35% to 33%. The initial text of the 2027 budget bill proposes raising the upper threshold to €55,000 for 2027 only."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 4,
             "progress": "fulfilled",
@@ -6572,7 +6601,9 @@
             "budget2026law",
             "budget2026",
             "budget2027text",
-            "budget2027iter"
+            "budget2027iter",
+            "irpefLaw199",
+            "irpefBudget2027Bill"
           ]
         },
         {
@@ -6740,10 +6771,10 @@
             "en": "Implement differentiated regional autonomy"
           },
           "summary": {
-            "it": "La legge 86/2024 ha disciplinato il procedimento. La sentenza 192/2024 della Corte costituzionale ha dichiarato illegittime alcune disposizioni. Nell’ottobre 2026 il Consiglio dei ministri ha approvato gli schemi di intesa e i relativi disegni di legge per Liguria, Lombardia, Piemonte e Veneto, dopo le pre-intese del 2025.",
-            "en": "Law 86/2024 established the procedure and Constitutional Court ruling 192/2024 struck down some provisions. In October 2026 the cabinet approved draft agreements and associated bills for Liguria, Lombardy, Piedmont and Veneto, following 2025 preliminary agreements."
+            "it": "La legge 86/2024 disciplina il procedimento. La sentenza 192/2024 ha dichiarato illegittime alcune disposizioni. Alle pre-intese del 2025 sono seguiti gli schemi preliminari approvati dal Consiglio dei ministri il 18 febbraio 2026. Il 13 ottobre 2026 sono stati approvati gli schemi definitivi e i disegni di legge per Liguria, Lombardia, Piemonte e Veneto. La Camera ha avviato l’esame dei quattro disegni di legge il 4 novembre e il 1º dicembre ha proseguito in commissione l’esame del testo sul Veneto.",
+            "en": "Law 86/2024 sets out the procedure. Constitutional Court ruling 192/2024 struck down some provisions. After the 2025 preliminary agreements, the cabinet approved draft preliminary agreements on 18 February 2026. On 13 October 2026 it approved the final drafts and the bills for Liguria, Lombardy, Piedmont and Veneto. The Chamber began examining all four bills on 4 November, and its committee continued to examine the Veneto bill on 1 December."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 3,
             "progress": "in_progress",
@@ -6765,7 +6796,9 @@
             "govAutonomyCourt",
             "govAutonomyFollowup",
             "govAutonomyPreliminary",
-            "govReview36c1ff321065f1"
+            "govReview36c1ff321065f1",
+            "govAutonomySequence2026",
+            "govAutonomyVenetoDecember"
           ]
         },
         {
