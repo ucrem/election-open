@@ -11473,7 +11473,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p10-v04",
       "status": "implementation",
       "topics": [
@@ -11484,8 +11484,8 @@
         "en": "Support tourism networks and live entertainment"
       },
       "summary": {
-        "it": "La manovra ha rifinanziato il settore lirico-sinfonico e precisato la ripartizione delle risorse per lo spettacolo dal vivo. Il monitoraggio distingue le misure per l’offerta turistica.",
-        "en": "The budget funded opera and orchestras and set distribution rules for live entertainment funds. The tracker separately covers tourism measures."
+        "it": "Il bilancio 2025 disciplina il sostegno alle fondazioni lirico-sinfoniche e il riparto della quota del Fondo nazionale per lo spettacolo dal vivo a loro destinata. Il D.L. 38/2026 ha aggiornato i criteri di quel riparto. Le misure del bilancio 2025 per lo sviluppo dell’offerta turistica seguono procedure distinte.",
+        "en": "The 2025 budget provides support for opera and symphony foundations and sets the rules for allocating their share of the National Fund for Live Performance. Decree-Law 38/2026 updated those allocation criteria. The 2025 budget’s measures for developing tourism follow separate procedures."
       },
       "commitment": {
         "chapter": 10,
@@ -11517,6 +11517,11 @@
           "label": "Atto · L. n. 207/2024",
           "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207",
           "locator": "Art. 1, cc. 502-504"
+        },
+        {
+          "kind": "government",
+          "label": "Camera · D.L. 38/2026, criteri di riparto per le fondazioni lirico-sinfoniche",
+          "url": "https://documenti.camera.it/leg19/dossier/pdf/D26038.pdf#page=54"
         }
       ]
     },
@@ -11526,7 +11531,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p10-v05",
       "status": "implementation",
       "topics": [
@@ -11537,8 +11542,8 @@
         "en": "Support Italy’s participation in major international events"
       },
       "summary": {
-        "it": "L’Italia ha realizzato il proprio padiglione all’Expo di Osaka 2025. Sono state finanziate anche iniziative internazionali per i 2.500 anni di Napoli.",
-        "en": "Italy operated a pavilion at Expo Osaka 2025. International activities celebrating Naples’ 2,500th anniversary also received funding."
+        "it": "L’Italia ha realizzato il proprio padiglione all’Expo di Osaka, concluso il 13 ottobre 2025. Per la promozione internazionale dei 2.500 anni di Napoli, la legge di bilancio 2025 ha autorizzato una spesa di 6 milioni di euro a favore del Ministero degli Esteri.",
+        "en": "Italy built its pavilion at Expo Osaka, which closed on 13 October 2025. To promote Naples’s 2,500th anniversary internationally, the 2025 budget authorised €6 million in spending by the Ministry of Foreign Affairs."
       },
       "commitment": {
         "chapter": 10,
@@ -11565,6 +11570,11 @@
           "kind": "government",
           "label": "Consolato italiano · Padiglione Italia a Osaka",
           "url": "https://consosaka.esteri.it/it/news/dal_consolato/2025/11/giornata-dello-sport-italiano-nel-mondo-e-chiusura-del-padiglione-italia-a-expo-2025-osaka-un-passaggio-di-testimone-verso-milano-cortina-2026/"
+        },
+        {
+          "kind": "government",
+          "label": "Camera · bilancio 2025, autorizzazione di spesa per Napoli",
+          "url": "https://documenti.camera.it/leg19/dossier/testi/ID0011fvol2.htm"
         }
       ]
     },
@@ -11992,7 +12002,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p11-v03",
       "status": "implementation",
       "topics": [
@@ -12003,8 +12013,8 @@
         "en": "Diversify energy supply and strengthen self-sufficiency"
       },
       "summary": {
-        "it": "Sono state adottate misure per la rigassificazione e aggiornato il Piano energia e clima. L’operatività delle rotte di importazione documenta la diversificazione.",
-        "en": "Regasification measures were adopted and the energy and climate plan was updated. Operating import routes provide evidence of diversification."
+        "it": "Il PNIEC aggiornato descrive gli interventi per diversificare le fonti di approvvigionamento del gas e rafforzare la capacità di rigassificazione. La relazione annuale Snam documenta che il nuovo terminale di Ravenna ha immesso 1,72 miliardi di metri cubi nella rete nel 2025. È un volume misurato su una rotta di approvvigionamento.",
+        "en": "The updated energy and climate plan describes measures to diversify gas supplies and increase regasification capacity. Snam’s annual report records that the new Ravenna terminal fed 1.72 billion cubic metres into the network in 2025. This measures the volume supplied through one route."
       },
       "commitment": {
         "chapter": 11,
@@ -12036,6 +12046,11 @@
           "label": "MASE · Piano nazionale integrato per l’energia e il clima",
           "url": "https://www.mase.gov.it/sites/default/files/PNIEC_2024_revfin_01072024%20errata%20corrige%20pulito.pdf",
           "locator": "Scenari sul nucleare"
+        },
+        {
+          "kind": "statistics",
+          "label": "Snam · relazione annuale 2025, volumi di approvvigionamento",
+          "url": "https://www.snam.it/content/dam/snam/pages-attachments-search/en/documenti/bilanci-annuali/2025/annual_report_2025.pdf.coredownload.pdf#page=126"
         }
       ]
     },
@@ -12146,7 +12161,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p11-v06",
       "status": "implementation",
       "topics": [
@@ -12157,8 +12172,8 @@
         "en": "Support the temporary EU cap on gas prices"
       },
       "summary": {
-        "it": "Il Consiglio UE ha adottato a dicembre 2022 il meccanismo temporaneo di correzione del mercato del gas, sostenuto dall’Italia. È un intervento europeo introdotto per la crisi energetica, con validità limitata.",
-        "en": "In December 2022 the EU Council adopted the temporary gas market correction mechanism supported by Italy. It was an EU-level response to the energy crisis with limited duration."
+        "it": "Il Consiglio dell’UE ha adottato il meccanismo europeo di correzione del mercato del gas nel dicembre 2022, con il sostegno dell’Italia. Il regolamento UE 2023/2920 ne ha prorogato l’applicazione fino al 31 gennaio 2025.",
+        "en": "The Council of the EU adopted the European gas market correction mechanism in December 2022 with Italy’s support. EU Regulation 2023/2920 extended its application until 31 January 2025."
       },
       "commitment": {
         "chapter": 11,
@@ -12193,6 +12208,12 @@
           "label": "Consiglio UE · durata del meccanismo di correzione del mercato del gas",
           "url": "https://www.consilium.europa.eu/en/infographics/a-market-mechanism-to-limit-excessive-gas-price-spikes/",
           "kind": "government"
+        },
+        {
+          "kind": "government",
+          "label": "EUR-Lex · proroga del meccanismo di correzione del mercato",
+          "url": "https://eur-lex.europa.eu/legal-content/it/TXT/?uri=CELEX%3A32023R2920",
+          "date": "2023-12-21"
         }
       ]
     },
@@ -12567,7 +12588,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p12-v08",
       "status": "implementation",
       "topics": [
@@ -12578,8 +12599,8 @@
         "en": "Support public transport and sustainable mobility"
       },
       "summary": {
-        "it": "Il Ministero del Lavoro documenta i buoni trasporto effettivamente emessi nel 2023 per gli abbonamenti. La misura era temporanea. Sono state inoltre mantenute sperimentazioni di micromobilità.",
-        "en": "The Ministry of Labour records transport vouchers actually issued in 2023 for season tickets. The measure was temporary. Micromobility trials were also maintained."
+        "it": "Il Bonus trasporti ha sostenuto nel 2023 l’acquisto di abbonamenti al trasporto pubblico locale e ferroviario. A consuntivo il Ministero del Lavoro ha registrato 2.792.906 voucher riscattati, per 142,69 milioni di euro. Il dato riguarda l’utilizzo della misura temporanea.",
+        "en": "The transport bonus helped users buy local public transport and rail passes in 2023. The Ministry of Labour’s final tally recorded 2,792,906 vouchers redeemed, worth €142.69 million. The figures measure use of the temporary scheme."
       },
       "commitment": {
         "chapter": 12,
@@ -12679,7 +12700,7 @@
       "actor": "governo-meloni",
       "actorName": "Governo Meloni",
       "partyIds": [],
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-11",
       "id": "gov-impegno-p13-v02",
       "status": "implementation",
       "topics": [
@@ -12690,8 +12711,8 @@
         "en": "Protect Italian food from imitation and misleading labelling"
       },
       "summary": {
-        "it": "Sono stati rafforzati i controlli sulla tutela agroalimentare e previste certificazioni per la ristorazione italiana all’estero.",
-        "en": "Food-sector protection controls were strengthened and a certification system for Italian restaurants abroad was provided for."
+        "it": "La legge di bilancio 2023 ha autorizzato un aumento del personale del Comando Carabinieri per la tutela agroalimentare. Il rapporto ICQRF documenta separatamente i controlli effettuati nel 2025. La legge sul Made in Italy prevede una certificazione per la ristorazione italiana all’estero.",
+        "en": "The 2023 budget authorised an increase in staffing for the Carabinieri’s agri-food protection command. The ICQRF report separately records the inspections carried out in 2025. The Made in Italy law provides for certification of Italian restaurants abroad."
       },
       "commitment": {
         "chapter": 13,
@@ -12723,6 +12744,16 @@
           "label": "Atto · L. n. 206/2023",
           "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-12-27;206",
           "locator": "art. 34, cc. 1-4"
+        },
+        {
+          "kind": "government",
+          "label": "Camera · tutela della qualità dei prodotti agroalimentari",
+          "url": "https://temi.camera.it/leg19/temi/tutela-della-qualit-dei-prodotti-agroalimentari"
+        },
+        {
+          "kind": "government",
+          "label": "MASAF · rapporto sulle attività ICQRF 2025",
+          "url": "https://www.masaf.gov.it/report_icqrf_2025"
         }
       ]
     },
