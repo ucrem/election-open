@@ -1628,5 +1628,405 @@
     "status": "verified",
     "date": "2026-12-12",
     "recordSha256": "7d9156e6ad940cb07368232085d36879c9c6b89218437c2d12796650244aa4ba"
+  },
+  "campobase-medicina-di-comunita": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1f859e4a0fbd3b6e5e9ca0b73aa0e2a04de2837349e5b570d210b48406c8b6ba"
+  },
+  "fdp-firme-candidature": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "27c20844a07ce33254ce34b3ad174c558afa1f55a6f5aa86f9dd3b16f198d0ea"
+  },
+  "fdp-proteste-confronto-istituzionale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4032e17395dc29d6eba0b1a102a1120aa8fbe71b60e038f5a86fefadd3d34d83"
+  },
+  "freiheitlichen-legge-energia-provinciale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1a5de15cb352f811ccdd56ee7ab4a868a13ee8f05786e0a1da7e08b7444a06ac"
+  },
+  "nm-scuola-docenti-its": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3350803877621f8607ed9baf80990afd6f5ff50bc62d4ab1a6e450b450ef8dd3"
+  },
+  "patto-nord-fotovoltaico": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "866b2f15b4ae410567c919e9ddcb09f52e46d72c3375f6e90fd49709994e3946"
+  },
+  "ppa-mobilita-fvg": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6749e5ee4ebb4a212989db49f5efa565c3fc0e8258fdd5517498967751d8a25a"
+  },
+  "ppn-province-montane": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "96d4e0ce7ec75b5446fb97ae55c7c666e573bec78196ef9d37f9e18c83ed9b10"
+  },
+  "ppn-storia-regionale-scuola": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "27cd8f8cf3154492ff8b68892887225505e89e2b80d7c559225fc9df97cd39a1"
+  },
+  "radicali-salute-mentale-carceri": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3de8a77188c40c809355eacfe7dcfbe541cc4806f9851270a986ff79734117e8"
+  },
+  "rv-agenzia-regionale-acque": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4ba27ae424347da93cd2a93d5344cfdef0ba822d6c9045f829d55d480cc6697a"
+  },
+  "rv-imu-regionale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ddc54e29d25e13e43d19cf66f080ce3b12c62f8c030eb5cd76530127691d3125"
+  },
+  "scn-giovani-its-sicilia": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "cdbc20279c459a847b60d780fec3ab98349b56a53bb591dea52173e5d4c1692a"
+  },
+  "scn-rete-sicilia": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "060748108a13b482b48ee97565ec6b5c38b00f8e878cfeac967d0c0c067ec3a3"
+  },
+  "si-classi-venti-alunni": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "c39c736a9cd8d8e08badcb3753dec0f46bd63ae665ad88ee37afc4207f4e16f9"
+  },
+  "siciliani-liberi-autonomia-statuale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "553c4d18e76e7f32d843c3302962ca3b1fecebbbb2a3b360ecb325c2db2cc555"
+  },
+  "siciliani-liberi-trasporti": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "66c62398d2a5b1af6b8092e71fe3064b985e3673aa27eb6426245143a30b4f7d"
+  },
+  "sinistra-futura-sanita-sicilia": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "f211d8e41e7dbfd57887fc1b703393bc363a00ab639d0738e434dd1fb5b436ba"
+  },
+  "teamk-abbonamento-pendolari": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "135058c29092a755e883fe15b9eb27b8077c6c8dabba46200cddc135ebe5ad45"
+  },
+  "teamk-alloggi-transizione": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "250fc2e96be0eeb98922aa2bee1d6a2ca9733decfaa8287a3cdb6e4c6538443b"
+  },
+  "verdi-bz-ciclabili-inverno": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "326725f82ee18aa3941063432aeeb8f30423a7469e8bcd06695081040190cec4"
+  },
+  "verdi-bz-solare-condomini": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "a0871a3e0e94b9b8054316beeaa17ff2ce6d20c896c6c194f6ab4d92df5c47fb"
+  },
+  "volt-grandi-patrimoni": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6db7ef416829a5ccf0f60d2a7f97c1258706d66f41cea3c50a259e79ce23d5bf"
+  },
+  "volt-riforma-fondiaria": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "c2217fc9fec383280cfb98ccff38a2ebfbb50ac541d49d0d776196eb1c154cb1"
+  },
+  "campobase-impatto-generazionale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "8e4c352ed92c54f5f57f96a2e1d9e46afe38714eadb661b21de5728c0bf82656"
+  },
+  "centro-democratico-federalismo-europeo-2018": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "18a961ebc8f1da21cf652f05152f05578e399a0daab5f4b50d1abe3e95b5d720"
+  },
+  "centro-democratico-ricerca-2018": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "b4102370d83b05f7f18c14568bbdcd14df3f405bb2814533c51f1e8b425676f4"
+  },
+  "centrosinistra-tavolo-abuso-potere": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6476ceb0aa32d86dac719735971b88736994fe5085369f334668079e41218d0e"
+  },
+  "centrosinistra-tavolo-agricoltura": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2262dcd16a267400ea40bba85e4c7a760c5870fde0983c23653be7abbc739829"
+  },
+  "centrosinistra-tavolo-cannabis": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "e6a1d6fb995aec9051b73c64d12a29cc12f4912ce886884819bfbd0f3d6a542f"
+  },
+  "centrosinistra-tavolo-casa": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "72f9bc46120888f14ec29eb2bde024aad95ed03ebe582c3534374598e5715dc4"
+  },
+  "centrosinistra-tavolo-clima-territorio": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "49b8d175599f7acfa1a34dab2368425470062a62b32c74064cf340db6c5a4cd2"
+  },
+  "centrosinistra-tavolo-cultura": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2d768a1ebaa625148474aa2c29c8afb55c6c9478a490c83ed3bc2333077d9063"
+  },
+  "centrosinistra-tavolo-diritti": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "d9f43f6e79058bc2b32553a9207e8e070e8b62d23e351e7a75010a6e6e4041f5"
+  },
+  "centrosinistra-tavolo-energia": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "cd749be265f7dd8b145e5f87d383cd494d9a725ff7506d1bcb1eb7f94da38781"
+  },
+  "centrosinistra-tavolo-industria": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "c29933b22f60e335f16daf9e625e193e2569278485e7e7cb3f4be40ba5a8fadf"
+  },
+  "centrosinistra-tavolo-informazione-ia": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "099f5e73f0e7c752cb8e496d4ce7be1a38d4ed857ffd9f25403ac75ba4ed5796"
+  },
+  "centrosinistra-tavolo-irpef": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "93fcf813caa4a1b709738f3f56e616d8b7addd31ae0b0ecaa1c7eec7de8de2b2"
+  },
+  "centrosinistra-tavolo-lavoro": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4f7968d98409ee19e4cbd3d65cb103ebf9e6fef70bc36c9bf7a2697475bfb808"
+  },
+  "centrosinistra-tavolo-migrazione-cittadinanza": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "827a7d46f43bbd12f974ed75c59bd4bd56e9cfc2ff64c6756c205084867f3f9e"
+  },
+  "centrosinistra-tavolo-palestina-difesa": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6f064911013d2b0a217f5caed1b47b1bf2c34d6afb40682e4b4f7cd9df7f3dcc"
+  },
+  "centrosinistra-tavolo-pensioni-cura": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "200718da85f7cf049cc6d70b249655f0622471d627cce5347353d09cf48c7a4f"
+  },
+  "centrosinistra-tavolo-reddito-minimo": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "501c5fe2b0ed59b325d7628de8f752bef0c8b6488d09e8d11b7acdbc00fad54c"
+  },
+  "centrosinistra-tavolo-regioni-partecipazione": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "f0a89540dcc703d6ea939342d0e340f3dfacb72d11e6bb59fa7149ae1f562602"
+  },
+  "centrosinistra-tavolo-sanita": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4c8d0843e0b9cf126e67160c1478b8518ba97fb7b82f08de10eed0732f5100cf"
+  },
+  "centrosinistra-tavolo-sicurezza-mafie": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "847bf1c7c359a1de1fbfd5975d7c0581942ed5de3d50027e0622832a880b73e4"
+  },
+  "centrosinistra-tavolo-sud-mobilita": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "cdb166f2c5d666efc160f7b7ba1ece21475b1965c63f2b9bf0d14fdbb242727b"
+  },
+  "centrosinistra-tavolo-ucraina": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "b50ddda0ecadb87e3005168778103904af2718c322aba8dd2dd02d48f50261b1"
+  },
+  "centrosinistra-tavolo-universita-scuola": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4a6896d8f90f0ba3185f10342aa0895180d185b5dae57664b3e7b31749e63aa6"
+  },
+  "europeisti-tutela-rider": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ea9d555df04c1eaf126246ca672fcd92b9ea731c2cfdfa701e317eb68f01eba0"
+  },
+  "freiheitlichen-aree-edificabili": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "5a7efdd5a9c61eb733c70fe621db0412d73111197c9f90f64627a2a076708991"
+  },
+  "idv-soppressione-province-2008": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "a3799996a4e639ebec5516a9c2b3874719c7305d59b84bd2de263f11bf183ee4"
+  },
+  "italexit-abolizione-pareggio-bilancio": {
+    "status": "partial",
+    "date": "2026-12-12",
+    "recordSha256": "77648a783d58490cc806b36ca9f95e976a4b723de23300617765e8c35b6db4d6"
+  },
+  "italexit-azzurri-intesa-referendum": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2c8c6105f22f670522c538f9c2a16241b01dc73e685eece2c61c8a13df6986a1"
+  },
+  "italexit-uscita-ue": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ad9b95619ce32d11d6ec95c922f2e4d783d27a7385cef087d5b43e4541556eb8"
+  },
+  "maie-cittadinanza-discendenza": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1f69dd0062e1238bd6ad68fb0057571772132e37c84be94a711ca6e1c7dc7933"
+  },
+  "maie-voto-estero-opt-in": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "d5d27f45070318e4661de05276ec071f2bd439407a5ce61b18890ac63259ccd4"
+  },
+  "moderati-ospedale-pellerina": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "8017169b03216e1427479a5c5852b0bfa099fdd1da2d14b2ef86a5e37c810f8d"
+  },
+  "patt-endoscopia-cavalese": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "5451a766fc071bc47975d51c4ba0cace79b96855c4e89b719135e988a1d8d914"
+  },
+  "patt-interscambio-treno-autobus": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "41cd5be5f5fd2c4075af2e4a93fe10f05855330e12d4facbf3eb197b1b6838f9"
+  },
+  "patt-ospedali-periferici": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "648525c7eba4fd7cb8217541f96d62174128aa350016108e9e2cf1d2e85ed7b7"
+  },
+  "piueuropa-regolamentazione-cannabis": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "b60b0a1c8cea30e0629cbbf6182f9ea9f3a6641488e3a7ea88eeeeaf8a05a47f"
+  },
+  "pli-lavoro-carcere": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "18a3f79110d1b35649d22124bed1c32398c7552eee640b15722dd411dada3473"
+  },
+  "possibile-imposta-grandi-ricchezze": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "41be5ad4da8cbfa57f73b3cc6fd05d3071ed0f3747effb1c3c97bc1fcd32031d"
+  },
+  "pour-autonomie-sicurezza-aosta": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1bd8554c31c82457c92d7318b2d22f972bb613b8ebe678f9c62c6287bd622b10"
+  },
+  "ppa-monitoraggio-pfas-siot": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ec6fca09914115e60109eec2bb054deb23e8dc3c7bca660d6d214379d8b4f22b"
+  },
+  "radicali-abolizione-tassa-etica": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2632aa07e98ede868f2c8b92fcbb3aba9d12aa9cbbd6b89d794954f4999733ec"
+  },
+  "si-dimensionamento-scolastico": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "753df8477a8a83ea94e6d34cf6b856121f98339ba7f2f1658a1a99cf9841069c"
+  },
+  "sicilia-vera-autonomia-filiere": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "287314ac3eb8894f92f48eb272f3efb59c47c58cd4b615b8bdcc7e71cc3811a3"
+  },
+  "solidarieta-parlamentari-e-preferenze-2020": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3c6e9b46871673fab1ce2c6d46a530a8577438470794732a006b58cf0a767fd9"
+  },
+  "stella-alpina-confronto-rappresentanza": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2fba6acd42788f9313411b3fb0ca30360fc06bc78bd5523db03c30f43448c4ff"
+  },
+  "stf-affitti-pensionati": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1fe72851844fdab06626686749e2d16ef91d265f4ebaa9aebe1ce42fc16fe627"
+  },
+  "stf-bilinguismo-servizio-pubblico": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "b93129682fd2bf440ff09f82f2c4acd76a7bda33fb38a933f979c308fb92d8dc"
+  },
+  "svp-gis-affitti-lunghi": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "bb427ebe0b823087b5d04a833142b698d3e02d3e9d0f6b2c83f32b4f84a55bc1"
+  },
+  "svp-prevenzione-violenza": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "5f5ef2aeba68e48c8a65c05662b0a369f0e376cf4f32c054e423512eba3f9381"
+  },
+  "udc-cure-palliative": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "0cfb8e69ff37335111b0b6188c6b2d62418da13e5311450c22ad3d0d6a3efa08"
+  },
+  "udc-minori-social-network": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "55d71bb6dd2315ee91b0e6eba6d48dad2dffdbb9eebdfb7293ed4d58ca78c538"
+  },
+  "usei-cittadinanza-linea-materna-2021": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "c078369340eb2d78f64d55540c7ab4b0d2937b5996d493ff84ddc27c5901e609"
+  },
+  "uv-aosta-ivrea-trasporto-integrato": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ad2207333315c2ba8602e64ce63b185285ba5626614f287244d7a11faa700fc9"
+  },
+  "uv-benessere-psicologico-scuola": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "f1ac13b846a482f30099b58c4bd3a7cad823067785293f35b58a3a9b908eae55"
   }
 }
