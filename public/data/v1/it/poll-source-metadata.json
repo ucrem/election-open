@@ -1373,7 +1373,6 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
-        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1952,6 +1951,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
