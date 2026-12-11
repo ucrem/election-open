@@ -648,7 +648,9 @@ test("government program filters commitments and preserves the evidence link", a
   await noAction.getByRole("button", { name: /Separare le carriere/ }).click();
   const justice = page.getByRole("dialog", { name: /Separare le carriere/ });
   await expect(justice.getByText("Non attuato", { exact: true })).toBeVisible();
-  await expect(justice.getByText(/Nel referendum confermativo/)).toBeVisible();
+  await expect(
+    justice.getByText(/Il referendum del 22–23 marzo 2026 lo ha respinto/),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await chapter.selectOption("");
   await progress.selectOption("");
