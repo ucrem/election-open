@@ -1398,5 +1398,235 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "87615aa3bc42cb17e370290b368d17e28b2930dd8cb35fcf1ccf281baec027e9"
+  },
+  "lega-intese-autonomia-regionale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "fa4422644a214217fc537f612fc864832644ab0835410f8c7af245c004070b27"
+  },
+  "nm-minori-piattaforme-digitali": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "765a3ba4713fbfe8baa5d8f01b2b3f181369d6bf1550e4dd6e886d7f9f5a83a7"
+  },
+  "avs-patrimoniale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1cb7f5560df140c4847342ee1dddaa3707c584c7088837b695645d6ab8d3f08e"
+  },
+  "centrodestra-contributo-noi-moderati": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "237e1cc6227db8f246e2b0db05a19bfa9c18b8059e13dcb6ca84e1990afa6779"
+  },
+  "centrodestra-contributo-noi-moderati-trasporti": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "20b66b8ebc39a1424008384a3cca3e6af7b92fe68458c652deeec10ec12d5ac0"
+  },
+  "centrodestra-manovra-condono-edilizio": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "e4a0942ff94cbb5651e9b5418908cda8653ff2b63eddc52ee95d7cd31605d9d1"
+  },
+  "centrodestra-manovra-crediti-superbonus": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "68d54cf9f61248b4d62a314e1744965217369e634165ff6f924b76ec16ffe433"
+  },
+  "centrodestra-manovra-exit-tax": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "79330738e1972ff7a7d73d009ea046d6ab6f4354556b5754186c66009ce4133a"
+  },
+  "centrodestra-manovra-fisco-banche": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "0c887ec7cea10844b6d2766515890c9062db1223cb60fd4b0f98328cd667742a"
+  },
+  "centrodestra-manovra-pensioni": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "e809bcf4e1c7425c7ccde7419e15dc563f919eb5dcc006f3fe9842b59bdf5cce"
+  },
+  "centrodestra-manovra-strade-sicure": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "850a586d72baed7a33d9a814cfa0beac3f0fd98dd0caa9f1252c0da087216516"
+  },
+  "centrodestra-perimetro-annunciato": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "33cfb080b0b2651b160f74d7dcb15bde697b3444bb61b2469e2f5ed8ea002b26"
+  },
+  "centrodestra-sindaco-sceriffo": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "92ed8a444db7be937491b061ea5617402c3fedc94a5c1a293b6160d4ee414b25"
+  },
+  "centrodestra-tregua-infrastrutture-energetiche": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "475a687466a2eca2cc3d79f4aff65e225acc2f6d756feeaf6ce21e3bf1465241"
+  },
+  "centrosinistra-patrimoniale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3eb763f2c56131ad9a060e6984af59d92f4a2bc56a16bcff5a72e4f055ecdab2"
+  },
+  "demos-fondo-sanita-territoriale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "461ae2ca76b738756bb388e4a4d588097bf0649ab07db6fd47a3ae8c056bc3a9"
+  },
+  "demos-personale-sanitario": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "0e9b26e9859d09e66f0dfdf55e3f02340b9c032070df27f36df78154b24a3484"
+  },
+  "ev-rinnovabili-2035": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6d46a7077187e3717d9de825d947048063a7b4fcac55f9709e5a277877de5216"
+  },
+  "ev-trivellazioni-ruolo-territori": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "24c7771d27b9ea51ba29c6cc351865a50767bb7d1b6a61f54ff74748927f186e"
+  },
+  "fdi-accesso-medicina": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "593e40cff5f2cd6bb4c25fd8415098d370b2a23de8b12db3c7ed7a56b3c9559f"
+  },
+  "fdi-benefici-comunali-minori": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "54a5433b9644c66235f68986b7de0ec3cd006abfb7726480aeb2679919dc2bb7"
+  },
+  "fdi-congedi-manovra-2027": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3c789a18ed64b90be75314ea081977e02e5194699746cebf304dccfae13d5f77"
+  },
+  "fdi-crediti-its-academy": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "493807f34d2d3587a2556be73f0ea69c91b80a5d93581b3c7f4286ab9a012560"
+  },
+  "fdi-nucleare-sostenibile": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "5d12a770d16da67c3360b22e2b88f58bb23a656e55c99f7c98fdaf84d1141024"
+  },
+  "fdi-preferenze-elettorali": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2c6141766ef2deea6e5447fafe459fd69d82441e6f37856031eb0e26767da20c"
+  },
+  "fdi-trasferimento-condannati": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1f837b54702458fc52b7762f78dda6078bffddfac4e5c024298d722955510c7c"
+  },
+  "il-centro-integrazione-europea-ucraina": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "177db7cac492b51aba828f62b7be8d693246efbac0795ed66504c148f99e1b19"
+  },
+  "iv-lista-riformista": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "d34858496762389bdf55d3e3a341b9e0e1de291b94938ff8b74b50c06e7bf450"
+  },
+  "iv-minori-social": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "1ca124c33eae627b2203ed7a5c613a41993f98258e8828b3b181e7803c5696a9"
+  },
+  "iv-start-tax-giovani": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "483803485e6a909eebdcb9afb28223cbbc62cde5188cbaa06a28cd6049173603"
+  },
+  "lega-fondo-genitori-separati": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "5152aaec7de774450bd363cfccaf230245f8319df38fa56afe5b757fe3f51716"
+  },
+  "lega-forfetario": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "6d2cc0b82284acfa0c79cc249985201f5b5aea6886684206b8c27853665cd516"
+  },
+  "m5s-imposta-attivita-finanziarie": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "78f48a6154b15442c2821c6a5fd077af1696b2b30a3da7649f17329602f3f34f"
+  },
+  "m5s-negoziato-ucraina": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "2b1a153d2859eff68e64caeeb632eae9a47c35e6d3875f5de599b8b50b77a340"
+  },
+  "m5s-reddito-2": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "f4b86cb5f16f40d7828b928bb1553e048e4f70c8e1b8ab15d5da6e8214f14f68"
+  },
+  "pd-autorizzazioni-investimenti": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "352766cb3cf7f0892463e81db6194f83dfbe7e54b40047ae646d47df3d3c24fb"
+  },
+  "pd-organici-scuola": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "7b518f88d31fdc08b2c238af9b89630510ce69658d5bd3058a177ad8ee5d8f61"
+  },
+  "pd-patrimoniale": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "26b81f8983732621f0f5afc1c4669b19ef1ede92d7f37f049f599201f87794a8"
+  },
+  "pd-prezzi-acquirente-unico": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "bdc88ab786440089c2411113386611f88a7b9693a6d0b8eca24bbbaea23ac395"
+  },
+  "pd-salario-minimo": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "63073eff6f8e189be76e4c0cd87bfdc1c565ef8533d5f8ad884e00fcbc6cc170"
+  },
+  "pd-sviluppo-aree-interne": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "25e202b66e788f3a0f85d82c5cafcba324ff857a369899533a3e899aed7bde0d"
+  },
+  "pd-trasporti-aree-periferiche": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "4df1fc9fcd19c8c5c141164dade89e195342ac75b4b7a1149a69a2fa7a7fe89f"
+  },
+  "prc-immigrazione-canali-legali": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "ddab924f073ab036c0a2e46683844a346f52eec297e7ad697aebf77de0a2e533"
+  },
+  "prc-imposta-patrimoni": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3a5d0077915e06a9a8e6606a3656c08f3d71a090f8acb6f50fb1d205fe3e2356"
+  },
+  "prc-salario-minimo-12": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "3b3c0f7672911e6022ca2650a1ffc515461c3f47b811453f16726f7677ce1b17"
+  },
+  "scn-competenze-comunali": {
+    "status": "verified",
+    "date": "2026-12-12",
+    "recordSha256": "7d9156e6ad940cb07368232085d36879c9c6b89218437c2d12796650244aa4ba"
   }
 }

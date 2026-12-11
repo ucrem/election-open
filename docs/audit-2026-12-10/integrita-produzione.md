@@ -328,3 +328,17 @@ La PR #59 ha completato 32 primi esami, di cui 31 verificati e uno parziale. Le 
 | CI e interfaccia           | 49 test Vitest e 18 Playwright mirati per desktop e mobile in locale. CI e Preview IT/EN passate                                                                                         |
 
 [CI](https://github.com/ucrem/election-open/actions/runs/48895024167) · [Preview Vercel](https://vercel.com/election-open/election-open/7SE72i7jU8CnBMT2Y2EmXZnYFYVP) · [Deployment](https://vercel.com/election-open/election-open/2FuTCKchMpYQy8fCEkmUZiGLSgaW) · [Manifest in produzione](https://www.electionopen.com/publication/it/3c1703f818b6e686e44705f7ed2a81f6a487c237144cc202f0e045567f68d743/)
+
+### Programmi · proposte nazionali, manovra e contributi alla coalizione
+
+La PR #60 ha completato 46 primi esami. Sei schede IT/EN precisano il massimale mensile del contributo per l’infanzia, la dotazione del fondo per genitori separati, il deposito dell’emendamento sul Superbonus, l’obiettivo espresso come quota elettrica, il riferimento normativo sulle estrazioni e la proposta sui profili digitali protetti. La dashboard pubblica IT/EN mostra 320 schede verificate, cinque parziali, 80 al primo esame e una con fonte originale inaccessibile. [Registro delle schede](../audit-programs/registro.csv) · [PR #60](https://github.com/ucrem/election-open/pull/60)
+
+| Verifica                   | Esito dopo la pubblicazione                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commit applicativo         | `7f399846f5da7661e8e42a6d6854d92f810f61b7`                                                                                                                                |
+| Manifest attivo e rollback | `08f954c976eae0bc714063f036ff6d8f93a23c581e5177f937a0cd539fe7acee` e `3c1703f818b6e686e44705f7ed2a81f6a487c237144cc202f0e045567f68d743`                                   |
+| Staging Supabase           | 406 programmi, 18 impronte, sei schede aggiornate, un documento diverso. Impronte dei sondaggi correnti e storici e input territoriali coincidenti con il rollback        |
+| Dominio pubblico           | 18 SHA-256 ricalcolati e tre download dinamici del rollback riscontrati. Confermati 677 eventi parlamentari, 382 leggi, 76 rilevazioni e il modello `ipf-proportional-v1` |
+| CI e interfaccia           | 49 test Vitest e 18 Playwright mirati per desktop e mobile in locale. CI e Preview IT/EN passate                                                                          |
+
+[CI](https://github.com/ucrem/election-open/actions/runs/48897106143) · [Preview Vercel](https://vercel.com/election-open/election-open/E5TDBTYEgjkWJLScsgvTquq9M3Fj) · [Manifest in produzione](https://www.electionopen.com/publication/it/08f954c976eae0bc714063f036ff6d8f93a23c581e5177f937a0cd539fe7acee/)
