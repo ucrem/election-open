@@ -7,6 +7,10 @@ import { OutboundLink } from "@/components/outbound-link";
 import { Card } from "@/components/ui/card";
 import { formatDate } from "@/lib/date-format";
 import { isLocale, messages } from "@/lib/messages";
+import {
+  municipalProjection,
+  projectionLabel,
+} from "@/lib/municipal-projection";
 import { latestPollsAt } from "@/lib/party-polling";
 import { readProgramCatalog } from "@/lib/program-catalog-server";
 import { publicProgramReview } from "@/lib/program-document-review";
@@ -42,6 +46,9 @@ export default async function DataQualityPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const it = locale === "it";
   const text = messages[locale];
+  const unavailableProfiles = municipalProjection.unattributedGroups
+    .map((group) => projectionLabel(group, text))
+    .join(", ");
   const [active, polling, programs] = await Promise.all([
     activePublication(),
     sitePolling(),
@@ -433,9 +440,27 @@ export default async function DataQualityPage({ params }: Props) {
                   href={`/${locale}/methodology/#map-projection`}
                 >
                   {it
-                    ? "Proiezione territoriale IPF V1 e limiti di accuratezza"
-                    : "Territorial projection IPF V1 and accuracy limits"}
+                    ? "Proiezione territoriale e limiti di accuratezza"
+                    : "Territorial projection and accuracy limits"}
                 </a>
+                {" · "}
+                {municipalProjection.modelVersion}
+                {" · "}
+                {new Intl.NumberFormat(text.snapshotDateFormat).format(
+                  municipalProjection.projectedMunicipalityCount,
+                )}
+                /
+                {new Intl.NumberFormat(text.snapshotDateFormat).format(
+                  municipalProjection.municipalityCount,
+                )}{" "}
+                {it
+                  ? "comuni con base storica comparabile"
+                  : "municipalities with a comparable baseline"}
+                <p>
+                  {text.mapProfileUnavailable}
+                  {" · "}
+                  {unavailableProfiles}
+                </p>
               </li>
               <li>
                 <a

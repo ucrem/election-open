@@ -4,7 +4,12 @@ import type { Messages } from "./messages";
 import { partyProfiles } from "./party-profiles";
 
 type HistoricalResult = { id: string | null; name: string; share: number };
-type ProjectedResult = { id: string; share: number; shares: number[] };
+type ProjectedResult = {
+  id: string | null;
+  share: number | null;
+  shares: (number | null)[];
+  unattributedShare: number;
+};
 
 type AreaResults = {
   projected?: ProjectedResult;
@@ -22,6 +27,9 @@ export type MunicipalArea = AreaResults & {
 export type MunicipalMapData = {
   width: number;
   height: number;
+  modelVersion: string;
+  ballotsSha256: string;
+  geographySha256: string;
   municipalities: MunicipalArea[];
 };
 
@@ -31,6 +39,8 @@ export type MunicipalProjection = {
   baselineCatalog: string;
   ballotsSha256: string;
   geographySha256: string;
+  modelVersion: string;
+  unattributedGroups: string[];
   groups: string[];
   polls: number[];
   targets: number[];

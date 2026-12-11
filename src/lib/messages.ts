@@ -296,7 +296,11 @@ const en = {
   mapResultsSource: "2022 results (Eligendo)",
   mapProjectionMethod: "How the projection works",
   mapProjectionNote:
-    "The model adjusts each municipality’s 2022 list votes so the national totals match the selected poll or average. Futuro Nazionale uses a starting distribution based on Fratelli d’Italia and Lega. The model groups the centre lists and smaller lists. Valle d’Aosta had a single-member contest and has no comparable list vote.",
+    "The model balances the 2022 list votes against the selected national poll or average. For lists without a comparable territorial profile, it shows only the combined unallocated share. All shares use the same denominator. A lead appears when the strongest published list exceeds every other published list and the combined unallocated share. Valle d’Aosta has no comparable list vote.",
+  mapLeaderUndetermined: "Leading list cannot be determined",
+  mapProjectionUncolored: "Leading list undetermined or no 2022 list vote",
+  mapProfileUnavailable: "Territorial profile unavailable",
+  mapUnattributedShare: "Combined unallocated share",
   projectionCentreLists: "Azione, Italia Viva and Il Centro",
   projectionOther: "Other lists (combined)",
   mapLocalProjection: "Projected vote shares",
@@ -633,7 +637,12 @@ const it: typeof en = {
   mapResultsSource: "Risultati 2022 (Eligendo)",
   mapProjectionMethod: "Come si calcola la proiezione",
   mapProjectionNote:
-    "Il modello aggiorna i voti di lista del 2022 di ogni comune per far coincidere i totali nazionali con il sondaggio o la media selezionati. Per Futuro Nazionale la distribuzione iniziale si basa su Fratelli d’Italia e Lega. Il modello raggruppa le liste di centro e quelle minori. In Valle d’Aosta nel 2022 si votava in un collegio uninominale e manca un voto di lista comparabile.",
+    "Il modello riequilibra i voti di lista del 2022 usando il sondaggio o la media nazionale selezionati. Per le liste senza un profilo territoriale comparabile mostra solo la quota complessiva non attribuita. Tutte le quote usano lo stesso denominatore. La mappa indica una prima lista se supera tutte le altre liste pubblicate e l’intera quota non attribuita. In Valle d’Aosta manca un voto di lista comparabile.",
+  mapLeaderUndetermined: "Prima lista non determinabile",
+  mapProjectionUncolored:
+    "Prima lista non determinabile o senza voto di lista nel 2022",
+  mapProfileUnavailable: "Profilo territoriale non disponibile",
+  mapUnattributedShare: "Quota complessiva non attribuita",
   projectionCentreLists: "Azione, Italia Viva e Il Centro",
   projectionOther: "Altre liste (insieme)",
   mapLocalProjection: "Quote di voto proiettate",

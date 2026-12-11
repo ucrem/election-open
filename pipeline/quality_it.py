@@ -10,7 +10,9 @@ from pathlib import Path
 import re
 import zlib
 
-from pipeline.build_municipal_projection import DATA, GROUPS, national_targets
+from pipeline.build_municipal_projection import (
+    DATA, GROUPS, MODEL_VERSION, UNATTRIBUTED_GROUPS, national_targets,
+)
 from pipeline.data_quality import (
     QualityReport, canonical_label, iso_date, percent, positive_integer, valid_total,
 )
@@ -174,15 +176,40 @@ def verify_projection(report, summary, municipalities, historical, boundaries, n
         "projection-targets", "projection", "Projection targets or ballot IDs do not reproduce the national input",
     )
 
+    unavailable = set(summary.get("unattributedGroups", []))
+    has_residual = "modelVersion" in summary
+    if has_residual:
+        report.require(
+            summary["modelVersion"] == MODEL_VERSION
+            and unavailable == set(UNATTRIBUTED_GROUPS)
+            and all(municipalities.get(key) == summary[key] for key in
+                    ("modelVersion", "unattributedGroups", "groups", "targets", "polls",
+                     "asOf", "ballotsSha256", "geographySha256")),
+            "projection-model", "projection", "Projection files disagree on model or inputs",
+        )
+    available_indexes = [index for index, group in enumerate(GROUPS) if group not in unavailable]
+    missing_indexes = [index for index, group in enumerate(GROUPS) if group in unavailable]
+
     def check_result(item, location):
         shares = item["shares"]
+        if len(shares) != len(GROUPS):
+            return report.require(False, "territorial-total", location, "Wrong number of list shares")
+        defined = [shares[index] for index in available_indexes]
+        residual = item.get("unattributedShare", 0)
         valid = report.require(
-            len(shares) == len(GROUPS) and valid_total(shares, PROJECTED_TOLERANCE),
+            all(shares[index] is None for index in missing_indexes)
+            and valid_total([*defined, residual], PROJECTED_TOLERANCE),
             "territorial-total", location, "Missing, invalid or inconsistent projected shares",
         )
-        return valid and report.require(
-            item["id"] in GROUPS and item["share"] == max(shares)
-            and shares[GROUPS.index(item["id"])] == item["share"],
+        if not valid:
+            return False
+        lead = max(defined)
+        clear = not has_residual or (lead > residual and defined.count(lead) == 1)
+        correct = (item["id"] in GROUPS and item["share"] == lead
+                   and shares[GROUPS.index(item["id"])] == lead) if clear else (
+                       item["id"] is None and item["share"] is None)
+        return report.require(
+            correct,
             "territorial-leader", location, "Leading group or share differs from the projection",
         )
 
@@ -221,11 +248,19 @@ def verify_projection(report, summary, municipalities, historical, boundaries, n
             weights_valid = report.require(all(map(positive_integer, weights.values())), "territorial-weights", level, "Missing or invalid historical vote weights")
             checks = [check_result(row["projected"], f"{level} {key}") for key, row in results.items()]
             if weights_valid and all(checks):
-                national_rollups[level] = [
+                rolled = [
                     math.fsum(results[key]["projected"]["shares"][index] * weights[key] for key in results) / sum(weights.values())
-                    for index in range(len(GROUPS))
+                    for index in available_indexes
                 ]
-                error = max(abs(a - b) for a, b in zip(national_rollups[level], summary["targets"], strict=True))
+                targets = [summary["targets"][index] for index in available_indexes]
+                if has_residual:
+                    rolled.append(math.fsum(
+                        results[key]["projected"]["unattributedShare"] * weights[key]
+                        for key in results
+                    ) / sum(weights.values()))
+                    targets.append(sum(summary["targets"][index] for index in missing_indexes))
+                national_rollups[level] = rolled
+                error = max(abs(a - b) for a, b in zip(rolled, targets, strict=True))
                 report.counts[f"{level.title()} maximum national discrepancy (pp)"] = round(error, 7)
                 report.require(error <= 0.00011, "territorial-national-mismatch", level, "Historical-vote-weighted shares do not reproduce the national targets")
 

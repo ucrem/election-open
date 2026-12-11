@@ -59,6 +59,7 @@ const manifestSchema = z.looseObject({
   latestPollPublishedAt: z.iso.date(),
   historicalCutoff: z.iso.date(),
   projectionAsOf: z.iso.date(),
+  projectionModelVersion: z.string().min(1).optional(),
   projectionInput: z.object({
     documentIds: z.array(z.number().int()),
     sha256: digest,

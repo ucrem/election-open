@@ -412,15 +412,21 @@ export default async function MethodologyPage({ params }: Props) {
               <section id="map-projection" className="methodology-detail">
                 <h3>{text.mapProjection}</h3>
                 <p>{copy.projection}</p>
+                <p>{text.mapProjectionNote}</p>
                 <p>
                   {locale === "it"
-                    ? "Le proiezioni comunali sono stime modellistiche. Le rilevazioni usate dal modello sono nazionali. Nel backtest Camera 2018–2022 su 7.771 comuni, il modello in uso ha ottenuto un errore assoluto medio di 5,87 punti percentuali. Con gli stessi due sondaggi pre-elettorali, lo swing uniforme ha ottenuto 3,09 punti. Per le nuove liste gli errori medi sono stati rispettivamente di 5,75 e 1,16 punti. Non disponiamo ancora di intervalli d’incertezza comunali calibrati. Il profilo iniziale di Futuro Nazionale deriva da Fratelli d’Italia e Lega e non è stato valutato in questo backtest."
-                    : "Municipal projections are model estimates. The model uses national surveys. In the 2018–2022 Chamber backtest covering 7,771 municipalities, the current model had a mean absolute error of 5.87 percentage points using the same two pre-election polls as uniform swing, which scored 3.09. For new lists the respective mean errors were 5.75 and 1.16 points. Calibrated municipal uncertainty intervals are not yet available. The starting profile for Futuro Nazionale uses Fratelli d’Italia and Lega and was outside the scope of this backtest."}
+                    ? "Il modello conserva le quote nazionali delle liste senza profilo mediante una distribuzione iniziale proporzionale ai voti validi. Questa ipotesi tecnica incide sulle altre stime perché il riequilibrio usa i totali di tutte le liste. Un profilo costruito con i voti di altri partiti rientra negli scenari di ricerca. Le voci aggregate di lista descrivono il gruppo come definito dai dati, senza stime per ciascuna componente."
+                    : "The model preserves national targets for lists without a territorial profile using a prior proportional to valid votes. This technical assumption affects the other estimates because balancing uses every list’s target. Profiles borrowed from other parties’ votes are research scenarios. Grouped ballot categories have estimates for the group as defined in the data."}
+                </p>
+                <p>
+                  {locale === "it"
+                    ? "Nelle prove retrospettive, l’errore assoluto medio comunale di D è stato di 4,77 punti per le politiche 2018, 2,88 per le politiche 2022 e 3,22 per le europee 2024. Le tre prove usano le rispettive coorti pre-elettorali. Non sono disponibili intervalli d’incertezza comunali calibrati."
+                    : "In the retrospective tests, D’s municipal mean absolute errors were 4.77 percentage points for the 2018 general election, 2.88 for the 2022 general election and 3.22 for the 2024 European election. Each test uses its own pre-election polling cohort. Calibrated municipal uncertainty intervals are unavailable."}
                 </p>
                 <p className="methodology-detail-links">
                   <OutboundLink
                     className="law-link"
-                    href="https://github.com/ucrem/election-open/blob/4ba5cc33afeba77753c8c0d39db2eeb4166c8884/docs/territorial-backtest/README.md"
+                    href="https://github.com/ucrem/election-open/pull/29"
                   >
                     {locale === "it"
                       ? "Risultati del backtest territoriale"
@@ -452,7 +458,8 @@ export default async function MethodologyPage({ params }: Props) {
                       ? "Download archiviato, coorte di lista completa"
                       : "Archived download, complete-list cohort"}{" "}
                     · {municipalProjection.asOf} ·{" "}
-                    {municipalProjection.polls.join(", ")}
+                    {municipalProjection.polls.join(", ")} ·{" "}
+                    {municipalProjection.modelVersion}
                   </li>
                 </ul>
               </section>

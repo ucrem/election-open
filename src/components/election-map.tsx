@@ -98,7 +98,10 @@ export function ElectionMap({
         municipalProjection.fit ? readMunicipalVotes() : undefined,
       ]);
       if (
-        data.municipalities?.length !== municipalProjection.municipalityCount
+        data.municipalities?.length !== municipalProjection.municipalityCount ||
+        data.modelVersion !== municipalProjection.modelVersion ||
+        data.ballotsSha256 !== municipalProjection.ballotsSha256 ||
+        data.geographySha256 !== municipalProjection.geographySha256
       ) {
         throw new Error("Incomplete municipal projection");
       }
@@ -108,6 +111,9 @@ export function ElectionMap({
         if (
           baseline.ballotsSha256 !== municipalProjection.ballotsSha256 ||
           baseline.geographySha256 !== municipalProjection.geographySha256 ||
+          baseline.modelVersion !== municipalProjection.modelVersion ||
+          baseline.unattributedGroups.join() !==
+            municipalProjection.unattributedGroups.join() ||
           baseline.groups.join() !== groups.join() ||
           Object.keys(baseline.municipalities).length !==
             municipalProjection.projectedMunicipalityCount
@@ -120,8 +126,12 @@ export function ElectionMap({
             const row = baseline.municipalities[area.id];
             return {
               ...area,
-              projected: row
-                ? projectedResult(groups, fittedMunicipalVotes(row, fit))
+              projected: row?.[0]
+                ? projectedResult(
+                    groups,
+                    fittedMunicipalVotes(row, fit),
+                    municipalProjection.unattributedGroups,
+                  )
                 : undefined,
             };
           }),
@@ -149,19 +159,25 @@ export function ElectionMap({
         level === "municipalities"
           ? (area as MunicipalArea)
           : municipalProjection[level][area.id];
-      const result = projected ? results?.projected : results?.historical;
+      const projection = projected ? results?.projected : undefined;
+      const result = projected ? projection : results?.historical;
       const leader = observed ? poll?.leader : result;
       const id = observed ? poll?.leader.partyId : result?.id;
       const name = observed
         ? poll?.leader.name
         : projected && id
           ? projectionLabel(id, text)
-          : results?.historical?.name;
+          : projected
+            ? undefined
+            : results?.historical?.name;
       return {
         ...area,
         poll,
-        leader: leader && name ? { name, share: leader.share } : undefined,
-        shares: projected ? results?.projected?.shares : undefined,
+        leader:
+          leader?.share != null && name
+            ? { name, share: leader.share }
+            : undefined,
+        projection,
         alignment: id
           ? (partyProfiles[id]?.alignment ?? electoralLists[id]?.bloc)
           : undefined,
@@ -192,7 +208,11 @@ export function ElectionMap({
   const viewBox = center
     ? `${center[0] - focusWidth / 2} ${center[1] - focusWidth / 2} ${focusWidth} ${focusWidth}`
     : `0 0 ${width} ${height}`;
-  const coverage = ready ? areas.filter((area) => area.leader).length : 0;
+  const coverage = ready
+    ? areas.filter((area) => (projected ? area.projection : area.leader)).length
+    : 0;
+  const missingLabel = (area: (typeof areas)[number]) =>
+    area.projection ? text.mapLeaderUndetermined : noData;
   const legend = new Set(
     areas.map((area) =>
       area.leader ? (area.alignment ?? "other") : "unavailable",
@@ -224,12 +244,12 @@ export function ElectionMap({
         )
         .sort()
     : [];
-  const projectedShares = selected?.shares
+  const projectedShares = selected?.projection?.shares
     ?.map((share, index) => ({
       share,
       group: municipalProjection.groups[index],
     }))
-    .sort((a, b) => b.share - a.share);
+    .sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 
   return (
     <section className="map-panel" aria-labelledby="map-title">
@@ -353,7 +373,10 @@ export function ElectionMap({
                         aria-hidden="true"
                       />
                       {key === "unavailable"
-                        ? noData
+                        ? projected &&
+                          areas.some((area) => area.projection && !area.leader)
+                          ? text.mapProjectionUncolored
+                          : noData
                         : key === "other"
                           ? text.mapOtherList
                           : text.partyAlignment[key]}
@@ -440,7 +463,7 @@ export function ElectionMap({
                   <title>
                     {area.leader
                       ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
-                      : `${area.name} · ${noData}`}
+                      : `${area.name} · ${missingLabel(area)}`}
                   </title>
                 </path>
               ))}
@@ -553,7 +576,7 @@ export function ElectionMap({
               {municipal && `${selected.name} · `}
               {selected.leader
                 ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)}`
-                : noData}
+                : missingLabel(selected)}
             </p>
           )}
           {poll && (
@@ -596,9 +619,21 @@ export function ElectionMap({
               {projectedShares.map(({ group, share }) => (
                 <div key={group}>
                   <dt>{projectionLabel(group, text)}</dt>
-                  <dd>{format.format(share / 100)}</dd>
+                  <dd>
+                    {share === null
+                      ? text.mapProfileUnavailable
+                      : format.format(share / 100)}
+                  </dd>
                 </div>
               ))}
+              <div>
+                <dt>{text.mapUnattributedShare}</dt>
+                <dd>
+                  {format.format(
+                    (selected?.projection?.unattributedShare ?? 0) / 100,
+                  )}
+                </dd>
+              </div>
             </dl>
           </details>
         )}
