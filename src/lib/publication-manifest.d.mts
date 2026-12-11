@@ -19,7 +19,7 @@ export function publicationManifest(args: {
     polls: { publishedAt: string; documentId: number }[];
   };
   history: { polls: { publishedAt: string; documentId: number }[] };
-  projection: { asOf: string; polls: number[] };
+  projection: { asOf: string; polls: number[]; modelVersion?: string };
   hashes: Record<string, string>;
   generatedAt: string;
   commit: string | null | undefined;
@@ -37,6 +37,7 @@ export function publicationManifest(args: {
   latestPollPublishedAt: string;
   historicalCutoff: string;
   projectionAsOf: string;
+  projectionModelVersion?: string;
   projectionInput: { documentIds: number[]; sha256: string };
   dependencies: Record<string, string[]>;
   sha256: Record<string, string>;

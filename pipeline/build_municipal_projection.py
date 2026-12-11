@@ -32,6 +32,7 @@ SUMMARY = DATA / "municipal-projection-summary.json"
 BASELINE = DATA / "municipal-votes-2022.json"
 MUNICIPALITIES = "Com01012026_g/Com01012026_g_WGS84"
 PROJECTION_OPTIONS = json.loads((ROOT / "data/it/projection-groups.json").read_bytes())["centre-lists"]
+MODEL_VERSION = json.loads((ROOT / "data/it/territorial-projection-model.json").read_bytes())["version"]
 WINDOW_DAYS = 21
 GEOMETRY_SCALE = 4
 OTHER = "other"
@@ -52,6 +53,8 @@ LIST_GROUPS_2022 = {
     "+EUROPA": EUROPE,
 }
 GROUPS = (*LIST_GROUPS_2022.values(), NEW_PARTY, OTHER)
+HISTORICAL_GROUPS = {*LIST_GROUPS_2022.values(), OTHER}
+UNATTRIBUTED_GROUPS = tuple(group for group in GROUPS if group not in HISTORICAL_GROUPS)
 
 
 def poll_group(result, fieldwork_end=None):
@@ -94,6 +97,11 @@ def national_targets(snapshot):
     return as_of, sorted(poll["documentId"] for poll, _ in latest.values()), weighted / weighted.sum()
 
 
+def proportional_seed(history, turnout, targets):
+    """Keep the original prior's total mass and allocate it by valid votes."""
+    return history + (turnout / turnout.mean())[:, None] * targets
+
+
 def fit_projection(seed, turnout, targets):
     """Keep local vote totals fixed and match vote-weighted national targets."""
     allocation = seed.copy()
@@ -103,7 +111,10 @@ def fit_projection(seed, turnout, targets):
             column_totals, allocation.sum(axis=0),
             out=np.zeros_like(column_totals), where=column_totals > 0,
         )
-        allocation *= (turnout / allocation.sum(axis=1))[:, None]
+        allocation *= np.divide(
+            turnout, allocation.sum(axis=1),
+            out=np.zeros(len(turnout)), where=turnout > 0,
+        )[:, None]
         if np.max(np.abs(allocation.sum(axis=0) - column_totals)) < 0.01:
             return allocation
     raise ValueError("The projection did not match the national targets")
@@ -121,11 +132,26 @@ def leading_result(votes):
 
 def projected_result(counts):
     total = counts.sum()
-    index = int(counts.argmax())
+    shares = [round(100 * float(count / total), 4) for count in counts]
+    unattributed = round(100 * float(sum(
+        count for group, count in zip(GROUPS, counts, strict=True)
+        if group in UNATTRIBUTED_GROUPS
+    ) / total), 4)
+    for index, group in enumerate(GROUPS):
+        if group in UNATTRIBUTED_GROUPS:
+            shares[index] = None
+    ranked = sorted(
+        ((index, share) for index, share in enumerate(shares) if share is not None),
+        key=lambda item: item[1], reverse=True,
+    )
+    index, share = ranked[0]
+    # Require a unique leader even if one unavailable list had the full residual.
+    clear = share > unattributed and all(share > value for _, value in ranked[1:])
     return {
-        "id": GROUPS[index],
-        "share": round(100 * float(counts[index] / total), 4),
-        "shares": [round(100 * float(count / total), 4) for count in counts],
+        "id": GROUPS[index] if clear else None,
+        "share": share if clear else None,
+        "shares": shares,
+        "unattributedShare": unattributed,
     }
 
 
@@ -162,7 +188,6 @@ def grouped_votes(votes):
     grouped = Counter()
     for name, count in votes.items():
         grouped[LIST_GROUPS_2022.get(name, OTHER)] += count
-    grouped[NEW_PARTY] = (grouped["it-ir-04"] + grouped["it-ir-41"]) / 2
     return [grouped[group] for group in GROUPS]
 
 
@@ -171,6 +196,8 @@ def write_baseline(election, archive, geography, check=False):
     content = {
         "ballotsSha256": sha256(election).hexdigest(),
         "geographySha256": sha256(archive).hexdigest(),
+        "modelVersion": MODEL_VERSION,
+        "unattributedGroups": list(UNATTRIBUTED_GROUPS),
         "groups": list(GROUPS),
         "areas": [
             [area["id"], area["provinceId"]]
@@ -200,15 +227,10 @@ def build(election, archive, geography, snapshot):
     if len(matched) != len(municipal_votes):
         raise ValueError("The municipal geometries do not match the election import")
 
-    seed = []
-    turnout = []
-    for area in matched:
-        votes = municipal_votes[area["id"]]
-        turnout.append(votes.total())
-        # A weak national prior keeps a historical zero from being treated as impossible.
-        seed.append(np.array(grouped_votes(votes)) + targets)
-
-    fitted = fit_projection(np.array(seed), np.array(turnout), targets)
+    votes = [municipal_votes[area["id"]] for area in matched]
+    turnout = np.array([ballot.total() for ballot in votes])
+    history = np.array([grouped_votes(ballot) for ballot in votes])
+    fitted = fit_projection(proportional_seed(history, turnout, targets), turnout, targets)
     projections = {"regions": defaultdict(lambda: np.zeros(len(GROUPS))),
                    "provinces": defaultdict(lambda: np.zeros(len(GROUPS)))}
     for area, counts in zip(matched, fitted, strict=True):
@@ -219,6 +241,8 @@ def build(election, archive, geography, snapshot):
 
     return {
         "schemaVersion": 1,
+        "modelVersion": MODEL_VERSION,
+        "unattributedGroups": list(UNATTRIBUTED_GROUPS),
         "asOf": as_of,
         "baselineDate": "2022-09-25",
         "baselineCatalog": ELECTION_CATALOG,
@@ -295,6 +319,11 @@ def main():
         return
     result = build(election, archive, geography, snapshot)
     municipalities = {key: result.pop(key) for key in ("width", "height", "municipalities")}
+    municipalities.update({
+        key: result[key] for key in
+        ("schemaVersion", "modelVersion", "unattributedGroups", "asOf",
+         "groups", "polls", "targets", "ballotsSha256", "geographySha256")
+    })
     for path, data in ((SUMMARY, result), (OUTPUT, municipalities)):
         content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
         if args.check:
