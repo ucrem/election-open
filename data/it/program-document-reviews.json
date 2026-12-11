@@ -175,9 +175,9 @@
     "recordSha256": "b2723135e0988c444b3b95c3ea5f4b9f226e4bbea1b11e31de9e35bd2fc92596"
   },
   "gov-impegno-filiera-tecnica": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "3e6df7b433b1decb9bfb578ad27a0929b4b780b35775aa99204821254f9c28ba"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "bfe97690217a6e09571392e8e54b1cc76a78d456b3ada1bf6580a95c6f9a0743"
   },
   "gov-impegno-flussi-lavoro": {
     "status": "verified",
@@ -185,9 +185,9 @@
     "recordSha256": "112e029d1185f4c09ebe54be18503a2a893f05c1dd6af765aa926d63d172a9fa"
   },
   "gov-impegno-forfetario": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "63e68d472c02bbfd1de2cbfb2aa1b9c23bfae52b2c3e3d03ca3a773254145209"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "3804340e9e6572363b6a1a984a46638127b402d07f42b9cdba38402490a8c69b"
   },
   "gov-impegno-impatto-generazionale": {
     "status": "verified",
@@ -220,9 +220,29 @@
     "recordSha256": "9629dfeb494f0b49536e2c16cbea02582de6e93cc5bf8f496ead3c10ca932e3f"
   },
   "gov-impegno-p01-v07": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "0d782334f0d179f7c03fef1cc9c4026bfae6b3f465fcf0ec570883dd2236b18c"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "81121afb8e05a0692c84af38bbaba47c5c00faa8c81a023ad051c1e8dfad93ce"
+  },
+  "gov-impegno-p03-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "78c66b7d37dd559ba54326c2ce041b9c6d2a2d811587a72dd2c523b4fd115f81"
+  },
+  "gov-impegno-p03-v08": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9a2f0eda7bc930a364ea3e2851cc4ef1c7fd677c5204fdf36e100a24ebd732fb"
+  },
+  "gov-impegno-p03-v09": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "6c183e7c325627ac192ddf26a2e40a6fa7080c0345fe89c35b44734914602f11"
+  },
+  "gov-impegno-p04-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "4f6bf23e6eb57ac75d337cf923c1e553a38290fb5632e805391f641dd0572711"
   },
   "gov-impegno-p04-v06": {
     "status": "verified",
@@ -243,6 +263,16 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "2e9ac5b612f1e13842c20ebdf6649834bc2e930b301552d55da816e817ab58da"
+  },
+  "gov-impegno-p05-v03": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "2946551c6f4c6319b075f6d08a67e947f668791e84de07b3404ee5949f59b660"
+  },
+  "gov-impegno-p05-v07": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "39ea229cda01cdb4020bf2a27e10f36af07c2c76cc177a4e3da18a9622ffd2eb"
   },
   "it-2022-list-10": {
     "status": "verified",
@@ -400,9 +430,9 @@
     "recordSha256": "ff7639f8b7cf616878c92e1159fde71fb2d4515a3ff354deabb83c802d2e16e7"
   },
   "lega-riduzione-canone-rai": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "b8cbe496e300a24f5eb773c8676f1dfe64cc3766a2baf5a2f26b5512f0a70c29"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "302d0638d6f1592dc873cbe436a7ab7c945d8ee81f65d28e9c01fc2633c7194d"
   },
   "m5s-agricoltura-filiere-corte": {
     "status": "verified",
