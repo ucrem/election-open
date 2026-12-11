@@ -1,7 +1,7 @@
 {
   "accordo-centrodestra-2022": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "baf377ca3dbd76c01b4dedec065c308caa431ead8f14280eb22893464e440aa3"
   },
   "ap-piano-energia-europeo": {
@@ -10,8 +10,8 @@
     "recordSha256": "2b03ce08f2c6fcd1fef36405b176540fb990485771de7490bb253fecd2be9b62"
   },
   "ap-quoziente-familiare": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "53100122a5abab932e97cc824db5d16f69bb9e19113da669b859e4ff9b4a3b52"
   },
   "avs-affitti": {
@@ -25,9 +25,9 @@
     "recordSha256": "c55b9d2f4fed51e19c49702f50273c430457cff55632e09feb43b0a7b29a843b"
   },
   "avs-difesa-comune": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "eb48531a9e439ca1f616965a8fc4bceb3179c1630d508ab9dc1f16a712110930"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "6003c3d61e062e7a7b7b8136bdc2d2266806c15d288c278ddb9a9e87ff5b3a46"
   },
   "avs-fotovoltaico": {
     "status": "verified",
@@ -74,6 +74,31 @@
     "date": "2026-12-11",
     "recordSha256": "157c77685341814b4bf35179a6f7060c87a3e8f5ced000da8bcd4115225681a8"
   },
+  "centrodestra-manovra-affitti-giovani": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "8ff8b8c46dbe1f39b6768c7dcf6bc80c7e69fbfe45501f81280932f89c86da89"
+  },
+  "centrodestra-manovra-assunzioni": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "94f9add4137266c1e6aa31c29dbb9542e8c576086020bf9eea8b69a637b4baf7"
+  },
+  "centrodestra-manovra-congedi": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "6d5beb8a9ba3a1e4bdedb92bbd031fb0cfedabb6a95cb5cd4800a78196d71b57"
+  },
+  "centrodestra-manovra-sanita": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "e85eca175849ffa0e315b03057159a0773fa6743f5c09180f6f96785c69d35aa"
+  },
+  "centrodestra-manovra-spettacolo-cultura": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "f0bb4fcad50b802c61e4713c206520465bc5ee2a93f7fef7d1de9796f0384fe4"
+  },
   "centrosinistra-cedolare": {
     "status": "verified",
     "date": "2026-12-10",
@@ -105,13 +130,13 @@
     "recordSha256": "1fda6b1b560847af0537f339a1a4c98bcc277f7d64578dcfbe7f02da8a88eb22"
   },
   "dc-efficienza-energetica": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "4e58c9b717458a7c4d73a3ef999fec154a35fd694c554a4d80bd94beec520852"
   },
   "dc-rigenerazione-urbana": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "ad48153b2f133a1bb36dd8fd5f24a5d611abf6939c0ac11d1d2b3f65de4a0e3d"
   },
   "fi-biocarburanti": {
@@ -184,6 +209,11 @@
     "date": "2026-12-11",
     "recordSha256": "1931775477e964effb41781b01e686f98034e9ab3df36fd7fb32a7e5585575cf"
   },
+  "gov-00-programma": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "4c78c649405338bffd53c0f9451fa792ca7d6c32aed8b73ebb1d54ba882dcf64"
+  },
   "gov-adi": {
     "status": "verified",
     "date": "2026-12-11",
@@ -198,6 +228,11 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "795f5837f30eb98f01f58c8394887a1e0d1c05559ddae93f44327c8a1dec3869"
+  },
+  "gov-contrasto-caporalato": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "848578ed6e91ad87c56db6b0596c5d8baa7255b866a01cc6dfe6b8b209db752d"
   },
   "gov-forfetario-2027": {
     "status": "verified",
@@ -219,6 +254,16 @@
     "date": "2026-12-11",
     "recordSha256": "4b7d896bbebd02ac5e3e765ced97d98ae895149356b9031b13290b0b8e4ff1a4"
   },
+  "gov-impegno-buono-scuola": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "5acb2379b9e2a1a23df34837bbc655e6452ceeb369014f9bdad6dab7d78005df"
+  },
+  "gov-impegno-caporalato": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "6cc6c81f1b3c563dc5e64ed790126fe00d3a9504d7d16cca3524b0c90bae5b3e"
+  },
   "gov-impegno-codice-appalti": {
     "status": "verified",
     "date": "2026-12-10",
@@ -238,6 +283,11 @@
     "status": "verified",
     "date": "2026-12-10",
     "recordSha256": "013aa5e5ac098690a53d31fb96fa7203a32ebea78ade8ee546a336b123e442dd"
+  },
+  "gov-impegno-dissesto-idrogeologico": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "269c3ca911edb13b62c5cf689510dba785513643251cde1f1a3174a8ace23e04"
   },
   "gov-impegno-elezione-presidente-repubblica": {
     "status": "partial",
@@ -283,6 +333,11 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "6da0355131c321a5a593808eb3c9ea732349f79bd36d5c24fd438f87ae242ad2"
+  },
+  "gov-impegno-occupazione-stabile": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9e18d6920b96ccb8f4893d8beba79f90318588b76ebc22408c6b3d4810eccd92"
   },
   "gov-impegno-p01-v05": {
     "status": "verified",
@@ -349,6 +404,36 @@
     "date": "2026-12-11",
     "recordSha256": "39ea229cda01cdb4020bf2a27e10f36af07c2c76cc177a4e3da18a9622ffd2eb"
   },
+  "gov-impegno-p13-v03": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "0acb0323fd82845c2df68ae62d6a6908dc933e246f6d63bf100677e5969d39b6"
+  },
+  "gov-impegno-p13-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "804db16f5efb4240312ca61392642c34f7938c363d18a8edc4ae7ccc490a928a"
+  },
+  "gov-impegno-p13-v06": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "cf43e34b0c2d9a22adb9597053aad9504f2263c0ae8e7de44cf5a2c061d2e021"
+  },
+  "gov-impegno-p13-v07": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9d9c5535c734eb09ec6da7bc0b22f8c1b03c761b8348e6397b77dd48e6638034"
+  },
+  "gov-impegno-p13-v08": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b386975eb9b2d38bb4653aead9da911d56410866829db57dd6bc42334d82baa2"
+  },
+  "gov-impegno-p13-v11": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "30106d0cfd70d278de4e70e9d794d89eaec0a862387cfe3696cd10daf7006fbf"
+  },
   "gov-impegno-piano-famiglia": {
     "status": "verified",
     "date": "2026-12-11",
@@ -357,7 +442,12 @@
   "gov-impegno-piu-impresa": {
     "status": "verified",
     "date": "2026-12-11",
-    "recordSha256": "8d722ff7217c438890c6f1df7f8c3cc2d54adb8d151933390699881b1406bfa7"
+    "recordSha256": "b16ea75dabb5ea37d25e6e9bab9bfbddbb93ff4ed8ebe73be64c56cc6aec0114"
+  },
+  "gov-impegno-ponte-stretto": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "3c96755b720f9149855163d5718419866721960cc85eb0b4722c556d9cc7d090"
   },
   "gov-impegno-reddito-cittadinanza": {
     "status": "verified",
@@ -368,6 +458,16 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "42957a93809a229b986abd1ec1cfebfb8f6bd0b6411f297f84815f07db0aff09"
+  },
+  "gov-impegno-ucraina": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9af28a3faf7bc5980b7b24d22014f1ecf599b4331d79b4a90b26c2122ad6c5af"
+  },
+  "gov-incentivi-occupazione": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b19a2d506e380bc83addb3be58c5fae23358ea7cdab79d03caaceeed284b2ba8"
   },
   "gov-irpef-soglia-2027": {
     "status": "verified",
@@ -408,6 +508,11 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "9e32558213a8310405a50eb33b3acb196a3bb60fc21699dabd0c3ec42785952f"
+  },
+  "gov-salario-giusto": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "193c92e7f638659f5023e6de543b6a35df2ae5b875eff73b6b9b76b2157f32e5"
   },
   "gov-sfl": {
     "status": "verified",
@@ -574,10 +679,30 @@
     "date": "2026-12-10",
     "recordSha256": "ff7639f8b7cf616878c92e1159fde71fb2d4515a3ff354deabb83c802d2e16e7"
   },
+  "lega-cartelle": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "372d8fa65d540b0766e9afdecd3cc34148f31c927c950481d6affff44bfc9392"
+  },
+  "lega-ires-banche": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "ec7834bcbfb67ddbe184b0d5638bd0640a94ff07c29aabcb91724f733b97a1eb"
+  },
+  "lega-quota-64": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "fc3b4072bd7567a1934db83fa3251b1af05508d4ca0d12f6234a1ab949f82918"
+  },
   "lega-riduzione-canone-rai": {
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "302d0638d6f1592dc873cbe436a7ab7c945d8ee81f65d28e9c01fc2633c7194d"
+  },
+  "lega-strade-sicure": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "115047713b21f247740ddd08cb342cb4db84d037560ac58446d7e703bb3adfea"
   },
   "m5s-agricoltura-filiere-corte": {
     "status": "verified",
@@ -655,9 +780,9 @@
     "recordSha256": "ea9369338e7cc91c9370119baf9a2df36ac0a1359b746963e6e27e50fc5a9379"
   },
   "pd-fondo-affitto": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "9b621ad029ea63238cfc6f4dac7dba5dcd3e76e7228e995458864f49d265c718"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "96d2d65eec7bf09bd67796ed3dffdb0beb76040252b3c576c52b0c8afd7a527f"
   },
   "pd-sanita-pubblica": {
     "status": "verified",
@@ -665,8 +790,8 @@
     "recordSha256": "2749aeec8f18992c2b79a772b2d817b945cd6c71a01a05206252cd3ffb66c8fd"
   },
   "piueuropa-veto-europeo": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "865b1cf101e4eb3b8d9b317dff5192476f8baa8a7839ef91887d749c5bff8913"
   },
   "piueuropa-voto-fuorisede": {
@@ -675,18 +800,18 @@
     "recordSha256": "7fc57ee091e540c1732bc6d743205caed3cf77f63ec3e8c66b16c7537531579b"
   },
   "pld-ai-impresa": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "31bfd8f3eec32148c29cf73e7df45cfb91a71a0c6a2906535b9b1ae54bd3efca"
   },
   "pld-riforma-irap": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "90f308db8a556ca7e59cca7381829f3efedb4dcd7de4f58a5fbb7bf9f5bba766"
   },
   "possibile-salario-minimo": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "011d78040a095343f48be50355d3d2124fb3eaad8a97d85fcfcb4abd4688ffc3"
   },
   "psi-acconti-fiscali": {
