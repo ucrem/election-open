@@ -50,9 +50,9 @@
     "recordSha256": "454f3bc5f3a737da1dc7c131283f25d2fe0a1102c53c19b0607ffc2c6fed2b04"
   },
   "azione-difesa-comune": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "2eaf75571830ee81ac77577def2f338a5ad970bfb45531cc227442e2c7d59f50"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "e91e7171fe9cac25cc9e0715346390146abb87311d19acf68b02fd2cf507d460"
   },
   "azione-il-centro": {
     "status": "verified",
@@ -60,9 +60,9 @@
     "recordSha256": "9ba16739acb925294064a8f75b5380141fd32cb30ac7d02207534763a440386a"
   },
   "azione-nucleare-bollette": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "46bc8a8b3d2b4bfac8cf7d76a6d4476d635e7734680aad71f53e79d9018410be"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "69506b1d727668ba1c3938c77bfb9208a97c9b7eb541e1a885992983dd4cd1a3"
   },
   "azione-primo-soccorso": {
     "status": "verified",
@@ -70,9 +70,9 @@
     "recordSha256": "85fb1ba74a351dd86f01284b0751fe027be740283a72cecb37d10dd19faec24f"
   },
   "azione-ssn-livelli-assistenza": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "312bb390dd0645c07509357410a3117a78866de6a371e3ac18c4c3476369cc91"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "157c77685341814b4bf35179a6f7060c87a3e8f5ced000da8bcd4115225681a8"
   },
   "centrosinistra-cedolare": {
     "status": "verified",
@@ -145,9 +145,9 @@
     "recordSha256": "107ed8296689a5b818050990f34579f4cc322e690cfe8f3bc010d4edcdc4caaf"
   },
   "gov-impegno-autonomia-differenziata": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "4b58cb7867c90dbafa2db4d177b16d63c6ddd575aa8320eb294b7a37b9c0f762"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "4b7d896bbebd02ac5e3e765ced97d98ae895149356b9031b13290b0b8e4ff1a4"
   },
   "gov-impegno-codice-appalti": {
     "status": "verified",
@@ -195,9 +195,9 @@
     "recordSha256": "12347969532234ccf15fac3f81dc6f464caa436629986e97c4bc91aa15e25a83"
   },
   "gov-impegno-irpef": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "56f931ea2e8c0bd4dd66ed362fca80510e9c5e459c19fa60bb9069c57ab92f31"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "43cf0aafc37752b9f51fc8113e40405dc55b3a242cd9fbce8b5a8465fdc8137f"
   },
   "gov-impegno-liste-attesa": {
     "status": "verified",
