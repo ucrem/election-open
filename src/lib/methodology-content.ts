@@ -63,7 +63,7 @@ const en = {
   trendsCoverage:
     "The pollster comparison shows individual survey figures, with their dates. The monthly chart counts published reports in the 12-month archive. Its first and last months may be partial.",
   projection:
-    "The projection starts from municipal list votes in 2022 and adjusts the local profiles to the national polling view selected on the homepage. It weights every selected poll by sample size, groups lists for which a common territorial baseline is available, and retains other lists in a residual category. It preserves 2022 municipal vote totals as weights. Regions and provinces aggregate the fitted municipal totals. The colour represents the political orientation of the leading list.",
+    "The projection starts from municipal list votes in 2022. It adds a small national prior weighted by each municipality’s valid votes, then balances the local vote totals with the national targets selected on the homepage. Provincial and regional estimates sum the fitted counts of the municipalities with comparable results.",
   territorial:
     "This view uses directly published local polls where available. Each area uses the most recent eligible local survey and shows its fieldwork dates. Grey areas have no poll in the selected geographic level.",
   results:
@@ -157,7 +157,7 @@ const it: typeof en = {
   trendsCoverage:
     "Il confronto fra istituti riporta i valori e le date delle singole rilevazioni. Il grafico mensile conta i rapporti pubblicati nell’archivio dei 12 mesi. Il primo e l’ultimo mese possono essere parziali.",
   projection:
-    "La stima parte dai voti di lista nei comuni nel 2022 e adatta i profili locali alla base nazionale selezionata in Home. Il modello pondera ogni rilevazione selezionata per campione, raggruppa le liste per cui è disponibile una base territoriale comune e conserva le altre nel residuo. Mantiene come pesi i totali dei voti comunali del 2022. Province e regioni aggregano le stime comunali. Il colore rappresenta l’orientamento della lista in testa.",
+    "La stima parte dai voti di lista nei comuni nel 2022. Aggiunge un piccolo contributo iniziale nazionale in proporzione ai voti validi di ciascun comune, poi riequilibra i totali locali con le quote nazionali selezionate in Home. Le stime provinciali e regionali sommano i voti stimati dei comuni con risultati comparabili.",
   territorial:
     "Questa vista usa i sondaggi locali pubblicati, dove disponibili. Ogni area mostra la rilevazione locale più recente disponibile con le date delle interviste. Le aree grigie sono prive di rilevazioni per il livello geografico selezionato.",
   results:

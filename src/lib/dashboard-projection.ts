@@ -8,10 +8,20 @@ import type { Survey } from "./party-polling";
 import {
   fittedMunicipalVotes,
   projectedResult,
+  projectionSeedVote,
   type ProjectionFit,
 } from "./projection-fit";
 
 const { groups, municipalities } = baseline;
+if (
+  baseline.modelVersion !== municipalProjection.modelVersion ||
+  baseline.unattributedGroups.join() !==
+    municipalProjection.unattributedGroups.join()
+) {
+  throw new Error(
+    "The projection baseline was generated with a different model",
+  );
+}
 const centre = "centre-lists";
 const other = "other";
 const groupIndexes = new Map(groups.map((group, index) => [group, index]));
@@ -64,8 +74,18 @@ function projectionTargets(polls: readonly Survey[]) {
 function fitNationalTotals(targets: number[], rows: number[][]): ProjectionFit {
   const turnout = rows.reduce((sum, row) => sum + row[0], 0);
   const desired = targets.map((target) => target * turnout);
-  const factors = targets.map((target) => Number(target > 0));
-  const fit = { targets, factors };
+  const meanValidVotes = turnout / rows.length;
+  const factors = targets.map((target, index) =>
+    target > 0
+      ? desired[index] /
+        rows.reduce(
+          (sum, row) =>
+            sum + projectionSeedVote(row, index, target, meanValidVotes),
+          0,
+        )
+      : 0,
+  );
+  const fit = { targets, factors, meanValidVotes };
   for (let iteration = 0; iteration < 500; iteration += 1) {
     const totals = groups.map(() => 0);
     for (const row of rows) {
@@ -124,7 +144,11 @@ export function dashboardProjection(
         id,
         {
           historical: municipalProjection[level][id]?.historical,
-          projected: projectedResult(groups, votes),
+          projected: projectedResult(
+            groups,
+            votes,
+            baseline.unattributedGroups,
+          ),
         },
       ]),
     );

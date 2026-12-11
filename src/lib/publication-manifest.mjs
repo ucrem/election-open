@@ -153,6 +153,9 @@ export function publicationManifest({
     latestPollPublishedAt: cutoff,
     historicalCutoff,
     projectionAsOf: projection.asOf,
+    ...(projection.modelVersion && {
+      projectionModelVersion: projection.modelVersion,
+    }),
     projectionInput: { documentIds: projectionPolls, sha256: inputSha256 },
     dependencies,
     sha256: hashes,

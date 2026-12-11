@@ -816,9 +816,11 @@ test("the municipal projection can be compared with the same area's historical r
   await expect(map.locator(".map-areas path")).toHaveCount(7896, {
     timeout: 15000,
   });
-  await expect(map.locator(".map-areas path[data-unavailable]")).toHaveCount(
-    74,
-  );
+  await expect(
+    map
+      .locator(".map-areas path[data-unavailable] title")
+      .filter({ hasText: "Senza voto di lista nel 2022" }),
+  ).toHaveCount(74);
   const search = map.getByRole("searchbox", { name: "Cerca un comune" });
   await search.fill("Roma");
   await map.getByRole("button", { name: "Roma · Roma", exact: true }).click();
@@ -828,7 +830,10 @@ test("the municipal projection can be compared with the same area's historical r
       municipalVotes.municipalities["58091"],
       overviewProjection.fit!,
     ),
+    overviewProjection.unattributedGroups,
   );
+  if (roma.id === null || roma.share === null)
+    throw new Error("Missing Rome estimate");
   const projectedShare = new Intl.NumberFormat("it-IT", {
     style: "percent",
     maximumFractionDigits: 1,
@@ -836,6 +841,13 @@ test("the municipal projection can be compared with the same area's historical r
   await expect(map.locator(".area-result")).toHaveText(
     `Roma · ${projectionLabel(roma.id, messages.it)} · ${projectedShare}`,
   );
+  await map.getByText("Quote di voto proiettate").click();
+  await expect(
+    map.getByText("Profilo territoriale non disponibile", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    map.getByText("Quota complessiva non attribuita", { exact: true }),
+  ).toBeVisible();
   await map.getByRole("button", { name: "Camera 2022" }).click();
   await expect(map.locator(".area-result")).toHaveText(
     /Roma · FRATELLI D'ITALIA CON GIORGIA MELONI · 28,6%/,
