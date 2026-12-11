@@ -3037,6 +3037,18 @@
       "label": "Commissione europea · valutazione preliminare della decima richiesta PNRR",
       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2619/IP_26_2619_EN.pdf",
       "date": "2026-11-30"
+    },
+    "pdHousingOctober": {
+      "kind": "reporting",
+      "label": "Agenzia Vista · dichiarazione di Elly Schlein sul fondo affitto",
+      "url": "https://www.unionesarda.it/vista/politica/schlein-su-proteste-sulla-casa-serve-un-grande-piano-per-alloggi-popolari-e-regolare-affitti-brevi-la17w9xx?page=39",
+      "date": "2026-10-13"
+    },
+    "govFarmFundingLaw228": {
+      "kind": "official_gazette",
+      "label": "Gazzetta Ufficiale · legge 228/2026, articolo 4",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2026/12/09/26G00246/sg",
+      "date": "2026-12-09"
     }
   },
   "groups": [
@@ -3323,10 +3335,12 @@
             "en": "Rental assistance fund"
           },
           "summary": {
-            "it": "Nel discorso di chiusura della Festa dell’Unità la segretaria propone di reintrodurre e aumentare il fondo per l’affitto.\n\nIl fondo è pensato per sostenere gli inquilini che faticano a pagare il canone. Nel discorso, il rafforzamento del sostegno economico è affiancato dal recupero di alloggi pubblici vuoti per aumentare l’offerta disponibile. Importi e requisiti richiederebbero un provvedimento.",
-            "en": "In her closing speech at the party festival, the party leader proposes reinstating and increasing the rental assistance fund.\n\nThe fund is intended to help tenants who struggle to pay rent. The speech pairs financial support with bringing vacant public housing back into use to increase supply. Amounts and eligibility would require an implementing measure."
+            "it": "Il 13 ottobre 2026 Elly Schlein ha proposto di reintrodurre il fondo per l’affitto e sostenere un piano per le case popolari. La dichiarazione riguarda una proposta del Partito Democratico. Importi e requisiti richiederebbero un provvedimento.",
+            "en": "On 13 October 2026 Elly Schlein proposed reinstating the rental assistance fund and supporting a public housing plan. The statement describes a Democratic Party proposal. Funding amounts and eligibility would require legislation or implementing measures."
           },
-          "sources": ["pdHousing"]
+          "sources": ["pdHousingOctober"],
+          "checkedOn": "2026-12-11",
+          "date": "2026-10-13"
         },
         {
           "id": "pd-sviluppo-aree-interne",
@@ -3882,11 +3896,12 @@
             "en": "Common European defence"
           },
           "summary": {
-            "it": "Il resoconto include una proposta sulla difesa comune europea insieme all’opposizione al riarmo.\n\nLa proposta mette insieme il coordinamento europeo della difesa e il rifiuto del riarmo. Nella fonte è una priorità emersa dal voto di Decidiamo, utile a distinguere la posizione politica del partito da un eventuale programma concordato con altri soggetti.",
-            "en": "The report includes a proposal on common European defence alongside opposition to rearmament.\n\nThe proposal combines European defence coordination with opposition to rearmament. The source records it as a Decidiamo priority, identifying the party’s political position ahead of any program agreed with other parties."
+            "it": "La proposta di una difesa comune europea e di opposizione al riarmo ha ricevuto 1.628 voti nella consultazione Decidiamo Insieme di Alleanza Verdi e Sinistra. Il resoconto la elenca tra le dieci proposte più votate.",
+            "en": "The proposal for common European defence and opposition to rearmament received 1,628 votes in the Decidiamo Insieme consultation run by Alleanza Verdi e Sinistra. The report lists it among the ten most voted-for proposals."
           },
           "sources": ["avs"],
-          "date": "2026-10-19"
+          "date": "2026-10-19",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "avs-patrimoniale",
@@ -3930,7 +3945,8 @@
             "en": "The League put forward a retirement-at-64 measure in its proposals for the 2027 budget.\n\nQuota 64 is intended to enable retirement from age 64 for people who meet the applicable conditions. Eligibility depends both on the minimum age and on any contribution requirements and pension calculation rules."
           },
           "sources": ["lega", "legaSept"],
-          "date": "2026-11-22"
+          "date": "2026-11-20",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "lega-cartelle",
@@ -3941,11 +3957,12 @@
             "en": "Tax debt settlement"
           },
           "summary": {
-            "it": "Il partito ha indicato una misura di rottamazione delle cartelle tra le priorità presentate per la manovra 2027.\n\nLa rottamazione è una modalità agevolata per chiudere determinati debiti affidati alla riscossione. Quali cartelle siano ammesse, entro quando aderire e come pagare dipende dal testo di legge applicabile. Questa scheda riguarda la proposta presentata dal partito.",
-            "en": "The party included a tax debt settlement measure among the priorities it presented for the 2027 budget.\n\nA debt settlement scheme lets people settle certain debts assigned for collection on preferential terms. Eligible debts, application deadlines and payment rules depend on the applicable law. This entry covers the party’s proposal."
+            "it": "La Lega ha proposto di riammettere alla rottamazione-quater i contribuenti che hanno perso il beneficio per il mancato rispetto delle scadenze. Ha presentato la proposta il 20 novembre 2026 tra i correttivi alla manovra. Le condizioni di riammissione dipendono dall’esito dell’iter.",
+            "en": "The League proposed reopening the fourth tax debt settlement scheme to taxpayers who lost eligibility because they missed payment deadlines. It presented the measure on 20 November 2026 among its budget proposals. Readmission conditions depend on the legislative outcome."
           },
           "sources": ["lega"],
-          "date": "2026-11-22"
+          "date": "2026-11-20",
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "lega-forfetario",
@@ -3980,7 +3997,7 @@
         {
           "id": "lega-ires-banche",
           "status": "proposal",
-          "date": "2026-11-22",
+          "date": "2026-11-20",
           "topics": ["tax"],
           "title": {
             "it": "Aumento dell’IRES per gli istituti bancari",
@@ -3990,7 +4007,8 @@
             "it": "Tra le proposte sulla manovra 2027 la Lega ha illustrato un aumento di tre punti percentuali dell’IRES per gli istituti bancari. L’IRES è l’imposta sul reddito delle società e la proposta riguarda l’aliquota applicata alle banche.\n\nLa finalità dichiarata è reperire risorse per le priorità della manovra. La fonte del partito descrive la proposta e la attribuisce alla Lega. Destinazione delle entrate, perimetro e applicazione dipendono dal testo parlamentare.",
             "en": "Among its 2027 budget proposals, the League outlined a three-percentage-point increase in corporate income tax (IRES) for banks. The proposed change concerns the rate applied to banking institutions.\n\nThe stated aim is to raise funding for budget priorities. The party publication describes the proposal and attributes it to the League. How the revenue would be used, which institutions would qualify and how it would apply depend on the parliamentary text."
           },
-          "sources": ["lega"]
+          "sources": ["lega"],
+          "checkedOn": "2026-12-11"
         },
         {
           "id": "lega-fondo-genitori-separati",
@@ -7335,10 +7353,10 @@
             "en": "Renew Più Impresa funding for farmers"
           },
           "summary": {
-            "it": "ISMEA ha pubblicato una nuova edizione del bando Più Impresa con contributi e mutui agevolati per giovani e donne. Lo sportello dell’edizione 2025 ha raccolto domande anche nel 2026.",
-            "en": "ISMEA launched a new round of Più Impresa offering grants and subsidised loans to young farmers and women. The 2025 round also accepted applications in 2026."
+            "it": "L’edizione 2025 del bando ISMEA Più Impresa ha previsto contributi e mutui agevolati per giovani e donne e ha raccolto domande anche nel 2026. La legge 228/2026, pubblicata il 9 dicembre e in vigore dal 24 dicembre, autorizza 50 milioni di euro per ciascuno degli anni 2027, 2028 e 2029 per queste agevolazioni. Il 65% della dotazione è destinato ai mutui agevolati e il 35% ai contributi. L’utilizzo delle risorse sarà rilevato con le concessioni e le erogazioni.",
+            "en": "The 2025 round of ISMEA’s Più Impresa scheme offered grants and subsidised loans for young farmers and women and accepted applications in 2026. Law 228/2026, published on 9 December and effective from 24 December, authorises €50 million a year from 2027 through 2029 for these incentives. Of the total, 65% is earmarked for subsidised loans and 35% for grants. Award and payment records will show how the funds are used."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-11",
           "commitment": {
             "chapter": 13,
             "progress": "fulfilled",
@@ -7352,7 +7370,15 @@
               "source": "govAccordFiled",
               "locator": "Punto 13 · voce 4"
             },
-            "govFarmFunding"
+            "govFarmFunding",
+            {
+              "source": "govFarmFundingLaw228",
+              "locator": "Articolo 4"
+            },
+            {
+              "source": "govFarmFundingLaw228",
+              "locator": "Articolo 4"
+            }
           ]
         },
         {
