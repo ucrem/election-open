@@ -22,9 +22,9 @@ test("documentary status applies only to the examined revision", () => {
     return counts;
   }, {});
   expect(total).toEqual({
-    "in-review": 240,
+    "in-review": 216,
     partial: 4,
-    verified: 161,
+    verified: 185,
     unavailable: 1,
   });
 });
