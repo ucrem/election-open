@@ -609,6 +609,131 @@
     "date": "2026-12-11",
     "recordSha256": "917046d27586b62972f0e8288fcffb5ccc671fdc5f2e940f3876087a0a0470e3"
   },
+  "gov-impegno-p10-v01": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "bb361f8bf8ea6b8284215300cdbac4e373fe592c1f3d185fa35d936c23e3c505"
+  },
+  "gov-impegno-p10-v03": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "974338b39c5b506a5cdadc146c7cfd3248f877455c4432ee521ac27ef25ce895"
+  },
+  "gov-impegno-p10-v04": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "dcf19827c64b9cdb7f2f5cf31a81fa1935b712e957f829a185c6c2ae2e8beab6"
+  },
+  "gov-impegno-p10-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "a070766d0d9c26ed81c1bdfa47fb8664517e8bb525098fc2829f4b0b93830ac8"
+  },
+  "gov-impegno-p10-v06": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "aa02e982c151049306771aba2c969ec8062d76fc01237cde99486014269107fa"
+  },
+  "gov-impegno-p10-v07": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "1b917207d583c1818e1591aa57dec2618db0676e41d86e925404762abdc6d347"
+  },
+  "gov-impegno-p10-v08": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "fda3fa4dcef54300c32c47b42027784990a53c1984ba613a398a30a9cd899c13"
+  },
+  "gov-impegno-p10-v09": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9b2f2bbab267a3bdc596cea3b5253ff6dee0931198086fa0b9d669f547a97089"
+  },
+  "gov-impegno-p10-v10": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "4dd4d4933cafe9cded1b6a6b9c7ecdf5444b7f82f3a923aa6f2e07c0592c0e66"
+  },
+  "gov-impegno-p11-v01": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "7bb1de24e9cdd42ae583875d9d5207bd421ae3467d03c3231bcbcfb88ca03ced"
+  },
+  "gov-impegno-p11-v02": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "506da83f6122d35867681396ac110bc4aa10ccb89dd956523da24d1cdac49259"
+  },
+  "gov-impegno-p11-v03": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b375d7be38e896d3e5b031ae97a58f8979f0934a354250940f5d24df522f5924"
+  },
+  "gov-impegno-p11-v04": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b4c6437944498ded1ce78bd876d40f6b44ea46e08bb349cba9ea77692eba212c"
+  },
+  "gov-impegno-p11-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "d33a174733d855a863e21babbcb80b3423c97e396d7c83b5a46a0642a0247972"
+  },
+  "gov-impegno-p11-v06": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "d42753be9768c4ac90a45545a4d4fdce9e633d65a2faab14283df09bd7da09f1"
+  },
+  "gov-impegno-p11-v07": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "6b0b93766e0c2442b49c7753b55c9cbaafc2d67f2dcce2bb90609bf3fa87d0f8"
+  },
+  "gov-impegno-p12-v01": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "e1d37c5e28a33cde02adf2ad64dfaf54df7883fc6a342fc318c216483b5b6364"
+  },
+  "gov-impegno-p12-v02": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "48084eb8b6d96d897dedf85bef4f701bf2aeea4c44db56b16912140231bc56fa"
+  },
+  "gov-impegno-p12-v03": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "ef30938a9e7b5fd3f75a2e79c61a9286fd6001e758448455113355c792ff3f95"
+  },
+  "gov-impegno-p12-v05": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "bc1105e235eb6685523f3153c7fa1b2b4e21e0d3db22daaf60cbc4061ac2a44a"
+  },
+  "gov-impegno-p12-v06": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "56e379e24528cc4e8bf34c03ac8f96bb005a5f4198a03538f26b94a4c5080ee7"
+  },
+  "gov-impegno-p12-v07": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "983154ff80a64dcc4bf5424d6cde78ecca702bdcdd833b54c6d160070e381727"
+  },
+  "gov-impegno-p12-v08": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "bf8f542caffe4c6d925c919d4040ec8304e00d48fe27bcc1553134c9594c8f55"
+  },
+  "gov-impegno-p13-v01": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "2936cc7563505e252b6b860cca21d5dceed874bf24de1a3bda7720f388a0d112"
+  },
+  "gov-impegno-p13-v02": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "ced123a61b69a471b43f9594d9dcf09f7687448b88e795d990eaae2ff700272f"
+  },
   "gov-impegno-p13-v03": {
     "status": "verified",
     "date": "2026-12-11",
@@ -633,6 +758,16 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "b386975eb9b2d38bb4653aead9da911d56410866829db57dd6bc42334d82baa2"
+  },
+  "gov-impegno-p13-v09": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "ac233ba0a51e1d76c86f38b28e9f6acd9a874d0f65320163c403a649a8f21e31"
+  },
+  "gov-impegno-p13-v10": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "1585f9b162bfe9e057e45d9b2c5a5fd332b063df4a318cd35813545a9445923b"
   },
   "gov-impegno-p13-v11": {
     "status": "verified",
