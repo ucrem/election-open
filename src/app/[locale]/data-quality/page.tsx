@@ -190,8 +190,8 @@ export default async function DataQualityPage({ params }: Props) {
     ],
     [
       it
-        ? "Quesiti con testo documentato"
-        : "Polls with documented question wording",
+        ? "Quesiti con testo o intestazione documentati"
+        : "Polls with documented wording or a question heading",
       `${knownQuestionTexts}/${history.polls.length}`,
     ],
     [
@@ -400,9 +400,7 @@ export default async function DataQualityPage({ params }: Props) {
                   {" · "}
                   {it ? "In revisione" : "Under review"}
                   {" · "}
-                  {it
-                    ? entry.reason
-                    : "The official archive search did not return this wave. The episode page is available. The question, denominator and comparability require a verifiable source note."}
+                  {it ? entry.reason : entry.reasonEn}
                 </li>
               ))}
             </ul>

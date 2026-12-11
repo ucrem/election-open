@@ -1,19 +1,33 @@
 {
   "schemaVersion": 1,
   "country": "IT",
-  "verifiedOn": "2026-12-10",
+  "verifiedOn": "2026-12-11",
   "reviews": [
     {
       "seriesId": "only-numbers-rti",
       "status": "in-review",
       "reportedFieldworkStart": "2026-12-02",
       "reportedFieldworkEnd": "2026-12-03",
-      "depositId": null,
-      "depositSearchOn": "2026-12-09",
+      "depositId": 14508,
+      "depositSearchOn": "2026-12-11",
+      "pcmSha256": "3b1de86d4d8ae463d6f051c398619052f9a5cecf66278122b52889b278b3b8e2",
+      "pcmPublishedAt": "2026-12-04",
+      "pcmSubmittedAt": "2026-12-11",
+      "question": {
+        "type": "party-vote",
+        "text": "intenzioni di voto",
+        "textKind": "deposit-heading",
+        "sourcePage": 2,
+        "effectiveSampleSize": null,
+        "declaredSampleSize": 800,
+        "nonExpressedKind": "undecided-and-abstention",
+        "nonExpressedShare": 40.6
+      },
       "publisherPage": "https://mediasetinfinity.mediaset.it/video/realpolitik/venerdi-4-dicembre_F314705801004001",
       "sourceUrl": "https://sondaggibidimedia.com/sondaggio-only-numbers-3-dicembre-2026/",
       "additionalReportUrl": "https://www.liberoquotidiano.it/news/politica/sondaggio-ghisleri-fdi-davanti-a-tutti-a-sinistra-ce-un-crollo-importante/",
-      "reason": "La ricerca PCM per autore e date di rilevazione non ha restituito risultati. La pagina della puntata è disponibile. Quesito, base e comparabilità richiedono una nota verificabile."
+      "reason": "Il deposito PCM 14508 attesta 800 interviste CAWI, il prospetto «intenzioni di voto» e il 40,6% di indecisi e astenuti. Il deposito non esplicita il campione effettivo del quesito o l’appartenenza delle liste a coalizioni. L’onda resta fuori dalla media in attesa di verifica editoriale.",
+      "reasonEn": "PCM filing 14508 records 800 online interviews, the vote-intention table and a combined 40.6% undecided or abstaining. The filing gives neither an effective question sample nor a coalition list breakdown. The wave remains outside the average pending editorial review."
     }
   ],
   "polls": [
@@ -1359,6 +1373,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1925,21 +1940,21 @@
     },
     {
       "documentId": null,
-      "depositId": null,
+      "depositId": 14498,
       "sourceUrl": "https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/",
-      "pcmSha256": null,
-      "pcmPublishedAt": null,
-      "pcmSubmittedAt": null,
+      "pcmSha256": "c90b92b035f614ef2c1bef8bc8443fe43153044e39805154323e7995fb983917",
+      "pcmPublishedAt": "2026-12-02",
+      "pcmSubmittedAt": "2026-12-11",
       "publisherPublishedAt": "2026-12-02",
       "firstPublishedAt": null,
       "firstSeenAt": null,
       "validatedAt": "2026-12-08T22:45:23.55431+00:00",
       "question": {
         "type": "party-vote",
-        "text": null,
-        "sourcePage": null,
+        "text": "INTENZIONI DI VOTO AI PARTITI",
+        "sourcePage": 2,
         "scenarioId": null,
-        "denominator": null,
+        "denominator": "expressed-or-valid-vote",
         "effectiveSampleSize": null,
         "declaredSampleSize": 1011,
         "sampleKind": "declared-total-sample",
