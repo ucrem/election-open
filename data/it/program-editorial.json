@@ -3118,6 +3118,34 @@
       "kind": "government",
       "label": "MASAF · rapporto sulle attività ICQRF 2025",
       "url": "https://www.masaf.gov.it/report_icqrf_2025"
+    },
+    "govAuditNatoInvestment2026": {
+      "kind": "government",
+      "label": "Camera · dati NATO sulla spesa per la difesa, edizione 2026",
+      "url": "https://temi.camera.it/leg19/temi/le-spese-per-la-difesa-in-ambito-nato_d_d_d"
+    },
+    "govAuditEeaCroatiaNotification": {
+      "kind": "government",
+      "label": "Consiglio dell’UE · ratifiche e data di entrata in vigore",
+      "url": "https://www.consilium.europa.eu/it/documents/treaties-agreements/agreement/?id=2014013"
+    },
+    "govAuditRomaCapitaleSenateIter": {
+      "kind": "government",
+      "label": "Senato · S. 1888, conclusione dell’esame in Commissione",
+      "url": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60105&tab=trattazioni_commissione",
+      "date": "2026-11-25"
+    },
+    "govAuditAntiSemitismLaw2026": {
+      "kind": "government",
+      "label": "Gazzetta Ufficiale · legge 215/2026 sul contrasto all’antisemitismo",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2026/11/24/26G00235/SG",
+      "date": "2026-11-23"
+    },
+    "govAuditEuReturnReg2026": {
+      "kind": "government",
+      "label": "EUR-Lex · regolamento UE 2026/2280 sui rimpatri",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32026R2280",
+      "date": "2026-10-07"
     }
   },
   "groups": [
@@ -7965,10 +7993,10 @@
             "en": "Meet NATO defence commitments"
           },
           "summary": {
-            "it": "I rendiconti NATO documentano l’aumento della spesa italiana e l’impegno comune assunto all’Aia per il percorso al 2035.",
-            "en": "NATO reporting documents increased Italian spending and the common commitment agreed at The Hague for 2035."
+            "it": "Il rapporto NATO del 2026 stima per l’Italia la spesa per i requisiti fondamentali della difesa al 2,09% del PIL nel 2025 e al 2,10% nel 2026. Per il 2024 la stessa serie riporta l’1,52%. Il vertice dell’Aia ha fissato per il 2035 un obiettivo comune del 5%, che comprende la difesa e gli investimenti connessi alla sicurezza.",
+            "en": "NATO’s 2026 report estimates Italy’s core defence spending at 2.09% of GDP in 2025 and 2.10% in 2026. The same series reports 1.52% for 2024. The Hague Summit set a common target of 5% by 2035, covering defence and related security investment."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-12",
           "commitment": {
             "chapter": 1,
             "progress": "in_progress",
@@ -7987,7 +8015,8 @@
               "locator": "Punto 1 · voce 3"
             },
             "govReviewc4dc0d213b2eb5",
-            "govReview6e099e48d3d84a"
+            "govReview6e099e48d3d84a",
+            "govAuditNatoInvestment2026"
           ]
         },
         {
@@ -7999,10 +8028,10 @@
             "en": "Promote European integration"
           },
           "summary": {
-            "it": "L’Italia ha ratificato l’accordo sull’estensione dello Spazio economico europeo alla Croazia. È un intervento specifico nel percorso di integrazione.",
-            "en": "Italy ratified the agreement extending the European Economic Area to Croatia, a specific contribution to integration."
+            "it": "La legge 68/2024 ha autorizzato la ratifica dell’accordo sulla partecipazione della Croazia allo Spazio economico europeo. L’Italia ha notificato la ratifica il 19 luglio 2024 e l’accordo è entrato in vigore il 19 febbraio 2025.",
+            "en": "Law 68/2024 authorised ratification of the agreement on Croatia’s participation in the European Economic Area. Italy notified its ratification on 19 July 2024, and the agreement entered into force on 19 February 2025."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-12",
           "commitment": {
             "chapter": 1,
             "progress": "in_progress",
@@ -8023,7 +8052,8 @@
             {
               "source": "govReview2c2ed88c3037e6",
               "locator": "artt. 1-4"
-            }
+            },
+            "govAuditEeaCroatiaNotification"
           ]
         },
         {
@@ -8465,10 +8495,10 @@
             "en": "Complete fiscal federalism and Rome’s reform"
           },
           "summary": {
-            "it": "Il decreto PNRR ha introdotto misure per il federalismo fiscale. La riforma costituzionale su Roma Capitale ha un distinto iter parlamentare.",
-            "en": "The recovery-plan decree introduced fiscal federalism measures. Rome’s constitutional reform has its own parliamentary procedure."
+            "it": "Il D.L. 19/2026 ha introdotto misure per il federalismo fiscale. Per la riforma costituzionale su Roma Capitale, la Camera ha approvato il testo A.C. 2564 in prima deliberazione il 29 aprile 2026. La Commissione Affari costituzionali del Senato ha concluso l’esame dell’S. 1888 il 25 novembre e ha dato mandato al relatore di riferire all’Aula.",
+            "en": "Decree-Law 19/2026 introduced measures on fiscal federalism. On the separate constitutional reform for Roma Capitale, the Chamber approved bill A.C. 2564 at first deliberation on 29 April 2026. The Senate Constitutional Affairs Committee completed its review of S. 1888 on 25 November and instructed its rapporteur to report to the Senate floor."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-12",
           "commitment": {
             "chapter": 3,
             "progress": "in_progress",
@@ -8490,7 +8520,8 @@
               "source": "govReview23ef5efd292efe",
               "locator": "art. 5-bis, cc. 1-3"
             },
-            "govReview2db6583cefd10d"
+            "govReview2db6583cefd10d",
+            "govAuditRomaCapitaleSenateIter"
           ]
         },
         {
@@ -9720,10 +9751,10 @@
             "en": "Counter antisemitism and violent radicalisation"
           },
           "summary": {
-            "it": "La manovra 2026 ha finanziato iniziative comunali contro l’antisemitismo. L’attuazione delle iniziative territoriali e i risultati delle attività di prevenzione richiedono riscontri specifici.",
-            "en": "The 2026 budget funded municipal initiatives against antisemitism. Delivery of local initiatives and prevention outcomes require specific evidence."
+            "it": "Il bilancio 2026 ha stanziato risorse per iniziative comunali contro l’antisemitismo. La legge 215/2026, in vigore dal 9 dicembre, adotta una definizione operativa per le proprie misure e disciplina l’adozione della Strategia nazionale. L’attuazione locale e i risultati delle attività di prevenzione richiedono riscontri specifici.",
+            "en": "The 2026 budget set aside funds for municipal initiatives against antisemitism. Law 215/2026, in force since 9 December, adopts a working definition for its measures and sets rules for adopting the national strategy. Local implementation and the results of prevention activities require separate evidence."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-12",
           "commitment": {
             "chapter": 6,
             "progress": "in_progress",
@@ -9744,7 +9775,8 @@
             {
               "source": "govReview8dcf9a99552657",
               "locator": "art. 1, co. 851"
-            }
+            },
+            "govAuditAntiSemitismLaw2026"
           ]
         },
         {
@@ -9906,10 +9938,10 @@
             "en": "Create EU-run asylum centres outside the EU"
           },
           "summary": {
-            "it": "Il protocollo Italia-Albania prevede procedure d’asilo in Albania sotto responsabilità italiana. Il D.L. 37/2025 ha esteso l’uso delle strutture ai rimpatri. L’Italia ha inoltre sottoscritto una lettera di 15 Stati sulle misure nei Paesi terzi. L’UE ha adottato regole sui Paesi terzi sicuri e sugli hub per persone già destinatarie di una decisione di rimpatrio. Nelle fonti consultate non risulta un progetto che affidi all’UE la gestione di centri per esaminare le domande d’asilo fuori dall’Unione.",
-            "en": "The Italy–Albania protocol provides for asylum procedures in Albania under Italian responsibility. Decree-Law 37/2025 extended use of the facilities to return operations. Italy also signed a letter from 15 states on measures in third countries. The EU adopted rules on safe third countries and on hubs for people already subject to a return decision. The sources reviewed show no project assigning the EU responsibility for running centres outside the Union to examine asylum claims."
+            "it": "Il protocollo Italia-Albania prevede procedure in Albania sotto responsabilità italiana. Il D.L. 37/2025 ha esteso l’uso delle strutture ai rimpatri. Il regolamento UE 2026/463 riguarda i Paesi terzi sicuri. Il regolamento UE 2026/2280 prevede accordi per gli hub destinati a persone che hanno ricevuto una decisione di rimpatrio. Il riscontro sulla gestione europea di centri per l’esame delle domande d’asilo fuori dall’UE rimane aperto.",
+            "en": "The Italy–Albania protocol provides for procedures in Albania under Italian responsibility. Decree-Law 37/2025 extended use of the facilities to returns. EU Regulation 2026/463 covers safe third countries. EU Regulation 2026/2280 provides for agreements on hubs for people who have received a return decision. Evidence of EU-managed centres for examining asylum applications outside the EU remains pending."
           },
-          "checkedOn": "2026-12-08",
+          "checkedOn": "2026-12-12",
           "commitment": {
             "chapter": 6,
             "progress": "no_action_found",
@@ -9927,7 +9959,8 @@
             "govExternalMigrationProposals",
             "govEuSafeThirdCountry",
             "govEuReturnHubs",
-            "govReview3b567ff6c8820c"
+            "govReview3b567ff6c8820c",
+            "govAuditEuReturnReg2026"
           ]
         },
         {
