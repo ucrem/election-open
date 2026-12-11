@@ -314,3 +314,17 @@ La PR #58 ha completato 27 primi esami. Sei schede IT/EN precisano riparti per l
 | CI e interfaccia           | 49 test Vitest e 18 Playwright mirati per desktop e mobile in locale. CI e Preview IT/EN passate                                                                                      |
 
 [CI](https://github.com/ucrem/election-open/actions/runs/48893606273) · [Preview Vercel](https://vercel.com/election-open/election-open/F6Ju3nqQ3tbmyo3Pt4AdvJZCcc3o) · [Deployment](https://vercel.com/election-open/election-open/supPPtZKZLwjsmcMBDETGbvcn8WW) · [Manifest in produzione](https://www.electionopen.com/publication/it/032c7c0382c1351eb628065c2abf6373449862ea253c6dd04a21c695c8ca292b/)
+
+### Programmi · istituzioni, infrastrutture, cooperazione e sicurezza
+
+La PR #59 ha completato 32 primi esami, di cui 31 verificati e uno parziale. Le cinque rettifiche IT/EN riguardano la spesa per la difesa, l’accordo SEE sulla Croazia, l’iter di Roma Capitale, la legge 215/2026 e la distinzione tra protezione internazionale e rimpatrio. Con questa tranche è completo il primo esame delle schede di attuazione del programma di Governo. Sul dominio pubblico la dashboard IT/EN mostra 274 schede verificate, cinque parziali, 126 al primo esame e una con fonte originale inaccessibile. [Registro delle schede](../audit-programs/registro.csv) · [PR #59](https://github.com/ucrem/election-open/pull/59)
+
+| Verifica                   | Esito dopo la pubblicazione                                                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commit applicativo         | `80f4cb4c0d6bf402e9e4fa8dc68c0c4a31c5a181`                                                                                                                                               |
+| Manifest attivo e rollback | `3c1703f818b6e686e44705f7ed2a81f6a487c237144cc202f0e045567f68d743` e `032c7c0382c1351eb628065c2abf6373449862ea253c6dd04a21c695c8ca292b`                                                  |
+| Staging Supabase           | 406 programmi, 76 rilevazioni storiche, 18 impronte, cinque schede aggiornate, un documento diverso. Il confronto dei dati nazionali e degli input territoriali coincide con il rollback |
+| Dominio pubblico           | 18 SHA-256 ricalcolati e tre download dinamici del rollback riscontrati. Confermati 677 eventi parlamentari, 382 leggi, 76 rilevazioni e il modello `ipf-proportional-v1`                |
+| CI e interfaccia           | 49 test Vitest e 18 Playwright mirati per desktop e mobile in locale. CI e Preview IT/EN passate                                                                                         |
+
+[CI](https://github.com/ucrem/election-open/actions/runs/48895024167) · [Preview Vercel](https://vercel.com/election-open/election-open/7SE72i7jU8CnBMT2Y2EmXZnYFYVP) · [Deployment](https://vercel.com/election-open/election-open/2FuTCKchMpYQy8fCEkmUZiGLSgaW) · [Manifest in produzione](https://www.electionopen.com/publication/it/3c1703f818b6e686e44705f7ed2a81f6a487c237144cc202f0e045567f68d743/)
