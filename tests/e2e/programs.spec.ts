@@ -806,14 +806,23 @@ test("programme documentary review is visible in both locales", async ({
         return (await count.innerText()).split("/").map(Number);
       }),
     );
-    const { polls } = await (
-      await page.request.get("/data/v1/it/national-polls-history.json")
-    ).json();
+    const archiveCount = Number(
+      await page
+        .getByText(
+          locale === "it"
+            ? "Rilevazioni nazionali nello storico"
+            : "National polls in the archive",
+          { exact: true },
+        )
+        .locator("..")
+        .locator("dd")
+        .innerText(),
+    );
     expect(breakdown.map(([, total]) => total)).toEqual(
-      labels.map(() => polls.length),
+      labels.map(() => archiveCount),
     );
     expect(breakdown.reduce((sum, [count]) => sum + count, 0)).toBe(
-      polls.length,
+      archiveCount,
     );
     expect(breakdown[0]?.[0]).toBeGreaterThan(0);
     expect(breakdown[1]?.[0]).toBeGreaterThan(0);
