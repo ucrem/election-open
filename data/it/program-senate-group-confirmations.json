@@ -6599,5 +6599,67 @@
         "abstained": 0
       }
     ]
+  },
+  {
+    "lawId": "1920260228",
+    "act": "A.S. 2015",
+    "date": "2026-11-04",
+    "source": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl/votazione?did=60415&sessionId=472&voteId=1",
+    "groups": [
+      {
+        "name": "Aut (SVP-PATT, Cb)",
+        "for": 0,
+        "against": 0,
+        "abstained": 3
+      },
+      {
+        "name": "Cd'I-UDC-NM (NcI, CI, IaC)-MAIE-CP",
+        "for": 3,
+        "against": 0,
+        "abstained": 0
+      },
+      {
+        "name": "FI-BP-PPE",
+        "for": 11,
+        "against": 0,
+        "abstained": 0
+      },
+      {
+        "name": "FdI",
+        "for": 46,
+        "against": 0,
+        "abstained": 0
+      },
+      {
+        "name": "IV-CR",
+        "for": 0,
+        "against": 0,
+        "abstained": 4
+      },
+      {
+        "name": "LSP-PSd'Az",
+        "for": 16,
+        "against": 0,
+        "abstained": 0
+      },
+      {
+        "name": "M5S",
+        "for": 0,
+        "against": 0,
+        "abstained": 23
+      },
+      {
+        "name": "Misto",
+        "for": 0,
+        "against": 0,
+        "abstained": 5
+      },
+      {
+        "name": "PD-IDP",
+        "for": 0,
+        "against": 0,
+        "abstained": 29
+      }
+    ]
   }
 ]

@@ -108,8 +108,11 @@ export default async function DataQualityPage({ params }: Props) {
   const sourceRows = history.polls
     .map(sourceRecord)
     .filter((row) => row !== undefined);
-  const knownQuestionTexts = sourceRows.filter(({ question }) =>
-    Boolean(question.text),
+  const completeQuestions = sourceRows.filter(
+    ({ question }) => question.textKind === "full-wording",
+  ).length;
+  const questionHeadings = sourceRows.filter(
+    ({ question }) => question.textKind === "deposit-heading",
   ).length;
   const knownQuestionSamples = sourceRows.filter(
     ({ question }) => question.effectiveSampleSize !== null,
@@ -189,10 +192,16 @@ export default async function DataQualityPage({ params }: Props) {
       `${sourceRows.length}/${history.polls.length}`,
     ],
     [
-      it
-        ? "Quesiti con testo o intestazione documentati"
-        : "Polls with documented wording or a question heading",
-      `${knownQuestionTexts}/${history.polls.length}`,
+      it ? "Quesiti con testo integrale" : "Questions with full wording",
+      `${completeQuestions}/${history.polls.length}`,
+    ],
+    [
+      it ? "Quesiti con sola intestazione" : "Questions with heading only",
+      `${questionHeadings}/${history.polls.length}`,
+    ],
+    [
+      it ? "Quesiti non documentati" : "Undocumented questions",
+      `${history.polls.length - completeQuestions - questionHeadings}/${history.polls.length}`,
     ],
     [
       it

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-08",
+  "checkedOn": "2026-12-11",
   "parties": {
     "it-ir-01": {
       "office": {
@@ -283,11 +283,20 @@
         "sourceUrl": "https://forzaitalia.it/organi-e-funzioni-nazionali/"
       },
       "alignment": {
+        "position": "centre",
+        "sourceUrl": "https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/09/01/tajani-abbiamo-nomi-da-sottoporre-a-milano-in-alternativa-a-calabresi_419634d9-94f5-466e-b0fe-6cc6723c8614.html",
+        "sourceTitle": "Autodefinizione del segretario di Forza Italia, 1 settembre 2026"
+      },
+      "websiteUrl": "https://forzaitalia.it/",
+      "alignmentReview": {
+        "validFrom": "2026-09-01",
+        "status": "classified"
+      },
+      "previousAlignment": {
         "position": "centre-right",
         "sourceUrl": "https://forzaitalia.it/wp-content/uploads/2024/02/mozione-Tajani.pdf#page=1",
         "sourceTitle": "Mozione politica del congresso di Forza Italia del 2024"
-      },
-      "websiteUrl": "https://forzaitalia.it/"
+      }
     },
     "it-ir-22": {
       "office": {
@@ -456,12 +465,18 @@
         ],
         "sourceUrl": "https://legaonline.it/consiglio-federale/"
       },
-      "alignment": {
+      "websiteUrl": "https://legaonline.it/",
+      "alignmentReview": {
+        "validFrom": "2026-11-01",
+        "status": "unclassified",
+        "sourceUrl": "https://lasettimanaleghista.legaonline.it/edizione/n-42-2026-10-24",
+        "sourceTitle": "Resoconto del congresso federale della Lega, pubblicato il 1 novembre 2026"
+      },
+      "previousAlignment": {
         "position": "right",
         "sourceUrl": "https://static.legaonline.it/files/Programma_Lega_2022.pdf",
         "sourceTitle": "Programma nazionale della Lega per le politiche del 2022"
-      },
-      "websiteUrl": "https://legaonline.it/"
+      }
     },
     "it-ir-43": {
       "office": {

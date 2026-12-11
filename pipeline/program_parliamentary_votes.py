@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
@@ -68,7 +69,12 @@ def read_csv(name, cache):
 
 
 def readings(law, source, cache, confirmed):
-    page = get(f"{source}legge/?id={law['id']}", cache, f"{law['id']}.html").decode("utf-8")
+    try:
+        page = get(f"{source}legge/?id={law['id']}", cache, f"{law['id']}.html").decode("utf-8")
+    except HTTPError as error:
+        if error.code != 404 or {vote["chamber"] for vote in confirmed} != {"chamber", "senate"}:
+            raise
+        page = ""
     bills = {}
     for branch in ("Camera", "Senato"):
         values = set(re.findall(rf'\\"numeroAtto{branch}\\":\\"(\d+(?:-[A-Z0-9]+)*)\\"', page))
