@@ -8,6 +8,22 @@ const officeFields = {
   address: z.string().min(1).optional(),
 };
 
+const alignmentPosition = z.enum([
+  "left",
+  "centre-left",
+  "independent-progressive",
+  "centre",
+  "centre-right",
+  "right",
+  "cross-spectrum",
+]);
+const alignmentSource = { sourceUrl, sourceTitle: z.string().min(1) };
+const alignmentSchema = z.strictObject({
+  position: alignmentPosition,
+  ...alignmentSource,
+  historical: z.literal(true).optional(),
+});
+
 const partyDetailsSchema = z.strictObject({
   websiteUrl: sourceUrl.optional(),
   websiteArchiveUrl: sourceUrl.optional(),
@@ -46,21 +62,20 @@ const partyDetailsSchema = z.strictObject({
       sourceUrl,
     })
     .optional(),
-  alignment: z
-    .strictObject({
-      position: z.enum([
-        "left",
-        "centre-left",
-        "independent-progressive",
-        "centre",
-        "centre-right",
-        "right",
-        "cross-spectrum",
-      ]),
-      sourceUrl,
-      sourceTitle: z.string().min(1),
-      historical: z.literal(true).optional(),
-    })
+  alignment: alignmentSchema.optional(),
+  previousAlignment: alignmentSchema.optional(),
+  alignmentReview: z
+    .discriminatedUnion("status", [
+      z.strictObject({
+        validFrom: z.iso.date(),
+        status: z.literal("classified"),
+      }),
+      z.strictObject({
+        validFrom: z.iso.date(),
+        status: z.literal("unclassified"),
+        ...alignmentSource,
+      }),
+    ])
     .optional(),
 });
 
@@ -89,16 +104,30 @@ export function getPartyDetails(id: string, statuteUrl: string) {
     },
     leadership,
     alignment: getPartyAlignment(id),
+    alignmentReview: getPartyAlignmentReview(id),
     relationships: getPartyRelationships(id),
   };
 }
 
 export type PartyDetails = ReturnType<typeof getPartyDetails>;
 
+export function getPartyAlignmentReview(id: string) {
+  const party = parties[id];
+  const review = party?.alignmentReview;
+  if (!review || review.status === "unclassified") return review;
+  if (!party.alignment) return undefined;
+  return { ...review, ...party.alignment };
+}
+
 export function getPartyAlignment(
   id: string,
+  date?: string,
 ): z.infer<typeof partyDetailsSchema>["alignment"] {
-  const alignment = parties[id]?.alignment;
+  const party = parties[id];
+  const review = party?.alignmentReview;
+  if (date && review && date < review.validFrom) return party.previousAlignment;
+  if (review?.status === "unclassified") return undefined;
+  const alignment = party?.alignment;
   const orientation = getPartyRelationships(id)?.ideology;
   if (alignment || orientation?.status !== "verified") return alignment;
   return {

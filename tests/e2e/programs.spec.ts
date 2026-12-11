@@ -148,7 +148,7 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
     right.getByRole("button", { name: /Preferenze per i candidati/ }),
   ).toBeVisible();
   await expect(
-    right.getByRole("button", { name: /Pensione a 64 anni/ }),
+    page.getByRole("button", { name: /Pensione a 64 anni/ }),
   ).toBeVisible();
   for (const topic of [
     "Istruzione e ricerca",
@@ -181,7 +181,7 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
     }),
   ).toBeVisible();
   await expect(
-    right.getByRole("button", { name: /Pensione a 64 anni/ }),
+    page.getByRole("button", { name: /Pensione a 64 anni/ }),
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Tutti i temi", exact: true }).click();
   await page.getByText("Filtri", { exact: true }).click();
@@ -192,7 +192,7 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
     }),
   ).toBeVisible();
   await expect(
-    right.getByRole("button", {
+    page.getByRole("button", {
       name: /Rifinanziamento del fondo per genitori separati/,
     }),
   ).toBeVisible();
@@ -780,9 +780,51 @@ test("programme documentary review is visible in both locales", async ({
     await page.goto(`/${locale}/data-quality/`);
     await expect(
       page.locator('[data-document-review-count="verified"] dd'),
-    ).toHaveText("93");
+    ).toHaveText("126");
     await expect(
       page.locator('[data-document-review-count="in-review"] dd'),
-    ).toHaveText("294");
+    ).toHaveText("265");
+    const labels =
+      locale === "it"
+        ? [
+            "Quesiti con testo integrale",
+            "Quesiti con sola intestazione",
+            "Quesiti non documentati",
+          ]
+        : [
+            "Questions with full wording",
+            "Questions with heading only",
+            "Undocumented questions",
+          ];
+    const breakdown = await Promise.all(
+      labels.map(async (label) => {
+        const count = page
+          .getByText(label, { exact: true })
+          .locator("..")
+          .locator("dd");
+        await expect(count).toHaveText(/^\d+\/\d+$/);
+        return (await count.innerText()).split("/").map(Number);
+      }),
+    );
+    const archiveCount = Number(
+      await page
+        .getByText(
+          locale === "it"
+            ? "Rilevazioni nazionali nello storico"
+            : "National polls in the archive",
+          { exact: true },
+        )
+        .locator("..")
+        .locator("dd")
+        .innerText(),
+    );
+    expect(breakdown.map(([, total]) => total)).toEqual(
+      labels.map(() => archiveCount),
+    );
+    expect(breakdown.reduce((sum, [count]) => sum + count, 0)).toBe(
+      archiveCount,
+    );
+    expect(breakdown[0]?.[0]).toBeGreaterThan(0);
+    expect(breakdown[1]?.[0]).toBeGreaterThan(0);
   }
 });

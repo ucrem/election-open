@@ -26,8 +26,8 @@
       "publisherPage": "https://mediasetinfinity.mediaset.it/video/realpolitik/venerdi-4-dicembre_F314705801004001",
       "sourceUrl": "https://sondaggibidimedia.com/sondaggio-only-numbers-3-dicembre-2026/",
       "additionalReportUrl": "https://www.liberoquotidiano.it/news/politica/sondaggio-ghisleri-fdi-davanti-a-tutti-a-sinistra-ce-un-crollo-importante/",
-      "reason": "Il deposito PCM 14508 attesta 800 interviste CAWI, il prospetto «intenzioni di voto» e il 40,6% di indecisi e astenuti. Il deposito non esplicita il campione effettivo del quesito o l’appartenenza delle liste a coalizioni. L’onda resta fuori dalla media in attesa di verifica editoriale.",
-      "reasonEn": "PCM filing 14508 records 800 online interviews, the vote-intention table and a combined 40.6% undecided or abstaining. The filing gives neither an effective question sample nor a coalition list breakdown. The wave remains outside the average pending editorial review."
+      "reason": "Il deposito PCM 14508 riporta 800 interviste CAWI e le quote di voto, con il 40,6% di indecisi e astenuti. La sola intestazione del prospetto non chiarisce se la scelta di lista sia stata chiesta in uno scenario. Le informazioni disponibili lasciano aperta la verifica di comparabilità con le altre rilevazioni.",
+      "reasonEn": "PCM filing 14508 reports 800 online interviews and vote shares, with 40.6% undecided or abstaining. The table heading alone leaves it unclear whether respondents chose a list in a specified scenario. The wave’s comparability with other polls is still under review."
     }
   ],
   "polls": [
@@ -45,6 +45,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -72,6 +73,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 4,
         "scenarioId": null,
         "denominator": null,
@@ -99,6 +101,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -126,6 +129,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -153,6 +157,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 3,
         "scenarioId": null,
         "denominator": null,
@@ -180,6 +185,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -207,6 +213,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -234,6 +241,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -261,6 +269,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -288,6 +297,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -315,6 +325,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -342,6 +353,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -369,6 +381,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -396,6 +409,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -423,6 +437,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -450,6 +465,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -477,6 +493,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -504,6 +521,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -531,6 +549,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -558,6 +577,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -585,6 +605,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -612,6 +633,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -639,6 +661,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -666,6 +689,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -693,6 +717,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -720,6 +745,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -747,6 +773,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -774,6 +801,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -801,6 +829,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -828,6 +857,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -855,6 +885,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se si votasse oggi per le politiche",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -883,6 +914,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -910,6 +942,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -937,6 +970,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -964,6 +998,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -991,6 +1026,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1018,6 +1054,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1045,6 +1082,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1072,6 +1110,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1099,6 +1138,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1126,6 +1166,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1153,6 +1194,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1180,6 +1222,7 @@
       "question": {
         "type": "party-vote",
         "text": "Si les élections législatives avaient lieu dimanche prochain, pour quel parti ou quelle liste voteriez-vous ?",
+        "textKind": "full-wording",
         "sourcePage": 5,
         "sourceUrl": "https://cluster17.com/wp-content/uploads/2026/10/Intenzioni_vote_Italia_Cluster17_FR.pdf#page=5",
         "scenarioId": null,
@@ -1209,6 +1252,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1236,6 +1280,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se dovesse votare oggi alle elezioni nazionali, a quale dei seguenti partiti darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1263,6 +1308,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO 17 OTTOBRE 2026",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1291,6 +1337,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se domani ci fossero le elezioni politiche, Lei per quale partito voterebbe?",
+        "textKind": "full-wording",
         "sourcePage": 3,
         "scenarioId": null,
         "denominator": null,
@@ -1319,6 +1366,7 @@
       "question": {
         "type": "party-vote-in-coalition-scenario",
         "text": "Se alle prossime elezioni politiche i partiti si presentassero nelle seguenti coalizioni, quale partito voterebbe più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:14379:conditional-list-ballot",
         "denominator": null,
@@ -1346,6 +1394,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1373,6 +1422,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1401,6 +1451,7 @@
       "question": {
         "type": "party-vote",
         "text": "se dovesse votare domani per le elezioni Politiche, a quale dei seguenti partiti darebbe il suo voto?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1429,6 +1480,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se domani si votasse per le elezioni politiche, lei per quale partito voterebbe?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1456,6 +1508,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1483,6 +1536,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO HAI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1510,6 +1564,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1537,6 +1592,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se domani ci fossero le elezioni politiche, Lei per quale partito voterebbe?",
+        "textKind": "full-wording",
         "sourcePage": 3,
         "scenarioId": null,
         "denominator": null,
@@ -1564,6 +1620,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se si tornasse a votare a breve, lei per quale tra queste liste o partiti voterebbe…?",
+        "textKind": "full-wording",
         "sourcePage": 4,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -1591,6 +1648,7 @@
       "question": {
         "type": "party-vote-in-coalition-scenario",
         "text": "Se alle prossime elezioni politiche i partiti si presentassero nelle seguenti coalizioni, quale partito voterebbe più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:14438:conditional-list-ballot",
         "denominator": null,
@@ -1618,6 +1676,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1654,6 +1713,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se domenica dovesse votare per le elezioni politiche nazionali (Camera dei Deputati), a quale lista/partito darebbe il suo voto più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1681,6 +1741,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1707,8 +1768,9 @@
       "validatedAt": null,
       "question": {
         "type": "party-vote",
-        "text": "D3. Potrebbe presentarsi alle elezioni il partito \"Schierarsi\" di Alessandro Di Battista, ex leader del Movimento 5 Stelle. Lei prenderebbe in considerazione la possibilità di votare per questo partito?",
-        "sourcePage": 3,
+        "text": "Se domani ci fossero le elezioni politiche, Lei per quale partito voterebbe?",
+        "textKind": "full-wording",
+        "sourcePage": 4,
         "scenarioId": null,
         "denominator": null,
         "effectiveSampleSize": null,
@@ -1735,6 +1797,7 @@
       "question": {
         "type": "party-vote-in-coalition-scenario",
         "text": "Se alle prossime elezioni politiche i partiti si presentassero nelle seguenti coalizioni, quale partito voterebbe più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:14462:conditional-list-ballot",
         "denominator": null,
@@ -1762,6 +1825,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO AI PARTITI",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1789,6 +1853,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -1816,6 +1881,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se domani ci fossero le elezioni politiche, Lei per quale partito voterebbe?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1843,6 +1909,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": null,
@@ -1870,6 +1937,7 @@
       "question": {
         "type": "party-vote",
         "text": "Se si votasse oggi, per quale lista voterebbe alla Camera dei Deputati?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -1897,6 +1965,7 @@
       "question": {
         "type": "party-vote-in-coalition-scenario",
         "text": "Se alle prossime elezioni politiche i partiti si presentassero nelle seguenti coalizioni, quale partito voterebbe più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:14477:conditional-list-ballot",
         "denominator": null,
@@ -1924,6 +1993,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -1980,6 +2050,7 @@
       "question": {
         "type": "party-vote",
         "text": "Intenzioni di voto (al netto degli astenuti)",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -2022,6 +2093,7 @@
       "question": {
         "type": "party-vote",
         "text": "INTENZIONI DI VOTO",
+        "textKind": "deposit-heading",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -2058,6 +2130,7 @@
       "question": {
         "type": "party-vote",
         "text": "Cosa voterebbe alle prossime elezioni politiche?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": null,
         "denominator": "expressed-or-valid-vote",
@@ -2086,6 +2159,7 @@
       "question": {
         "type": "party-vote-in-coalition-scenario",
         "text": "Se alle prossime elezioni politiche i partiti si presentassero nelle seguenti coalizioni, quale partito voterebbe più probabilmente?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:-10:conditional-list-ballot",
         "denominator": "expressed-or-valid-vote",
@@ -2114,6 +2188,7 @@
       "question": {
         "type": "party-vote",
         "text": "E PER QUALE PARTITO VOTEREBBE?",
+        "textKind": "full-wording",
         "sourcePage": 2,
         "scenarioId": "it:-7:conditional-list-ballot",
         "denominator": "intending-to-vote",

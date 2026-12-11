@@ -100,6 +100,7 @@ export function PartyDrawer({
     office,
     leadership,
     alignment,
+    alignmentReview,
     relationships,
   } = party.details;
   const previous = poll?.trend.at(-2);
@@ -203,7 +204,17 @@ export function PartyDrawer({
                   </OutboundLink>
                 </>
               ) : (
-                <span>{text.partyAlignmentUnknown}</span>
+                <>
+                  <span>{text.partyAlignmentUnknown}</span>
+                  {alignmentReview?.status === "unclassified" && (
+                    <OutboundLink
+                      className="law-link"
+                      href={alignmentReview.sourceUrl}
+                    >
+                      {alignmentReview.sourceTitle}
+                    </OutboundLink>
+                  )}
+                </>
               )}
             </dd>
           </div>

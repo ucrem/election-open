@@ -74,6 +74,47 @@ describe("Italian polling options and political orientation", () => {
     ]);
   });
 
+  it("uses dated Forza Italia and League classifications without discarding votes", () => {
+    const source = nationalPolling.polls[0]!;
+    function shares(date: string) {
+      const ballot = {
+        ...source,
+        fieldworkStart: date,
+        fieldworkEnd: date,
+        publishedAt: date,
+        results: [
+          { partyId: "it-ir-20", label: "Forza Italia", share: 10 },
+          { partyId: "it-ir-41", label: "Lega", share: 15 },
+          { label: "Altri", share: 75 },
+        ],
+      };
+      return Object.fromEntries(
+        politicalOrientation(
+          [
+            { ...ballot, pollster: "SWG" },
+            { ...ballot, pollster: "YouTrend" },
+          ],
+          date,
+        )!.shares.map(({ id, share }) => [id, share]),
+      );
+    }
+    expect(shares("2026-08-31")).toMatchObject({
+      right: 25,
+      centre: 0,
+      unclassified: 75,
+    });
+    expect(shares("2026-10-31")).toMatchObject({
+      right: 15,
+      centre: 10,
+      unclassified: 75,
+    });
+    expect(shares("2026-11-01")).toMatchObject({
+      right: 0,
+      centre: 10,
+      unclassified: 90,
+    });
+  });
+
   it("excludes coalition questions before publication and after the inclusive window", () => {
     const source = nationalPolling.polls.find((poll) => poll.coalitionBallot)!;
     const limit = (days: number) =>

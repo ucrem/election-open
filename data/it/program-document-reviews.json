@@ -115,18 +115,18 @@
     "recordSha256": "ad48153b2f133a1bb36dd8fd5f24a5d611abf6939c0ac11d1d2b3f65de4a0e3d"
   },
   "fi-biocarburanti": {
-    "status": "partial",
-    "date": "2026-12-10",
-    "recordSha256": "33db092498cadff6c277883baa64dcad62a4bc4e712306fa5f4f9c400812bdc9"
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "e9e020d3c0145699c38129ef6f7969a9fb2987eddcdaf17c0fe2510b58c45db5"
   },
   "fi-concessioni-idroelettriche": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "a160ad58c2efb519f031095cf8f92323a646eb710048d86317ea4dcb047aea0e"
   },
   "fi-manifattura-piano-industriale": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "51567c1de9914039cccded9d3fcc65e6207605392b37c871cd3caa61aedc2037"
   },
   "fi-piano-sanitario": {
@@ -134,9 +134,79 @@
     "date": "2026-12-10",
     "recordSha256": "26f3b635d5aa8e60ed9092ad70fef2dcfac6865bf7fccc5e4da20bfad6a2e0d8"
   },
+  "fn-agricoltura-giovani-filiere": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "34a9ae66d795a4bca97670fe275396b1c21fa68d88a828fff78089b1ef2733c7"
+  },
+  "fn-base-programmatica": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b8e290fc5f4c64a537dd37620d81eba9005cef96777e9613511a04fe77f5af5f"
+  },
+  "fn-casa-popolare": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "fc672530ca1bd3e36cd7115e053be562d9feaa3c7ae8426f55158fc1fbb48c4c"
+  },
+  "fn-cittadinanza-naturalizzazione": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "b537e06098b8733aa4523810b2dfb85cb13442bfcae8204aac5d8aa6696f80e2"
+  },
+  "fn-difesa-spesa-safe": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "82076962b924b1375c61526f510a312060d3240711184bfe19814bad799124ae"
+  },
+  "fn-energia": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "e965530acac2f6bd1b2dfed833139367a69d9ecfb05edbceb08f036303199717"
+  },
+  "fn-fiscalita": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "7f30b56499e2183e1476a6d998c2773ee3c1525e47159f52e7c0dfe767b5a8ef"
+  },
+  "fn-giustizia-carriere-vittime": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "16be3400078289dcda899a2cd3bcabe77945751bfddd99689ada0faa1668c4df"
+  },
+  "fn-infrastrutture-digitali": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "36041ac6b07371485a8d215abf1f4308328a25ad8e5cded365ee94e40492cd1c"
+  },
+  "fn-piano-remigrazione": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "1931775477e964effb41781b01e686f98034e9ab3df36fd7fb32a7e5585575cf"
+  },
+  "gov-adi": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "2c20b772a40be375b06e3b49f47782611615aa9c917f4a963d1171c32d7d7432"
+  },
+  "gov-aliquota-irpef": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "128a8d82a1fb42f85268e68a50d05b4bbd19cc43a812ba96c095adb7b6050574"
+  },
+  "gov-attuativi-monitoraggio": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "795f5837f30eb98f01f58c8394887a1e0d1c05559ddae93f44327c8a1dec3869"
+  },
+  "gov-forfetario-2027": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "53750a20acd42d0ce7583bdcbacab0338d95163d2582c204828810a4741668f0"
+  },
   "gov-impegno-alloggi-pubblici": {
     "status": "partial",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "recordSha256": "7d00ae0cbaca76711e62714b88fb0b202185c45879b1c2e6ad7de4aa45a96484"
   },
   "gov-impegno-assegno-unico": {
@@ -210,8 +280,8 @@
     "recordSha256": "7d26b817cd761e17149e28a5941c0d0dc766c42ab9be92235a6a95a8010abdcd"
   },
   "gov-impegno-nucleare": {
-    "status": "partial",
-    "date": "2026-12-10",
+    "status": "verified",
+    "date": "2026-12-11",
     "recordSha256": "6da0355131c321a5a593808eb3c9ea732349f79bd36d5c24fd438f87ae242ad2"
   },
   "gov-impegno-p01-v05": {
@@ -223,6 +293,11 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "81121afb8e05a0692c84af38bbaba47c5c00faa8c81a023ad051c1e8dfad93ce"
+  },
+  "gov-impegno-p02-v01": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "968a61ed4a58b72ba40ef85a1e6c7d73e159f2dd57d6e92197a0405c81dc46c8"
   },
   "gov-impegno-p03-v05": {
     "status": "verified",
@@ -273,6 +348,76 @@
     "status": "verified",
     "date": "2026-12-11",
     "recordSha256": "39ea229cda01cdb4020bf2a27e10f36af07c2c76cc177a4e3da18a9622ffd2eb"
+  },
+  "gov-impegno-piano-famiglia": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "45017419569fe475a479b143e76046ca71a6048d3056259d62bed3372872251a"
+  },
+  "gov-impegno-piu-impresa": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "8d722ff7217c438890c6f1df7f8c3cc2d54adb8d151933390699881b1406bfa7"
+  },
+  "gov-impegno-reddito-cittadinanza": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "a746ccebdebbc7aba7196c0a606f8a8ee3f6715571adbd2e277575ac0169fac1"
+  },
+  "gov-impegno-revisione-pnrr": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "42957a93809a229b986abd1ec1cfebfb8f6bd0b6411f297f84815f07db0aff09"
+  },
+  "gov-irpef-soglia-2027": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "82000eb0edfb1064bdefa55fd91b03c08a4304f581f9a51197ec1d4b36ce5aab"
+  },
+  "gov-liste-attesa": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "15a72eb85856cb2af49a64b74f3e68d0c059a23e41b9da7efdab4b7b6aed83fb"
+  },
+  "gov-nucleare": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "bcfdff77b10a66238e666b0cbd434e21c049a4fe613d657e167f17cb9f11be1d"
+  },
+  "gov-piano-casa": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "4054bab978dfd2d1d28b7614274651df91bcb99cfc2f8c55dd3e14d045be8b39"
+  },
+  "gov-piano-famiglia": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "0861fdc4622d50383068d9349d48ff6e3e2fab12dae6d5e52ce0cb0d05a3cd37"
+  },
+  "gov-piano-liste-attesa": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "16003499b952d0f176842eeeaa063a59ebe8878152382866cff4a1c933d582d1"
+  },
+  "gov-premi-produttivita": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "14b0734b9d75f7ef6cdde7288c384d19140b7f52d59b002116960588dff21d3c"
+  },
+  "gov-rinnovi-contratti": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "9e32558213a8310405a50eb33b3acb196a3bb60fc21699dabd0c3ec42785952f"
+  },
+  "gov-sfl": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "d5350640b115984599af80ae29aa7aa639bb8768771365172e0230e0dec60df0"
+  },
+  "gov-turni": {
+    "status": "verified",
+    "date": "2026-12-11",
+    "recordSha256": "8b265d70a910b2c240073120604531f6352515cd329760b7e0533278986dcc66"
   },
   "it-2022-list-10": {
     "status": "verified",
