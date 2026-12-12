@@ -12,10 +12,10 @@ import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
-  orientationGroup,
-  partyAlignmentGroups,
-  type PartyAlignmentGroup,
-} from "@/lib/party-alignment";
+  macroareaLabel,
+  politicalMacroareaIds,
+  type PoliticalMacroarea,
+} from "@/lib/political-macroareas";
 import type { PartyRegister } from "@/lib/party-register";
 
 function searchKey(value: string) {
@@ -78,18 +78,17 @@ export function PartyDirectory({
       (!pollingOnly || !!poll) &&
       (searchKey(name).includes(term) || searchKey(displayName).includes(term)),
   );
-  const grouped: Record<PartyAlignmentGroup, PartyEntry[]> = {
+  const grouped: Record<PoliticalMacroarea, PartyEntry[]> = {
     left: [],
     right: [],
     centre: [],
-    "cross-spectrum": [],
-    unknown: [],
+    unclassified: [],
   };
   for (const party of visible) {
     const { macroarea } = party.details;
-    grouped[orientationGroup(macroarea)].push(party);
+    grouped[macroarea].push(party);
   }
-  const visibleGroups = partyAlignmentGroups.filter(
+  const visibleGroups = politicalMacroareaIds.filter(
     (group) => grouped[group].length > 0,
   );
   const date = formatDate(text.snapshotDateFormat, source.retrievedOn, {
@@ -156,18 +155,14 @@ export function PartyDirectory({
               <button
                 type="button"
                 className="list-tile directory-party"
-                data-alignment={
-                  macroarea === "unclassified" ? undefined : macroarea
-                }
+                data-macroarea={macroarea}
                 aria-haspopup="dialog"
                 onClick={(event) => openParty(party.id, event.currentTarget)}
               >
                 <PartyMark party={party} text={text} />
                 <span className="directory-party-name">
                   <strong>{party.displayName}</strong>
-                  {macroarea !== "unclassified" && (
-                    <span>{text.partyAlignment[macroarea]}</span>
-                  )}
+                  <span>{macroareaLabel(macroarea, locale)}</span>
                 </span>
                 <ChevronRight
                   className="directory-party-arrow"
@@ -235,6 +230,7 @@ export function PartyDirectory({
                 <span
                   key={group}
                   data-group={group}
+                  data-macroarea={group}
                   style={{ flexGrow: grouped[group].length }}
                 />
               ))}
@@ -242,11 +238,13 @@ export function PartyDirectory({
             <ul className="party-overview-links">
               {visibleGroups.map((group) => (
                 <li key={group}>
-                  <a href={`#party-group-${group}`} data-group={group}>
+                  <a
+                    href={`#party-group-${group}`}
+                    data-group={group}
+                    data-macroarea={group}
+                  >
                     <span className="party-group-dot" aria-hidden="true" />
-                    {group === "unknown"
-                      ? text.partyDirectoryUnknownShort
-                      : text.partyAlignment[group]}
+                    {macroareaLabel(group, locale)}
                     <strong>{grouped[group].length}</strong>
                   </a>
                 </li>
@@ -300,11 +298,12 @@ export function PartyDirectory({
                 key={group}
                 className="party-directory-group"
                 data-group={group}
+                data-macroarea={group}
                 aria-labelledby={headingId}
               >
                 <div className="party-group-heading">
                   <span className="party-group-dot" aria-hidden="true" />
-                  <h2 id={headingId}>{text.partyDirectoryGroups[group]}</h2>
+                  <h2 id={headingId}>{macroareaLabel(group, locale)}</h2>
                   <span className="party-group-count" aria-hidden="true">
                     {grouped[group].length}
                   </span>

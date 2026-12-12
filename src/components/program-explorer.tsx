@@ -37,9 +37,10 @@ import { ProgramVotes, programVotesCopy } from "@/components/program-votes";
 import { formatDate } from "@/lib/date-format";
 import { messages, type Locale } from "@/lib/messages";
 import {
-  partyAlignmentGroups,
-  type PartyAlignmentGroup,
-} from "@/lib/party-alignment";
+  macroareaLabel,
+  politicalMacroareaIds,
+  type PoliticalMacroarea,
+} from "@/lib/political-macroareas";
 import {
   governmentProgress,
   programActorKey,
@@ -98,7 +99,7 @@ type TopicFilter = ProgramTopic | "economy";
 export type ProgramSubject = {
   id: string;
   name: string;
-  group: PartyAlignmentGroup;
+  macroarea?: PoliticalMacroarea;
   logo?: string;
   share?: number;
   partyIds: string[];
@@ -745,12 +746,14 @@ function SubjectProposalList({
             (linkedParty !== null && partyIds.includes(linkedParty)) ||
             undefined
           }
-          aria-label={name}
+          aria-label={scope === "party" ? name : undefined}
         >
-          <h4 className="program-party-heading">
-            <PartyMark logo={logo} scope={scope} />
-            {name}
-          </h4>
+          {scope === "party" && (
+            <h4 className="program-party-heading">
+              <PartyMark logo={logo} scope={scope} />
+              {name}
+            </h4>
+          )}
           {entries.length > 0 ? (
             <ul className="program-party-proposals">
               {entries.map((record) => (
@@ -1032,22 +1035,38 @@ export function ProgramExplorer({
     (subject) =>
       (partyDirectory && !topic && !status) || visibleKeys.has(subject.id),
   );
-  const groups = partyAlignmentGroups
-    .map((id) => {
-      const members = subjects.filter((subject) => subject.group === id);
-      const keys = new Set(members.map((member) => member.id));
-      const entries = filtered.filter((record) =>
-        keys.has(programActorKey(record)),
-      );
-      return { id, members, entries };
-    })
+  const groupDefinitions = partyDirectory
+    ? politicalMacroareaIds.map((id) => ({
+        id,
+        label: macroareaLabel(id, locale),
+        macroarea: id,
+        coalition: undefined,
+        members: subjects.filter((subject) => subject.macroarea === id),
+      }))
+    : subjects.map((subject) => ({
+        id: subject.id,
+        label:
+          subject.id === "centrosinistra"
+            ? messages[locale].coalitionSides["centre-left"]
+            : subject.id === "centrodestra"
+              ? messages[locale].coalitionSides["centre-right"]
+              : subject.name,
+        macroarea: undefined,
+        coalition: subject.id,
+        members: [subject],
+      }));
+  const groups = groupDefinitions
     .filter(
-      ({ id, members }) =>
-        id === "left" ||
-        id === "centre" ||
-        id === "right" ||
-        members.length > 0,
-    );
+      ({ macroarea, members }) =>
+        macroarea !== "unclassified" || members.length > 0,
+    )
+    .map((group) => {
+      const keys = new Set(group.members.map(({ id }) => id));
+      return {
+        ...group,
+        entries: filtered.filter((record) => keys.has(programActorKey(record))),
+      };
+    });
   const expanded =
     query.get("expanded") === "1" ||
     Number.parseInt(query.get("page") ?? "1", 10) > 1 ||
@@ -1311,46 +1330,51 @@ export function ProgramExplorer({
             {groupedScope ? (
               <div
                 className="program-alignment-groups"
-                aria-label={messages[locale].partyOrientation}
+                aria-label={
+                  partyDirectory
+                    ? messages[locale].partyOrientation
+                    : programScopeCopy.coalition[locale]
+                }
               >
-                {groups.map(({ id, members, entries }) => (
-                  <section
-                    key={id}
-                    className="program-alignment-group"
-                    data-alignment={id}
-                    aria-labelledby={`program-alignment-${id}`}
-                  >
-                    <header className="program-alignment-heading">
-                      <h3 id={`program-alignment-${id}`}>
-                        {messages[locale].partyDirectoryGroups[id]}
-                      </h3>
-                      <span>
-                        {entries.length}{" "}
-                        <span className="sr-only">{copy.count}</span>
-                      </span>
-                    </header>
-                    {members.length ? (
-                      <SubjectProposalList
-                        scope={groupedScope}
-                        subjects={members}
-                        records={entries}
-                        locale={locale}
-                        linkedParty={linkedParty}
-                        jointSubjects={
-                          partyDirectory
-                            ? subjects.filter(
-                                (subject) => subject.partyIds.length > 1,
-                              )
-                            : []
-                        }
-                      />
-                    ) : (
-                      <p className="program-alignment-empty">
-                        {topic || status ? copy.empty : copy.emptyAlignment}
-                      </p>
-                    )}
-                  </section>
-                ))}
+                {groups.map(
+                  ({ id, label, macroarea, coalition, members, entries }) => (
+                    <section
+                      key={id}
+                      className="program-alignment-group"
+                      data-macroarea={macroarea}
+                      data-coalition={coalition}
+                      aria-labelledby={`program-alignment-${id}`}
+                    >
+                      <header className="program-alignment-heading">
+                        <h3 id={`program-alignment-${id}`}>{label}</h3>
+                        <span>
+                          {entries.length}{" "}
+                          <span className="sr-only">{copy.count}</span>
+                        </span>
+                      </header>
+                      {members.length ? (
+                        <SubjectProposalList
+                          scope={groupedScope}
+                          subjects={members}
+                          records={entries}
+                          locale={locale}
+                          linkedParty={linkedParty}
+                          jointSubjects={
+                            partyDirectory
+                              ? subjects.filter(
+                                  (subject) => subject.partyIds.length > 1,
+                                )
+                              : []
+                          }
+                        />
+                      ) : (
+                        <p className="program-alignment-empty">
+                          {topic || status ? copy.empty : copy.emptyAlignment}
+                        </p>
+                      )}
+                    </section>
+                  ),
+                )}
               </div>
             ) : filtered.length ? (
               renderEntries(filtered)

@@ -134,9 +134,9 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
         document.documentElement.clientWidth,
     ),
   ).toBeLessThanOrEqual(1);
-  const left = page.getByRole("region", { name: "Sinistra e centrosinistra" });
+  const left = page.getByRole("region", { name: "Sinistra", exact: true });
   const centre = page.getByRole("region", { name: "Centro", exact: true });
-  const right = page.getByRole("region", { name: "Destra e centrodestra" });
+  const right = page.getByRole("region", { name: "Destra", exact: true });
   await expect(
     left.getByRole("heading", { name: "Partito Democratico", exact: true }),
   ).toBeVisible();
@@ -247,13 +247,15 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
   await expect(page.getByLabel("Partito C", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Coalizioni", exact: true }).click();
+  const centreLeft = page.locator('[data-coalition="centrosinistra"]');
+  const centreRight = page.locator('[data-coalition="centrodestra"]');
   await expect(
-    left.getByRole("heading", { name: "Centrosinistra", exact: true }),
+    centreLeft.getByRole("heading", { name: "Centrosinistra", exact: true }),
   ).toBeVisible();
   await expect(
-    right.getByRole("heading", { name: "Centrodestra", exact: true }),
+    centreRight.getByRole("heading", { name: "Centrodestra", exact: true }),
   ).toBeVisible();
-  await left
+  await centreLeft
     .getByRole("button", { name: /Tavoli per il programma comune/ })
     .click();
   const coalitionDialog = page.getByRole("dialog", {
@@ -272,7 +274,9 @@ test("the bilingual catalog links to evidence, comparisons and the archive", asy
     .getByRole("button", { name: "Infrastrutture", exact: true })
     .click();
   await expect(
-    right.getByRole("button", { name: /collegare porti, ferrovie e imprese/ }),
+    centreRight.getByRole("button", {
+      name: /collegare porti, ferrovie e imprese/,
+    }),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Governo", exact: true }).click();

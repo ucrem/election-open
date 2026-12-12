@@ -19,7 +19,8 @@ import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister } from "@/lib/party-register";
 import { partyPolling, currentPollCutoff } from "@/lib/party-polling";
 import {
-  orientationFilterGroup,
+  orientationBallotId,
+  politicalMacroarea,
   orientationSubject,
 } from "@/lib/political-orientation-register";
 import { publicProgramReview } from "@/lib/program-document-review";
@@ -64,7 +65,7 @@ export default async function ProgramsPage({ params }: Props) {
     parties.set(id, {
       id,
       name: (partyProfiles[id]?.name ?? name).replaceAll("'", "’"),
-      group: orientationFilterGroup(id, "party"),
+      macroarea: politicalMacroarea(id),
       logo: partySymbol(id, statuteUrl).logo,
       share: averages.get(id)?.current.share,
       partyIds: [id],
@@ -76,7 +77,6 @@ export default async function ProgramsPage({ params }: Props) {
       coalitions.set(record.actor, {
         id: record.actor,
         name: record.actorName,
-        group: orientationFilterGroup(record.actor, "coalition"),
         partyIds: [],
       });
     }
@@ -90,15 +90,13 @@ export default async function ProgramsPage({ params }: Props) {
       latest,
     );
     const list = option ? electoralLists[option] : undefined;
-    const registryId = orientationSubject(id) ? id : option;
+    const registryId = orientationSubject(id)
+      ? id
+      : orientationBallotId({ label: record.actorName });
     parties.set(id, {
       id,
       name: record.actorName,
-      group: orientationFilterGroup(
-        registryId,
-        "joint-list",
-        record.date ?? latest,
-      ),
+      macroarea: politicalMacroarea(registryId),
       logo: list?.logo,
       share: option ? averages.get(option)?.current.share : undefined,
       partyIds: record.partyIds,

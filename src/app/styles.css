@@ -276,20 +276,8 @@ section[id] {
   @apply size-2 shrink-0 rounded-full;
   background: var(--group-tone);
 }
-.party-directory [data-group="left"] {
-  --group-tone: #f18699;
-}
-.party-directory [data-group="right"] {
-  --group-tone: #80b7ff;
-}
-.party-directory [data-group="centre"] {
-  --group-tone: #edcc96;
-}
-.party-directory [data-group="cross-spectrum"] {
-  --group-tone: #8bcac4;
-}
-.party-directory [data-group="unknown"] {
-  --group-tone: #9babbe;
+.party-directory [data-macroarea] {
+  --group-tone: var(--macroarea-color);
 }
 .party-directory-toolbar {
   @apply my-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-outline bg-[#0d1925] p-2.5 sm:flex sm:flex-wrap;
@@ -359,8 +347,7 @@ section[id] {
 .party-directory-group[data-group="right"] {
   @apply lg:col-start-3 lg:row-start-1;
 }
-.party-directory-group[data-group="cross-spectrum"],
-.party-directory-group[data-group="unknown"] {
+.party-directory-group[data-group="unclassified"] {
   @apply lg:col-span-3;
 }
 .party-directory-list {
@@ -668,9 +655,15 @@ body:has(.party-drawer[open]) {
 }
 .list-tile {
   @apply relative min-w-0 overflow-hidden rounded-xl border border-outline px-3.5 pt-2.5 pb-2;
-  --list-color: #b4c6d6;
-  --tile-wash: #253748;
-  --tile-end: #181a20;
+  --list-color: var(--macroarea-color, var(--macroarea-unclassified-color));
+  --tile-wash: var(
+    --macroarea-background,
+    var(--macroarea-unclassified-background)
+  );
+  --tile-end: var(
+    --macroarea-background-end,
+    var(--macroarea-unclassified-background-end)
+  );
   --tile-dot-light: #ffffff2b;
   --tile-dot-dark: #00000040;
   background:
@@ -686,32 +679,28 @@ body:has(.party-drawer[open]) {
     );
   box-shadow: inset 0 1px 1px #ffffff12;
 }
-:is(.list-tile, .map-political-color)[data-alignment="right"] {
-  --list-color: #b4d7ff;
-  --tile-wash: #184272;
+[data-macroarea="left"] {
+  --macroarea-color: var(--macroarea-left-color);
+  --macroarea-background: var(--macroarea-left-background);
+  --macroarea-background-end: var(--macroarea-left-background-end);
 }
-.list-tile[data-alignment="right"] {
-  --tile-wash: #225dac;
-  --tile-end: #102b53;
+[data-macroarea="centre"] {
+  --macroarea-color: var(--macroarea-centre-color);
+  --macroarea-background: var(--macroarea-centre-background);
+  --macroarea-background-end: var(--macroarea-centre-background-end);
 }
-:is(.list-tile, .map-political-color)[data-alignment="centre-right"] {
-  --list-color: #afe0ff;
-  --tile-wash: #28536c;
+[data-macroarea="right"] {
+  --macroarea-color: var(--macroarea-right-color);
+  --macroarea-background: var(--macroarea-right-background);
+  --macroarea-background-end: var(--macroarea-right-background-end);
 }
-:is(.list-tile, .map-political-color)[data-alignment="centre"] {
-  --list-color: #ecddc2;
-  --tile-wash: #51463b;
+[data-macroarea="unclassified"] {
+  --macroarea-color: var(--macroarea-unclassified-color);
+  --macroarea-background: var(--macroarea-unclassified-background);
+  --macroarea-background-end: var(--macroarea-unclassified-background-end);
 }
-:is(.list-tile, .map-political-color)[data-alignment="centre-left"] {
-  --list-color: #ffd0d0;
-  --tile-wash: #742d40;
-}
-:is(.list-tile, .map-political-color):is(
-  [data-alignment="left"],
-  [data-alignment="independent-progressive"]
-) {
-  --list-color: #ffc4cb;
-  --tile-wash: #8a283d;
+.macroarea-dot {
+  background-color: var(--macroarea-color);
 }
 .list-tile::before {
   content: "";
@@ -816,8 +805,8 @@ body:has(.party-drawer[open]) {
 .map-political-color {
   --map-fill: color-mix(
     in srgb,
-    var(--tile-wash, #53616c) 62%,
-    var(--list-color, #acbac4) 38%
+    var(--macroarea-background, var(--macroarea-unclassified-background)) 62%,
+    var(--macroarea-color, var(--macroarea-unclassified-color)) 38%
   );
 }
 .map-political-color[data-unavailable] {
@@ -987,23 +976,13 @@ body:has(.party-drawer[open]) {
 }
 .orientation-row {
   @apply grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-2 px-2.5 py-2 sm:grid-cols-[minmax(10rem,1fr)_minmax(0,2fr)] sm:gap-4 sm:px-3;
-  --orientation-color: #9daebf;
-}
-.orientation-row[data-orientation="right"] {
-  --orientation-color: #4a93f8;
-}
-.orientation-row[data-orientation="left"] {
-  --orientation-color: #e47586;
-}
-.orientation-row[data-orientation="centre"] {
-  --orientation-color: #d3a758;
 }
 .orientation-row dt {
   @apply flex min-w-0 items-center gap-2 text-xs font-medium sm:text-sm;
 }
 .orientation-row dt > span {
   @apply size-2 shrink-0 rounded-full;
-  background-color: var(--orientation-color);
+  background-color: var(--macroarea-color);
 }
 .orientation-row dd {
   @apply grid grid-cols-[minmax(0,1fr)_3.25rem] items-center gap-2 text-right text-sm tabular-nums sm:gap-3;
@@ -1013,7 +992,7 @@ body:has(.party-drawer[open]) {
 }
 .orientation-track > span {
   @apply block h-full rounded-full;
-  background-color: var(--orientation-color);
+  background-color: var(--macroarea-color);
 }
 .orientation-footer {
   @apply mt-3 grid gap-2 text-xs leading-relaxed text-muted;

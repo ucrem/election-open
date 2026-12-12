@@ -1,32 +1,24 @@
-export type PartyAlignment =
-  "left" | "centre-left" | "centre" | "centre-right" | "right";
-
 type PartyProfile = {
   name: string;
   logo: string;
-  alignment?: PartyAlignment;
 };
 
 export const partyProfiles: Partial<Record<string, PartyProfile>> = {
   "it-ir-04": {
     name: "Fratelli d'Italia",
     logo: "/party-logos/fdi.webp",
-    alignment: "right",
   },
   "it-ir-20": {
     name: "Forza Italia",
     logo: "/party-logos/fi.webp",
-    alignment: "centre-right",
   },
   "it-ir-29": {
     name: "Partito Democratico",
     logo: "/party-logos/pd.webp",
-    alignment: "centre-left",
   },
   "it-ir-41": {
     name: "Lega",
     logo: "/party-logos/lega.webp",
-    alignment: "right",
   },
   "it-ir-63": {
     name: "MoVimento 5 Stelle",
@@ -35,7 +27,6 @@ export const partyProfiles: Partial<Record<string, PartyProfile>> = {
   "it-ir-78": {
     name: "Futuro Nazionale",
     logo: "/party-logos/fn.webp",
-    alignment: "right",
   },
 };
 

@@ -15,6 +15,7 @@ import { OutboundLink } from "@/components/outbound-link";
 import { PartyDrawerTrend } from "@/components/party-drawer-trend";
 import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
+import { macroareaLabel } from "@/lib/political-macroareas";
 import { methodologyHref } from "@/lib/methodology";
 import type { PartyDetails } from "@/lib/party-details";
 import type { PartyPollSummary } from "@/lib/party-polling";
@@ -188,10 +189,8 @@ export function PartyDrawer({
           <div>
             <dt>{text.partyOrientation}</dt>
             <dd className="party-drawer-alignment">
-              <strong data-orientation-area={macroarea}>
-                {macroarea === "unclassified"
-                  ? text.partyAlignmentUnknown
-                  : text.partyAlignment[macroarea]}
+              <strong data-macroarea={macroarea}>
+                {macroareaLabel(macroarea, locale)}
               </strong>
               {orientationSources.map((source) => (
                 <OutboundLink

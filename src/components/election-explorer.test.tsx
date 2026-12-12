@@ -13,8 +13,8 @@ it("recalculates the scenario and restores the default weights", () => {
       basisLabel={messages.en.homePolling.average}
       pollDate="2026-11-29"
       lists={[
-        { id: "list-a", name: "List A", share: 60, color: "green" },
-        { id: "list-b", name: "List B", share: 40, color: "gold" },
+        { id: "list-a", name: "List A", share: 60, macroarea: "left" },
+        { id: "list-b", name: "List B", share: 40, macroarea: "centre" },
       ]}
       text={messages.en}
     />,

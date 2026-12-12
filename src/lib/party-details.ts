@@ -2,7 +2,7 @@ import { z } from "zod";
 import snapshot from "../../public/data/v1/it/party-details.json";
 import { getPartyRelationships } from "./party-relationships";
 import {
-  nationalMacroarea,
+  politicalMacroarea,
   orientationAt,
   orientationRegister,
   orientationSubject,
@@ -102,7 +102,7 @@ export function getPartyDetails(id: string, statuteUrl: string) {
     orientationRegister.reviewedOn,
     "party",
   );
-  const macroarea = nationalMacroarea(classification);
+  const macroarea = politicalMacroarea(id);
   const orientationSources =
     classification?.sources.map(
       (source) => orientationRegister.sources[source],

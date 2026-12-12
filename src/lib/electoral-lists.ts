@@ -2,8 +2,6 @@ import register from "../../data/it/electoral-lists.json";
 import { partyProfiles } from "./party-profiles";
 import { partyRegister } from "./party-register";
 
-type Bloc = "left" | "centre" | "right";
-
 type ElectoralList = {
   name: string;
   validFrom: string;
@@ -12,7 +10,6 @@ type ElectoralList = {
   logo?: string;
   logoSource?: string;
   aliases: string[];
-  bloc: Bloc;
 };
 
 export const electoralLists: Partial<Record<string, ElectoralList>> =

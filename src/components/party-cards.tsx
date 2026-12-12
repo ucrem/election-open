@@ -6,11 +6,10 @@ import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import { pollingOptions } from "@/lib/polling-options";
 import { ballotOptionId, normalizeLabel } from "@/lib/electoral-lists";
-import { orientationGroup } from "@/lib/party-alignment";
+import { macroareaLabel } from "@/lib/political-macroareas";
 import {
-  nationalMacroarea,
-  orientationAt,
   orientationBallotId,
+  politicalMacroarea,
 } from "@/lib/political-orientation-register";
 import type { Survey } from "@/lib/party-polling";
 import { sitePolling } from "@/lib/site-polling";
@@ -48,16 +47,12 @@ export async function PartyCards({ locale, text, poll }: Props) {
               id: row.label,
               name: row.label,
               logo: undefined,
-              alignment: undefined,
+              macroarea: "unclassified" as const,
             };
             return {
               party: {
                 ...party,
-                alignment: orientationGroup(
-                  nationalMacroarea(
-                    orientationAt(orientationBallotId(row), poll.fieldworkEnd),
-                  ),
-                ),
+                macroarea: politicalMacroarea(orientationBallotId(row)),
               },
               polling: {
                 current: {
@@ -99,7 +94,7 @@ export async function PartyCards({ locale, text, poll }: Props) {
         aria-describedby="party-cards-description"
       >
         {cards.map(({ party, polling }, position) => {
-          const { logo, alignment } = party;
+          const { logo, macroarea } = party;
           const trend = polling.trend;
           const previous = trend.at(-2);
           const change = previous
@@ -107,7 +102,7 @@ export async function PartyCards({ locale, text, poll }: Props) {
             : 0;
           const direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
           return (
-            <li key={party.id} className="list-tile" data-alignment={alignment}>
+            <li key={party.id} className="list-tile" data-macroarea={macroarea}>
               <div className="tile-name">
                 <span className="tile-position" aria-hidden="true">
                   {position + 1}
@@ -126,9 +121,7 @@ export async function PartyCards({ locale, text, poll }: Props) {
                     />
                   )}
                   <span className="tile-alignment">
-                    {alignment === "unknown"
-                      ? text.partyAlignmentUnknown
-                      : text.partyAlignment[alignment]}
+                    {macroareaLabel(macroarea, locale)}
                   </span>
                 </div>
                 <p className="tile-share">

@@ -31,34 +31,13 @@ import {
   pollingWindowStart,
   unexpressedVoteAverage,
 } from "@/lib/party-polling";
+import { politicalMacroareas } from "@/lib/political-macroareas";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
 import { datasetSchema } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
-
-const partyPollColors: Partial<Record<string, string>> = {
-  "it-ir-04": "#86b6ff",
-  "it-ir-29": "#f38c9a",
-  "it-ir-63": "#f3ca74",
-  "it-ir-20": "#59c7ef",
-  "it-ir-78": "#879cfb",
-  "it-ir-41": "#b2d8ff",
-  "it-ir-51": "#f1abcb",
-  "it-ir-52": "#edba80",
-  "it-ir-47": "#ffab94",
-  "it-ir-56": "#579ff4",
-  "it-ir-05": "#ff6d83",
-  "it-ir-67": "#94cfe6",
-};
-
-const pollAlignmentColors = {
-  left: "#f38c9a",
-  centre: "#f3ca74",
-  right: "#86b6ff",
-  unknown: "#a4b7c8",
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -88,7 +67,7 @@ export default async function PollsPage({ params }: Props) {
     timeline.flatMap(({ shares }) => Object.keys(shares)),
   );
   const polledParties = pollingOptions
-    .flatMap(({ id, name, logo, alignment }) => {
+    .flatMap(({ id, name, logo, macroarea }) => {
       if (!polledIds.has(id)) return [];
       return [
         {
@@ -96,7 +75,8 @@ export default async function PollsPage({ params }: Props) {
           name,
           logo,
           average: analytics.averages.get(id),
-          color: partyPollColors[id] ?? pollAlignmentColors[alignment],
+          color: politicalMacroareas[macroarea].color,
+          macroarea,
         },
       ];
     })

@@ -18,21 +18,12 @@ import { dashboardProjection } from "@/lib/dashboard-projection";
 import { ballotLeader } from "@/lib/governability";
 import { latestPollsAt, latestPublishedPoll } from "@/lib/party-polling";
 import { OutboundLink } from "@/components/outbound-link";
+import {
+  currentPoliticalMacroareas,
+  politicalMacroarea,
+} from "@/lib/political-orientation-register";
 import { sitePolling } from "@/lib/site-polling";
 import { websiteSchema } from "@/lib/structured-data";
-
-const simulatorColors: Record<string, string> = {
-  "it-ir-04": "#86b6ff",
-  "it-ir-29": "#f38c9a",
-  "it-ir-63": "#f3ca74",
-  "it-ir-20": "#59d1e4",
-  "it-ir-41": "#75bf90",
-  "it-ir-47": "#dda9ed",
-  "it-ir-78": "#7f8af2",
-  avs: "#4ed8ae",
-  "centre-lists": "#c5a1ff",
-  other: "#a7adb9",
-};
 
 export async function Dashboard({
   locale,
@@ -168,7 +159,7 @@ export async function Dashboard({
                   <dl>
                     {sides.map(({ id, share }) => (
                       <div key={id}>
-                        <dt>{text.partyAlignment[id]}</dt>
+                        <dt>{text.coalitionSides[id]}</dt>
                         <dd>{percentage.format(share / 100)}</dd>
                       </div>
                     ))}
@@ -178,7 +169,7 @@ export async function Dashboard({
                       ? copy.lead
                           .replace(
                             "{coalition}",
-                            text.partyAlignment[displayLeader.id],
+                            text.coalitionSides[displayLeader.id],
                           )
                           .replace("{points}", points.format(margin))
                       : copy.tie}
@@ -222,6 +213,12 @@ export async function Dashboard({
                 basisLabel={basisLabel}
                 municipalProjection={projection ?? municipalProjection}
                 territorialPolling={territorialPolling}
+                macroareas={currentPoliticalMacroareas}
+                historicalCentreListMacroarea={politicalMacroarea(
+                  "it-2022-list-7",
+                  municipalProjection.baselineDate,
+                  "joint-list",
+                )}
               />
             </div>
             <div className="seat-rail">
@@ -239,7 +236,7 @@ export async function Dashboard({
                     id,
                     name: projectionLabel(id, text),
                     share: projection.targets[index],
-                    color: simulatorColors[id] ?? "#a7adb9",
+                    macroarea: politicalMacroarea(id),
                   }))}
                   text={text}
                 />
