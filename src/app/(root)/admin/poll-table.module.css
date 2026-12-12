@@ -267,6 +267,11 @@ td.optionCell {
   color: var(--admin-danger);
 }
 
+.feedbackLabel {
+  display: block;
+  font-weight: 650;
+}
+
 .archiveForm {
   display: grid;
   justify-items: start;

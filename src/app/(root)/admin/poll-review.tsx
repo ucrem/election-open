@@ -1373,13 +1373,21 @@ export function OfficialPollReview({
                     {showCoalitionWarning && (
                       <p className={styles.coalitionWarning}>
                         <TriangleAlert size={15} aria-hidden="true" />
-                        <span>{missingCoalition}</span>
+                        <span>
+                          <strong className={styles.feedbackLabel}>
+                            Pubblicazione bloccata
+                          </strong>
+                          {missingCoalition}
+                        </span>
                       </p>
                     )}
                     {publicationIssue &&
                       publicationIssue.status !==
                         "coalition-review-required" && (
                         <p className={styles.publicationError}>
+                          <strong className={styles.feedbackLabel}>
+                            Errore di pubblicazione
+                          </strong>
                           {publicationIssue.message}
                         </p>
                       )}
