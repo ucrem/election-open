@@ -4,6 +4,7 @@ import {
   Archive,
   Check,
   FileText,
+  TriangleAlert,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import {
   useEffect,
   useState,
   useSyncExternalStore,
+  type FormEvent,
 } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import type {
@@ -504,117 +506,165 @@ export const averageLabels = {
   excluded: "Escluso dalle medie",
 };
 
+const missingCoalition = "Manca la composizione delle coalizioni.";
+const coalitionFieldsId = "deposit-coalition-fields";
+
+type ArchiveIssue = {
+  status?: PollArchiveResult["status"];
+  message: string;
+};
+
+const archiveIssueMessages: Partial<
+  Record<PollArchiveResult["status"], string>
+> = {
+  "not-ready": "Il deposito è cambiato. Controlla la riga aggiornata.",
+  "coalition-review-required": missingCoalition,
+  "invalid-coalition-review": "Controlla le liste assegnate alle coalizioni.",
+  "pointer-changed": "La versione online è cambiata. Riprova.",
+  "publication-blocked": "La pubblicazione dei sondaggi è sospesa.",
+  "publication-unavailable":
+    "La versione online non è disponibile. Riprova tra poco.",
+};
+
 function ArchivePollButton({
   extraction,
   archivePoll,
   publishOnline,
   coalitionReviewRequired = false,
+  publicationIssue,
+  onPublicationIssue,
 }: {
   extraction:
     Extract<NationalVoteExtraction, { status: "ready" }> | ScenarioExtraction;
   archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
   publishOnline: boolean;
   coalitionReviewRequired?: boolean;
+  publicationIssue?: ArchiveIssue;
+  onPublicationIssue?: (issue?: ArchiveIssue) => void;
 }) {
-  const [duplicate, setDuplicate] = useState<number>();
-  const [needsCoalition, setNeedsCoalition] = useState(coalitionReviewRequired);
+  const [localIssue, setLocalIssue] = useState<ArchiveIssue>();
+  const [pending, setPending] = useState(false);
   const automatic = extraction.origin === "pdf";
   const scenarios = extraction.status === "scenarios";
   const publish = publishOnline && !scenarios;
   const ballot = extraction.status === "ready" ? extraction.poll : undefined;
+  const issue = publish ? publicationIssue : localIssue;
+  const reportIssue = publish ? onPublicationIssue : setLocalIssue;
+  const duplicate = issue?.status === "duplicate";
+  const needsCoalition = publish && coalitionReviewRequired;
   const failure = publish
     ? "Impossibile pubblicare la rilevazione. Riprova."
     : "Impossibile salvare i dati nello storico. Riprova.";
-  const [error, submit, pending] = useActionState(
-    async (_: string, form: FormData) => {
-      try {
-        const { documentId, pdfSha256, dataVersion } = extraction;
-        const source = form.get("coalitionSource");
-        const lists = (side: string) =>
-          (ballot?.results ?? []).flatMap(({ label }, index) =>
-            form.get("coalition-" + index) === side ? [label] : [],
-          );
-        const coalitionComposition =
-          typeof source === "string" && source
-            ? {
-                source,
-                centreLeft: lists("centreLeft"),
-                centreRight: lists("centreRight"),
-              }
-            : undefined;
-        if (
-          coalitionComposition &&
-          (!coalitionComposition.centreLeft.length ||
-            !coalitionComposition.centreRight.length)
-        )
-          return "Indica le liste di entrambe le coalizioni come riportate dalla fonte.";
 
-        const result = await archivePoll({
-          documentId,
-          pdfSha256,
-          dataVersion,
-          confirmed: automatic || scenarios,
-          publish,
-          coalitionComposition,
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending || duplicate) return;
+    const data = new FormData(event.currentTarget);
+    const { documentId, pdfSha256, dataVersion } = extraction;
+    let coalitionComposition: PollArchiveRequest["coalitionComposition"];
+    if (needsCoalition && ballot) {
+      const source = String(data.get("coalitionSource") ?? "").trim();
+      if (!URL.canParse(source) || new URL(source).protocol !== "https:") {
+        reportIssue?.({
+          message: "Inserisci il link HTTPS alla fonte della composizione.",
         });
-        if (result.status === "duplicate") {
-          setDuplicate(result.duplicateOf);
-          return `Duplicato del deposito #${result.duplicateOf}.`;
-        }
-        if (result.status === "not-ready")
-          return "Il deposito è cambiato. Controlla il PDF e la riga aggiornata.";
-        if (result.status === "coalition-review-required") {
-          setNeedsCoalition(true);
-          return "Verifica la composizione delle coalizioni prima di pubblicare.";
-        }
-        if (result.status === "invalid-coalition-review")
-          return "Controlla le liste assegnate alle coalizioni.";
-        if (result.status === "pointer-changed")
-          return "La versione online è cambiata. Puoi riprovare.";
-        if (result.status === "publication-blocked")
-          return "La pubblicazione dei sondaggi è sospesa.";
-        if (result.status === "publication-unavailable")
-          return "La versione online non è disponibile. Riprova tra poco.";
-        if (
-          result.status === "published" ||
-          result.status === "archived" ||
-          result.status === "already-archived"
-        )
-          return "";
-      } catch {
-        return failure;
+        return;
       }
-      return failure;
-    },
-    "",
-  );
+      const lists = (side: string) =>
+        ballot.results.flatMap(({ label }, index) =>
+          data.get("coalition-" + index) === side ? [label] : [],
+        );
+      coalitionComposition = {
+        source,
+        centreLeft: lists("centreLeft"),
+        centreRight: lists("centreRight"),
+      };
+      if (
+        !coalitionComposition.centreLeft.length ||
+        !coalitionComposition.centreRight.length
+      ) {
+        reportIssue?.({
+          message:
+            "Indica almeno una lista per ciascuna coalizione, come riportato dalla fonte.",
+        });
+        return;
+      }
+    }
+
+    setPending(true);
+    try {
+      const result = await archivePoll({
+        documentId,
+        pdfSha256,
+        dataVersion,
+        confirmed: automatic || scenarios,
+        publish,
+        coalitionComposition,
+      });
+      const { status } = result;
+      if (
+        status === "published" ||
+        status === "archived" ||
+        status === "already-archived"
+      ) {
+        reportIssue?.();
+      } else {
+        const message =
+          status === "duplicate"
+            ? "Duplicato del deposito #" + result.duplicateOf + "."
+            : (archiveIssueMessages[status] ?? failure);
+        reportIssue?.({ status, message });
+      }
+    } catch {
+      reportIssue?.({ message: failure });
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
-    <form action={submit}>
-      {publish && needsCoalition && ballot && !duplicate && (
-        <fieldset className="admin-review-issues">
+    <form onSubmit={submit} noValidate className={styles.archiveForm}>
+      {needsCoalition && ballot && !duplicate && (
+        <fieldset
+          className={styles.coalitionFields}
+          id={coalitionFieldsId}
+          disabled={pending}
+          aria-describedby="deposit-coalition-instructions"
+        >
           <legend>Composizione delle coalizioni</legend>
-          <label>
+          <p id="deposit-coalition-instructions">
+            Inserisci la fonte e assegna le liste secondo la composizione
+            riportata. Lascia «Non assegnata» per le liste fuori dalle
+            coalizioni.
+          </p>
+          <label className={styles.coalitionSource}>
             Fonte della composizione
             <input
               name="coalitionSource"
               type="url"
-              pattern="https://.+"
+              placeholder="https://…"
               defaultValue={ballot.publicationUrl}
               required
             />
           </label>
-          {ballot.results.map(({ label }, index) => (
-            <label key={label}>
-              {label}
-              <select name={"coalition-" + index} defaultValue="">
-                <option value="">Non assegnata</option>
-                <option value="centreLeft">Centrosinistra</option>
-                <option value="centreRight">Centrodestra</option>
-              </select>
-            </label>
-          ))}
+          <div>
+            {ballot.results.map(({ label }, index) => (
+              <label key={label} className={styles.coalitionList}>
+                <span>{label}</span>
+                <select name={"coalition-" + index} defaultValue="">
+                  <option value="">Non assegnata</option>
+                  <option value="centreLeft">Centrosinistra</option>
+                  <option value="centreRight">Centrodestra</option>
+                </select>
+              </label>
+            ))}
+          </div>
         </fieldset>
+      )}
+      {issue && (
+        <p className={styles.publicationError} role="alert">
+          {issue.message}
+        </p>
       )}
       {!duplicate && (
         <button className="admin-secondary" disabled={pending}>
@@ -631,11 +681,6 @@ function ArchivePollButton({
                   ? "Valida e aggiungi all’archivio locale"
                   : "Aggiungi all’archivio locale"}
         </button>
-      )}
-      {error && (
-        <p className="admin-review-note" role="alert">
-          {error}
-        </p>
       )}
     </form>
   );
@@ -716,6 +761,8 @@ function DepositReviewContent({
   inScenarioHistory,
   alreadyPublished,
   coalitionReviewRequired,
+  publicationIssue,
+  onPublicationIssue,
   archive,
   actions,
   onClose,
@@ -728,6 +775,8 @@ function DepositReviewContent({
   inScenarioHistory: boolean;
   alreadyPublished: boolean;
   coalitionReviewRequired: boolean;
+  publicationIssue?: ArchiveIssue;
+  onPublicationIssue: (issue?: ArchiveIssue) => void;
   archive: Survey[];
   actions: DepositActions;
   onClose: () => void;
@@ -848,6 +897,24 @@ function DepositReviewContent({
                 : "Nell’archivio locale"}
             </p>
           )}
+          {canArchive &&
+            coalitionReviewRequired &&
+            publicationIssue?.status !== "duplicate" && (
+              <p className={styles.coalitionWarning}>
+                <TriangleAlert size={16} aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById(coalitionFieldsId)
+                      ?.querySelector("input")
+                      ?.focus()
+                  }
+                >
+                  {missingCoalition} Vai alla composizione
+                </button>
+              </p>
+            )}
           {inScenarioHistory && (
             <p className="admin-review-note">Scenari nello storico locale</p>
           )}
@@ -905,6 +972,8 @@ function DepositReviewContent({
               archivePoll={actions.archivePoll}
               publishOnline={actions.publishOnline}
               coalitionReviewRequired={coalitionReviewRequired}
+              publicationIssue={publicationIssue}
+              onPublicationIssue={onPublicationIssue}
             />
             {!inHistory && (
               <details className="admin-review-issues mt-2">
@@ -967,7 +1036,6 @@ function DepositReviewContent({
               extraction={extraction}
               archivePoll={actions.archivePoll}
               publishOnline={actions.publishOnline}
-              coalitionReviewRequired={coalitionReviewRequired}
             />
           )}
         </div>
@@ -1021,6 +1089,12 @@ export function OfficialPollReview({
     hash: string;
   }>();
   const [selectedDeposit, setSelectedDeposit] = useState<number | null>(null);
+  const [publicationFeedback, setPublicationFeedback] = useState<
+    Record<
+      number,
+      { issue: ArchiveIssue; coalitionRequired: boolean } | undefined
+    >
+  >({});
   const hash = useSyncExternalStore(
     subscribeToHash,
     () => window.location.hash,
@@ -1036,6 +1110,14 @@ export function OfficialPollReview({
       .filter(({ documentId }) => !archived.has(documentId))
       .map((poll) => [poll.documentId, poll]),
   );
+  const publicDeposits = new Set([
+    ...published.keys(),
+    ...publishedDocumentIds,
+  ]);
+  const needsCoalition = new Set(coalitionReviewRequiredIds);
+  const requiresCoalition = (documentId: number) =>
+    needsCoalition.has(documentId) ||
+    publicationFeedback[documentId]?.coalitionRequired === true;
   const reviewed = new Map(
     decisions.map((decision) => [decision.documentId, decision]),
   );
@@ -1246,6 +1328,12 @@ export function OfficialPollReview({
                     ? "In lettura"
                     : "—";
               const open = () => setSelectedDeposit(documentId);
+              const publicationIssue = publicDeposits.has(documentId)
+                ? undefined
+                : publicationFeedback[documentId]?.issue;
+              const showCoalitionWarning =
+                !publicDeposits.has(documentId) &&
+                requiresCoalition(documentId);
               const state =
                 verification === "approved" || source?.state === "ready"
                   ? "approved"
@@ -1282,6 +1370,19 @@ export function OfficialPollReview({
                         {verificationLabel(row)}
                       </span>
                     )}
+                    {showCoalitionWarning && (
+                      <p className={styles.coalitionWarning}>
+                        <TriangleAlert size={15} aria-hidden="true" />
+                        <span>{missingCoalition}</span>
+                      </p>
+                    )}
+                    {publicationIssue &&
+                      publicationIssue.status !==
+                        "coalition-review-required" && (
+                        <p className={styles.publicationError}>
+                          {publicationIssue.message}
+                        </p>
+                      )}
                   </td>
                   <td>{deposit.commissioner}</td>
                   <td className={styles.documentCell}>
@@ -1352,13 +1453,27 @@ export function OfficialPollReview({
             inScenarioHistory={archivedScenarios.has(
               selectedRow.deposit.documentId,
             )}
-            alreadyPublished={
-              published.has(selectedRow.deposit.documentId) ||
-              publishedDocumentIds.includes(selectedRow.deposit.documentId)
-            }
-            coalitionReviewRequired={coalitionReviewRequiredIds.includes(
+            alreadyPublished={publicDeposits.has(
               selectedRow.deposit.documentId,
             )}
+            coalitionReviewRequired={requiresCoalition(
+              selectedRow.deposit.documentId,
+            )}
+            publicationIssue={
+              publicationFeedback[selectedRow.deposit.documentId]?.issue
+            }
+            onPublicationIssue={(issue) => {
+              const { documentId } = selectedRow.deposit;
+              setPublicationFeedback((previous) => ({
+                ...previous,
+                [documentId]: issue && {
+                  issue,
+                  coalitionRequired:
+                    issue.status === "coalition-review-required" ||
+                    previous[documentId]?.coalitionRequired === true,
+                },
+              }));
+            }}
             archive={archive}
             actions={{
               publishOnline,
