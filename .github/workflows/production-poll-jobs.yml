@@ -48,19 +48,19 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y tesseract-ocr
           fi
-      - if: github.event_name == 'schedule' || inputs.operation == 'sources'
-        name: Import publications from polling sources
-        run: python -m pipeline.poll_sources --record --status-report "$RUNNER_TEMP/poll-status/direct.json"
       - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'sources' || inputs.operation == 'import') }}
         name: Find recent official deposits
         run: python -m pipeline.fetch_polls --review-db --discover --status-report "$RUNNER_TEMP/poll-status/deposits.json"
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'sources') }}
+        name: Import publications from polling sources
+        run: python -m pipeline.poll_sources --record --status-report "$RUNNER_TEMP/poll-status/direct.json"
       - if: inputs.operation == 'source-history'
         name: Search the official archive for one source poll
         env:
           SOURCE_SERIES: ${{ inputs.source_series }}
           SOURCE_DATE: ${{ inputs.source_date }}
         run: python -m pipeline.fetch_polls --review-db --sources-only --source-series "$SOURCE_SERIES" --source-date "$SOURCE_DATE"
-      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'extract') }}
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'extract' || inputs.operation == 'sources') }}
         run: python -m pipeline.poll_extraction_worker --drain
       - name: Save acquisition and editorial status
         if: always()

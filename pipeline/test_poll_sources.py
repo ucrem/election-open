@@ -102,3 +102,21 @@ def test_new_la7_article_is_imported_with_its_original_charts_without_ocr():
     assert report["surveyDate"] == "2026-12-14"
     assert report["evidence"] == [f"https://tg.la7.it{chart}"]
     assert "results" not in report
+
+def test_fetch_retries_a_transient_rate_limit_but_respects_access_denial():
+    from urllib.error import HTTPError
+
+    url = poll_sources.LA7
+    throttled = HTTPError(url, 429, "Too Many Requests", {"Retry-After": "1"}, None)
+    blocked = HTTPError(url, 403, "Forbidden", {}, None)
+    with (
+        patch.object(poll_sources, "sleep") as pause,
+        patch.object(poll_sources, "build_opener") as build,
+    ):
+        opener = build.return_value
+        opener.open.side_effect = [throttled, blocked]
+        with pytest.raises(HTTPError) as result:
+            poll_sources.fetch(url)
+        assert result.value.code == 403
+        assert opener.open.call_count == 2
+        pause.assert_called_once_with(1)

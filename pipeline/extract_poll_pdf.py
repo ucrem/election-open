@@ -58,11 +58,16 @@ def incomplete(note, question="Intenzioni di voto per le politiche nazionali", p
     }
 
 
+def restricted_ballot(key):
+    return any(fragment in key for fragment in (
+        "PRIMARIE", "REGIONAL", "COMUNAL", "EUROPEE", "COALIZION", "SIMULAZION", "DIFFERENZIALE",
+        "REGIONEPERREGIONE", "RISULTATITRAGLIINTERVISTATI", "RISULTATIAGGREGATI",
+    ))
+
+
 def is_party_question(question):
     key = normalize(question)
-    if any(fragment in key for fragment in (
-        "PRIMARIE", "REGIONAL", "COMUNAL", "EUROPEE", "COALIZION", "SIMULAZION", "DIFFERENZIALE",
-    )):
+    if restricted_ballot(key):
         return False
     return key in PARTY_QUESTION | {
         "INTENZIONIDIVOTOAIPARTITI", "INTENZIONIDIVOTOHAIPARTITI",
@@ -126,7 +131,7 @@ def vote_questions(institute, sections):
             standard.append((name, answer, attachment))
             continue
         explicit_choice = any(term in key for term in ("QUALEPARTITO", "QUALELISTA", "PERQUALEVOT"))
-        inherited_ballot = explicit_choice and (
+        inherited_ballot = explicit_choice and not restricted_ballot(key) and (
             "PARLAMENTOITALIANO" in preceding_question or "ELEZIONIPOLITICHE" in preceding_question
         )
         ballot_title = key.startswith(("INTENZIONIDIVOTO", "IINTENZIONIDIVOTO"))
@@ -281,6 +286,9 @@ def read_rows(lines, *, attachment=False):
     last_row = None
     for page, text in (attachment_vote_rows(lines) if attachment else lines):
         text = text.strip()
+        if re.fullmatch(r"[-─]{3,}", text):
+            continue
+        text = re.sub(r"^[-–]\s+", "", text)
         key = normalize(text)
         if key == "CONCLUSIONI" or key.startswith("AREAPOLITICAINTENZIONIDIVOTO"):
             break
@@ -341,7 +349,13 @@ def field(text, label):
 
 
 def report_metadata(header):
-    sample = field(header, "Consistenza numerica campione intervistati")
+    # Some deposits repeat the field label inside the value after an empty heading.
+    sample_header = re.sub(
+        r"(?im)^(Consistenza numerica campione intervistati:)[ \t]*\n(?=Consistenza numerica campione intervistati:)",
+        "",
+        header,
+    )
+    sample = field(sample_header, "Consistenza numerica campione intervistati")
     sample_pattern = re.compile(
         r"\b(?:(?:totale\s+)?interviste\s*(?:valide\s*)?|totale\s+complete)\s*:\s*([\d.]+)\b|"
         r"\b([\d.]+)\s+(?:interviste|intervistati|casi)\b",
