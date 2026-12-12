@@ -60,7 +60,7 @@ jobs:
           SOURCE_SERIES: ${{ inputs.source_series }}
           SOURCE_DATE: ${{ inputs.source_date }}
         run: python -m pipeline.fetch_polls --review-db --sources-only --source-series "$SOURCE_SERIES" --source-date "$SOURCE_DATE"
-      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'extract') }}
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'extract' || inputs.operation == 'sources') }}
         run: python -m pipeline.poll_extraction_worker --drain
       - name: Save acquisition and editorial status
         if: always()

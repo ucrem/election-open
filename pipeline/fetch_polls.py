@@ -785,6 +785,16 @@ def main():
                 write_acquisition_status(args.status_report, complete=False, errors=len(review.issues), new=None,
                                          issues=review.issues, already=len(review.already), discarded=len(review.discarded))
                 raise
+            if args.discover:
+                for draft in review.drafts:
+                    if draft["documentId"] not in review.updated:
+                        continue
+                    try:
+                        rpc("queue_admin_poll_extraction", {
+                            "p_document_id": draft["documentId"], "p_pdf_digest": draft["pdfSha256"],
+                        })
+                    except (OSError, RuntimeError) as error:
+                        review.issues.append(acquisition_issue("pcm", error, stage="saving"))
         else:
             review.save(since, polls, known_ids)
         if review.latest_deposit_on:
