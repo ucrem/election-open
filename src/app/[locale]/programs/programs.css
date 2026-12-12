@@ -647,22 +647,26 @@
   border-radius: 0.7rem;
 }
 
-.program-alignment-group[data-alignment="left"] {
+.program-alignment-group[data-macroarea] {
+  --program-alignment-ink: light-dark(
+    var(--macroarea-background),
+    var(--macroarea-color)
+  );
+}
+
+.program-alignment-group[data-coalition="centrosinistra"] {
   --program-alignment-ink: var(--program-rose);
 }
 
-.program-alignment-group[data-alignment="centre"] {
+.program-alignment-group[data-coalition="il-centro"] {
   --program-alignment-ink: var(--program-gold);
 }
 
-.program-alignment-group[data-alignment="right"] {
+.program-alignment-group[data-coalition="centrodestra"] {
   --program-alignment-ink: var(--program-blue);
 }
 
-.program-alignment-group:is(
-  [data-alignment="cross-spectrum"],
-  [data-alignment="unknown"]
-) {
+.program-alignment-group[data-macroarea="unclassified"] {
   grid-column: 1 / -1;
 }
 

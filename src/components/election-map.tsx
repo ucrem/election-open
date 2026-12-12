@@ -5,7 +5,6 @@ import { useId, useMemo, useState, type CSSProperties } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import { formatDate } from "@/lib/date-format";
 import { geography, geographySource, type MapLevel } from "@/lib/geography";
-import { electoralLists } from "@/lib/electoral-lists";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
@@ -17,22 +16,18 @@ import {
   type MunicipalMapData,
 } from "@/lib/municipal-projection-client";
 import { fittedMunicipalVotes, projectedResult } from "@/lib/projection-fit";
-import { partyProfiles } from "@/lib/party-profiles";
+import {
+  macroareaLabel,
+  politicalMacroareaIds,
+  type PoliticalMacroarea,
+} from "@/lib/political-macroareas";
 import type { territorialPolling as territorialPollingData } from "@/lib/territorial-polling";
 
 type Level = MapLevel | "municipalities";
 type View = "mapProjection" | "mapObserved" | "mapHistorical";
 const views: View[] = ["mapProjection", "mapObserved", "mapHistorical"];
 const levels: Level[] = ["regions", "provinces", "municipalities"];
-const legendOrder = [
-  "left",
-  "centre-left",
-  "centre",
-  "centre-right",
-  "right",
-  "other",
-  "unavailable",
-] as const;
+const legendOrder = [...politicalMacroareaIds, "unavailable"] as const;
 const provinces = new Map(
   geography.provinces.map((area) => [area.id, area.name]),
 );
@@ -47,12 +42,16 @@ export function ElectionMap({
   basisLabel,
   municipalProjection,
   territorialPolling,
+  macroareas,
+  historicalCentreListMacroarea,
 }: {
   locale: Locale;
   text: Messages;
   basisLabel: string;
   municipalProjection: MunicipalProjection;
   territorialPolling: typeof territorialPollingData;
+  macroareas: Readonly<Record<string, PoliticalMacroarea | undefined>>;
+  historicalCentreListMacroarea: PoliticalMacroarea;
 }) {
   const unavailablePattern = useId();
   const [view, setView] = useState<View>(
@@ -178,13 +177,16 @@ export function ElectionMap({
             ? { name, share: leader.share }
             : undefined,
         projection,
-        alignment: id
-          ? (partyProfiles[id]?.alignment ?? electoralLists[id]?.bloc)
-          : undefined,
+        macroarea:
+          !observed && !projected && id === "centre-lists"
+            ? historicalCentreListMacroarea
+            : (id && macroareas[id]) || "unclassified",
       };
     });
   }, [
+    historicalCentreListMacroarea,
     level,
+    macroareas,
     municipalData,
     municipalProjection,
     observed,
@@ -214,9 +216,7 @@ export function ElectionMap({
   const missingLabel = (area: (typeof areas)[number]) =>
     area.projection ? text.mapLeaderUndetermined : noData;
   const legend = new Set(
-    areas.map((area) =>
-      area.leader ? (area.alignment ?? "other") : "unavailable",
-    ),
+    areas.map((area) => (area.leader ? area.macroarea : "unavailable")),
   );
   const search = searchKey(query.trim());
   const matches =
@@ -369,7 +369,7 @@ export function ElectionMap({
                       <span
                         className="list-dot map-political-color"
                         data-unavailable={key === "unavailable" || undefined}
-                        data-alignment={key}
+                        data-macroarea={key === "unavailable" ? undefined : key}
                         aria-hidden="true"
                       />
                       {key === "unavailable"
@@ -377,9 +377,7 @@ export function ElectionMap({
                           areas.some((area) => area.projection && !area.leader)
                           ? text.mapProjectionUncolored
                           : noData
-                        : key === "other"
-                          ? text.mapOtherList
-                          : text.partyAlignment[key]}
+                        : macroareaLabel(key, locale)}
                     </li>
                   ))}
               </ul>
@@ -457,12 +455,12 @@ export function ElectionMap({
                   data-area={area.id}
                   data-selected={area.id === selectedId || undefined}
                   className="map-political-color"
-                  data-alignment={area.alignment}
+                  data-macroarea={area.leader ? area.macroarea : undefined}
                   data-unavailable={!area.leader || undefined}
                 >
                   <title>
                     {area.leader
-                      ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
+                      ? `${area.name} · ${area.leader.name} · ${format.format(area.leader.share / 100)} · ${macroareaLabel(area.macroarea, locale)}${area.poll ? ` · ${area.poll.fieldworkEnd}` : ""}`
                       : `${area.name} · ${missingLabel(area)}`}
                   </title>
                 </path>
@@ -570,12 +568,12 @@ export function ElectionMap({
               {selected.leader && (
                 <span
                   className="list-dot map-political-color"
-                  data-alignment={selected.alignment}
+                  data-macroarea={selected.macroarea}
                 />
               )}
               {municipal && `${selected.name} · `}
               {selected.leader
-                ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)}`
+                ? `${selected.leader.name} · ${format.format(selected.leader.share / 100)} · ${macroareaLabel(selected.macroarea, locale)}`
                 : missingLabel(selected)}
             </p>
           )}

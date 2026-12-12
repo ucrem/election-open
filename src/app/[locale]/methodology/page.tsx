@@ -21,6 +21,7 @@ import { electoralLawUrl } from "@/lib/electoral-law-guide";
 import { geographySource } from "@/lib/geography";
 import { isLocale, messages } from "@/lib/messages";
 import { methodologySections } from "@/lib/methodology";
+import { macroareaLabel } from "@/lib/political-macroareas";
 import { methodologyContent } from "@/lib/methodology-content";
 import {
   municipalMapPath,
@@ -39,6 +40,8 @@ import { partyRegister, partyRegisterPath } from "@/lib/party-register";
 import {
   nationalMacroarea,
   orientationRegister,
+  politicalOrientationPath,
+  politicalSubjects,
 } from "@/lib/political-orientation-register";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
@@ -366,6 +369,15 @@ export default async function MethodologyPage({ params }: Props) {
                     ? "Storico ricostruito con questa metodologia. Le decorrenze di calcolo stabiliscono quali rilevazioni possono usare una classificazione. La fonte indica quando è stata osservata o pubblicata l’evidenza. Le fasce dell’asse generale (LRGEN) sono editoriali. Le misure CHES economica (LRECON) e culturale (GAL–TAN) sono distinte."
                     : "Historical values are reconstructed using this version. Calculation dates determine which polls can use a classification. Sources give the date of observation or publication where available. General-axis (LRGEN) bands are editorial. CHES measures economic (LRECON) and cultural (GAL–TAN) positions separately."}
                 </p>
+                <p>
+                  <a
+                    className="law-link"
+                    href={politicalOrientationPath}
+                    download
+                  >
+                    {text.downloadPoliticalOrientation}
+                  </a>
+                </p>
                 <details open>
                   <summary>
                     {locale === "it"
@@ -373,66 +385,57 @@ export default async function MethodologyPage({ params }: Props) {
                       : "Classification register and sources"}
                   </summary>
                   <ul className="methodology-orientation-sources">
-                    {Object.entries(orientationRegister.subjects)
-                      .filter(([, subject]) => subject.kind !== "coalition")
-                      .map(([id, subject]) => (
-                        <li id={`ballot-option-${id}`} key={id}>
-                          <strong>{subject.name}</strong>
-                          {" · "}
-                          {subject.kind !== "joint-list"
-                            ? locale === "it"
-                              ? "Partito o soggetto politico"
-                              : "Party or political organisation"
-                            : locale === "it"
-                              ? "Lista congiunta"
-                              : "Joint list"}
-                          <ul>
-                            {subject.attributions.map((entry) => (
-                              <li
-                                key={entry.validity.from ?? "undated"}
-                                data-orientation-area={nationalMacroarea(entry)}
-                                data-orientation-status={entry.status}
-                              >
-                                {
-                                  text.politicalOrientation[
-                                    nationalMacroarea(entry)
-                                  ]
-                                }
-                                {" · "}
-                                {entry.validity.from && (
-                                  <time dateTime={entry.validity.from}>
+                    {Object.entries(politicalSubjects).map(([id, subject]) => (
+                      <li id={`ballot-option-${id}`} key={id}>
+                        <strong>{subject.name}</strong>
+                        {" · "}
+                        {subject.kind !== "joint-list"
+                          ? locale === "it"
+                            ? "Partito o soggetto politico"
+                            : "Party or political organisation"
+                          : locale === "it"
+                            ? "Lista congiunta"
+                            : "Joint list"}
+                        <ul>
+                          {subject.attributions.map((entry) => (
+                            <li
+                              key={entry.validity.from ?? "undated"}
+                              data-macroarea={nationalMacroarea(entry)}
+                              data-orientation-status={entry.status}
+                            >
+                              {macroareaLabel(nationalMacroarea(entry), locale)}
+                              {" · "}
+                              {entry.validity.from && (
+                                <time dateTime={entry.validity.from}>
+                                  {dates.format(new Date(entry.validity.from))}
+                                </time>
+                              )}
+                              {entry.validity.through && (
+                                <>
+                                  {" – "}
+                                  <time dateTime={entry.validity.through}>
                                     {dates.format(
-                                      new Date(entry.validity.from),
+                                      new Date(entry.validity.through),
                                     )}
                                   </time>
-                                )}
-                                {entry.validity.through && (
-                                  <>
-                                    {" – "}
-                                    <time dateTime={entry.validity.through}>
-                                      {dates.format(
-                                        new Date(entry.validity.through),
-                                      )}
-                                    </time>
-                                  </>
-                                )}
-                                {entry.sources.map((key) => {
-                                  const source =
-                                    orientationRegister.sources[key];
-                                  return (
-                                    <span key={key}>
-                                      {" · "}
-                                      <OutboundLink href={source.url}>
-                                        {source.title}
-                                      </OutboundLink>
-                                    </span>
-                                  );
-                                })}
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
+                                </>
+                              )}
+                              {entry.sources.map((key) => {
+                                const source = orientationRegister.sources[key];
+                                return (
+                                  <span key={key}>
+                                    {" · "}
+                                    <OutboundLink href={source.url}>
+                                      {source.title}
+                                    </OutboundLink>
+                                  </span>
+                                );
+                              })}
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
                   </ul>
                 </details>
               </section>

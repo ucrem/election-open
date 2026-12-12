@@ -1,8 +1,7 @@
+import { politicalMacroareaIds } from "./political-macroareas";
 import {
-  nationalMacroarea,
-  orientationAt,
   orientationBallotId,
-  orientations,
+  politicalMacroarea,
 } from "./political-orientation-register";
 import { latestPollsAt, type Survey } from "./party-polling";
 import { allocateSeats } from "./seats";
@@ -14,18 +13,20 @@ export function politicalOrientation(polls: Survey[], asOf: string) {
   for (const poll of selected) {
     const total = poll.results.reduce((sum, row) => sum + row.share, 0);
     for (const row of poll.results) {
-      const entry = orientationAt(orientationBallotId(row), poll.fieldworkEnd);
-      weighted[nationalMacroarea(entry)] +=
-        (row.share / total) * poll.sampleSize;
+      const area = politicalMacroarea(
+        orientationBallotId(row),
+        poll.fieldworkEnd,
+      );
+      weighted[area] += (row.share / total) * poll.sampleSize;
     }
   }
   const tenths = allocateSeats(
-    orientations.map((key) => weighted[key]),
+    politicalMacroareaIds.map((key) => weighted[key]),
     1_000,
   );
   return {
     pollsters: selected.map(({ pollster }) => pollster).sort(),
-    shares: orientations
+    shares: politicalMacroareaIds
       .map((id, index) => ({ id, share: tenths[index] / 10 }))
       .sort((a, b) => b.share - a.share),
   };

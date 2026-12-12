@@ -191,7 +191,11 @@ test("publishes the matching sitemap and robots policy", async ({
 });
 
 test("keeps dataset downloads available to clients", async ({ request }) => {
-  for (const filename of ["national-polls-history.json", "programs.json"]) {
+  for (const filename of [
+    "national-polls-history.json",
+    "programs.json",
+    "political-orientation.json",
+  ]) {
     const response = await request.get(`/data/v1/it/${filename}`);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/json");

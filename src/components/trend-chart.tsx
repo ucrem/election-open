@@ -195,17 +195,26 @@ export default function TrendChart({
         },
         series: names.map((name, index) => {
           const color = seriesColors[index];
+          const sameColorIndex = colors
+            .slice(0, index)
+            .filter((other) => other === colors[index]).length;
+          const lineType = (["solid", "dashed", "dotted"] as const)[
+            sameColorIndex % 3
+          ];
+          const symbol = ["circle", "diamond", "triangle", "rect"][
+            sameColorIndex % 4
+          ];
           const lastIndex = comparison
             ? points.findLastIndex(({ shares }) => shares[index] != null)
             : -1;
           const series: LineSeriesOption = {
             type: "line",
             name,
-            symbol: "circle",
+            symbol,
             symbolSize: range ? 4 : 6,
             connectNulls,
             encode: { x: 0, y: 1, tooltip: 1 },
-            lineStyle: { width: 2.5 },
+            lineStyle: { width: 2.5, type: lineType },
             data: points.map((point, dateIndex) => [
               dates[dateIndex],
               point.shares[index],
@@ -216,6 +225,7 @@ export default function TrendChart({
             ...series,
             lineStyle: {
               width: 2.75,
+              type: lineType,
               shadowColor: `${color}55`,
               shadowBlur: light ? 2 : 9,
             },

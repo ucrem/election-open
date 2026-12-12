@@ -12,13 +12,22 @@ import { formatDate } from "@/lib/date-format";
 import { italianElectiveSeats as chambers } from "@/lib/italian-electoral-law";
 import { allocateSeats } from "@/lib/seats";
 import type { Locale, Messages } from "@/lib/messages";
+import {
+  politicalMacroareas,
+  type PoliticalMacroarea,
+} from "@/lib/political-macroareas";
 import { methodologyHref } from "@/lib/methodology";
 
 type Props = {
   locale: Locale;
   pollDate: string;
   basisLabel: string;
-  lists: { id: string; name: string; share: number; color: string }[];
+  lists: {
+    id: string;
+    name: string;
+    share: number;
+    macroarea: PoliticalMacroarea;
+  }[];
   text: Messages;
 };
 
@@ -111,7 +120,12 @@ export function ElectionExplorer({
         </div>
         <p className="seat-total">
           <strong
-            style={{ "--seat-leader-color": leader.color } as CSSProperties}
+            style={
+              {
+                "--seat-leader-color":
+                  politicalMacroareas[leader.macroarea].color,
+              } as CSSProperties
+            }
           >
             {leader.seats}
           </strong>
@@ -121,7 +135,9 @@ export function ElectionExplorer({
       <Hemicycle
         total={totalSeats}
         seats={seats}
-        colors={lists.map((list) => list.color)}
+        colors={lists.map(
+          ({ macroarea }) => politicalMacroareas[macroarea].color,
+        )}
       />
       <div className="majority">
         <span>{text.majority}</span>
@@ -137,11 +153,12 @@ export function ElectionExplorer({
         </thead>
         <tbody>
           {ranking.map((list) => (
-            <tr key={list.id}>
+            <tr key={list.id} data-macroarea={list.macroarea}>
               <th scope="row">
                 <span
-                  className="list-dot"
-                  style={{ backgroundColor: list.color }}
+                  className="list-dot macroarea-dot"
+                  data-macroarea={list.macroarea}
+                  aria-hidden="true"
                 />
                 {list.name}
               </th>
@@ -167,8 +184,9 @@ export function ElectionExplorer({
             <div className="vote-field" key={list.id}>
               <label htmlFor={`vote-${list.id}`}>
                 <span
-                  className="list-dot"
-                  style={{ backgroundColor: list.color }}
+                  className="list-dot macroarea-dot"
+                  data-macroarea={list.macroarea}
+                  aria-hidden="true"
                 />
                 {list.name}
               </label>

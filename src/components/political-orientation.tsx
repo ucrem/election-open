@@ -1,5 +1,6 @@
 import { ChartBar } from "lucide-react";
 import type { Locale, Messages } from "@/lib/messages";
+import { macroareaLabel } from "@/lib/political-macroareas";
 import { methodologyHref } from "@/lib/methodology";
 import { pollingWindowStart, type Survey } from "@/lib/party-polling";
 import { politicalOrientation } from "@/lib/political-orientation";
@@ -55,10 +56,15 @@ export function PoliticalOrientation({
         <>
           <dl className="orientation-shares">
             {aggregate.shares.map(({ id, share }) => (
-              <div className="orientation-row" data-orientation={id} key={id}>
+              <div
+                className="orientation-row"
+                data-orientation={id}
+                data-macroarea={id}
+                key={id}
+              >
                 <dt>
                   <span aria-hidden="true" />
-                  {copy[id]}
+                  {macroareaLabel(id, locale)}
                 </dt>
                 <dd>
                   <span className="orientation-track" aria-hidden="true">

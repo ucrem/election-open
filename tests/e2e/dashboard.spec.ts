@@ -441,7 +441,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     overviewCards.getByRole("listitem").filter({
       has: page.getByRole("heading", { name: /Movimento 5 Stelle/i }),
     }),
-  ).toContainText(messages.it.partyAlignment.left);
+  ).toContainText("Sinistra");
   await expect(
     page.getByRole("region", {
       name: messages.it.politicalOrientation.title,
@@ -690,7 +690,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     }),
   ).toHaveAttribute("href", "#party-polls");
   await expect(fdi.locator(".sparkline polyline")).toHaveCount(1);
-  await expect(fdi).toHaveAttribute("data-alignment", "right");
+  await expect(fdi).toHaveAttribute("data-macroarea", "right");
   await expect(cards.getByText("seats", { exact: true })).toHaveCount(0);
   if (ranked.slice(0, 8).some(([id]) => id === "avs")) {
     const avs = cards
@@ -738,9 +738,10 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     }),
   ).toBe(true);
   await expect(map.getByText("5/20 areas covered")).toBeVisible();
-  await expect(
-    map.locator('.map-areas path[data-area="19"]'),
-  ).not.toHaveAttribute("data-alignment");
+  await expect(map.locator('.map-areas path[data-area="19"]')).toHaveAttribute(
+    "data-macroarea",
+    "left",
+  );
   await expect(
     map.getByText("Local surveys use different dates and scenarios.", {
       exact: false,
@@ -748,10 +749,10 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   ).toBeVisible();
   const area = map.getByRole("combobox", { name: "Select an area" });
   for (const [region, result, documentId] of [
-    ["Liguria", "Fratelli d’Italia · 27.1%", 14347],
-    ["Toscana", "Partito Democratico · 35.5%", 14122],
-    ["Lazio", "Fratelli d’Italia · 30%", 13987],
-    ["Campania", "Movimento 5 Stelle · 24.5%", 14481],
+    ["Liguria", "Fratelli d’Italia · 27.1% · Right", 14347],
+    ["Toscana", "Partito Democratico · 35.5% · Left", 14122],
+    ["Lazio", "Fratelli d’Italia · 30% · Right", 13987],
+    ["Campania", "Movimento 5 Stelle · 24.5% · Left", 14481],
   ] as const) {
     await area.selectOption({ label: region });
     await expect(map.locator(".area-result")).toHaveText(result);
@@ -761,7 +762,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   }
   await area.selectOption({ label: "Sicilia" });
   await expect(map.locator(".area-result")).toHaveText(
-    "Movimento 5 Stelle · 20.5%",
+    "Movimento 5 Stelle · 20.5% · Left",
   );
   await expect(
     map.getByText("Scenario with a joint centrist list"),
@@ -830,7 +831,7 @@ test("the municipal projection can be compared with the same area's historical r
     maximumFractionDigits: 1,
   }).format(roma.share / 100);
   await expect(map.locator(".area-result")).toHaveText(
-    `Roma · ${projectionLabel(roma.id, messages.it)} · ${projectedShare}`,
+    `Roma · ${projectionLabel(roma.id, messages.it)} · ${projectedShare} · Destra`,
   );
   await map.getByText("Quote di voto proiettate").click();
   await expect(
@@ -841,7 +842,7 @@ test("the municipal projection can be compared with the same area's historical r
   ).toBeVisible();
   await map.getByRole("button", { name: "Camera 2022" }).click();
   await expect(map.locator(".area-result")).toHaveText(
-    /Roma · FRATELLI D'ITALIA CON GIORGIA MELONI · 28,6%/,
+    /Roma · FRATELLI D'ITALIA CON GIORGIA MELONI · 28,6% · Destra/,
   );
   await map.getByRole("button", { name: "Sondaggi locali" }).click();
   await expect(
@@ -925,11 +926,11 @@ test("the party directory displays and filters the official register", async ({
   await archive.locator("summary").click();
   await page.goto("/it/parties/");
   const left = directory.getByRole("region", {
-    name: "Sinistra e centrosinistra",
+    name: "Sinistra",
   });
   const centre = directory.getByRole("region", { name: "Centro", exact: true });
   const right = directory.getByRole("region", {
-    name: "Destra e centrodestra",
+    name: "Destra",
   });
   await expect(left.getByRole("button").first()).toHaveAccessibleName(
     /Partito Democratico/,
@@ -950,7 +951,7 @@ test("the party directory displays and filters the official register", async ({
   ).toBeVisible();
   await expect(
     directory
-      .getByRole("region", { name: "Orientamento da verificare" })
+      .getByRole("region", { name: "Non attribuito" })
       .getByRole("button", { name: /Forza del Popolo/ }),
   ).toBeVisible();
   const leftBox = await left.boundingBox();
@@ -989,7 +990,7 @@ test("the party directory displays and filters the official register", async ({
     name: /^Südtiroler Volkspartei/i,
   });
   await expect(svp).toBeVisible();
-  await expect(svp).toHaveAttribute("data-alignment", "centre");
+  await expect(svp).toHaveAttribute("data-macroarea", "centre");
   await expect(svp.locator("img")).toHaveAttribute(
     "src",
     "/party-logos/svp.webp",
@@ -999,7 +1000,7 @@ test("the party directory displays and filters the official register", async ({
   await expect(drawer.getByText("19/IR")).toBeVisible();
   await expect(drawer.getByText("Dieter Steger")).toBeVisible();
   await expect(drawer.getByText("Via Brennero 7/A")).toBeVisible();
-  await expect(drawer.locator("[data-orientation-area]")).toHaveText("Centro");
+  await expect(drawer.locator("[data-macroarea]")).toHaveText("Centro");
   await expect(
     drawer.getByRole("link", { name: "svp.eu", exact: true }),
   ).toHaveAttribute("href", "https://www.svp.eu/");
@@ -1030,9 +1031,7 @@ test("the party directory displays and filters the official register", async ({
   ).toBeVisible();
   await expect(information.getByText("Elly Schlein")).toBeVisible();
   await expect(information.getByText("Segretaria nazionale")).toBeVisible();
-  await expect(
-    information.locator("[data-orientation-area=left]"),
-  ).toBeVisible();
+  await expect(information.locator("[data-macroarea=left]")).toBeVisible();
   await expect(
     information.getByRole("link", {
       name: "Manifesto dei valori del Partito Democratico",
@@ -1135,7 +1134,7 @@ test("the party directory displays and filters the official register", async ({
   await expect(
     unresolved.getByText("Leadership pending verification"),
   ).toBeVisible();
-  await expect(unresolved.getByText("Classification unassigned")).toBeVisible();
+  await expect(unresolved.getByText("Unclassified")).toBeVisible();
   await expect(
     unresolved.getByRole("link", { name: "Archived copy" }),
   ).toHaveAttribute(
@@ -1397,12 +1396,12 @@ test("the orientation panel and reference work in Italian and English", async ({
     await panel.getByRole("link", { name: copy.methodology }).click();
     const northernLeague = page.locator("#ballot-option-it-ir-11");
     await expect(
-      northernLeague.locator("[data-orientation-area=right]").last(),
+      northernLeague.locator("[data-macroarea=right]").last(),
     ).toBeVisible();
 
     await page.goto(`/${locale}/parties/#party=it-ir-11`);
     const drawer = page.getByRole("dialog");
-    await expect(drawer.locator("[data-orientation-area=right]")).toBeVisible();
+    await expect(drawer.locator("[data-macroarea=right]")).toBeVisible();
     await expect(
       drawer.getByText(copy.partyPoliticalDeclaration),
     ).toBeVisible();

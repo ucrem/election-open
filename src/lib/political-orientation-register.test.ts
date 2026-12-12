@@ -10,7 +10,8 @@ import {
   nationalMacroarea,
   orientationAt,
   orientationBallotId,
-  orientationFilterGroup,
+  currentPoliticalMacroareas,
+  politicalMacroarea,
   orientationRegister,
   orientationSubject,
 } from "./political-orientation-register";
@@ -23,9 +24,8 @@ it("keeps the registered parties, directory, program filters and chart on the sa
     expect(entry?.sources.length).toBeGreaterThan(0);
     const area = nationalMacroarea(entry);
     expect(getPartyDetails(id, statuteUrl).macroarea).toBe(area);
-    expect(orientationFilterGroup(id, "party")).toBe(
-      area === "unclassified" ? "unknown" : area,
-    );
+    expect(politicalMacroarea(id)).toBe(area);
+    expect(currentPoliticalMacroareas[id]).toBe(area);
     expect(
       orientationAt(orientationBallotId({ partyId: id, label: "" }), day),
     ).toBe(entry);

@@ -233,7 +233,11 @@ html[data-theme="light"] {
   }
 
   .map-political-color:not([data-unavailable]) {
-    --map-fill: color-mix(in srgb, var(--tile-wash, #687986) 63%, #e8f1fa);
+    --map-fill: color-mix(
+      in srgb,
+      var(--macroarea-background, var(--macroarea-unclassified-background)) 63%,
+      #e8f1fa
+    );
   }
 
   .map-stage {

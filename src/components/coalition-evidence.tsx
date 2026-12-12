@@ -15,8 +15,8 @@ export function CoalitionEvidence({
   const text = messages[locale];
   const it = locale === "it";
   const groups = {
-    centreLeft: text.partyAlignment["centre-left"],
-    centreRight: text.partyAlignment["centre-right"],
+    centreLeft: text.coalitionSides["centre-left"],
+    centreRight: text.coalitionSides["centre-right"],
     unassigned: it ? "Non attribuite" : "Unassigned",
   };
   const decimal = new Intl.NumberFormat(text.snapshotDateFormat, {

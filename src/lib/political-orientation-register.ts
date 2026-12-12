@@ -1,14 +1,10 @@
 import { z } from "zod";
 import data from "../../data/it/political-orientation-v2.json";
 import { normalizeLabel } from "./electoral-lists";
-import { orientationGroup } from "./party-alignment";
-
-export const orientations = [
-  "left",
-  "centre",
-  "right",
-  "unclassified",
-] as const;
+import {
+  politicalMacroareaIds,
+  type PoliticalMacroarea,
+} from "./political-macroareas";
 
 const evidenceType = z.enum([
   "expert-survey",
@@ -27,7 +23,7 @@ const fact = z.strictObject({
   observedOn: isoDate.nullable(),
 });
 const attribution = z.strictObject({
-  macroarea: z.enum(orientations),
+  macroarea: z.enum(politicalMacroareaIds),
   family: z.string().min(1),
   sources: z.array(z.string().min(1)).min(1),
   evidenceTypes: z.array(evidenceType).min(1),
@@ -148,11 +144,26 @@ export function nationalMacroarea(entry: OrientationAttribution | undefined) {
     : "unclassified";
 }
 
-export function orientationFilterGroup(
+export function politicalMacroarea(
   id: string | undefined,
-  kind: SubjectKind,
   date = orientationRegister.reviewedOn,
-) {
-  const area = nationalMacroarea(orientationAt(id, date, kind));
-  return orientationGroup(area);
+  kind?: Exclude<SubjectKind, "coalition">,
+): PoliticalMacroarea {
+  if (id && orientationSubject(id)?.kind === "coalition") return "unclassified";
+  return nationalMacroarea(orientationAt(id, date, kind));
 }
+
+export const politicalSubjects = Object.fromEntries(
+  Object.entries(orientationRegister.subjects).filter(
+    ([, subject]) => subject.kind !== "coalition",
+  ),
+);
+
+export const currentPoliticalMacroareas: Readonly<
+  Record<string, PoliticalMacroarea | undefined>
+> = Object.fromEntries(
+  Object.keys(politicalSubjects).map((id) => [id, politicalMacroarea(id)]),
+);
+
+export const politicalOrientationPath =
+  "/data/v1/it/political-orientation.json";
