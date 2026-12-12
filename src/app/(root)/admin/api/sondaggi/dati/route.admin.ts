@@ -8,6 +8,7 @@ import {
   pollPreparationSchema,
   pollReviewEnabled,
   preparePoll,
+  publishPreparedDeposit,
   queuePollExtraction,
 } from "@/lib/admin-poll-review";
 import { wakeExtractionWorker } from "@/lib/production-poll-jobs";
@@ -59,9 +60,13 @@ async function update(
     const input = pollArchiveRequestSchema.safeParse(body);
     if (!input.success)
       return Response.json({ status: "invalid" }, { status: 400, headers });
-    const result = await archivePoll(input.data);
+    const result = input.data.publish
+      ? await publishPreparedDeposit(input.data)
+      : await archivePoll(input.data);
     const success =
-      result.status === "archived" || result.status === "already-archived";
+      result.status === "published" ||
+      result.status === "archived" ||
+      result.status === "already-archived";
     return Response.json(
       { ...result, workspace: await adminPollData() },
       { status: success ? 200 : 409, headers },

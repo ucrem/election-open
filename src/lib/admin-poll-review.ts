@@ -24,6 +24,13 @@ import {
   type DepositSourceLink,
 } from "@/lib/admin-poll-sources";
 import { adminConnection, localAdminEnvironment } from "@/lib/admin-session";
+import { coalitionCompositionSchema } from "@/lib/coalition-composition";
+import {
+  pollsNeedingCoalitionReview,
+  prepareSelectedPollPublication,
+  readStoredPublication,
+  sitePublicationPaused,
+} from "@/lib/site-publication";
 import { pollingSchema, surveySchema } from "@/lib/party-polling";
 import { applyPollRectifications } from "@/lib/poll-rectifications";
 import { pollCommissioner, pollText } from "@/lib/poll-text";
@@ -229,6 +236,8 @@ export const pollDocumentSchema = z.strictObject({
 export const pollArchiveRequestSchema = pollDocumentSchema.extend({
   dataVersion: z.uuid().optional(),
   confirmed: z.boolean().optional(),
+  publish: z.boolean().optional(),
+  coalitionComposition: coalitionCompositionSchema.optional(),
 });
 
 export const pollPreparationSchema = pollDocumentSchema.extend({
@@ -258,6 +267,16 @@ const pollArchiveResultSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("archived") }),
   z.object({ status: z.literal("already-archived") }),
   z.object({ status: z.literal("not-ready") }),
+  z.object({
+    status: z.enum([
+      "published",
+      "publication-unavailable",
+      "publication-blocked",
+      "coalition-review-required",
+      "invalid-coalition-review",
+      "pointer-changed",
+    ]),
+  }),
   z.object({
     status: z.literal("duplicate"),
     duplicateOf: z.number().int().positive(),
@@ -289,6 +308,8 @@ type PollWorkspace = z.infer<typeof databaseSchema>;
 export type PollExtractionJob = PollWorkspace["extractionJobs"][number];
 export type AdminPollData = PollWorkspace & {
   publishOnline: boolean;
+  publishedDocumentIds: number[];
+  coalitionReviewRequiredIds: number[];
   sourceLinks: DepositSourceLink[];
   archive: PollWorkspace["history"];
   scenarioArchive: {
@@ -326,6 +347,24 @@ export async function adminPollData({
       cause: error,
     });
   const workspace = databaseSchema.parse(data);
+  const publishOnline = process.env.VERCEL_ENV === "production";
+  const active =
+    includeSourceLinks && publishOnline ? await readStoredPublication() : null;
+  const publishedDocumentIds =
+    active?.history.polls.map(
+      (poll) => poll.sourcePublication?.depositId ?? poll.documentId,
+    ) ?? [];
+  const publicIds = new Set(publishedDocumentIds);
+  const coalitionReviewRequiredIds = active
+    ? await pollsNeedingCoalitionReview(
+        active,
+        workspace.extractions.flatMap((entry) =>
+          entry.status === "ready" && !publicIds.has(entry.documentId)
+            ? [{ ...entry.poll, averagePolicy: entry.averagePolicy }]
+            : [],
+        ),
+      )
+    : [];
   const { current, history } = workspace;
   const polls = Array.from(
     new Map(
@@ -367,7 +406,9 @@ export async function adminPollData({
     );
   return {
     ...workspace,
-    publishOnline: process.env.VERCEL_ENV === "production",
+    publishOnline,
+    publishedDocumentIds,
+    coalitionReviewRequiredIds,
     sourceLinks: includeSourceLinks
       ? await adminDepositSources(deposits.keys())
       : [],
@@ -432,6 +473,55 @@ export async function archivePoll(request: PollArchiveRequest) {
   );
   if (error)
     throw new Error("Could not archive the local poll", { cause: error });
+  return pollArchiveResultSchema.parse(data);
+}
+
+export async function publishPreparedDeposit(
+  request: PollArchiveRequest,
+): Promise<PollArchiveResult> {
+  if (sitePublicationPaused()) return { status: "publication-blocked" };
+  const {
+    documentId,
+    pdfSha256,
+    dataVersion,
+    confirmed,
+    coalitionComposition,
+  } = request;
+  if (!dataVersion) return { status: "not-ready" };
+  const workspace = await adminPollData({ includeSourceLinks: false });
+  const extraction = workspace.extractions.find(
+    (entry) =>
+      entry.documentId === documentId &&
+      entry.pdfSha256 === pdfSha256 &&
+      entry.dataVersion === dataVersion,
+  );
+  if (
+    extraction?.status !== "ready" ||
+    (extraction.origin === "pdf" && !confirmed)
+  )
+    return { status: "not-ready" };
+
+  const prepared = await prepareSelectedPollPublication(
+    { ...extraction.poll, averagePolicy: extraction.averagePolicy },
+    coalitionComposition,
+  );
+  if (prepared.status !== "prepared") return prepared;
+  if (sitePublicationPaused()) return { status: "publication-blocked" };
+  const { data, error } = await pollDatabase().rpc(
+    "publish_admin_poll_extraction",
+    {
+      p_document_id: documentId,
+      p_pdf_digest: pdfSha256,
+      p_data_version: dataVersion,
+      p_expected: prepared.expected,
+      p_manifest: prepared.manifest,
+      p_payload: prepared.payload,
+      p_coalition_review: prepared.coalitionReview,
+    },
+  );
+  if (error?.code === "40001") return { status: "pointer-changed" };
+  if (error)
+    throw new Error("Could not publish the reviewed poll", { cause: error });
   return pollArchiveResultSchema.parse(data);
 }
 

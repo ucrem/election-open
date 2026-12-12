@@ -76,6 +76,31 @@ const nextPoll = {
     return { ...row, share: row.share + shift };
   }),
 };
+const selectedPoll = {
+  ...nextPoll,
+  documentId: nextPoll.documentId + 1,
+  pdfSha256: "3".repeat(64),
+  title: "Rilevazione selezionata CI",
+  publishedAt: "2026-12-05",
+};
+const unrelatedPoll = {
+  ...selectedPoll,
+  documentId: selectedPoll.documentId + 1,
+  title: "Candidata estranea CI",
+};
+const selectedExtraction = {
+  documentId: selectedPoll.documentId,
+  pdfSha256: selectedPoll.pdfSha256,
+  dataVersion: "6830c4aa-b5fb-4855-b923-b5a3d7537653",
+  origin: "pdf",
+  question: "Intenzioni di voto",
+  sourcePage: 1,
+  status: "ready",
+  averagePolicy: "eligible",
+  poll: selectedPoll,
+};
+let testingSelectedPublication = false;
+
 const reviews = current.polls
   .filter(({ coalitionComposition }) => coalitionComposition)
   .map(({ documentId, publishedAt, coalitionComposition }) => ({
@@ -107,8 +132,17 @@ const sqlProxy = createServer(async (req, res) => {
         break;
       case "/rest/v1/rpc/site_publication_candidate_with_coalitions":
         response = {
-          polling: { current, history, additions: [nextPoll], sources: [] },
-          programs,
+          polling: {
+            current,
+            history,
+            additions: testingSelectedPublication
+              ? [nextPoll, unrelatedPoll]
+              : [nextPoll],
+            sources: [],
+          },
+          programs: testingSelectedPublication
+            ? { ...programs, records: programs.records.slice(1) }
+            : programs,
           coalitionReviews: reviews,
         };
         break;
@@ -129,6 +163,50 @@ const sqlProxy = createServer(async (req, res) => {
           },
         });
         response = null;
+        break;
+      case "/rest/v1/rpc/admin_poll_workspace_with_jobs":
+        response = {
+          current,
+          history,
+          review: null,
+          decisions: [],
+          extractions: [selectedExtraction],
+          archivedDocumentIds: [],
+          archivedScenarioDocumentIds: [],
+          extractionJobs: [],
+        };
+        break;
+      case "/rest/v1/rpc/publish_admin_poll_extraction":
+        assert.ok(testingSelectedPublication);
+        assert.equal(input.p_document_id, selectedPoll.documentId);
+        assert.equal(input.p_data_version, selectedExtraction.dataVersion);
+        assert.equal(input.p_pdf_digest, selectedExtraction.pdfSha256);
+        assert.equal(input.p_expected, selectedId);
+        assert.deepEqual(
+          input.p_coalition_review.composition,
+          source.coalitionComposition,
+        );
+        assert.deepEqual(
+          input.p_payload.programs,
+          stored.get(selectedId).payload.programs,
+        );
+        assert.deepEqual(
+          input.p_payload.history.polls
+            .map((poll) => poll.documentId)
+            .sort((a, b) => a - b),
+          [
+            ...stored
+              .get(selectedId)
+              .payload.history.polls.map((poll) => poll.documentId),
+            selectedPoll.documentId,
+          ].sort((a, b) => a - b),
+        );
+        selectedId = input.p_manifest.publicationId;
+        stored.set(selectedId, {
+          manifest: input.p_manifest,
+          payload: input.p_payload,
+        });
+        response = { status: "published" };
         break;
       case "/rest/v1/rpc/activate_site_publication":
         response = input.p_expected === selectedId;
@@ -335,8 +413,41 @@ try {
   const pollsPage = await (await fetch(base + "/it/polls/")).text();
   assert.ok(pollsPage.includes('dateTime="' + nextDate + '"'));
   assert.ok(pollsPage.includes(nextPoll.title));
+  testingSelectedPublication = true;
+  const singlePublication = await fetch(base + "/admin/api/sondaggi/dati/", {
+    method: "POST",
+    headers: { origin: base, "content-type": "application/json" },
+    body: JSON.stringify({
+      documentId: selectedPoll.documentId,
+      pdfSha256: selectedExtraction.pdfSha256,
+      dataVersion: selectedExtraction.dataVersion,
+      confirmed: true,
+      publish: true,
+      coalitionComposition: source.coalitionComposition,
+    }),
+  });
+  const result = await singlePublication.text();
+  assert.equal(singlePublication.status, 200, result);
+  assert.equal(JSON.parse(result).status, "published");
+  const onlinePolls = await (
+    await fetch(base + "/data/v1/it/national-polls.json")
+  ).json();
+  assert.ok(
+    onlinePolls.polls.some(
+      ({ documentId }) => documentId === selectedPoll.documentId,
+    ),
+  );
+  assert.ok(
+    !onlinePolls.polls.some(
+      ({ documentId }) => documentId === unrelatedPoll.documentId,
+    ),
+  );
+  assert.deepEqual(
+    await (await fetch(base + "/data/v1/it/programs.json")).json(),
+    programs,
+  );
   console.log(
-    "Verified immutable publications and a new reviewed poll in both dashboard views and the polls page without a restart.",
+    "Verified immutable publications, reviewed coalition compositions and publication of only the selected poll.",
   );
 } finally {
   child.kill();
