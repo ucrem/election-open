@@ -6,14 +6,9 @@ import {
   readStoredPublication,
   saveCoalitionReview,
   publicationIdSchema,
+  sitePublicationPaused,
 } from "@/lib/site-publication";
-import {
-  pauseClock,
-  previewWindows,
-  publicationPaused,
-} from "@/lib/publication-policy.mjs";
 import { coalitionReviewSchema } from "@/lib/coalition-composition";
-import windows from "../../../../../../data/it/publication-pauses.json";
 
 export const dynamic = "force-dynamic";
 
@@ -68,12 +63,7 @@ export async function POST(request: Request) {
         { headers },
       );
     }
-    const paused = publicationPaused(
-      previewWindows(windows, process.env),
-      process.env.ELECTIONOPEN_PAUSE_PUBLIC === "1",
-      pauseClock(process.env),
-    );
-    if (paused) {
+    if (sitePublicationPaused()) {
       return Response.json(
         { status: "publication-blocked" },
         { status: 409, headers },

@@ -508,53 +508,127 @@ function ArchivePollButton({
   extraction,
   archivePoll,
   publishOnline,
+  coalitionReviewRequired = false,
 }: {
   extraction:
     Extract<NationalVoteExtraction, { status: "ready" }> | ScenarioExtraction;
   archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
   publishOnline: boolean;
+  coalitionReviewRequired?: boolean;
 }) {
   const [duplicate, setDuplicate] = useState<number>();
+  const [needsCoalition, setNeedsCoalition] = useState(coalitionReviewRequired);
   const automatic = extraction.origin === "pdf";
   const scenarios = extraction.status === "scenarios";
-  const [error, submit, pending] = useActionState(async () => {
-    try {
-      const { documentId, pdfSha256, dataVersion } = extraction;
-      const result = await archivePoll({
-        documentId,
-        pdfSha256,
-        dataVersion,
-        confirmed: automatic || scenarios,
-      });
-      if (result.status === "duplicate") {
-        setDuplicate(result.duplicateOf);
-        return `Duplicato del deposito #${result.duplicateOf}.`;
+  const publish = publishOnline && !scenarios;
+  const ballot = extraction.status === "ready" ? extraction.poll : undefined;
+  const failure = publish
+    ? "Impossibile pubblicare la rilevazione. Riprova."
+    : "Impossibile salvare i dati nello storico. Riprova.";
+  const [error, submit, pending] = useActionState(
+    async (_: string, form: FormData) => {
+      try {
+        const { documentId, pdfSha256, dataVersion } = extraction;
+        const source = form.get("coalitionSource");
+        const lists = (side: string) =>
+          (ballot?.results ?? []).flatMap(({ label }, index) =>
+            form.get("coalition-" + index) === side ? [label] : [],
+          );
+        const coalitionComposition =
+          typeof source === "string" && source
+            ? {
+                source,
+                centreLeft: lists("centreLeft"),
+                centreRight: lists("centreRight"),
+              }
+            : undefined;
+        if (
+          coalitionComposition &&
+          (!coalitionComposition.centreLeft.length ||
+            !coalitionComposition.centreRight.length)
+        )
+          return "Indica le liste di entrambe le coalizioni come riportate dalla fonte.";
+
+        const result = await archivePoll({
+          documentId,
+          pdfSha256,
+          dataVersion,
+          confirmed: automatic || scenarios,
+          publish,
+          coalitionComposition,
+        });
+        if (result.status === "duplicate") {
+          setDuplicate(result.duplicateOf);
+          return `Duplicato del deposito #${result.duplicateOf}.`;
+        }
+        if (result.status === "not-ready")
+          return "Il deposito è cambiato. Controlla il PDF e la riga aggiornata.";
+        if (result.status === "coalition-review-required") {
+          setNeedsCoalition(true);
+          return "Verifica la composizione delle coalizioni prima di pubblicare.";
+        }
+        if (result.status === "invalid-coalition-review")
+          return "Controlla le liste assegnate alle coalizioni.";
+        if (result.status === "pointer-changed")
+          return "La versione online è cambiata. Puoi riprovare.";
+        if (result.status === "publication-blocked")
+          return "La pubblicazione dei sondaggi è sospesa.";
+        if (result.status === "publication-unavailable")
+          return "La versione online non è disponibile. Riprova tra poco.";
+        if (
+          result.status === "published" ||
+          result.status === "archived" ||
+          result.status === "already-archived"
+        )
+          return "";
+      } catch {
+        return failure;
       }
-      if (result.status === "not-ready")
-        return "Il deposito è cambiato. Controlla il PDF e la riga aggiornata.";
-      if (result.status === "archived" || result.status === "already-archived")
-        return "";
-    } catch {
-      return "Impossibile salvare i dati nello storico. Riprova.";
-    }
-    return "Impossibile salvare i dati nello storico. Riprova.";
-  }, "");
+      return failure;
+    },
+    "",
+  );
 
   return (
     <form action={submit}>
+      {publish && needsCoalition && ballot && !duplicate && (
+        <fieldset className="admin-review-issues">
+          <legend>Composizione delle coalizioni</legend>
+          <label>
+            Fonte della composizione
+            <input
+              name="coalitionSource"
+              type="url"
+              pattern="https://.+"
+              defaultValue={ballot.publicationUrl}
+              required
+            />
+          </label>
+          {ballot.results.map(({ label }, index) => (
+            <label key={label}>
+              {label}
+              <select name={"coalition-" + index} defaultValue="">
+                <option value="">Non assegnata</option>
+                <option value="centreLeft">Centrosinistra</option>
+                <option value="centreRight">Centrodestra</option>
+              </select>
+            </label>
+          ))}
+        </fieldset>
+      )}
       {!duplicate && (
         <button className="admin-secondary" disabled={pending}>
           <Archive size={15} aria-hidden="true" />
           {pending
-            ? "Salvataggio in corso…"
+            ? publish
+              ? "Pubblicazione in corso…"
+              : "Salvataggio in corso…"
             : scenarios
               ? "Aggiungi gli scenari allo storico"
-              : automatic
-                ? publishOnline
-                  ? "Valida e aggiungi alla versione candidata"
-                  : "Valida e aggiungi all’archivio locale"
-                : publishOnline
-                  ? "Aggiungi alla versione candidata"
+              : publish
+                ? "Valida e pubblica"
+                : automatic
+                  ? "Valida e aggiungi all’archivio locale"
                   : "Aggiungi all’archivio locale"}
         </button>
       )}
@@ -641,6 +715,7 @@ function DepositReviewContent({
   inHistory,
   inScenarioHistory,
   alreadyPublished,
+  coalitionReviewRequired,
   archive,
   actions,
   onClose,
@@ -652,6 +727,7 @@ function DepositReviewContent({
   inHistory: boolean;
   inScenarioHistory: boolean;
   alreadyPublished: boolean;
+  coalitionReviewRequired: boolean;
   archive: Survey[];
   actions: DepositActions;
   onClose: () => void;
@@ -669,7 +745,10 @@ function DepositReviewContent({
   const canExtract =
     canWork && (!extraction || extraction.status === "incomplete");
   const canArchive =
-    canWork &&
+    saved?.decision === "approved" &&
+    !alreadyPublished &&
+    !extracting &&
+    (actions.publishOnline || !inHistory) &&
     !inScenarioHistory &&
     kind !== "scenarios" &&
     extraction?.status === "ready";
@@ -762,7 +841,7 @@ function DepositReviewContent({
           {alreadyPublished && (
             <p className="admin-review-note">Già nel dataset pubblico</p>
           )}
-          {inHistory && (
+          {inHistory && !alreadyPublished && (
             <p className="admin-review-note">
               {actions.publishOnline
                 ? "Nell’archivio per la pubblicazione. Verifica lo stato in «Pubblicazione dei dati»."
@@ -825,16 +904,19 @@ function DepositReviewContent({
               extraction={extraction}
               archivePoll={actions.archivePoll}
               publishOnline={actions.publishOnline}
+              coalitionReviewRequired={coalitionReviewRequired}
             />
-            <details className="admin-review-issues mt-2">
-              <summary>Correggi i dati estratti</summary>
-              <PollPreparationForm
-                key={extraction.dataVersion}
-                initial={extraction}
-                deposit={deposit}
-                prepare={actions.preparePoll}
-              />
-            </details>
+            {!inHistory && (
+              <details className="admin-review-issues mt-2">
+                <summary>Correggi i dati estratti</summary>
+                <PollPreparationForm
+                  key={extraction.dataVersion}
+                  initial={extraction}
+                  deposit={deposit}
+                  prepare={actions.preparePoll}
+                />
+              </details>
+            )}
           </div>
         )}
         {canArchiveScenarios && (
@@ -885,6 +967,7 @@ function DepositReviewContent({
               extraction={extraction}
               archivePoll={actions.archivePoll}
               publishOnline={actions.publishOnline}
+              coalitionReviewRequired={coalitionReviewRequired}
             />
           )}
         </div>
@@ -905,6 +988,8 @@ export function OfficialPollReview({
   extractionJobs,
   archivedDocumentIds,
   archivedScenarioDocumentIds,
+  publishedDocumentIds,
+  coalitionReviewRequiredIds,
   publishOnline,
   decide,
   archivePoll,
@@ -922,6 +1007,8 @@ export function OfficialPollReview({
   extractionJobs: PollExtractionJob[];
   archivedDocumentIds: number[];
   archivedScenarioDocumentIds: number[];
+  publishedDocumentIds: number[];
+  coalitionReviewRequiredIds: number[];
   publishOnline: boolean;
   decide: (change: PollDecisionChange) => Promise<void>;
   archivePoll: (request: PollArchiveRequest) => Promise<PollArchiveResult>;
@@ -1265,7 +1352,13 @@ export function OfficialPollReview({
             inScenarioHistory={archivedScenarios.has(
               selectedRow.deposit.documentId,
             )}
-            alreadyPublished={published.has(selectedRow.deposit.documentId)}
+            alreadyPublished={
+              published.has(selectedRow.deposit.documentId) ||
+              publishedDocumentIds.includes(selectedRow.deposit.documentId)
+            }
+            coalitionReviewRequired={coalitionReviewRequiredIds.includes(
+              selectedRow.deposit.documentId,
+            )}
             archive={archive}
             actions={{
               publishOnline,

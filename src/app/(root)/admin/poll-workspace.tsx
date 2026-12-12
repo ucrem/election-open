@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -262,6 +263,7 @@ export function AdminPollWorkspace({
   initialData: AdminPollData;
 }) {
   const [data, setData] = useState(initialData);
+  const router = useRouter();
   const activeRequest = useRef<AbortController | null>(null);
   const pendingExtraction = data.extractionJobs.some(
     ({ status }) => status === "queued" || status === "running",
@@ -419,7 +421,9 @@ export function AdminPollWorkspace({
   async function archivePoll(
     input: PollArchiveRequest,
   ): Promise<PollArchiveResult> {
-    return updatePoll("POST", input);
+    const result = await updatePoll("POST", input);
+    if (result.status === "published") router.refresh();
+    return result;
   }
 
   async function preparePoll(input: PollPreparation) {
@@ -453,6 +457,8 @@ export function AdminPollWorkspace({
       archivedDocumentIds={data.archivedDocumentIds}
       archivedScenarioDocumentIds={data.archivedScenarioDocumentIds}
       publishOnline={data.publishOnline}
+      publishedDocumentIds={data.publishedDocumentIds}
+      coalitionReviewRequiredIds={data.coalitionReviewRequiredIds}
       decide={decide}
       archivePoll={archivePoll}
       preparePoll={preparePoll}
