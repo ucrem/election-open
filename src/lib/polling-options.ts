@@ -1,5 +1,5 @@
 import { electoralLists } from "./electoral-lists";
-import { getPartyDetails } from "./party-details";
+import { orientationFilterGroup } from "./political-orientation-register";
 import { partyProfiles, partySymbol } from "./party-profiles";
 import { partyRegister } from "./party-register";
 
@@ -8,11 +8,18 @@ export const pollingOptions = [
     id,
     name: partyProfiles[id]?.name ?? name,
     logo: partySymbol(id, statuteUrl).logo,
-    alignment: getPartyDetails(id, statuteUrl).alignment?.position,
+    alignment: orientationFilterGroup(id, "party"),
   })),
   ...Object.entries(electoralLists).flatMap(([id, list]) =>
     list
-      ? [{ id, name: list.name, logo: list.logo, alignment: list.bloc }]
+      ? [
+          {
+            id,
+            name: list.name,
+            logo: list.logo,
+            alignment: orientationFilterGroup(id, "joint-list"),
+          },
+        ]
       : [],
   ),
 ];

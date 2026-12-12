@@ -36,8 +36,7 @@ const en = {
   averageIntro:
     "The figures describe national voting intentions among respondents who expressed a choice. The average includes separately reported and identifiable parties and lists, including Alleanza Verdi e Sinistra as one option. Unmatched joint lists, coalition totals, abstentions and undecided responses remain separate.",
   orientation:
-    "ElectionOpen assigns political alignments using documents that describe a party’s identity or its stated political position. The party directory links to each document. For this breakdown, we group each poll’s complete list ballot, normalise it to 100% and weight it by the declared sample size. We require at least two pollsters. Residual categories and options without a classification valid at the time of fieldwork are unclassified.",
-  orientationOngoing: "current classification",
+    "ElectionOpen groups party-list voting intentions using documented editorial classifications of parties and joint lists. Each ballot is normalised on the full expressed-vote base, including unclassified options and residual categories. We take the latest eligible poll from each pollster within 21 days, weight by its reported sample size and require at least two pollsters.",
   unexpressedAverage:
     "The average without a stated voting choice uses the combined share of undecided respondents and abstainers on the full sample. For the SWG series for TG La7, we use the reported share who do not state a choice in the routine party-vote question. We take the latest eligible survey per pollster within the same 21-day window, weight by sample size and require at least two pollsters.",
   steps: [
@@ -130,8 +129,7 @@ const it: typeof en = {
   averageIntro:
     "Le percentuali descrivono le intenzioni di voto nazionali di chi ha espresso una scelta. La media comprende partiti e liste rilevati e identificati separatamente, incluso AVS come lista unica. Restano separati le liste congiunte senza corrispondenza, i totali di coalizione, gli astenuti e gli indecisi.",
   orientation:
-    "ElectionOpen assegna le collocazioni politiche a partire da documenti che descrivono l’identità o la linea dichiarata di un partito. Le schede dei partiti riportano i documenti usati. Per questo riepilogo raggruppiamo le liste di ogni rilevazione, riportiamo il totale al 100% e ponderiamo per il campione dichiarato. Servono almeno due istituti. Le voci residuali e le liste prive di una collocazione valida alla data della rilevazione restano non attribuite.",
-  orientationOngoing: "classificazione corrente",
+    "ElectionOpen raggruppa le intenzioni di voto per lista secondo classificazioni editoriali documentate di partiti e liste congiunte. Ogni scheda è normalizzata sul totale delle scelte espresse, comprese le voci residuali e prive di attribuzione. Usiamo l’ultima rilevazione idonea di ciascun istituto nei 21 giorni, ponderata per il campione dichiarato. Servono almeno due istituti.",
   unexpressedAverage:
     "Per stimare la quota di chi non esprime una scelta di voto usiamo il dato complessivo di indecisi e astenuti sul totale degli intervistati. Nella serie SWG per il TG La7 usiamo la voce «Non si esprime» del quesito abituale sul voto di lista. Prendiamo il sondaggio idoneo più recente per istituto nella stessa finestra di 21 giorni, ponderiamo per dimensione del campione e richiediamo almeno due istituti.",
   steps: [

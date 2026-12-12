@@ -15,7 +15,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Card } from "@/components/ui/card";
 import { coalitionAverage, coalitionTotals } from "@/lib/coalition-average";
 import { datasetPath } from "@/lib/dataset";
-import { ballotOptionId, electoralLists } from "@/lib/electoral-lists";
+import { ballotOptionId } from "@/lib/electoral-lists";
 import { formatDate } from "@/lib/date-format";
 import { electoralLawUrl } from "@/lib/electoral-law-guide";
 import { geographySource } from "@/lib/geography";
@@ -36,7 +36,10 @@ import {
   latestPollsAt,
 } from "@/lib/party-polling";
 import { partyRegister, partyRegisterPath } from "@/lib/party-register";
-import { partyOrientationHistory } from "@/lib/political-orientation";
+import {
+  nationalMacroarea,
+  orientationRegister,
+} from "@/lib/political-orientation-register";
 import { pollingOptions } from "@/lib/polling-options";
 import { pageMetadata } from "@/lib/seo";
 import { sitePolling } from "@/lib/site-polling";
@@ -353,45 +356,85 @@ export default async function MethodologyPage({ params }: Props) {
                 <p>{copy.orientation}</p>
                 <p>
                   {locale === "it"
-                    ? "La descrizione scelta dal partito ha una fonte e una data. La macroarea del grafico è un raggruppamento editoriale. Ideologia, adesione elettorale, collaborazione programmatica, gruppo parlamentare e partecipazione alla maggioranza richiedono evidenze proprie con una validità temporale. Per il M5S, «Progressista indipendente» è un’autodefinizione documentata dal 19 ottobre 2026."
-                    : "A party's own description has a source and date. The chart’s broad grouping is an editorial classification. Ideology, electoral alliances, policy cooperation, parliamentary groups and government participation require separate dated evidence. For M5S, “Independent progressive” is a documented self-description from 19 October 2026."}
+                    ? "Il quesito rileva la scelta di voto. Le fonti distinguono la classificazione ideologica, l’autodefinizione dei partiti, le alleanze e le coalizioni documentate dai sondaggisti. I quesiti diretti sulle coalizioni sono riportati separatamente nell’archivio."
+                    : "The poll question records voting choices. The sources distinguish ideological classification, parties’ self-descriptions, alliances and coalitions documented by the pollsters. The archive reports direct coalition questions separately."}
                 </p>
                 <p>
+                  <strong>{orientationRegister.methodVersion}</strong>
+                  {" · "}
                   {locale === "it"
-                    ? "Dal 1º settembre 2026 il grafico colloca Forza Italia al centro sulla base dell’autodefinizione del suo segretario. Dal 1º novembre 2026 le quote della Lega rientrano nel residuo: lo statuto e il resoconto del congresso documentano la posizione federalista del partito. La collocazione sull’asse del grafico resta in revisione."
-                    : "From 1 September 2026, the chart places Forza Italia in the centre based on its secretary’s description of the party. From 1 November 2026, the League’s share is included in the unclassified total. Its statute and congress report document the party’s federalist position. Its place on the chart’s political axis remains under review."}
+                    ? "Storico ricostruito con questa metodologia. Le decorrenze di calcolo stabiliscono quali rilevazioni possono usare una classificazione. La fonte indica quando è stata osservata o pubblicata l’evidenza. Le fasce dell’asse generale (LRGEN) sono editoriali. Le misure CHES economica (LRECON) e culturale (GAL–TAN) sono distinte."
+                    : "Historical values are reconstructed using this version. Calculation dates determine which polls can use a classification. Sources give the date of observation or publication where available. General-axis (LRGEN) bands are editorial. CHES measures economic (LRECON) and cultural (GAL–TAN) positions separately."}
                 </p>
-                <ul className="methodology-orientation-sources">
-                  {pollingOptions.flatMap(({ id, name }) => {
-                    const list = electoralLists[id];
-                    const rules =
-                      partyOrientationHistory[id] ?? (list ? [list] : []);
-                    return rules.map((rule, index) => (
-                      <li
-                        key={`${id}-${rule.validFrom}`}
-                        id={
-                          index === rules.length - 1
-                            ? `ballot-option-${id}`
-                            : undefined
-                        }
-                      >
-                        <OutboundLink className="law-link" href={rule.source}>
-                          {name}
-                        </OutboundLink>
-                        {" · "}
-                        {text.politicalOrientation[rule.bloc]}
-                        {" · "}
-                        <time dateTime={rule.validFrom}>
-                          {dates.format(new Date(rule.validFrom))}
-                        </time>
-                        {" – "}
-                        {rule.validThrough
-                          ? dates.format(new Date(rule.validThrough))
-                          : copy.orientationOngoing}
-                      </li>
-                    ));
-                  })}
-                </ul>
+                <details open>
+                  <summary>
+                    {locale === "it"
+                      ? "Registro delle classificazioni e delle fonti"
+                      : "Classification register and sources"}
+                  </summary>
+                  <ul className="methodology-orientation-sources">
+                    {Object.entries(orientationRegister.subjects)
+                      .filter(([, subject]) => subject.kind !== "coalition")
+                      .map(([id, subject]) => (
+                        <li id={`ballot-option-${id}`} key={id}>
+                          <strong>{subject.name}</strong>
+                          {" · "}
+                          {subject.kind !== "joint-list"
+                            ? locale === "it"
+                              ? "Partito o soggetto politico"
+                              : "Party or political organisation"
+                            : locale === "it"
+                              ? "Lista congiunta"
+                              : "Joint list"}
+                          <ul>
+                            {subject.attributions.map((entry) => (
+                              <li
+                                key={entry.validity.from ?? "undated"}
+                                data-orientation-area={nationalMacroarea(entry)}
+                                data-orientation-status={entry.status}
+                              >
+                                {
+                                  text.politicalOrientation[
+                                    nationalMacroarea(entry)
+                                  ]
+                                }
+                                {" · "}
+                                {entry.validity.from && (
+                                  <time dateTime={entry.validity.from}>
+                                    {dates.format(
+                                      new Date(entry.validity.from),
+                                    )}
+                                  </time>
+                                )}
+                                {entry.validity.through && (
+                                  <>
+                                    {" – "}
+                                    <time dateTime={entry.validity.through}>
+                                      {dates.format(
+                                        new Date(entry.validity.through),
+                                      )}
+                                    </time>
+                                  </>
+                                )}
+                                {entry.sources.map((key) => {
+                                  const source =
+                                    orientationRegister.sources[key];
+                                  return (
+                                    <span key={key}>
+                                      {" · "}
+                                      <OutboundLink href={source.url}>
+                                        {source.title}
+                                      </OutboundLink>
+                                    </span>
+                                  );
+                                })}
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
               </section>
             </Card>
 

@@ -4,7 +4,6 @@ import { Archive, ArrowDownToLine, ChevronRight, Search } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import {
-  partyAlignmentLabel,
   PartyDrawer,
   PartyMark,
   type PartyEntry,
@@ -13,7 +12,7 @@ import { formatDate } from "@/lib/date-format";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import {
-  groupByPartyAlignment,
+  orientationGroup,
   partyAlignmentGroups,
   type PartyAlignmentGroup,
 } from "@/lib/party-alignment";
@@ -87,10 +86,8 @@ export function PartyDirectory({
     unknown: [],
   };
   for (const party of visible) {
-    const alignment = party.details.alignment?.position;
-    grouped[alignment ? groupByPartyAlignment[alignment] : "unknown"].push(
-      party,
-    );
+    const { macroarea } = party.details;
+    grouped[orientationGroup(macroarea)].push(party);
   }
   const visibleGroups = partyAlignmentGroups.filter(
     (group) => grouped[group].length > 0,
@@ -153,21 +150,23 @@ export function PartyDirectory({
     return (
       <ul className="party-directory-list">
         {parties.map((party) => {
-          const alignment = party.details.alignment;
+          const { macroarea } = party.details;
           return (
             <li key={party.id}>
               <button
                 type="button"
                 className="list-tile directory-party"
-                data-alignment={alignment?.position}
+                data-alignment={
+                  macroarea === "unclassified" ? undefined : macroarea
+                }
                 aria-haspopup="dialog"
                 onClick={(event) => openParty(party.id, event.currentTarget)}
               >
                 <PartyMark party={party} text={text} />
                 <span className="directory-party-name">
                   <strong>{party.displayName}</strong>
-                  {alignment && (
-                    <span>{partyAlignmentLabel(alignment, text)}</span>
+                  {macroarea !== "unclassified" && (
+                    <span>{text.partyAlignment[macroarea]}</span>
                   )}
                 </span>
                 <ChevronRight

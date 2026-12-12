@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import { AnnualPartyTrend } from "@/components/annual-party-trend";
+import { PoliticalOrientation } from "@/components/political-orientation";
 import { PollArchive } from "@/components/poll-archive";
 import { PollChangeChart, PollCoverageChart } from "@/components/poll-insights";
 import { PollTrendComparison } from "@/components/poll-trend-comparison";
@@ -54,12 +55,9 @@ const partyPollColors: Partial<Record<string, string>> = {
 
 const pollAlignmentColors = {
   left: "#f38c9a",
-  "centre-left": "#f5a1aa",
-  "independent-progressive": "#f3ca74",
   centre: "#f3ca74",
-  "centre-right": "#93c7ff",
   right: "#86b6ff",
-  "cross-spectrum": "#8bcac4",
+  unknown: "#a4b7c8",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -98,9 +96,7 @@ export default async function PollsPage({ params }: Props) {
           name,
           logo,
           average: analytics.averages.get(id),
-          color:
-            partyPollColors[id] ??
-            (alignment ? pollAlignmentColors[alignment] : "#a4b7c8"),
+          color: partyPollColors[id] ?? pollAlignmentColors[alignment],
         },
       ];
     })
@@ -438,6 +434,12 @@ export default async function PollsPage({ params }: Props) {
             methodologyUrl={methodologyHref(locale, "sources")}
           />
         </div>
+        <PoliticalOrientation
+          locale={locale}
+          text={text}
+          polls={analytics.currentPolls}
+          latest={latest}
+        />
         <Card
           id="poll-methodology"
           className="polling-method"

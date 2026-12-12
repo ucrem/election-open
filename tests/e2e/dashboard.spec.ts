@@ -53,7 +53,7 @@ test("the polling average includes SWG and the archive preserves its wording", a
   await page.goto("/it/polls/");
   await expect(
     page.getByRole("region", { name: messages.it.politicalOrientation.title }),
-  ).toHaveCount(0);
+  ).toBeVisible();
   const average = page.getByRole("region", {
     name: "Senza una scelta di voto",
   });
@@ -441,7 +441,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
     overviewCards.getByRole("listitem").filter({
       has: page.getByRole("heading", { name: /Movimento 5 Stelle/i }),
     }),
-  ).toContainText(messages.it.partyAlignment["independent-progressive"]);
+  ).toContainText(messages.it.partyAlignment.left);
   await expect(
     page.getByRole("region", {
       name: messages.it.politicalOrientation.title,
@@ -469,7 +469,7 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   ).toBeVisible();
   await expect(
     page.getByRole("region", { name: messages.en.politicalOrientation.title }),
-  ).toHaveCount(0);
+  ).toBeVisible();
   const comparison = page.getByRole("region", {
     name: messages.en.pollComparisonTitle,
   });
@@ -886,10 +886,9 @@ test("Azione links to its congress motion in the directory and methodology", asy
   await page.goto("/it/methodology/#political-orientation");
   const rule = page.locator("#ballot-option-it-ir-51");
   await expect(rule).toContainText("Centro");
-  await expect(rule.getByRole("link", { name: "AZIONE" })).toHaveAttribute(
-    "href",
-    source,
-  );
+  await expect(
+    rule.getByRole("link", { name: "Mozione congressuale «Nati per Correre»" }),
+  ).toHaveAttribute("href", source);
 });
 
 test("the party directory displays and filters the official register", async ({
@@ -937,7 +936,7 @@ test("the party directory displays and filters the official register", async ({
   );
   await expect(
     left.getByRole("button", {
-      name: /Movimento 5 Stelle.*Progressista indipendente/i,
+      name: /Movimento 5 Stelle.*Sinistra/i,
     }),
   ).toBeVisible();
   await expect(right.getByRole("button").first()).toHaveAccessibleName(
@@ -947,13 +946,11 @@ test("the party directory displays and filters the official register", async ({
     centre.getByRole("button", { name: /^AZIONE\b/i }),
   ).toBeVisible();
   await expect(
-    directory
-      .getByRole("region", { name: "Orientamento da verificare" })
-      .getByRole("button", { name: /Südtiroler Volkspartei/ }),
+    centre.getByRole("button", { name: /Südtiroler Volkspartei/ }),
   ).toBeVisible();
   await expect(
     directory
-      .getByRole("region", { name: "Partiti trasversali" })
+      .getByRole("region", { name: "Orientamento da verificare" })
       .getByRole("button", { name: /Forza del Popolo/ }),
   ).toBeVisible();
   const leftBox = await left.boundingBox();
@@ -981,26 +978,28 @@ test("the party directory displays and filters the official register", async ({
   });
   await pollFilter.check();
   await expect(
-    directory.getByRole("button", { name: "Südtiroler Volkspartei" }),
+    directory.getByRole("button", { name: /^Südtiroler Volkspartei/i }),
   ).toHaveCount(0);
   await expect(
     directory.getByRole("button", { name: /Partito Democratico/ }),
   ).toBeVisible();
   await pollFilter.uncheck();
   await search.fill("sudtiroler volkspartei");
-  const svp = directory.getByRole("button", { name: "Südtiroler Volkspartei" });
+  const svp = directory.getByRole("button", {
+    name: /^Südtiroler Volkspartei/i,
+  });
   await expect(svp).toBeVisible();
-  await expect(svp).not.toHaveAttribute("data-alignment");
+  await expect(svp).toHaveAttribute("data-alignment", "centre");
   await expect(svp.locator("img")).toHaveAttribute(
     "src",
     "/party-logos/svp.webp",
   );
   await svp.click();
-  const drawer = page.getByRole("dialog", { name: "Südtiroler Volkspartei" });
+  const drawer = page.getByRole("dialog", { name: /^Südtiroler Volkspartei/i });
   await expect(drawer.getByText("19/IR")).toBeVisible();
   await expect(drawer.getByText("Dieter Steger")).toBeVisible();
   await expect(drawer.getByText("Via Brennero 7/A")).toBeVisible();
-  await expect(drawer.getByText("Collocazione non assegnata")).toBeVisible();
+  await expect(drawer.locator("[data-orientation-area]")).toHaveText("Centro");
   await expect(
     drawer.getByRole("link", { name: "svp.eu", exact: true }),
   ).toHaveAttribute("href", "https://www.svp.eu/");
@@ -1032,7 +1031,7 @@ test("the party directory displays and filters the official register", async ({
   await expect(information.getByText("Elly Schlein")).toBeVisible();
   await expect(information.getByText("Segretaria nazionale")).toBeVisible();
   await expect(
-    information.getByText("Centrosinistra", { exact: true }),
+    information.locator("[data-orientation-area=left]"),
   ).toBeVisible();
   await expect(
     information.getByRole("link", {
@@ -1136,7 +1135,7 @@ test("the party directory displays and filters the official register", async ({
   await expect(
     unresolved.getByText("Leadership pending verification"),
   ).toBeVisible();
-  await expect(unresolved.getByText("Alignment unassigned")).toBeVisible();
+  await expect(unresolved.getByText("Classification unassigned")).toBeVisible();
   await expect(
     unresolved.getByRole("link", { name: "Archived copy" }),
   ).toHaveAttribute(
@@ -1363,4 +1362,50 @@ test("the exported simulator starts from the national polls and can reset", asyn
       name: /Simulator baseline from the map projection/,
     }),
   ).toBeVisible();
+});
+
+test("the orientation panel and reference work in Italian and English", async ({
+  page,
+}) => {
+  const values = [];
+  for (const locale of ["it", "en"] as const) {
+    const copy = messages[locale];
+    await page.goto(`/${locale}/polls/`);
+    const panel = page.getByRole("region", {
+      name: copy.politicalOrientation.title,
+    });
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute(
+      "data-orientation-version",
+      "orientation-v2",
+    );
+    await expect(panel).toContainText(copy.politicalOrientation.description);
+    await expect(panel).toContainText(
+      copy.politicalOrientation.unclassifiedNote,
+    );
+    const shares = await panel
+      .locator(".orientation-row dd strong")
+      .allTextContents();
+    expect(shares).toHaveLength(4);
+    values.push(
+      shares.map((share) => Number.parseFloat(share.replace(",", "."))),
+    );
+    expect(
+      values.at(-1)?.reduce((total, share) => total + share, 0),
+    ).toBeCloseTo(100);
+
+    await panel.getByRole("link", { name: copy.methodology }).click();
+    const northernLeague = page.locator("#ballot-option-it-ir-11");
+    await expect(
+      northernLeague.locator("[data-orientation-area=right]").last(),
+    ).toBeVisible();
+
+    await page.goto(`/${locale}/parties/#party=it-ir-11`);
+    const drawer = page.getByRole("dialog");
+    await expect(drawer.locator("[data-orientation-area=right]")).toBeVisible();
+    await expect(
+      drawer.getByText(copy.partyPoliticalDeclaration),
+    ).toBeVisible();
+  }
+  expect(values[0]).toEqual(values[1]);
 });

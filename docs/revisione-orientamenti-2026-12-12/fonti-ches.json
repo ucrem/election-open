@@ -1,0 +1,32 @@
+{
+  "ches-2024-codebook.pdf": {
+    "redistribuzione": "licenza del file non attestata",
+    "sha256": "20b46e1b25f3b43473f979ad9abe1f4f0ae1fa3f6ee5ab3e55b5df53839fc0f5",
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES.2024.Codebook.pdf",
+    "version": "2024 codebook"
+  },
+  "ches-2024-experts.csv": {
+    "redistribuzione": "licenza del file non attestata",
+    "sha256": "0780092881d2f6c2eaebbe2a8b23ee17ee9f664c06bea82e3fda000f7e030803",
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_ALL_Stacked_Expert.csv",
+    "version": "2024 stacked expert responses, original release asset"
+  },
+  "ches-2024.csv": {
+    "redistribuzione": "licenza del file non attestata",
+    "sha256": "1c1ec0532afa2a0a13317122cbbe40eb9ff35425191892d1fff24fbef6acc6a8",
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+    "version": "2024 means v2"
+  },
+  "ches-trend-codebook.pdf": {
+    "redistribuzione": "licenza del file non attestata",
+    "sha256": "7bb2319d8cb81639dcbf6fed1fbad9d4cf819daf9e7d75a95f2c58e7e597a843",
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_codebook.pdf",
+    "version": "1999–2024 trend codebook"
+  },
+  "ches-trend.csv": {
+    "redistribuzione": "licenza del file non attestata",
+    "sha256": "254384ab9f542bbaa62ec7e0dc36f2d0cc0471629c2c9587d0ecaed34914a033",
+    "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
+    "version": "1999–2024 trend means v2"
+  }
+}

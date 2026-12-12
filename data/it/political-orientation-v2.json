@@ -1,0 +1,3668 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "orientation-v2",
+  "reviewedOn": "2026-12-12",
+  "introducedOn": null,
+  "reconstructionFrom": "2025-12-01",
+  "sources": {
+    "ap-centre": {
+      "title": "Alternativa Popolare • Il centro popolare nel centrodestra",
+      "url": "https://www.alternativapopolare.it/centro-popolare-centrodestra/",
+      "kind": "party-source",
+      "publishedOn": "2026-10-05",
+      "observation": null
+    },
+    "ap-programme": {
+      "title": "Alternativa Popolare • Manifesto programmatico",
+      "url": "https://www.alternativapopolare.it/manifesto-programmatico/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "avs-programme": {
+      "title": "AVS • Programma comune",
+      "url": "https://verdisinistra.it/programma/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "az-announcement": {
+      "title": "Il Foglio • Annuncio della lista Il Centro",
+      "url": "https://www.ilfoglio.it/politica/2026/11/05/news/il-leader-di-azione-annuncia-la-nascita-della-lista-il-centro-e-guarda-gia-al-dopo-voto--412739",
+      "kind": "independent-report",
+      "publishedOn": "2026-11-05",
+      "observation": null
+    },
+    "az-motion": {
+      "title": "Mozione congressuale «Nati per Correre»",
+      "url": "https://www.azione.it/mozione-nati-per-correre/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ballots": {
+      "title": "ElectionOpen • Depositi della pubblicazione 82470893",
+      "url": "https://www.electionopen.com/publication/it/82470893cad476514064fbfb1cba47a5d99ae4e2fea6814dca56d708e371b1e0/",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "bz-1": {
+      "title": "Analisi, tabella 1",
+      "url": "https://www.cogitatiopress.com/politicsandgovernance/article/download/7453/3624#page=9",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "bz-2": {
+      "title": "Studio elezioni 2023",
+      "url": "https://bia.unibz.it/esploro/outputs/journalArticle/Shifting-political-landscapes-and-outbidding-effects/991007099811201241",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "bz-3": {
+      "title": "Studio storico",
+      "url": "https://ojs.uniba.it/index.php/nazionieregioni/article/view/1502",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "centre-review": {
+      "title": "Pagella Politica • I mille modi di stare al centro",
+      "url": "https://pagellapolitica.it/articoli/mille-modi-partiti-centro",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ches-2024": {
+      "title": "CHES Europe 2024 • version 2",
+      "url": "https://doi.org/10.1016/j.electstud.2025.102981",
+      "kind": "expert-survey",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2024,
+        "throughYear": 2024
+      }
+    },
+    "ches-trend": {
+      "title": "CHES Trend File 1999–2024 • version 2",
+      "url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv",
+      "kind": "expert-survey",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 1999,
+        "throughYear": 2024
+      }
+    },
+    "demos-avvenire": {
+      "title": "Avvenire • Il primo congresso di Democrazia Solidale",
+      "url": "https://www.c3dem.it/wp-content/uploads/2022/05/demos-paolo-ciani-confermato-seghretario-avv.pdf#page=1",
+      "kind": "independent-report",
+      "publishedOn": "2022-05-15",
+      "observation": null
+    },
+    "demos-programme": {
+      "title": "Demo.S • Civismo solidale e coesione sociale",
+      "url": "https://www.democraziasolidale.it/a-corato-si-presenta-la-rete-del-civismo-solidale/",
+      "kind": "party-source",
+      "publishedOn": "2026-03-16",
+      "observation": null
+    },
+    "ep-1": {
+      "title": "Scheda istituzionale",
+      "url": "https://www.europarl.europa.eu/news/en/press-room/20240527BKG21656/european-elections-2024-country-sheets/14/italy",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ep-2": {
+      "title": "Liste e affiliazioni, pp. 1–2",
+      "url": "https://results.elections.europa.eu/assets/factsheets/factsheets_Italy_it.pdf",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "est-1": {
+      "title": "Consultazioni 2021",
+      "url": "https://www.youtube.com/watch?v=k4PY9TsqTkU",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "est-2": {
+      "title": "Senato, estero",
+      "url": "https://www.senato.it/leg/19/Elettorale/riepilogo_estero.htm",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "fi-position": {
+      "title": "Le Monde • Forza Italia in the Italian centre-right",
+      "url": "https://www.lemonde.fr/en/international/article/2026/12/09/italian-pm-meloni-s-rapprochement-with-le-pen-discomforts-coalition-partner_6799366_4.html",
+      "kind": "independent-report",
+      "publishedOn": "2026-12-09",
+      "observation": null
+    },
+    "fn-ap": {
+      "title": "Associated Press • Vannacci launches his national party",
+      "url": "https://apnews.com/article/408cdca5d7dbdc5e0f95d00aa152019b",
+      "kind": "independent-report",
+      "publishedOn": "2026-06-14",
+      "observation": null
+    },
+    "fn-foundation": {
+      "title": "ANSA • Costituzione di Futuro Nazionale",
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/02/07/vannacci-futuro-nazionale-e-nato-stamattina-registrato-lo-statuto_71120bb3-2e4c-41c0-96ad-dac55b8db4ab.html",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": null
+    },
+    "fn-monde": {
+      "title": "Le Monde • The positioning of Futuro Nazionale",
+      "url": "https://www.lemonde.fr/en/international/article/2026/08/18/italy-s-far-right-pushed-to-extremes-by-the-radical-politics-of-former-general-roberto-vannacci_6756610_4.html",
+      "kind": "independent-report",
+      "publishedOn": "2026-08-18",
+      "observation": null
+    },
+    "fvg-1": {
+      "title": "Esito ufficiale regionale",
+      "url": "https://www.regione.fvg.it/rafvg/comunicati/comunicato.act?dir=%2Frafvg%2Fcms%2FRAFVG%2Fnotiziedallagiunta%2F&nm=20230404002622001",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ideology-2022": {
+      "title": "Perceptions of populist radical right mainstreaming in Italy • table 1",
+      "url": "https://iris.unito.it/retrieve/5d69b4d8-bb59-4dfa-9d5c-9627faadb4d2/Perceptions%20of%20populist%20radical%20right%20mainstreaming%20as%20a%20threat%20to%20democracy%20%20evidence%20from%20Italian%20voters.pdf#page=8",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "idv-federation": {
+      "title": "Radio Radicale • Patto federativo IdV e Noi Moderati",
+      "url": "https://www.radioradicale.it/scheda/719131/alleanze-al-centro-litalia-dei-valori-entra-nella-federazione-di-noi-moderati",
+      "kind": "institutional",
+      "publishedOn": "2024-01-25",
+      "observation": null
+    },
+    "ist-1": {
+      "title": "Appendice B1",
+      "url": "https://wbl.worldbank.org/content/dam/sites/wbl/documents/2025/Municipal-level%20Gender%20Norms%20Measurement%20and%20Effects%20on%20Women%20in%20Politics.pdf#page=99",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ist-2": {
+      "title": "Registro nazionale",
+      "url": "https://www.parlamento.it/1063",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "italexit-programme": {
+      "title": "Pagella Politica • Il programma di Italexit alle elezioni 2022",
+      "url": "https://pagellapolitica.it/articoli/italexit-paragone-programma-elezioni-2022",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "italexit-study": {
+      "title": "EUPopLink • Italy: populist Euroscepticism",
+      "url": "https://ore.eu/article/view/1326",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "italy-2022": {
+      "title": "Elezioni politiche 2022 • Ministero dell’Interno",
+      "url": "https://dait.interno.gov.it/elezioni/documentazione/il-dossier-elezioni-politiche-2022",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "iv-independent": {
+      "title": "El País • Italia Viva e Casa Riformista",
+      "url": "https://elpais.com/internacional/2025-10-19/matteo-renzi-meloni-es-una-influencer-la-mejor-comunicando-pero-no-gobernando.html",
+      "kind": "independent-report",
+      "publishedOn": "2025-10-19",
+      "observation": null
+    },
+    "iv-party": {
+      "title": "Italia Viva • Assemblea Casa Riformista",
+      "url": "https://www.italiaviva.it/assemblea_regionale_aperta_casa_riformista-italia_viva",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "iv-senate": {
+      "title": "Senato • Denominazioni del gruppo Italia Viva/Casa Riformista",
+      "url": "https://www.senato.it/composizione/gruppi-parlamentari/riepilogo-della-composizione/composizione?did=00000091&tipo=storica",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ln-identity": {
+      "title": "Pagella Politica • Lega Nord e Lega per Salvini Premier",
+      "url": "https://pagellapolitica.it/articoli/lega-nord-salvini",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ln-monde": {
+      "title": "Le Monde • La Ligue du Nord, de l’autonomisme à la droite italienne",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/03/23/la-mort-d-umberto-bossi-le-senateur-a-l-origine-de-la-ligue-du-nord-et-pilier-de-l-alliance-des-droites-italiennes_6673934_3382.html",
+      "kind": "independent-report",
+      "publishedOn": "2026-03-23",
+      "observation": null
+    },
+    "ln-party": {
+      "title": "Lega Nord • Organi federali",
+      "url": "https://leganord.org/organi-federali-del-movimento/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "ln-study": {
+      "title": "Passarelli & Tuorto • Lega Nord and Lega per Salvini Premier",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/1354571X.2022.2044649",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "m5s-declaration": {
+      "title": "M5S • Progressismo indipendente",
+      "url": "https://www.movimento5stelle.eu/tour-provinciale-in-liguria-dai-territori-la-forza-della-comunita/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "m5s-party": {
+      "title": "M5S • Assemblea costituente, risultati",
+      "url": "https://www.movimento5stelle.eu/assemblea-costituente-risultati/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2024,
+        "throughYear": 2024
+      }
+    },
+    "m5s-study": {
+      "title": "Le Monde • Italian party positioning, September 2026",
+      "url": "https://www.lemonde.fr/international/article/2026/09/30/italie-giorgia-meloni-face-au-dernier-defi-de-son-mandat_6786057_3210.html",
+      "kind": "independent-report",
+      "publishedOn": "2026-09-30",
+      "observation": null
+    },
+    "marpor-parties": {
+      "title": "Manifesto Project 2026a • indice dei soggetti e delle liste",
+      "url": "https://tools.manifesto.wzb.eu/down/data/2026a/codebooks/parties_MPDataset_MPDS2026a.pdf#page=109",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "nm-party": {
+      "title": "Noi Moderati • Il partito",
+      "url": "https://www.noimoderati.it/il-partito",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "nm-study": {
+      "title": "Rivista di diritti comparati • 2/2023, n. 75",
+      "url": "https://www.diritticomparati.it/wp-content/uploads/2023/10/Rivista_2-2023.pdf#page=48",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "pd-manifesto": {
+      "title": "Manifesto dei valori del Partito Democratico",
+      "url": "https://partitodemocratico.it/manifesto-dei-valori/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "pld-1": {
+      "title": "Delibera",
+      "url": "https://partitoliberaldemocratico.com/wp-content/uploads/2026/11/Delibera-Direzione-Nazionale-del-3-novembre-2026.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "pli-interview": {
+      "title": "L’Identità • Intervista a Grazio Trufolo",
+      "url": "https://www.lidentita.it/partito-liberale-italiano-rinasce-centrodestra/",
+      "kind": "independent-report",
+      "publishedOn": "2026-12-02",
+      "observation": null
+    },
+    "pli-party": {
+      "title": "PLI • Linea politica nazionale di Grazio Trufolo",
+      "url": "https://www.partitoliberaleitaliano.org/intervista-a-grazio-trufolo/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "poss-1": {
+      "title": "Manifesto",
+      "url": "https://www.possibile.com/manifesto-possibile-politica-seria/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "program-2022": {
+      "title": "Senato • Riepilogo nazionale delle liste 2022",
+      "url": "https://www.senato.it/leg/19/Elettorale/riepilogo.htm",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "psi-1": {
+      "title": "Statuto",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=16A08768&atto.dataPubblicazioneGazzetta=2016-12-27&atto.tipoProvvedimento=COMUNICATO",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "psi-2": {
+      "title": "Attività 2026",
+      "url": "https://www.partitosocialista.it/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "psi-3": {
+      "title": "Confronto con Progetto Civico",
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/10/23/onorato-presenta-il-programma-alle-primarie-ci-saremo-non-escludo-di-candidarmi_b1ca4fb0-475c-41ce-8404-e537119919bc.html",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "pug-1": {
+      "title": "Studio depositato in LUISS",
+      "url": "https://iris.luiss.it/retrieve/6f32803d-3828-4699-b34a-33f160a45fb5/03062015184325.pdf#page=11",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "pug-2": {
+      "title": "Senato, esiti regionali",
+      "url": "https://www.senato.it/service/PDF/PDFServer/BGT/01176440.pdf#page=7",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "radicals-2026": {
+      "title": "Radicali Italiani • Statuto del XXIV Congresso (provvisorio)",
+      "url": "https://radicali.it/chi-siamo/statuto-e-regolamenti/statuto/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2026,
+        "throughYear": 2026
+      }
+    },
+    "scn-pact": {
+      "title": "ANSA • Intesa nazionale SCN",
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/10/29/ansacateno-de-luca-vuol-contare-nel-centrodestra-voto-a-maggio_1d932b47-d181-4679-82c8-62b8f04bf021.html",
+      "kind": "independent-report",
+      "publishedOn": "2026-10-29",
+      "observation": null
+    },
+    "scn-study": {
+      "title": "Università di Catania • Sistema politico siciliano",
+      "url": "https://www.iris.unict.it/handle/20.500.11769/646590",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "sen-1": {
+      "title": "Variazioni XIX",
+      "url": "https://www.senato.it/node/82673/printable/print",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "sen-2": {
+      "title": "Variazioni XVIII",
+      "url": "https://www.senato.it/legislature/18/variazioni-nella-composizione-dei-gruppi-del-senato-nella-xviii-legislatura",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "sf-1": {
+      "title": "Manifesto",
+      "url": "https://www.sinistrafutura.it/wp-content/uploads/2025/03/Manifesto-Sinistra-Futura.pdf",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-01": {
+      "title": "Statuto • Partito della Rifondazione Comunista - Sinistra Europea",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/001/GU_n._280_PRC-SE_Pubbl_Statuto_del_02_12_2025.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-02": {
+      "title": "Statuto • Solidarietà - Libertà, Giustizia e Pace",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/002/2014_10_28_GU_251_SO_81_02_Statuto_Solidarieta_Liberta_Giustizia_e_Pace.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-03": {
+      "title": "Statuto • Alternativa Popolare",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/003/G.U._n._9_del_12-01-2024_-_Alternativa_popolare_.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": "2024-01-12",
+      "observation": null
+    },
+    "statute-04": {
+      "title": "Statuto • Fratelli d'Italia - Alleanza Nazionale",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/004/Fratelli_d_Italia__Pubbl_Statuto_GU_n._281_del_30_11_2019.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-05": {
+      "title": "Statuto • Partito Socialista Italiano",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/013/07_Partito_Socialista_Italiano_Pubbl_Nuovo_Statuto_GU_301_del_27_12_2016_SO_60.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-07": {
+      "title": "Statuto • Verdi del Sudtirolo/Alto Adige - Grüne Südtirols - Verdi-Grüne-Vërc",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/007/2014_10_28_GU_251_SO_81_07_Statuto_Verdi_del_Sudtirolo.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-08": {
+      "title": "Statuto • Süd-Tiroler Freiheit -Freies Bündnis für Tirol",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/008/2014_10_28_GU_251_SO_81_08_Statuto_Sud_Tiroler_Freiheit.pdf#page=12",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-09": {
+      "title": "Statuto • Partito Autonomista Trentino Tirolese",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/009/G.U._n._269____del_19_novembre_2025.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-11": {
+      "title": "Statuto • Lega Nord per l'Indipendenza della Padania",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/011/2021_07_29_-_GU_180_Lega_Nord.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": "2021-03-26",
+      "observation": null
+    },
+    "statute-13": {
+      "title": "Statuto • Europa Verde-Verdi",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/054/G.U._20-10-2025_n_244_Completa.pdf#page=28",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-14": {
+      "title": "Statuto • Movimento Associativo Italiani all'Estero - MAIE",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/017/2015_05_29_GU_123_Statuto_Movimento_Associativo_Italiani_Estero_MAIE.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-15": {
+      "title": "Statuto • Movimento per le Destre Unite",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/018/2015_05_29_GU_123_Statuto_Movimento_per_le_Destre_Unite.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-17": {
+      "title": "Statuto • Centro Democratico",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/020/Centro_Democratico_-_Pubbl._Statuto_GU_n._60_del_13_03_2025.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-18": {
+      "title": "Statuto • Italia dei Valori",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/021/2015_10_20_GU_244_SO_56_Statuto_18_Italia_dei_Valori.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-19": {
+      "title": "Statuto • Südtiroler Volkspartei",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/023/Sudtiroler_Wolkspartei__Pubbl_Statuto_GU_n._23_del_29_01_2018.pdf#page=33",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-20": {
+      "title": "Statuto • Movimento politico Forza Italia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/024/Forza_Italia_GU_n._167_del_9_01_2026.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-22": {
+      "title": "Statuto • Unione Sudamericana Emigrati Italiani",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/026/01_USEI_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf#page=11",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-25": {
+      "title": "Statuto • UDC-Unione di Centro",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/029/04_UDC_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf#page=20",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-26": {
+      "title": "Statuto • Union Valdôtaine",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/030/Gazzetta_Ufficiale_n._240_del_15_ottobre_2026.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-27": {
+      "title": "Statuto • Movimento La Puglia in Più",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/031/06_La_Puglia_in_Pi%C3%B9_Pubbl_Statuto_GU_294_del_18_12_2015_SO_67.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-28": {
+      "title": "Statuto • Partito Liberale Italiano",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/032/09_Partito_Liberale_Italiano_Pubbl_Nuovo_Statuto_GU_301_del_27_12_2016_SO_60.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": "2016-12-27",
+      "observation": null
+    },
+    "statute-29": {
+      "title": "Statuto • Partito Democratico",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/033/P.D.__Pubbl_Statuto_GU_n.44_del_22_02_2024.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-31": {
+      "title": "Statuto • Die Freiheitlichen",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/035/01_DIE_FREIHEITLICHEN_Pubbl_Statuto_GU_98_del_28_04_2016_SO_14.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-32": {
+      "title": "Statuto • Possibile",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/036/02_POSSIBILE_Pubbl_Statuto_GU_98_del_28_04_2016_SO_14.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-34": {
+      "title": "Statuto • Stella Alpina",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/038/01_Stella_Alpina_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf#page=10",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-37": {
+      "title": "Statuto • IDEA - Identità e Azione - popolo e libertà",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/041/04_Idea_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf#page=10",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-39": {
+      "title": "Statuto • ALPE Autonomie - Liberté - Participation - Écologie",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/043/06_Alpe_Pubbl_Statuto_GU_301_del_27_12_2016_SO_60.pdf#page=9",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-41": {
+      "title": "Statuto • Lega per Salvini Premier",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/045/Gazzetta_Ufficiale_del_22_luglio_2025_n._168.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": "2025-07-22",
+      "observation": null
+    },
+    "statute-43": {
+      "title": "Statuto • Democrazia Solidale - Demo.S",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/047/Democrazia_solidale-Demo.S__Pubbl_Statuto_GU_n._124_del_29_05_2019.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-44": {
+      "title": "Statuto • Sinistra Italiana",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/049/Sinistra_Italiana_Pubbl_Statuto_GU_n._274_del_17_11_2021.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": "2026-12-11",
+      "observation": null
+    },
+    "statute-45": {
+      "title": "Statuto • Movimento politico Pensiero e Azione",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/050/Pensiero_e_Azione__Pubbl_Statuto_GU_n._23_del_29_01_2018.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-47": {
+      "title": "Statuto • + Europa",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/052/_Europa_GU_n._151_del_02_07_2025.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-49": {
+      "title": "Statuto • Patto per il Nord",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/055/Gazzetta_Ufficiale_n._297_del_23-12-2025_.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-50": {
+      "title": "Statuto • Dieci volte meglio",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/101/Dieci_Volte_Meglio_Pubbl_Statuto_GU_n._296_del_18_12_2019.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-51": {
+      "title": "Statuto • AZIONE",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/201/GU_n._70_AZIONE_Pubbl_Statuto_del_24_03_2022.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-52": {
+      "title": "Statuto • Italia Viva",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/321/Italia_Viva_GU_n._237_del_09_10_2024.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-53": {
+      "title": "Statuto • Radicali Italiani",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/501/Radicali_Italiani__Pubbl_Statuto_GU_n._286_del_10_12_2025.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": "2025-04-22",
+      "observation": null
+    },
+    "statute-54": {
+      "title": "Statuto • TEAM K",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/801/Team_K__Pubbl_Statuto_GU_n._149_del_13_06_2020.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-55": {
+      "title": "Statuto • Cambiamo!",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/000/901/Cambiamo_-_Pubbl._Statuto_GU_n._187_del_27_07_2020.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-56": {
+      "title": "Statuto • Noi Moderati",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/001/GU_n._111_Noi_Moderati_Pubbl_Statuto_del_15_05_2025.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": "2025-05-15",
+      "observation": null
+    },
+    "statute-57": {
+      "title": "Statuto • Siciliani Liberi",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/101/Siciliani_Liberi_Pubbl_Statuto_GU_n.118_del_19_05_2021.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-58": {
+      "title": "Statuto • Pour l'Autonomie - Per l'Autonomia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/301/Pour_L_Autonomie_Pubbl_Statuto_GU_n._113_del_16_05_2023.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-59": {
+      "title": "Statuto • Italexit per l'Italia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/303/Gazzetta_Ufficiale_-_11_marzo_2026_n._58.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": "2026-03-11",
+      "observation": null
+    },
+    "statute-60": {
+      "title": "Statuto • Coraggio Italia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/307/Coraggio_Italia_Pubbl_Statuto_GU_44_del_22_02_2022.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-61": {
+      "title": "Statuto • EUROPEISTI",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/309/GU_n._50_Europeisti_Pubbl_Statuto_del_01_03_2022.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-63": {
+      "title": "Statuto • MoVimento 5 Stelle",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/315/M5S_GU_n._270_del_20_11_2025.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-64": {
+      "title": "Statuto • Sicilia Vera",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/317/GU_n._114_Sicilia_Vera_Pubbl_Statuto_del_17_05_2022.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-65": {
+      "title": "Statuto • Moderati",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/319/GU_n._141_Moderati_Pubbl_Statuto_del_18_06_2022pdf.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-66": {
+      "title": "Statuto • Italia al Centro",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/323/Italia_al_Centro_Pubbl_Statuto_GU_n._287_del_09_12_2022.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-67": {
+      "title": "Statuto • Sud chiama Nord",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/325/Sud_chiama_Nord_Pubbl_Statuto_GU_n._297_del_21_12_2022.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-68": {
+      "title": "Statuto • L'Italia C'è",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/331/L_Italia_C_%C3%A8_-_Pubbl._Statuto-GU_n._255_del_31-10-23.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-69": {
+      "title": "Statuto • Campobase",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/337/Campobase_-_Pubbl._Statuto_GU_n._69_del_24_03_2025.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-70": {
+      "title": "Statuto • Rassemblement Valdôtain",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/343/Gazzetta_Ufficiale_10-03-26_n._57.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-71": {
+      "title": "Statuto • Volt Italia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/341/Volt_Italia-Pubbl_Statuto_GU_n._149_del_27_06_2024.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": "2024-06-27",
+      "observation": null
+    },
+    "statute-72": {
+      "title": "Statuto • Patto per l'Autonomia",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/349/GU_n._268_Patto_per_l_Autonomia_Pubbl_Statuto_del_15_11_2024.pdf#page=5",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-73": {
+      "title": "Statuto • Democrazia Cristiana con Rotondi",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/351/Democrazia_Cristiana_con_Rotondi_GU_n._6_del_09_01_2025.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-74": {
+      "title": "Statuto • Partito Liberaldemocratico",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/355/Liberali_Democratici_Europei_Libdem_GU__n._128_del_5_06__2025.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-75": {
+      "title": "Statuto • Forza del Popolo",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/361/GU_n._104__Forza_del_Popolo_Pubb_Statuto__del_7_05_2025.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-76": {
+      "title": "Statuto • Partito Popolare del Nord - Autonomia e Libertà",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/363/Gazzetta_Ufficiale_del_23_luglio_2025_n._169.pdf#page=4",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-77": {
+      "title": "Statuto • Sinistra Futura - Costituente per la Nuova Sinistra",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/365/Gazzetta_Ufficiale_n._30_del_6_febbraio_2026.pdf#page=3",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "statute-78": {
+      "title": "Statuto • Futuro Nazionale con Roberto Vannacci",
+      "url": "https://www.parlamento.it/application/xmanager/projects/parlamento/attachments/statuto_partito/statutos/000/001/367/G.U._del_27_novembre_2026_n._277.pdf#page=6",
+      "kind": "party-source",
+      "publishedOn": "2026-11-27",
+      "observation": null
+    },
+    "swg-scenarios": {
+      "title": "SWG • Radar 26 ottobre – 1 novembre 2026",
+      "url": "https://www.swg.it/pa/attachment/6ae9aa6c77305/Radar_Radar%20SWG%2C%2026%20ottobre%20-%201%20novembre%202026.pdf#page=19",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "tap-2": {
+      "title": "Statuto +Europa",
+      "url": "https://www.piueuropa.eu/statuto",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "tr-1": {
+      "title": "Studio provinciale",
+      "url": "https://rsld.padovauniversitypress.it/system/files/papers/RSLD-2023-2-4.pdf",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": null
+    },
+    "tr-2": {
+      "title": "Deposito Campobase",
+      "url": "https://www.campobasetrentino.it/trasparenza-elettorale-provinciali-trento-2023/",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "udc-ballot": {
+      "title": "Nomos • Le liste e le coalizioni 2022",
+      "url": "https://www.nomoscsp.com/pdf/Elezioni%20politiche%202022%20-%20Le%20principali%20liste%20e%20coalizioni.pdf#page=3",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    },
+    "udc-party": {
+      "title": "UDC • Consiglio nazionale",
+      "url": "https://www.udc-italia.it/consiglio-nazionale-udc-identita-territori-ed-europa-al-centro-della-nuova-stagione/",
+      "kind": "party-source",
+      "publishedOn": "2026-02-26",
+      "observation": null
+    },
+    "up-independent": {
+      "title": "Pagella Politica • Le componenti di Unione Popolare",
+      "url": "https://pagellapolitica.it/articoli/unione-popolare-de-magistris-elezioni-2022",
+      "kind": "independent-report",
+      "publishedOn": null,
+      "observation": null
+    },
+    "up-programme": {
+      "title": "Potere al Popolo • Programma",
+      "url": "https://poterealpopolo.org/programma/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "vda-1": {
+      "title": "Consiglio Valle 2018–20",
+      "url": "https://www.consiglio.vda.it/app/legislature/composizione?id=12177",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "vda-2": {
+      "title": "Consiglio Valle 2020–25",
+      "url": "https://www.consiglio.vda.it/app/legislature/composizione?id=12306",
+      "kind": "institutional",
+      "publishedOn": null,
+      "observation": null
+    },
+    "volt-programme": {
+      "title": "Volt Italia • Attivismo e proposte",
+      "url": "https://www.voltitalia.it/attivismo/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "volt-statute": {
+      "title": "Volt Italia • Statuto",
+      "url": "https://www.voltitalia.it/statuto/",
+      "kind": "party-source",
+      "publishedOn": null,
+      "observation": null
+    },
+    "volt-study": {
+      "title": "Native European youth in action? • Università di Messina",
+      "url": "https://iris.unime.it/handle/11570/3359170",
+      "kind": "independent-study",
+      "publishedOn": "2026-01-01",
+      "observation": {
+        "fromYear": 2024,
+        "throughYear": 2024
+      }
+    },
+    "yearbook": {
+      "title": "EJPR Political Data Yearbook • Italy (2022)",
+      "url": "https://doi.org/10.1111/2047-8852.12420",
+      "kind": "independent-study",
+      "publishedOn": null,
+      "observation": {
+        "fromYear": 2022,
+        "throughYear": 2022
+      }
+    }
+  },
+  "subjects": {
+    "it-ir-01": {
+      "name": "Partito della Rifondazione Comunista - Sinistra Europea",
+      "kind": "party",
+      "aliases": ["RIFONDAZIONECOMUNISTA"],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Comunista, sinistra radicale",
+          "sources": ["ches-trend", "up-independent", "statute-01"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-report",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Pensiero di Marx e Gramsci, comunismo democratico e anticapitalismo",
+          "en": null
+        },
+        "source": "statute-01",
+        "observedOn": null
+      }
+    },
+    "it-ir-02": {
+      "name": "Solidarietà - Libertà, Giustizia e Pace",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Solidaristica, da qualificare",
+          "sources": ["statute-02"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Solidarietà, libertà, giustizia e pace nello statuto d'iscrizione",
+          "en": null
+        },
+        "source": "statute-02",
+        "observedOn": null
+      }
+    },
+    "it-ir-03": {
+      "name": "Alternativa Popolare",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Popolare, cristiano-democratica",
+          "sources": ["statute-03"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": "2026-10-04",
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "centre",
+          "family": "Popolare, cristiano-democratica",
+          "sources": [
+            "ap-programme",
+            "ap-centre",
+            "yearbook",
+            "marpor-parties",
+            "statute-03"
+          ],
+          "evidenceTypes": [
+            "party-source",
+            "independent-study",
+            "institutional"
+          ],
+          "validity": {
+            "from": "2026-10-05",
+            "through": null,
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Popolarismo europeo e tradizione degasperiana",
+          "en": "European Christian democracy and the De Gasperi tradition"
+        },
+        "source": "statute-03",
+        "observedOn": null
+      },
+      "electoralAlignment": {
+        "text": {
+          "it": "Centrodestra • linea nazionale 2026",
+          "en": "Centre-right • national position in 2026"
+        },
+        "source": "ap-centre",
+        "observedOn": "2026-10-05"
+      }
+    },
+    "it-ir-04": {
+      "name": "Fratelli d'Italia - Alleanza Nazionale",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Destra nazional-conservatrice, CHES destra radicale",
+          "sources": ["ches-2024", "ideology-2022", "statute-04"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 844,
+      "declaration": {
+        "text": {
+          "it": "Sovranità popolare, tradizione nazionale, liberale e popolare, art. 1",
+          "en": null
+        },
+        "source": "statute-04",
+        "observedOn": null
+      }
+    },
+    "it-ir-05": {
+      "name": "Partito Socialista Italiano",
+      "kind": "party",
+      "aliases": ["AVANTIPSI", "AVANTIPSIENZOMARAIO"],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Socialista riformista",
+          "sources": ["ches-trend", "psi-1", "psi-2", "statute-05"],
+          "evidenceTypes": ["expert-survey", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Riformismo socialista, economia sociale di mercato e sinistra, art. 1",
+          "en": null
+        },
+        "source": "statute-05",
+        "observedOn": null
+      }
+    },
+    "it-ir-07": {
+      "name": "Verdi del Sudtirolo/Alto Adige - Grüne Südtirols - Verdi-Grüne-Vërc",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Verde territoriale",
+          "sources": ["bz-1", "bz-2", "statute-07"],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": "2023-10-22",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "regional"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Verdi sudtirolesi, ecologia, plurilinguismo e convivenza",
+          "en": null
+        },
+        "source": "statute-07",
+        "observedOn": null
+      }
+    },
+    "it-ir-08": {
+      "name": "Süd-Tiroler Freiheit -Freies Bündnis für Tirol",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Etnoregionalista secessionista",
+          "sources": ["bz-1", "bz-2", "statute-08"],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Diritto di autodeterminazione, unità del Tirolo e democrazia",
+          "en": null
+        },
+        "source": "statute-08",
+        "observedOn": null
+      }
+    },
+    "it-ir-09": {
+      "name": "Partito Autonomista Trentino Tirolese",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista, popolare di ispirazione cristiana",
+          "sources": ["tr-1", "tr-2", "statute-09"],
+          "evidenceTypes": [
+            "independent-study",
+            "institutional",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomismo trentino, popolarismo, patrimonio religioso e manifesto valoriale 2023, artt. 3–5",
+          "en": null
+        },
+        "source": "statute-09",
+        "observedOn": null
+      }
+    },
+    "it-ir-11": {
+      "name": "Lega Nord per l'Indipendenza della Padania",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Regionalista di destra",
+          "sources": ["ches-trend", "ln-study"],
+          "evidenceTypes": ["expert-survey", "independent-study"],
+          "validity": {
+            "from": "1999-01-01",
+            "through": "2014-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "right",
+          "family": "Destra regionalista e autonomista",
+          "sources": [
+            "ches-trend",
+            "ln-study",
+            "ln-monde",
+            "ln-identity",
+            "ln-party",
+            "statute-11"
+          ],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "independent-report",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2021-03-26",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autodeterminazione della Padania e federalismo",
+          "en": "Self-determination for Padania and federalism"
+        },
+        "source": "statute-11",
+        "observedOn": null
+      }
+    },
+    "it-ir-13": {
+      "name": "Europa Verde-Verdi",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Verde",
+          "sources": ["ches-2024", "yearbook", "statute-13"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 850,
+      "declaration": {
+        "text": {
+          "it": "Ecologia politica, giustizia sociale, nonviolenza e pluralismo",
+          "en": null
+        },
+        "source": "statute-13",
+        "observedOn": null
+      }
+    },
+    "it-ir-14": {
+      "name": "Movimento Associativo Italiani all'Estero - MAIE",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Associativa della diaspora, trasversale dichiarata",
+          "sources": ["est-1", "est-2", "sen-1", "sen-2", "statute-14"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Rappresentanza italiana all'estero, iniziative per la comunità e autodefinizione terzista",
+          "en": null
+        },
+        "source": "statute-14",
+        "observedOn": null
+      }
+    },
+    "it-ir-15": {
+      "name": "Movimento per le Destre Unite",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Destra nazionale dichiarata",
+          "sources": ["statute-15"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Tradizione nazionale, unità del Paese, cultura occidentale e sovranità, art. 1",
+          "en": null
+        },
+        "source": "statute-15",
+        "observedOn": null
+      }
+    },
+    "it-ir-17": {
+      "name": "Centro Democratico",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cattolico-democratica e riformista",
+          "sources": ["statute-17"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Pluralismo, solidarietà e società partecipativa, statuto; linea CdS del Consiglio nazionale 2022",
+          "en": null
+        },
+        "source": "statute-17",
+        "observedOn": null
+      }
+    },
+    "it-ir-18": {
+      "name": "Italia dei Valori",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Riformista e liberaldemocratica",
+          "sources": ["ches-trend"],
+          "evidenceTypes": ["expert-survey"],
+          "validity": {
+            "from": "2002-01-01",
+            "through": "2010-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "centre",
+          "family": "Riformista liberaldemocratica plurale",
+          "sources": ["ches-trend", "idv-federation", "nm-party", "statute-18"],
+          "evidenceTypes": ["expert-survey", "institutional", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Riformismo plurale, legalità e diritti civili",
+          "en": "Pluralist reformism, the rule of law and civil rights"
+        },
+        "source": "statute-18",
+        "observedOn": null
+      }
+    },
+    "it-ir-19": {
+      "name": "Südtiroler Volkspartei",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Regionalista popolare cristiano-sociale",
+          "sources": ["ches-2024", "bz-1", "statute-19"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 827,
+      "declaration": {
+        "text": {
+          "it": "Partito di raccolta della minoranza tedesca e ladina, libertà, solidarietà, giustizia e ispirazione cristiana",
+          "en": null
+        },
+        "source": "statute-19",
+        "observedOn": null
+      }
+    },
+    "it-ir-20": {
+      "name": "Movimento politico Forza Italia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Liberale-conservatrice, popolare europeista",
+          "sources": ["ches-2024", "fi-position", "statute-20"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-report",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 815,
+      "declaration": {
+        "text": {
+          "it": "Libertà, giustizia, solidarietà, economia di mercato e sussidiarietà, art. 2; Tajani rivendica il centro nel settembre 2026",
+          "en": null
+        },
+        "source": "statute-20",
+        "observedOn": null
+      }
+    },
+    "it-ir-22": {
+      "name": "Unione Sudamericana Emigrati Italiani",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Associativa della diaspora",
+          "sources": ["est-1", "est-2", "statute-22"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Rappresentanza degli emigrati e delle comunità di origine italiana in Sudamerica",
+          "en": null
+        },
+        "source": "statute-22",
+        "observedOn": null
+      }
+    },
+    "it-ir-25": {
+      "name": "UDC-Unione di Centro",
+      "kind": "party",
+      "aliases": ["UDC"],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Cristiano-democratica",
+          "sources": ["ches-trend", "udc-party", "udc-ballot", "statute-25"],
+          "evidenceTypes": [
+            "expert-survey",
+            "party-source",
+            "independent-report"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Identità popolare e cristiano-democratica, europeismo",
+          "en": "Christian-democratic identity and support for European integration"
+        },
+        "source": "statute-25",
+        "observedOn": null
+      },
+      "electoralAlignment": {
+        "text": {
+          "it": "Centrodestra • linea nazionale 2026",
+          "en": "Centre-right • national position in 2026"
+        },
+        "source": "udc-party",
+        "observedOn": "2026-02-26"
+      }
+    },
+    "it-ir-26": {
+      "name": "Union Valdôtaine",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista valdostana",
+          "sources": ["vda-1", "vda-2", "statute-26"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomismo valdostano, federalismo personalista e antifascismo nelle norme vigenti",
+          "en": null
+        },
+        "source": "statute-26",
+        "observedOn": null
+      }
+    },
+    "it-ir-27": {
+      "name": "Movimento La Puglia in Più",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica regionale, cultura progressista",
+          "sources": ["pug-1", "pug-2", "statute-27"],
+          "evidenceTypes": [
+            "independent-study",
+            "institutional",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Costituzione, Resistenza, partecipazione, parità e sviluppo della Puglia",
+          "en": null
+        },
+        "source": "statute-27",
+        "observedOn": null
+      }
+    },
+    "it-ir-28": {
+      "name": "Partito Liberale Italiano",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale",
+          "sources": ["statute-28"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": "2026-12-01",
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "right",
+          "family": "Liberale",
+          "sources": ["pli-interview", "pli-party", "statute-28"],
+          "evidenceTypes": ["independent-report", "party-source"],
+          "validity": {
+            "from": "2026-12-02",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Tradizione liberale e libertà individuale",
+          "en": "Liberal tradition and individual freedom"
+        },
+        "source": "statute-28",
+        "observedOn": null
+      },
+      "electoralAlignment": {
+        "text": {
+          "it": "Centrodestra • linea nazionale 2026",
+          "en": "Centre-right • national position in 2026"
+        },
+        "source": "pli-party",
+        "observedOn": "2026-12-06"
+      }
+    },
+    "it-ir-29": {
+      "name": "Partito Democratico",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Socialdemocratica progressista",
+          "sources": [
+            "pd-manifesto",
+            "ches-2024",
+            "ideology-2022",
+            "statute-29"
+          ],
+          "evidenceTypes": [
+            "party-source",
+            "expert-survey",
+            "independent-study"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 837,
+      "declaration": {
+        "text": {
+          "it": "Progetto progressista democratico, europeista, pluralista; statuto e manifesto dei valori",
+          "en": null
+        },
+        "source": "statute-29",
+        "observedOn": null
+      }
+    },
+    "it-ir-31": {
+      "name": "Die Freiheitlichen",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Destra regionalista di lingua tedesca",
+          "sources": ["bz-2", "bz-3", "statute-31"],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": "2023-10-22",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "regional"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Politica libertaria, cristiana, sociale, federalista ed europea, § 2",
+          "en": null
+        },
+        "source": "statute-31",
+        "observedOn": null
+      }
+    },
+    "it-ir-32": {
+      "name": "Possibile",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Sinistra progressista",
+          "sources": ["poss-1", "marpor-parties", "statute-32"],
+          "evidenceTypes": ["party-source", "institutional"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Patto repubblicano, diritti, redistribuzione e valori progressisti, art. 2",
+          "en": null
+        },
+        "source": "statute-32",
+        "observedOn": null
+      }
+    },
+    "it-ir-34": {
+      "name": "Stella Alpina",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista valdostana",
+          "sources": ["vda-1", "vda-2", "statute-34"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomia valdostana, autonomia locale e solidarietà",
+          "en": null
+        },
+        "source": "statute-34",
+        "observedOn": null
+      }
+    },
+    "it-ir-37": {
+      "name": "IDEA - Identità e Azione - popolo e libertà",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Conservatrice",
+          "sources": ["yearbook"],
+          "evidenceTypes": ["independent-study"],
+          "validity": {
+            "from": "2016-01-01",
+            "through": "2022-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "unclassified",
+          "family": "Cristiano-democratica, liberal-conservatrice",
+          "sources": ["sen-1", "sen-2", "statute-37"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": "2023-01-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Liberale in economia, europeista e occidentale, laicamente cristiana, § 3",
+          "en": null
+        },
+        "source": "statute-37",
+        "observedOn": null
+      }
+    },
+    "it-ir-39": {
+      "name": "ALPE Autonomie - Liberté - Participation - Écologie",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Verde autonomista",
+          "sources": ["vda-1", "vda-2", "statute-39"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomia, ecologia, giustizia, nonviolenza e partecipazione, art. 2",
+          "en": null
+        },
+        "source": "statute-39",
+        "observedOn": null
+      }
+    },
+    "it-ir-41": {
+      "name": "Lega per Salvini Premier",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Destra radicale populista, federalista e nazionalista",
+          "sources": ["ches-2024", "ln-study", "ln-identity", "statute-41"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "independent-report",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 811,
+      "declaration": {
+        "text": {
+          "it": "Federalismo, libertà e sovranità dei popoli, art. 1; congresso di ottobre 2026 e simbolo Italia Federale",
+          "en": null
+        },
+        "source": "statute-41",
+        "observedOn": null
+      }
+    },
+    "it-ir-43": {
+      "name": "Democrazia Solidale - Demo.S",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Cattolico-sociale, civica",
+          "sources": [
+            "demos-avvenire",
+            "demos-programme",
+            "yearbook",
+            "statute-43"
+          ],
+          "evidenceTypes": [
+            "independent-report",
+            "party-source",
+            "independent-study"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Solidarietà, inclusione e partecipazione",
+          "en": "Solidarity, inclusion and participation"
+        },
+        "source": "statute-43",
+        "observedOn": null
+      }
+    },
+    "it-ir-44": {
+      "name": "Sinistra Italiana",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Sinistra socialista democratica",
+          "sources": ["ches-2024", "ideology-2022", "statute-44"],
+          "evidenceTypes": [
+            "expert-survey",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 838,
+      "declaration": {
+        "text": {
+          "it": "Partecipazione, eguaglianza, lavoro e antifascismo; statuto GU del 11.12.2026",
+          "en": null
+        },
+        "source": "statute-44",
+        "observedOn": null
+      }
+    },
+    "it-ir-45": {
+      "name": "Movimento politico Pensiero e Azione",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cristiano-sociale dichiarata",
+          "sources": ["statute-45"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Principi cristiani, uguaglianza, pari opportunità e tutela delle minoranze, art. 1",
+          "en": null
+        },
+        "source": "statute-45",
+        "observedOn": null
+      }
+    },
+    "it-ir-47": {
+      "name": "+ Europa",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberale, radicale ed europeista",
+          "sources": ["ches-2024", "tap-2", "statute-47"],
+          "evidenceTypes": ["expert-survey", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 832,
+      "declaration": {
+        "text": {
+          "it": "Diritti, Stato di diritto, parità e federalismo europeo, statuto art. 1",
+          "en": null
+        },
+        "source": "statute-47",
+        "observedOn": null
+      }
+    },
+    "it-ir-49": {
+      "name": "Patto per il Nord",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista e federalista del Nord",
+          "sources": ["statute-49"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomia del Nord e federalismo attraverso partecipazione e tutela territoriale, statuto",
+          "en": null
+        },
+        "source": "statute-49",
+        "observedOn": null
+      }
+    },
+    "it-ir-50": {
+      "name": "Dieci volte meglio",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica innovatrice",
+          "sources": ["statute-50"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Partecipazione, innovazione, ricambio e iniziativa imprenditoriale nello statuto e nel progetto originario",
+          "en": null
+        },
+        "source": "statute-50",
+        "observedOn": null
+      }
+    },
+    "it-ir-51": {
+      "name": "AZIONE",
+      "kind": "party",
+      "aliases": ["AZIONECARLOCALENDA"],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberaldemocratica e riformista",
+          "sources": [
+            "az-motion",
+            "ideology-2022",
+            "centre-review",
+            "az-announcement",
+            "statute-51"
+          ],
+          "evidenceTypes": [
+            "party-source",
+            "independent-study",
+            "independent-report"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Pensiero liberal-progressista, patriottismo inclusivo, economia sociale di mercato, art. 3",
+          "en": null
+        },
+        "source": "statute-51",
+        "observedOn": null
+      }
+    },
+    "it-ir-52": {
+      "name": "Italia Viva",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberaldemocratica riformista",
+          "sources": ["iv-independent", "iv-party", "statute-52"],
+          "evidenceTypes": ["independent-report", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Riformismo, democrazia liberale e sussidiarietà; carta dei valori e statuto",
+          "en": null
+        },
+        "source": "statute-52",
+        "observedOn": null
+      }
+    },
+    "it-ir-53": {
+      "name": "Radicali Italiani",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Radicale, liberale e libertaria",
+          "sources": ["ches-trend", "radicals-2026", "statute-53"],
+          "evidenceTypes": ["expert-survey", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Liberale, liberista e libertario",
+          "en": "Liberal, free-market and libertarian"
+        },
+        "source": "radicals-2026",
+        "observedOn": "2026-12-06"
+      }
+    },
+    "it-ir-54": {
+      "name": "TEAM K",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberale civica territoriale",
+          "sources": ["bz-1", "bz-2", "statute-54"],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": "2023-10-22",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "regional"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Valori UE, partecipazione ed estensione della rappresentanza altoatesina",
+          "en": null
+        },
+        "source": "statute-54",
+        "observedOn": null
+      }
+    },
+    "it-ir-55": {
+      "name": "Cambiamo!",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Liberale conservatrice",
+          "sources": ["yearbook"],
+          "evidenceTypes": ["independent-study"],
+          "validity": {
+            "from": "2019-01-01",
+            "through": "2022-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale-conservatrice",
+          "sources": ["sen-1", "sen-2", "statute-55"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": "2023-01-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Libertà, conservazione dei principi occidentali e riforme, art. 2",
+          "en": null
+        },
+        "source": "statute-55",
+        "observedOn": null
+      }
+    },
+    "it-ir-56": {
+      "name": "Noi Moderati",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Popolare liberale, cristiano-sociale",
+          "sources": ["nm-study", "nm-party", "statute-56"],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Tradizione popolare, liberale e riformista",
+          "en": "Popular, liberal and reformist traditions"
+        },
+        "source": "nm-party",
+        "observedOn": null
+      },
+      "electoralAlignment": {
+        "text": {
+          "it": "Centrodestra • schieramento nazionale",
+          "en": "Centre-right • national electoral bloc"
+        },
+        "source": "nm-party",
+        "observedOn": null
+      }
+    },
+    "it-ir-57": {
+      "name": "Siciliani Liberi",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Indipendentista siciliana",
+          "sources": ["statute-57"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autodeterminazione siciliana, sovranità e partecipazione, art. 1",
+          "en": null
+        },
+        "source": "statute-57",
+        "observedOn": null
+      }
+    },
+    "it-ir-58": {
+      "name": "Pour l'Autonomie - Per l'Autonomia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista valdostana",
+          "sources": ["vda-1", "vda-2", "statute-58"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomia e rappresentanza valdostana, art. 1 e accordi territoriali",
+          "en": null
+        },
+        "source": "statute-58",
+        "observedOn": null
+      }
+    },
+    "it-ir-59": {
+      "name": "Italexit per l'Italia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Sovranista ed euroscettica, populista",
+          "sources": ["italexit-programme", "italexit-study", "statute-59"],
+          "evidenceTypes": [
+            "independent-report",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Sovranità nazionale e uscita dall’Unione europea",
+          "en": "National sovereignty and withdrawal from the European Union"
+        },
+        "source": "statute-59",
+        "observedOn": null
+      }
+    },
+    "it-ir-60": {
+      "name": "Coraggio Italia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale-conservatrice, centrista",
+          "sources": ["statute-60"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Costituzionalismo, tradizione liberale e popolare, lavoro e impresa, statuto § 4 ss.",
+          "en": null
+        },
+        "source": "statute-60",
+        "observedOn": null
+      }
+    },
+    "it-ir-61": {
+      "name": "EUROPEISTI",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Popolare ed europeista",
+          "sources": ["sen-2", "italy-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2021-01-01",
+            "through": "2022-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale-popolare europeista",
+          "sources": ["sen-1", "sen-2", "statute-61"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": "2023-01-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Liberaldemocrazia, tradizione popolare europea e centralità della persona, art. 3",
+          "en": null
+        },
+        "source": "statute-61",
+        "observedOn": null
+      }
+    },
+    "it-ir-63": {
+      "name": "MoVimento 5 Stelle",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Progressista con eredità populista, CHES senza famiglia",
+          "sources": ["ches-2024", "m5s-party", "m5s-study", "statute-63"],
+          "evidenceTypes": [
+            "expert-survey",
+            "party-source",
+            "independent-report"
+          ],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "ches2024Unit": 845,
+      "declaration": {
+        "text": {
+          "it": "Progressista indipendente",
+          "en": "Independent progressive"
+        },
+        "source": "m5s-declaration",
+        "observedOn": "2026-10-19"
+      }
+    },
+    "it-ir-64": {
+      "name": "Sicilia Vera",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica autonomista siciliana",
+          "sources": ["statute-64"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Popolare, plurale, federalista e sturziana, artt. 1–2",
+          "en": null
+        },
+        "source": "statute-64",
+        "observedOn": null
+      }
+    },
+    "it-ir-65": {
+      "name": "Moderati",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica popolare moderata",
+          "sources": ["statute-65"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Centralità della persona, solidarietà, sussidiarietà e autonomia, statuto art. 3",
+          "en": null
+        },
+        "source": "statute-65",
+        "observedOn": null
+      }
+    },
+    "it-ir-66": {
+      "name": "Italia al Centro",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberale conservatrice",
+          "sources": ["yearbook", "italy-2022"],
+          "evidenceTypes": ["independent-study", "institutional"],
+          "validity": {
+            "from": "2022-01-01",
+            "through": "2024-12-31",
+            "basis": "observation-window",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        },
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale-conservatrice, centrista",
+          "sources": ["statute-66"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": "2025-01-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Valori democratici e liberali, tradizione occidentale e modernizzazione, art. 2",
+          "en": null
+        },
+        "source": "statute-66",
+        "observedOn": null
+      }
+    },
+    "it-ir-67": {
+      "name": "Sud chiama Nord",
+      "kind": "party",
+      "aliases": ["SUDCHIAMANORDCATENODELUCA"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista civica, meridionalista",
+          "sources": ["scn-study", "scn-pact", "statute-67"],
+          "evidenceTypes": [
+            "independent-study",
+            "independent-report",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Autonomia territoriale e rappresentanza del Mezzogiorno",
+          "en": "Territorial autonomy and representation for southern Italy"
+        },
+        "source": "statute-67",
+        "observedOn": null
+      },
+      "electoralAlignment": {
+        "text": {
+          "it": "Centrodestra • intesa elettorale nazionale 2026",
+          "en": "Centre-right • 2026 national electoral agreement"
+        },
+        "source": "scn-pact",
+        "observedOn": "2026-10-29"
+      }
+    },
+    "it-ir-68": {
+      "name": "L'Italia C'è",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Liberale, riformista dichiarata",
+          "sources": ["ep-1", "ep-2", "ist-1", "ist-2", "statute-68"],
+          "evidenceTypes": [
+            "institutional",
+            "independent-study",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Società aperta, diritti UE, competitività e sostenibilità, statuto art. 1",
+          "en": null
+        },
+        "source": "statute-68",
+        "observedOn": null
+      }
+    },
+    "it-ir-69": {
+      "name": "Campobase",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica autonomista, popolare",
+          "sources": ["tr-1", "tr-2", "statute-69"],
+          "evidenceTypes": [
+            "independent-study",
+            "institutional",
+            "party-source"
+          ],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Sintesi civica, autonomista, popolare, liberal-democratica ed ecologista",
+          "en": null
+        },
+        "source": "statute-69",
+        "observedOn": null
+      }
+    },
+    "it-ir-70": {
+      "name": "Rassemblement Valdôtain",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista valdostana",
+          "sources": ["vda-1", "vda-2", "statute-70"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Difesa degli interessi valdostani, autonomia e indipendenza organizzativa",
+          "en": null
+        },
+        "source": "statute-70",
+        "observedOn": null
+      }
+    },
+    "it-ir-71": {
+      "name": "Volt Italia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Progressista paneuropea",
+          "sources": [
+            "volt-study",
+            "volt-programme",
+            "volt-statute",
+            "statute-71"
+          ],
+          "evidenceTypes": ["independent-study", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Movimento paneuropeo e progressista",
+          "en": "Pan-European progressive movement"
+        },
+        "source": "volt-statute",
+        "observedOn": null
+      }
+    },
+    "it-ir-72": {
+      "name": "Patto per l'Autonomia",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista friulana",
+          "sources": ["fvg-1", "statute-72"],
+          "evidenceTypes": ["institutional", "party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Decentramento, autogoverno friulano e pluralità linguistica, statuto",
+          "en": null
+        },
+        "source": "statute-72",
+        "observedOn": null
+      }
+    },
+    "it-ir-73": {
+      "name": "Democrazia Cristiana con Rotondi",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cristiano-democratica dichiarata",
+          "sources": ["statute-73"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Storia e valori della Democrazia Cristiana, solidarietà e pluralismo, art. 1",
+          "en": null
+        },
+        "source": "statute-73",
+        "observedOn": null
+      }
+    },
+    "it-ir-74": {
+      "name": "Partito Liberaldemocratico",
+      "kind": "party",
+      "aliases": ["PARTITOLIBERALDEMOCRATICOLUIGIMARATTIN"],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberaldemocratica",
+          "sources": ["centre-review", "pld-1", "statute-74"],
+          "evidenceTypes": ["independent-report", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Mercato, società aperta e democrazia liberale, statuto art. 3",
+          "en": null
+        },
+        "source": "statute-74",
+        "observedOn": null
+      }
+    },
+    "it-ir-75": {
+      "name": "Forza del Popolo",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Sovranista e trasversale dichiarata",
+          "sources": ["statute-75"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Confederazione di cittadini, sovranità popolare e rifiuto delle categorie tradizionali nelle FAQ",
+          "en": null
+        },
+        "source": "statute-75",
+        "observedOn": null
+      }
+    },
+    "it-ir-76": {
+      "name": "Partito Popolare del Nord - Autonomia e Libertà",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista federalista del Nord",
+          "sources": ["statute-76"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "regional"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Riforme federali, autonomia differenziata e Patto di Lealtà per il Nord, artt. 1–2",
+          "en": null
+        },
+        "source": "statute-76",
+        "observedOn": null
+      }
+    },
+    "it-ir-77": {
+      "name": "Sinistra Futura - Costituente per la Nuova Sinistra",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Sinistra dichiarata, civica meridionale",
+          "sources": ["sf-1", "statute-77"],
+          "evidenceTypes": ["party-source"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Laica, democratica e antifascista, manifesto per una nuova sinistra, art. 2",
+          "en": null
+        },
+        "source": "statute-77",
+        "observedOn": null
+      }
+    },
+    "it-ir-78": {
+      "name": "Futuro Nazionale con Roberto Vannacci",
+      "kind": "party",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Destra nazionalista identitaria, qualificata come radicale in più fonti",
+          "sources": ["fn-foundation", "fn-ap", "fn-monde", "statute-78"],
+          "evidenceTypes": ["independent-report", "party-source"],
+          "validity": {
+            "from": "2026-02-08",
+            "through": null,
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ],
+      "declaration": {
+        "text": {
+          "it": "Identità nazionale, sovranità e centralità della famiglia",
+          "en": "National identity, sovereignty and the central role of the family"
+        },
+        "source": "statute-78",
+        "observedOn": null
+      }
+    },
+    "avs": {
+      "name": "Alleanza Verdi e Sinistra",
+      "kind": "joint-list",
+      "aliases": [
+        "ALLEANZAVERDIESINISTRA",
+        "ALLEANZAVERDIESINISTRABONELLIFRATOIANNI",
+        "ALLEANZAVERDIESINISTRAEUROPAVERDESINISTRAITALIANA",
+        "ALLEANZAVERDISINISTRA",
+        "ALLEANZAVERDISINISTRANICOLAFRATOIANNIANGELOBONELLI",
+        "AVS",
+        "VERDIESINISTRA",
+        "VERDISINISTRA"
+      ],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Ecologista e socialista",
+          "sources": ["avs-programme", "ideology-2022", "italy-2022"],
+          "evidenceTypes": [
+            "party-source",
+            "independent-study",
+            "institutional"
+          ],
+          "validity": {
+            "from": "2022-09-25",
+            "through": null,
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "azione-centro": {
+      "name": "Il Centro–Azione",
+      "kind": "joint-list",
+      "aliases": [
+        "AZIONEILCENTRO",
+        "ILCENTROAZIONE",
+        "ILCENTROCALENDAAZIONE",
+        "ILCENTRODICALENDA"
+      ],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Liberaldemocratica riformista",
+          "sources": ["az-announcement", "centre-review"],
+          "evidenceTypes": ["independent-report"],
+          "validity": {
+            "from": "2026-11-05",
+            "through": null,
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "casa-riformista": {
+      "name": "Casa Riformista–Italia Viva",
+      "kind": "joint-list",
+      "aliases": [
+        "CASARIFORMISTAITALIAVIVA",
+        "CASARIFORMISTAITALIAVIVAMATTEORENZI",
+        "CASARIFORMISTAITALIAVIVARENZI",
+        "ITALIAVIVACASAR",
+        "ITALIAVIVACASARIFORMISTA",
+        "ITALIAVIVACRIF"
+      ],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Riformista",
+          "sources": ["iv-independent", "iv-party", "iv-senate"],
+          "evidenceTypes": [
+            "independent-report",
+            "party-source",
+            "institutional"
+          ],
+          "validity": {
+            "from": "2026-06-15",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "azione-spazio": {
+      "name": "Azione con Spazio Pubblico",
+      "kind": "joint-list",
+      "aliases": ["AZIONECONSPAZIOPUBBLICO"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Indeterminata",
+          "sources": ["swg-scenarios", "ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "azione-spazio-politico": {
+      "name": "Azione–Spazio Politico",
+      "kind": "joint-list",
+      "aliases": ["AZIONESPAZIOPOLITICO"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Indeterminata",
+          "sources": ["ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "sindaci-scn": {
+      "name": "Sindaci d’Italia–Sud chiama Nord",
+      "kind": "joint-list",
+      "aliases": [
+        "SDISCNDELUCA",
+        "SINDACIDITALIASCNCATENODELUCA",
+        "SINDACIDITALIASUDCHIAMANORD",
+        "SINDACIDITSCN",
+        "SUDCHIAMANORDSINDACIDITALIA"
+      ],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Autonomista civica",
+          "sources": ["scn-pact", "ballots"],
+          "evidenceTypes": ["independent-report", "institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "progetto-civico-psi": {
+      "name": "Progetto Civico–Controcorrente–PSI",
+      "kind": "joint-list",
+      "aliases": ["PROGETTOCIVICOCONTROCORRENTEPSI"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica riformista",
+          "sources": ["psi-3", "ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "progetto-civico": {
+      "name": "Progetto Civico Italia",
+      "kind": "political-subject",
+      "aliases": [
+        "PROGETTOCIVICO",
+        "PROGETTOCIVICOALESSANDROONORATO",
+        "PROGETTOCIVICOITALIA"
+      ],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica riformista",
+          "sources": ["centre-review", "ballots"],
+          "evidenceTypes": ["independent-report", "institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "piu-uno": {
+      "name": "Più Uno",
+      "kind": "political-subject",
+      "aliases": ["PIUUNO", "PIUUNOERNESTOMARIARUFFINIFRANCOGABRIELLI"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica costituzionale",
+          "sources": ["centre-review", "ballots"],
+          "evidenceTypes": ["independent-report", "institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "primavera": {
+      "name": "Primavera",
+      "kind": "political-subject",
+      "aliases": ["PRIMAVERAVINCENZOSPADAFORA"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Civica riformista",
+          "sources": ["centre-review", "ballots"],
+          "evidenceTypes": ["independent-report", "institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "italia-domani": {
+      "name": "Italia Domani–Rizzo",
+      "kind": "political-subject",
+      "aliases": ["ITALIADOMANI", "ITALIADOMANIRIZZO"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Sovranista",
+          "sources": ["ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "ora": {
+      "name": "ORA!",
+      "kind": "political-subject",
+      "aliases": ["ORA", "ORAMICHELEBOLDRIN"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Riformista",
+          "sources": ["ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "schierarsi": {
+      "name": "Schierarsi",
+      "kind": "political-subject",
+      "aliases": ["SCHIERARSI"],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Associazione civica",
+          "sources": ["ballots"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "potere-al-popolo": {
+      "name": "Potere al Popolo",
+      "kind": "party",
+      "aliases": [
+        "POTEREALPOPOLO",
+        "POTEREALPOPOLOMARTACOLLOTEGIULIANOGRANATO"
+      ],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Sinistra anticapitalista",
+          "sources": ["up-independent", "up-programme"],
+          "evidenceTypes": ["independent-report", "party-source"],
+          "validity": {
+            "from": "2025-12-01",
+            "through": null,
+            "basis": "reconstruction",
+            "scope": "national"
+          },
+          "status": "supported",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "centrosinistra": {
+      "name": "Centrosinistra",
+      "kind": "coalition",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Coalizione programmatica",
+          "sources": ["program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "il-centro": {
+      "name": "Il Centro (coalizione nell’archivio programmi)",
+      "kind": "coalition",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Coalizione programmatica",
+          "sources": ["program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "centrodestra": {
+      "name": "Centrodestra",
+      "kind": "coalition",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "right",
+          "family": "Coalizione programmatica",
+          "sources": ["program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": null,
+            "through": null,
+            "basis": "undated",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-75": {
+      "name": "PD–Italia Democratica e Progressista",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022", "ideology-2022"],
+          "evidenceTypes": ["institutional", "independent-study"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-7": {
+      "name": "Azione–Italia Viva (Terzo Polo)",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022", "ideology-2022"],
+          "evidenceTypes": ["institutional", "independent-study"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-83": {
+      "name": "Unione Popolare",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "left",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022", "up-independent"],
+          "evidenceTypes": ["institutional", "independent-report"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-86": {
+      "name": "Italia Sovrana e Popolare",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-48": {
+      "name": "Noi Moderati • cartello 2022",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "centre",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022", "nm-study"],
+          "evidenceTypes": ["institutional", "independent-study"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "qualified",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-54": {
+      "name": "Impegno Civico–Centro Democratico",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-22": {
+      "name": "SVP–PATT",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-8": {
+      "name": "Mastella Noi di Centro–Europeisti",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-90": {
+      "name": "Partito Animalista–UCDL–10 Volte Meglio",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-53": {
+      "name": "Forza Nuova–APF",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    },
+    "it-2022-list-12": {
+      "name": "Gilet Arancioni–Unione Cattolica Italiana",
+      "kind": "joint-list",
+      "aliases": [],
+      "attributions": [
+        {
+          "macroarea": "unclassified",
+          "family": "Cartello elettorale del 2022",
+          "sources": ["italy-2022", "program-2022"],
+          "evidenceTypes": ["institutional"],
+          "validity": {
+            "from": "2022-09-25",
+            "through": "2022-09-25",
+            "basis": "documented-event",
+            "scope": "national"
+          },
+          "status": "indeterminate",
+          "methodVersion": "orientation-v2"
+        }
+      ]
+    }
+  }
+}

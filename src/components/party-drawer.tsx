@@ -38,16 +38,6 @@ export type PartyEntry = PartyRegister["parties"][number] & {
   poll?: PartyPollSummary & { sources: PollSource[] };
 };
 
-export function partyAlignmentLabel(
-  alignment: NonNullable<PartyDetails["alignment"]>,
-  text: Messages,
-) {
-  const label = text.partyAlignment[alignment.position];
-  return alignment.historical
-    ? `${label} (${text.partyHistoricalAlignment})`
-    : label;
-}
-
 export function PartyMark({
   party,
   text,
@@ -99,8 +89,10 @@ export function PartyDrawer({
     websiteArchiveUrl,
     office,
     leadership,
-    alignment,
-    alignmentReview,
+    macroarea,
+    orientationSources,
+    declaration,
+    electoralAlignment,
     relationships,
   } = party.details;
   const previous = poll?.trend.at(-2);
@@ -196,29 +188,51 @@ export function PartyDrawer({
           <div>
             <dt>{text.partyOrientation}</dt>
             <dd className="party-drawer-alignment">
-              {alignment ? (
-                <>
-                  <strong>{partyAlignmentLabel(alignment, text)}</strong>
-                  <OutboundLink className="law-link" href={alignment.sourceUrl}>
-                    {alignment.sourceTitle}
-                  </OutboundLink>
-                </>
-              ) : (
-                <>
-                  <span>{text.partyAlignmentUnknown}</span>
-                  {alignmentReview?.status === "unclassified" && (
-                    <OutboundLink
-                      className="law-link"
-                      href={alignmentReview.sourceUrl}
-                    >
-                      {alignmentReview.sourceTitle}
-                    </OutboundLink>
-                  )}
-                </>
-              )}
+              <strong data-orientation-area={macroarea}>
+                {macroarea === "unclassified"
+                  ? text.partyAlignmentUnknown
+                  : text.partyAlignment[macroarea]}
+              </strong>
+              {orientationSources.map((source) => (
+                <OutboundLink
+                  key={source.url}
+                  className="law-link"
+                  href={source.url}
+                >
+                  {source.title}
+                </OutboundLink>
+              ))}
             </dd>
           </div>
+          {declaration && (
+            <div>
+              <dt>{text.partyPoliticalDeclaration}</dt>
+              <dd>
+                <OutboundLink
+                  className="law-link"
+                  href={declaration.source.url}
+                >
+                  {declaration.text[locale] ?? text.partyDeclarationItalian}
+                </OutboundLink>
+              </dd>
+            </div>
+          )}
+          {electoralAlignment && (
+            <div>
+              <dt>{text.partyRelationships.coalition}</dt>
+              <dd>
+                <OutboundLink
+                  className="law-link"
+                  href={electoralAlignment.source.url}
+                >
+                  {electoralAlignment.text[locale] ??
+                    text.partyDeclarationItalian}
+                </OutboundLink>
+              </dd>
+            </div>
+          )}
           {(["coalition", "group", "majority"] as const).map((dimension) => {
+            if (dimension === "coalition" && electoralAlignment) return null;
             const fact = relationships?.[dimension];
             return (
               <div key={dimension}>

@@ -8,12 +8,8 @@ export const partyAlignmentGroups = [
 
 export type PartyAlignmentGroup = (typeof partyAlignmentGroups)[number];
 
-export const groupByPartyAlignment = {
-  left: "left",
-  "centre-left": "left",
-  "independent-progressive": "left",
-  centre: "centre",
-  "centre-right": "right",
-  right: "right",
-  "cross-spectrum": "cross-spectrum",
-} as const satisfies Record<string, PartyAlignmentGroup>;
+export function orientationGroup(
+  area: "left" | "centre" | "right" | "unclassified",
+) {
+  return area === "unclassified" ? ("unknown" as const) : area;
+}
