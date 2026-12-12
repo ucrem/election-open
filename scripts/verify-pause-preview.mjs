@@ -47,7 +47,9 @@ async function portForPreview() {
   return port;
 }
 
-async function start(clock, paused, emergency = false) {
+async function start(clock, mode = "open") {
+  const paused = mode !== "open";
+  const construction = mode === "construction";
   const port = await portForPreview();
   const base = `http://127.0.0.1:${port}`;
   const child = spawn(
@@ -56,9 +58,9 @@ async function start(clock, paused, emergency = false) {
     {
       env: {
         ...process.env,
-        VERCEL_ENV: "preview",
+        VERCEL_ENV: construction ? "production" : "preview",
         ELECTIONOPEN_RUNTIME: "1",
-        ELECTIONOPEN_PAUSE_PUBLIC: emergency ? "1" : "0",
+        ELECTIONOPEN_PAUSE_PUBLIC: mode === "emergency" ? "1" : "0",
         ELECTIONOPEN_PREVIEW_PAUSE_CLOCK: clock,
         ELECTIONOPEN_PREVIEW_PAUSE_WINDOW: JSON.stringify(window),
       },
@@ -86,7 +88,11 @@ async function start(clock, paused, emergency = false) {
         assert.match(probe.headers.get("cache-control"), /no-store/);
         assert.match(
           await probe.text(),
-          /Pubblicazione dei sondaggi sospesa|Poll publication paused/,
+          construction
+            ? path.startsWith("/en/")
+              ? /<h1>Site under construction<\/h1>/
+              : /<h1>Sito in costruzione<\/h1>/
+            : /Pubblicazione dei sondaggi sospesa|Poll publication paused/,
         );
       } else {
         await probe.arrayBuffer();
@@ -107,16 +113,22 @@ async function start(clock, paused, emergency = false) {
     assert.equal(flight.status, paused ? 503 : 200);
     if (paused) assert.match(flight.headers.get("content-type"), /text\/html/);
     await flight.arrayBuffer();
+    if (construction) {
+      const admin = await fetch(base + "/admin/");
+      assert.equal(admin.status, 200);
+      assert.doesNotMatch(await admin.text(), /<h1>Sito in costruzione<\/h1>/);
+    }
   } finally {
     child.kill();
     await done;
   }
 }
 
-await start("2027-03-26T23:59:59+01:00", false);
-await start(window.startsAt, true);
-await start(window.endsAt, false);
-await start(window.endsAt, true, true);
+await start("2027-03-26T23:59:59+01:00");
+await start(window.startsAt, "scheduled");
+await start(window.endsAt);
+await start(window.endsAt, "emergency");
+await start(window.endsAt, "construction");
 console.log(
-  "Preview routes, aliases, downloads, redirects and RSC passed across the scheduled window and emergency pause.",
+  "Routes, aliases, downloads and RSC passed in review, pause and production maintenance modes.",
 );
