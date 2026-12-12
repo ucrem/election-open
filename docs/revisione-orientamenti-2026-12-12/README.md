@@ -1,6 +1,6 @@
 # Candidata ElectionOpen · classificazioni politiche
 
-Versione `orientation-v2`, in revisione dal 12 dicembre 2026. La data di introduzione resta vuota fino all’approvazione indipendente. Il pannello della candidata aggrega le intenzioni di voto secondo la classificazione dei partiti e delle liste. Usa il totale delle scelte espresse, compreso il residuo.
+Versione `orientation-v2`, introdotta il 12 dicembre 2026. La revisione semantica indipendente resta aperta. Il pannello aggrega le intenzioni di voto secondo la classificazione dei partiti e delle liste. Usa il totale delle scelte espresse, compreso il residuo.
 
 - [Anomalie residue e decisioni principali](anomalie-residue.md)
 - [Diff delle attribuzioni](diff-registro.json) e [diff delle schede con ricalcolo dei 253 giorni](diff-storico.json)

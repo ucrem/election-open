@@ -52,7 +52,7 @@ it("distinguishes Lega Nord, LSP and their observational periods", () => {
     family: "Destra regionalista e autonomista",
   });
   expect(orientationAt("it-ir-41", "2026-12-08")?.macroarea).toBe("right");
-  expect(orientationRegister.introducedOn).toBeNull();
+  expect(orientationRegister.introducedOn).toBe("2026-12-12");
 });
 
 it.each(["it-ir-25", "it-ir-56"])(
