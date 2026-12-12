@@ -1,21 +1,22 @@
 import { ChartBar } from "lucide-react";
 import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
-import { pollingWindowStart } from "@/lib/party-polling";
+import { pollingWindowStart, type Survey } from "@/lib/party-polling";
 import { politicalOrientation } from "@/lib/political-orientation";
-import { sitePolling } from "@/lib/site-polling";
+import { orientationRegister } from "@/lib/political-orientation-register";
 
-export async function PoliticalOrientation({
+export function PoliticalOrientation({
   locale,
   text,
+  polls,
+  latest,
 }: {
   locale: Locale;
   text: Messages;
+  polls: Survey[];
+  latest: string;
 }) {
-  const {
-    analytics: { currentPolls, latest },
-  } = await sitePolling();
-  const aggregate = politicalOrientation(currentPolls, latest);
+  const aggregate = politicalOrientation(polls, latest);
   const percentage = new Intl.NumberFormat(text.snapshotDateFormat, {
     style: "percent",
     minimumFractionDigits: 1,
@@ -31,6 +32,7 @@ export async function PoliticalOrientation({
     <section
       className="seat-panel orientation-panel"
       aria-labelledby="orientation-title"
+      data-orientation-version={orientationRegister.methodVersion}
     >
       <header className="orientation-heading">
         <div className="orientation-heading-text">

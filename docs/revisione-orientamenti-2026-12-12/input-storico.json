@@ -1,0 +1,30 @@
+{
+  "publicationId": "82470893cad476514064fbfb1cba47a5d99ae4e2fea6814dca56d708e371b1e0",
+  "territorialModel": "ipf-proportional-v1",
+  "url": "https://www.electionopen.com/publication/it/82470893cad476514064fbfb1cba47a5d99ae4e2fea6814dca56d708e371b1e0/",
+  "asOf": "2026-12-08",
+  "rangeStart": "2025-12-08",
+  "sha256": {
+    "programs.json": "57129cf43543dc12a59cedf4affc2cd7dabf8e554729077a0e633083bba734f7",
+    "party-details.json": "8d206f583aa2851d035078c59cf0f58fed54b4ff2c1dff2a2498bf1ded801660",
+    "national-polls.json": "7b9cb447252444f9dce5793fa84a8149c730f996036d1fb5ec630ad8be734e75",
+    "party-activity.json": "b00e6db55c28cb8a25ab52384d4d82939830b52fb8151ac36eefe670968dc052",
+    "party-register.json": "bddf1e91ddd6a1ce05df0546bac2304b7cada0daf7f45fa370e986e438ec451c",
+    "boundaries-2026.json": "6942c721c0b6b364cf3ea1081fa7877e8291a976df2dc5b1893f19e37ce7d38a",
+    "program-evidence.json": "b66489ca619e346992dd88ecda3e2de7ee249d786cd8e2a60ecff9f394fabb48",
+    "territorial-polls.json": "3dbd5948ba480f62516554a46478ae462fa0d43c3139a6b275191764b4c941d6",
+    "party-relationships.json": "6913fd2781c89270680e9c415fa8de76de1adccbe737abf20d492fd67f54ac93",
+    "poll-rectifications.json": "7ae45f7b403f0ff003fe6a3d99aa864f088121e7f8a3627cca1aacc1e40bab30",
+    "municipal-projection.json": "ed01601d1fe9e78b7ba2d2c07917603943c88756a6deac5e1b88bf575f2d0a5c",
+    "municipal-votes-2022.json": "13365f259965f17d98bb330cb47017ecabe19dff526616313113813800c5852b",
+    "poll-source-metadata.json": "f340636ce67dff4198fac6977eff903af07e2f9e0a1f12dd9ef4fea0b079dae9",
+    "national-polls-history.json": "01bce2754ccc7ac0929c002d68b6bc1b312f106dc8f0027929635c6623f13e88",
+    "camera-2022-territorial.json": "d253653d2de5c282646cedbe3e9a0652fae3cc6e9d127a3a3b05e29c6eeedc9f",
+    "municipal-projection.json.gz": "fff087400f8514e9ab48d45a1d78e2adb60204e96efa301ee1efa3eb52a520f3",
+    "program-parliamentary-votes.json": "f82a221e0e98b501e5f069d74a387453b03edb96714ebe4926c616f027d8015c",
+    "municipal-projection-summary.json": "5d7d0edbf63e5856fea93a3e0c62b1776b9d09d563ad2f3505d28e5c65a9bf16"
+  },
+  "downloadOverrides": {
+    "poll-rectifications.json": "https://raw.githubusercontent.com/ucrem/election-open/4bf5101f9dbc150d2254e34c87a3fb1617659c08/public/data/v1/it/poll-rectifications.json"
+  }
+}

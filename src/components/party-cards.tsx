@@ -6,6 +6,12 @@ import type { Locale, Messages } from "@/lib/messages";
 import { methodologyHref } from "@/lib/methodology";
 import { pollingOptions } from "@/lib/polling-options";
 import { ballotOptionId, normalizeLabel } from "@/lib/electoral-lists";
+import { orientationGroup } from "@/lib/party-alignment";
+import {
+  nationalMacroarea,
+  orientationAt,
+  orientationBallotId,
+} from "@/lib/political-orientation-register";
 import type { Survey } from "@/lib/party-polling";
 import { sitePolling } from "@/lib/site-polling";
 
@@ -45,7 +51,14 @@ export async function PartyCards({ locale, text, poll }: Props) {
               alignment: undefined,
             };
             return {
-              party,
+              party: {
+                ...party,
+                alignment: orientationGroup(
+                  nationalMacroarea(
+                    orientationAt(orientationBallotId(row), poll.fieldworkEnd),
+                  ),
+                ),
+              },
               polling: {
                 current: {
                   share: row.share,
@@ -113,9 +126,9 @@ export async function PartyCards({ locale, text, poll }: Props) {
                     />
                   )}
                   <span className="tile-alignment">
-                    {alignment
-                      ? text.partyAlignment[alignment]
-                      : text.partyAlignmentUnknown}
+                    {alignment === "unknown"
+                      ? text.partyAlignmentUnknown
+                      : text.partyAlignment[alignment]}
                   </span>
                 </div>
                 <p className="tile-share">

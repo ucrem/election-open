@@ -15,14 +15,13 @@ import {
   partyActivityCheckedOn,
   partyActivityPath,
 } from "@/lib/party-activity";
-import {
-  groupByPartyAlignment,
-  type PartyAlignmentGroup,
-} from "@/lib/party-alignment";
-import { getPartyAlignment } from "@/lib/party-details";
 import { partyProfiles, partySymbol } from "@/lib/party-profiles";
 import { partyRegister } from "@/lib/party-register";
 import { partyPolling, currentPollCutoff } from "@/lib/party-polling";
+import {
+  orientationFilterGroup,
+  orientationSubject,
+} from "@/lib/political-orientation-register";
 import { publicProgramReview } from "@/lib/program-document-review";
 import { programActorKey, programCatalogPath } from "@/lib/program-catalog";
 import { readProgramCatalog } from "@/lib/program-catalog-server";
@@ -33,12 +32,6 @@ import { datasetSchema } from "@/lib/structured-data";
 import "./programs.css";
 
 type Props = { params: Promise<{ locale: string }> };
-
-const coalitionAlignments = new Map<string, PartyAlignmentGroup>([
-  ["centrosinistra", "left"],
-  ["il-centro", "centre"],
-  ["centrodestra", "right"],
-]);
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -68,14 +61,10 @@ export default async function ProgramsPage({ params }: Props) {
   const parties = new Map<string, ProgramSubject>();
   for (const { id, name, statuteUrl } of partyRegister.parties) {
     if (!hasDocumentedPartyActivity(id)) continue;
-    const alignment = getPartyAlignment(id);
     parties.set(id, {
       id,
       name: (partyProfiles[id]?.name ?? name).replaceAll("'", "’"),
-      group:
-        alignment && !alignment.historical
-          ? groupByPartyAlignment[alignment.position]
-          : "unknown",
+      group: orientationFilterGroup(id, "party"),
       logo: partySymbol(id, statuteUrl).logo,
       share: averages.get(id)?.current.share,
       partyIds: [id],
@@ -87,18 +76,13 @@ export default async function ProgramsPage({ params }: Props) {
       coalitions.set(record.actor, {
         id: record.actor,
         name: record.actorName,
-        group: coalitionAlignments.get(record.actor) ?? "unknown",
+        group: orientationFilterGroup(record.actor, "coalition"),
         partyIds: [],
       });
     }
     if (record.scope !== "party") continue;
     const id = programActorKey(record);
     if (parties.has(id)) continue;
-    const groups = new Set(
-      record.partyIds.map(
-        (partyId) => parties.get(partyId)?.group ?? "unknown",
-      ),
-    );
     const option = ballotOptionId(
       {
         label: record.actorName,
@@ -106,10 +90,15 @@ export default async function ProgramsPage({ params }: Props) {
       latest,
     );
     const list = option ? electoralLists[option] : undefined;
+    const registryId = orientationSubject(id) ? id : option;
     parties.set(id, {
       id,
       name: record.actorName,
-      group: groups.size === 1 ? ([...groups][0] ?? "unknown") : "unknown",
+      group: orientationFilterGroup(
+        registryId,
+        "joint-list",
+        record.date ?? latest,
+      ),
       logo: list?.logo,
       share: option ? averages.get(option)?.current.share : undefined,
       partyIds: record.partyIds,

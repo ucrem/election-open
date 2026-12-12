@@ -68,13 +68,13 @@ describe("Italian polling options and political orientation", () => {
     );
     expect(result?.shares).toEqual([
       { id: "unclassified", share: 40 },
-      { id: "right", share: 30 },
+      { id: "centre", share: 25 },
+      { id: "right", share: 20 },
       { id: "left", share: 15 },
-      { id: "centre", share: 15 },
     ]);
   });
 
-  it("uses dated Forza Italia and League classifications without discarding votes", () => {
+  it("reconstructs Forza Italia and Lega per Salvini Premier across the former editorial dates", () => {
     const source = nationalPolling.polls[0]!;
     function shares(date: string) {
       const ballot = {
@@ -98,21 +98,13 @@ describe("Italian polling options and political orientation", () => {
         )!.shares.map(({ id, share }) => [id, share]),
       );
     }
-    expect(shares("2026-08-31")).toMatchObject({
-      right: 25,
-      centre: 0,
-      unclassified: 75,
-    });
-    expect(shares("2026-10-31")).toMatchObject({
-      right: 15,
-      centre: 10,
-      unclassified: 75,
-    });
-    expect(shares("2026-11-01")).toMatchObject({
-      right: 0,
-      centre: 10,
-      unclassified: 90,
-    });
+    for (const date of ["2026-08-31", "2026-10-31", "2026-11-01"]) {
+      expect(shares(date)).toMatchObject({
+        right: 25,
+        centre: 0,
+        unclassified: 75,
+      });
+    }
   });
 
   it("excludes coalition questions before publication and after the inclusive window", () => {

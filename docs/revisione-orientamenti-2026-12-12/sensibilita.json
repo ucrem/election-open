@@ -1,0 +1,117 @@
+{
+  "areas": ["left", "centre", "right", "unclassified"],
+  "asOf": "2026-12-08",
+  "candidate": [39.3, 8.3, 46.5, 5.9],
+  "sample": 10334,
+  "days": 253,
+  "scenarios": [
+    {
+      "inclusiveCentre": [4.0, 6.0],
+      "changes": [],
+      "actual": {
+        "shown": [39.3, 8.3, 46.5, 5.9],
+        "exact": [
+          39.33240758660731, 8.314379717437586, 46.43753628798142,
+          5.91567640797368
+        ]
+      },
+      "changedDays": 0,
+      "maxAbsolutePoints": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "inclusiveCentre": [4.5, 5.5],
+      "changes": [
+        {
+          "id": "it-ir-47",
+          "old": "centre",
+          "new": "left",
+          "points": 1.331110896071221
+        }
+      ],
+      "actual": {
+        "shown": [40.7, 7.0, 46.4, 5.9],
+        "exact": [
+          40.66351848267854, 6.983268821366364, 46.43753628798142,
+          5.91567640797368
+        ]
+      },
+      "changedDays": 253,
+      "maxAbsolutePoints": [1.9620947630922743, 1.9620947630922707, 0.0, 0.0]
+    },
+    {
+      "inclusiveCentre": [3.5, 6.5],
+      "changes": [],
+      "actual": {
+        "shown": [39.3, 8.3, 46.5, 5.9],
+        "exact": [
+          39.33240758660731, 8.314379717437586, 46.43753628798142,
+          5.91567640797368
+        ]
+      },
+      "changedDays": 0,
+      "maxAbsolutePoints": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "units": [
+    {
+      "unit": 811,
+      "id": "it-ir-41",
+      "lrgen": 8.666666666666666,
+      "assignments": ["right", "right", "right"]
+    },
+    {
+      "unit": 815,
+      "id": "it-ir-20",
+      "lrgen": 6.733333333333333,
+      "assignments": ["right", "right", "right"]
+    },
+    {
+      "unit": 827,
+      "id": "it-ir-19",
+      "lrgen": 4.916666666666667,
+      "assignments": ["centre", "centre", "centre"]
+    },
+    {
+      "unit": 832,
+      "id": "it-ir-47",
+      "lrgen": 4.333333333333333,
+      "assignments": ["centre", "left", "centre"]
+    },
+    {
+      "unit": 837,
+      "id": "it-ir-29",
+      "lrgen": 2.933333333333333,
+      "assignments": ["left", "left", "left"]
+    },
+    {
+      "unit": 838,
+      "id": "it-ir-44",
+      "lrgen": 1.2307692307692308,
+      "assignments": ["left", "left", "left"]
+    },
+    {
+      "unit": 844,
+      "id": "it-ir-04",
+      "lrgen": 8.466666666666667,
+      "assignments": ["right", "right", "right"]
+    },
+    {
+      "unit": 845,
+      "id": "it-ir-63",
+      "lrgen": 3.3333333333333335,
+      "assignments": ["left", "left", "left"]
+    },
+    {
+      "unit": 849,
+      "id": null,
+      "lrgen": 4.428571428571429,
+      "assignments": ["centre", "left", "centre"]
+    },
+    {
+      "unit": 850,
+      "id": "it-ir-13",
+      "lrgen": 2.142857142857143,
+      "assignments": ["left", "left", "left"]
+    }
+  ]
+}

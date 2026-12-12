@@ -1,0 +1,3092 @@
+[
+  {
+    "id": "it-ir-01",
+    "name": "Partito della Rifondazione Comunista - Sinistra Europea",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "left",
+        "sourceTitle": "Statuto di Rifondazione Comunista",
+        "sourceUrl": "https://www.rifondazione.it/prc2015/?page_id=19"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Comunista, sinistra radicale",
+        "sources": ["ches-trend", "up-independent", "statute-01"],
+        "evidenceTypes": [
+          "expert-survey",
+          "independent-report",
+          "party-source"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["RIFONDAZIONECOMUNISTA"]
+  },
+  {
+    "id": "it-ir-02",
+    "name": "Solidarietà - Libertà, Giustizia e Pace",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Solidaristica, da qualificare",
+        "sources": ["statute-02"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-03",
+    "name": "Alternativa Popolare",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": {
+        "status": "unknown"
+      },
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Popolare, cristiano-democratica",
+        "sources": ["statute-03"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": "2026-10-04",
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "centre",
+        "family": "Popolare, cristiano-democratica",
+        "sources": [
+          "ap-programme",
+          "ap-centre",
+          "yearbook",
+          "marpor-parties",
+          "statute-03"
+        ],
+        "evidenceTypes": ["party-source", "independent-study", "institutional"],
+        "validity": {
+          "from": "2026-10-05",
+          "through": null,
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-04",
+    "name": "Fratelli d'Italia - Alleanza Nazionale",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2024-12-17",
+          "macroarea": "destra"
+        }
+      ],
+      "macroarea_grafico": "destra",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "right",
+        "sourceTitle": "Mozione dell’Assemblea nazionale di Fratelli d’Italia",
+        "sourceUrl": "https://www.fratelli-italia.it/fdi-assemblea-nazionale-approva-linea-meloni-e-mozione-fondazione-an-e-congresso/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "right",
+        "from": "2024-12-17",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Destra nazional-conservatrice, CHES destra radicale",
+        "sources": ["ches-2024", "ideology-2022", "statute-04"],
+        "evidenceTypes": ["expert-survey", "independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-05",
+    "name": "Partito Socialista Italiano",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2026-08-08",
+          "macroarea": "sinistra"
+        }
+      ],
+      "macroarea_grafico": "sinistra",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Linea politica del congresso nazionale del PSI",
+        "sourceUrl": "https://www.partitosocialista.it/maraio-eletto-allunanimita-segretario-del-psi/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "left",
+        "from": "2026-08-08",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Socialista riformista",
+        "sources": ["ches-trend", "psi-1", "psi-2", "statute-05"],
+        "evidenceTypes": ["expert-survey", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["AVANTIPSI", "AVANTIPSIENZOMARAIO"]
+  },
+  {
+    "id": "it-ir-07",
+    "name": "Verdi del Sudtirolo/Alto Adige - Grüne Südtirols - Verdi-Grüne-Vërc",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "left",
+        "sourceTitle": "Storia e identità dei Verdi sudtirolesi",
+        "sourceUrl": "https://www.verdi.bz.it/it/la-storia-dei-verdi-sudtirolesi/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Verde territoriale",
+        "sources": ["bz-1", "bz-2", "statute-07"],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": "2023-10-22",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "regional"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-08",
+    "name": "Süd-Tiroler Freiheit -Freies Bündnis für Tirol",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Etnoregionalista secessionista",
+        "sources": ["bz-1", "bz-2", "statute-08"],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-09",
+    "name": "Partito Autonomista Trentino Tirolese",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista, popolare di ispirazione cristiana",
+        "sources": ["tr-1", "tr-2", "statute-09"],
+        "evidenceTypes": ["independent-study", "institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-11",
+    "name": "Lega Nord per l'Indipendenza della Padania",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "right",
+        "sourceTitle": "Adesione della Lega Nord a Patriots.eu",
+        "sourceUrl": "https://patriots.eu/patriots-eu-welcomes-four-new-member-parties/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Regionalista di destra",
+        "sources": ["ches-trend", "ln-study"],
+        "evidenceTypes": ["expert-survey", "independent-study"],
+        "validity": {
+          "from": "1999-01-01",
+          "through": "2014-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "right",
+        "family": "Destra regionalista e autonomista",
+        "sources": [
+          "ches-trend",
+          "ln-study",
+          "ln-monde",
+          "ln-identity",
+          "ln-party",
+          "statute-11"
+        ],
+        "evidenceTypes": [
+          "expert-survey",
+          "independent-study",
+          "independent-report",
+          "party-source"
+        ],
+        "validity": {
+          "from": "2021-03-26",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-13",
+    "name": "Europa Verde-Verdi",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Deliberazioni del Consiglio federale di Europa Verde",
+        "sourceUrl": "https://europaverde.it/consiglio-federale-nazionale-del-30-novembre-2025/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Verde",
+        "sources": ["ches-2024", "yearbook", "statute-13"],
+        "evidenceTypes": ["expert-survey", "independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-14",
+    "name": "Movimento Associativo Italiani all'Estero - MAIE",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "cross-spectrum",
+        "sourceTitle": "Posizione del MAIE al congresso della Patagonia",
+        "sourceUrl": "https://www.maiemondiale.com/index.php/0202/11/04/congresso-maie-patagonia-merlo-ribadisce-la-sua-terza-posizione-ne-destra-ne-sinistra/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Associativa della diaspora, trasversale dichiarata",
+        "sources": ["est-1", "est-2", "sen-1", "sen-2", "statute-14"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-15",
+    "name": "Movimento per le Destre Unite",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "right",
+        "sourceTitle": "Statuto del Movimento per le Destre Unite",
+        "sourceUrl": "https://www.gazzettaufficiale.it/eli/gu/2015/05/29/123/sg/pdf#page=28"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Destra nazionale dichiarata",
+        "sources": ["statute-15"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-17",
+    "name": "Centro Democratico",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Relazione approvata dal Consiglio nazionale di Centro Democratico",
+        "sourceUrl": "https://www.ilcentrodemocratico.it/2022/10/23/cd-tabacci-ricostruire-centrosinistra-unica-alternativa-a-destra/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cattolico-democratica e riformista",
+        "sources": ["statute-17"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-18",
+    "name": "Italia dei Valori",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-right",
+        "sourceTitle": "Federazione con Italia dei Valori nella storia di Noi Moderati",
+        "sourceUrl": "https://www.noimoderati.it/il-partito"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Riformista e liberaldemocratica",
+        "sources": ["ches-trend"],
+        "evidenceTypes": ["expert-survey"],
+        "validity": {
+          "from": "2002-01-01",
+          "through": "2010-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "centre",
+        "family": "Riformista liberaldemocratica plurale",
+        "sources": ["ches-trend", "idv-federation", "nm-party", "statute-18"],
+        "evidenceTypes": ["expert-survey", "institutional", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-19",
+    "name": "Südtiroler Volkspartei",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Regionalista popolare cristiano-sociale",
+        "sources": ["ches-2024", "bz-1", "statute-19"],
+        "evidenceTypes": ["expert-survey", "independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-20",
+    "name": "Movimento politico Forza Italia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "al": "2026-08-31",
+          "dal": "2024-12-17",
+          "macroarea": "destra"
+        },
+        {
+          "dal": "2026-09-01",
+          "macroarea": "centro"
+        }
+      ],
+      "macroarea_grafico": "centro",
+      "precedente": {
+        "position": "centre-right",
+        "sourceTitle": "Mozione politica del congresso di Forza Italia del 2024",
+        "sourceUrl": "https://forzaitalia.it/wp-content/uploads/2024/02/mozione-Tajani.pdf#page=1"
+      },
+      "relazione_ideologica": null,
+      "revisione": {
+        "status": "classified",
+        "validFrom": "2026-09-01"
+      },
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Autodefinizione del segretario di Forza Italia, 1 settembre 2026",
+        "sourceUrl": "https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/09/01/tajani-abbiamo-nomi-da-sottoporre-a-milano-in-alternativa-a-calabresi_419634d9-94f5-466e-b0fe-6cc6723c8614.html"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "right",
+        "from": "2024-12-17",
+        "through": "2026-08-31"
+      },
+      {
+        "macroarea": "centre",
+        "from": "2026-09-01",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Liberale-conservatrice, popolare europeista",
+        "sources": ["ches-2024", "fi-position", "statute-20"],
+        "evidenceTypes": [
+          "expert-survey",
+          "independent-report",
+          "party-source"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-22",
+    "name": "Unione Sudamericana Emigrati Italiani",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Associativa della diaspora",
+        "sources": ["est-1", "est-2", "statute-22"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-25",
+    "name": "UDC-Unione di Centro",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-right",
+        "sourceTitle": "Consiglio nazionale dell’UDC del 26 febbraio 2026",
+        "sourceUrl": "https://www.udc-italia.it/consiglio-nazionale-udc-identita-territori-ed-europa-al-centro-della-nuova-stagione/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Cristiano-democratica",
+        "sources": ["ches-trend", "udc-party", "udc-ballot", "statute-25"],
+        "evidenceTypes": [
+          "expert-survey",
+          "party-source",
+          "independent-report"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["UDC"]
+  },
+  {
+    "id": "it-ir-26",
+    "name": "Union Valdôtaine",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista valdostana",
+        "sources": ["vda-1", "vda-2", "statute-26"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-27",
+    "name": "Movimento La Puglia in Più",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica regionale, cultura progressista",
+        "sources": ["pug-1", "pug-2", "statute-27"],
+        "evidenceTypes": ["independent-study", "institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-28",
+    "name": "Partito Liberale Italiano",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale",
+        "sources": ["statute-28"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": "2026-12-01",
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "right",
+        "family": "Liberale",
+        "sources": ["pli-interview", "pli-party", "statute-28"],
+        "evidenceTypes": ["independent-report", "party-source"],
+        "validity": {
+          "from": "2026-12-02",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-29",
+    "name": "Partito Democratico",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2024-12-17",
+          "macroarea": "sinistra"
+        }
+      ],
+      "macroarea_grafico": "sinistra",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Manifesto dei valori del Partito Democratico",
+        "sourceUrl": "https://partitodemocratico.it/manifesto-dei-valori/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "left",
+        "from": "2024-12-17",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Socialdemocratica progressista",
+        "sources": ["pd-manifesto", "ches-2024", "ideology-2022", "statute-29"],
+        "evidenceTypes": ["party-source", "expert-survey", "independent-study"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-31",
+    "name": "Die Freiheitlichen",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Destra regionalista di lingua tedesca",
+        "sources": ["bz-2", "bz-3", "statute-31"],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": "2023-10-22",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "regional"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-32",
+    "name": "Possibile",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "left",
+        "sourceTitle": "Manifesto di Possibile per una politica seria",
+        "sourceUrl": "https://www.possibile.com/manifesto-possibile-politica-seria/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Sinistra progressista",
+        "sources": ["poss-1", "marpor-parties", "statute-32"],
+        "evidenceTypes": ["party-source", "institutional"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-34",
+    "name": "Stella Alpina",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Identità del movimento Stella Alpina",
+        "sourceUrl": "https://www.stella-alpina.org/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista valdostana",
+        "sources": ["vda-1", "vda-2", "statute-34"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-37",
+    "name": "IDEA - Identità e Azione - popolo e libertà",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Conservatrice",
+        "sources": ["yearbook"],
+        "evidenceTypes": ["independent-study"],
+        "validity": {
+          "from": "2016-01-01",
+          "through": "2022-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "unclassified",
+        "family": "Cristiano-democratica, liberal-conservatrice",
+        "sources": ["sen-1", "sen-2", "statute-37"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": "2023-01-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-39",
+    "name": "ALPE Autonomie - Liberté - Participation - Écologie",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Verde autonomista",
+        "sources": ["vda-1", "vda-2", "statute-39"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-41",
+    "name": "Lega per Salvini Premier",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "al": "2026-10-31",
+          "dal": "2024-12-17",
+          "macroarea": "destra"
+        },
+        {
+          "dal": "2026-11-01",
+          "macroarea": "residuo"
+        }
+      ],
+      "macroarea_grafico": "residuo",
+      "precedente": {
+        "position": "right",
+        "sourceTitle": "Programma nazionale della Lega per le politiche del 2022",
+        "sourceUrl": "https://static.legaonline.it/files/Programma_Lega_2022.pdf"
+      },
+      "relazione_ideologica": null,
+      "revisione": {
+        "sourceTitle": "Resoconto del congresso federale della Lega, pubblicato il 1 novembre 2026",
+        "sourceUrl": "https://lasettimanaleghista.legaonline.it/edizione/n-42-2026-10-24",
+        "status": "unclassified",
+        "validFrom": "2026-11-01"
+      },
+      "scheda": null
+    },
+    "oldGraph": [
+      {
+        "macroarea": "right",
+        "from": "2024-12-17",
+        "through": "2026-10-31"
+      },
+      {
+        "macroarea": "unclassified",
+        "from": "2026-11-01",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Destra radicale populista, federalista e nazionalista",
+        "sources": ["ches-2024", "ln-study", "ln-identity", "statute-41"],
+        "evidenceTypes": [
+          "expert-survey",
+          "independent-study",
+          "independent-report",
+          "party-source"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-43",
+    "name": "Democrazia Solidale - Demo.S",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Resoconto della Direzione nazionale di Demos",
+        "sourceUrl": "https://www.democraziasolidale.it/presenti-con-liste-e-candidati-demos-nelle-prossime-elezioni-regionali/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Cattolico-sociale, civica",
+        "sources": [
+          "demos-avvenire",
+          "demos-programme",
+          "yearbook",
+          "statute-43"
+        ],
+        "evidenceTypes": [
+          "independent-report",
+          "party-source",
+          "independent-study"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-44",
+    "name": "Sinistra Italiana",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "left",
+        "sourceTitle": "Statuto approvato dal congresso di Sinistra Italiana",
+        "sourceUrl": "https://www.sinistraitaliana.si/chi-siamo/statuto/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Sinistra socialista democratica",
+        "sources": ["ches-2024", "ideology-2022", "statute-44"],
+        "evidenceTypes": ["expert-survey", "independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-45",
+    "name": "Movimento politico Pensiero e Azione",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cristiano-sociale dichiarata",
+        "sources": ["statute-45"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-47",
+    "name": "+ Europa",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": {
+        "status": "unknown"
+      },
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberale, radicale ed europeista",
+        "sources": ["ches-2024", "tap-2", "statute-47"],
+        "evidenceTypes": ["expert-survey", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-49",
+    "name": "Patto per il Nord",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista e federalista del Nord",
+        "sources": ["statute-49"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-50",
+    "name": "Dieci volte meglio",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica innovatrice",
+        "sources": ["statute-50"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-51",
+    "name": "AZIONE",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2025-02-16",
+          "macroarea": "centro"
+        }
+      ],
+      "macroarea_grafico": "centro",
+      "precedente": null,
+      "relazione_ideologica": {
+        "status": "unknown"
+      },
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Mozione congressuale «Nati per Correre»",
+        "sourceUrl": "https://www.azione.it/mozione-nati-per-correre/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "centre",
+        "from": "2025-02-16",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberaldemocratica e riformista",
+        "sources": [
+          "az-motion",
+          "ideology-2022",
+          "centre-review",
+          "az-announcement",
+          "statute-51"
+        ],
+        "evidenceTypes": [
+          "party-source",
+          "independent-study",
+          "independent-report"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["AZIONECARLOCALENDA"]
+  },
+  {
+    "id": "it-ir-52",
+    "name": "Italia Viva",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2025-09-04",
+          "macroarea": "centro"
+        }
+      ],
+      "macroarea_grafico": "centro",
+      "precedente": null,
+      "relazione_ideologica": {
+        "status": "unknown"
+      },
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Italia Viva nel Partito Democratico Europeo",
+        "sourceUrl": "https://democrats.eu/it/partiti/italia-viva/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "centre",
+        "from": "2025-09-04",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberaldemocratica riformista",
+        "sources": ["iv-independent", "iv-party", "statute-52"],
+        "evidenceTypes": ["independent-report", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-53",
+    "name": "Radicali Italiani",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Radicale, liberale e libertaria",
+        "sources": ["ches-trend", "radicals-2026", "statute-53"],
+        "evidenceTypes": ["expert-survey", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-54",
+    "name": "TEAM K",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Scheda di Team K nello studio sui partiti di Bolzano",
+        "sourceUrl": "https://www.cogitatiopress.com/politicsandgovernance/article/download/7453/3624#page=9"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberale civica territoriale",
+        "sources": ["bz-1", "bz-2", "statute-54"],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": "2023-10-22",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "regional"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-55",
+    "name": "Cambiamo!",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "historical": true,
+        "position": "centre-right",
+        "sourceTitle": "Statuto di Cambiamo!",
+        "sourceUrl": "https://cambiamo.eu/pdf/statuto_c.pdf#page=1"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Liberale conservatrice",
+        "sources": ["yearbook"],
+        "evidenceTypes": ["independent-study"],
+        "validity": {
+          "from": "2019-01-01",
+          "through": "2022-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale-conservatrice",
+        "sources": ["sen-1", "sen-2", "statute-55"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": "2023-01-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-56",
+    "name": "Noi Moderati",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2025-05-15",
+          "macroarea": "destra"
+        }
+      ],
+      "macroarea_grafico": "destra",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-right",
+        "sourceTitle": "Identità e storia di Noi Moderati",
+        "sourceUrl": "https://www.noimoderati.it/il-partito"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "right",
+        "from": "2025-05-15",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Popolare liberale, cristiano-sociale",
+        "sources": ["nm-study", "nm-party", "statute-56"],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-57",
+    "name": "Siciliani Liberi",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Indipendentista siciliana",
+        "sources": ["statute-57"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-58",
+    "name": "Pour l'Autonomie - Per l'Autonomia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista valdostana",
+        "sources": ["vda-1", "vda-2", "statute-58"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-59",
+    "name": "Italexit per l'Italia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Sovranista ed euroscettica, populista",
+        "sources": ["italexit-programme", "italexit-study", "statute-59"],
+        "evidenceTypes": [
+          "independent-report",
+          "independent-study",
+          "party-source"
+        ],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-60",
+    "name": "Coraggio Italia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale-conservatrice, centrista",
+        "sources": ["statute-60"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-61",
+    "name": "EUROPEISTI",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Presentazione del partito Europeisti",
+        "sourceUrl": "https://europeisti.org/presentazione/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Popolare ed europeista",
+        "sources": ["sen-2", "italy-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2021-01-01",
+          "through": "2022-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale-popolare europeista",
+        "sources": ["sen-1", "sen-2", "statute-61"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": "2023-01-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-63",
+    "name": "MoVimento 5 Stelle",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2026-10-19",
+          "macroarea": "sinistra"
+        }
+      ],
+      "macroarea_grafico": "sinistra",
+      "precedente": null,
+      "relazione_ideologica": {
+        "kind": "declared-orientation",
+        "observedOn": "2026-10-19",
+        "position": "independent-progressive",
+        "source": "https://www.movimento5stelle.eu/tour-provinciale-in-liguria-dai-territori-la-forza-della-comunita/",
+        "sourceTitle": "Autodefinizione del Movimento 5 Stelle",
+        "status": "verified",
+        "value": "Progressista indipendente"
+      },
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [
+      {
+        "macroarea": "left",
+        "from": "2026-10-19",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Progressista con eredità populista, CHES senza famiglia",
+        "sources": ["ches-2024", "m5s-party", "m5s-study", "statute-63"],
+        "evidenceTypes": [
+          "expert-survey",
+          "party-source",
+          "independent-report"
+        ],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-64",
+    "name": "Sicilia Vera",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica autonomista siciliana",
+        "sources": ["statute-64"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-65",
+    "name": "Moderati",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica popolare moderata",
+        "sources": ["statute-65"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-66",
+    "name": "Italia al Centro",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberale conservatrice",
+        "sources": ["yearbook", "italy-2022"],
+        "evidenceTypes": ["independent-study", "institutional"],
+        "validity": {
+          "from": "2022-01-01",
+          "through": "2024-12-31",
+          "basis": "observation-window",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      },
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale-conservatrice, centrista",
+        "sources": ["statute-66"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": "2025-01-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-67",
+    "name": "Sud chiama Nord",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista civica, meridionalista",
+        "sources": ["scn-study", "scn-pact", "statute-67"],
+        "evidenceTypes": [
+          "independent-study",
+          "independent-report",
+          "party-source"
+        ],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["SUDCHIAMANORDCATENODELUCA"]
+  },
+  {
+    "id": "it-ir-68",
+    "name": "L'Italia C'è",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Liberale, riformista dichiarata",
+        "sources": ["ep-1", "ep-2", "ist-1", "ist-2", "statute-68"],
+        "evidenceTypes": ["institutional", "independent-study", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-69",
+    "name": "Campobase",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Posizione del direttivo Campobase sulle comunali di Trento",
+        "sourceUrl": "https://www.campobasetrentino.it/direttivo-di-campobase-20-settembre-2024/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica autonomista, popolare",
+        "sources": ["tr-1", "tr-2", "statute-69"],
+        "evidenceTypes": ["independent-study", "institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-70",
+    "name": "Rassemblement Valdôtain",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Linea politica del secondo congresso di Rassemblement Valdôtain",
+        "sourceUrl": "https://rassemblementvaldotain.it/vertici-e-linea-politica-confermata/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista valdostana",
+        "sources": ["vda-1", "vda-2", "statute-70"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-71",
+    "name": "Volt Italia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-left",
+        "sourceTitle": "Statuto di Volt Italia",
+        "sourceUrl": "https://www.voltitalia.it/statuto/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Progressista paneuropea",
+        "sources": [
+          "volt-study",
+          "volt-programme",
+          "volt-statute",
+          "statute-71"
+        ],
+        "evidenceTypes": ["independent-study", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-72",
+    "name": "Patto per l'Autonomia",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista friulana",
+        "sources": ["fvg-1", "statute-72"],
+        "evidenceTypes": ["institutional", "party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-73",
+    "name": "Democrazia Cristiana con Rotondi",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre-right",
+        "sourceTitle": "Lettera del presidente di Democrazia Cristiana con Rotondi agli iscritti",
+        "sourceUrl": "https://dcconrotondi.it/3230/news/iscrivetevi-alla-dc/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cristiano-democratica dichiarata",
+        "sources": ["statute-73"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-74",
+    "name": "Partito Liberaldemocratico",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2025-06-28",
+          "macroarea": "centro"
+        }
+      ],
+      "macroarea_grafico": "centro",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "centre",
+        "sourceTitle": "Identità del Partito Liberaldemocratico",
+        "sourceUrl": "https://partitoliberaldemocratico.com/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "centre",
+        "from": "2025-06-28",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberaldemocratica",
+        "sources": ["centre-review", "pld-1", "statute-74"],
+        "evidenceTypes": ["independent-report", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["PARTITOLIBERALDEMOCRATICOLUIGIMARATTIN"]
+  },
+  {
+    "id": "it-ir-75",
+    "name": "Forza del Popolo",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "cross-spectrum",
+        "sourceTitle": "Posizione politica di Forza del Popolo nelle FAQ ufficiali",
+        "sourceUrl": "https://www.forzadelpopolo.org/domande-frequenti/"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Sovranista e trasversale dichiarata",
+        "sources": ["statute-75"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-76",
+    "name": "Partito Popolare del Nord - Autonomia e Libertà",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": null
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista federalista del Nord",
+        "sources": ["statute-76"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "regional"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-77",
+    "name": "Sinistra Futura - Costituente per la Nuova Sinistra",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [],
+      "macroarea_grafico": "residuo",
+      "precedente": null,
+      "relazione_ideologica": null,
+      "revisione": null,
+      "scheda": {
+        "position": "left",
+        "sourceTitle": "Manifesto per una nuova sinistra",
+        "sourceUrl": "https://www.sinistrafutura.it/wp-content/uploads/2025/03/Manifesto-Sinistra-Futura.pdf"
+      }
+    },
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Sinistra dichiarata, civica meridionale",
+        "sources": ["sf-1", "statute-77"],
+        "evidenceTypes": ["party-source"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-ir-78",
+    "name": "Futuro Nazionale con Roberto Vannacci",
+    "kind": "party",
+    "oldSheet": {
+      "cronologia_grafico": [
+        {
+          "dal": "2026-06-14",
+          "macroarea": "destra"
+        }
+      ],
+      "macroarea_grafico": "destra",
+      "precedente": null,
+      "relazione_ideologica": {
+        "status": "unknown"
+      },
+      "revisione": null,
+      "scheda": {
+        "position": "right",
+        "sourceTitle": "Manifesto di Futuro Nazionale",
+        "sourceUrl": "https://futuronazionale.it/manifesto/"
+      }
+    },
+    "oldGraph": [
+      {
+        "macroarea": "right",
+        "from": "2026-06-14",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Destra nazionalista identitaria, qualificata come radicale in più fonti",
+        "sources": ["fn-foundation", "fn-ap", "fn-monde", "statute-78"],
+        "evidenceTypes": ["independent-report", "party-source"],
+        "validity": {
+          "from": "2026-02-08",
+          "through": null,
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "avs",
+    "name": "Alleanza Verdi e Sinistra",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [
+      {
+        "macroarea": "left",
+        "from": "2022-09-25",
+        "through": null
+      }
+    ],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Ecologista e socialista",
+        "sources": ["avs-programme", "ideology-2022", "italy-2022"],
+        "evidenceTypes": ["party-source", "independent-study", "institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": null,
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "ALLEANZAVERDIESINISTRA",
+      "ALLEANZAVERDIESINISTRABONELLIFRATOIANNI",
+      "ALLEANZAVERDIESINISTRAEUROPAVERDESINISTRAITALIANA",
+      "ALLEANZAVERDISINISTRA",
+      "ALLEANZAVERDISINISTRANICOLAFRATOIANNIANGELOBONELLI",
+      "AVS",
+      "VERDIESINISTRA",
+      "VERDISINISTRA"
+    ]
+  },
+  {
+    "id": "azione-centro",
+    "name": "Il Centro–Azione",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Liberaldemocratica riformista",
+        "sources": ["az-announcement", "centre-review"],
+        "evidenceTypes": ["independent-report"],
+        "validity": {
+          "from": "2026-11-05",
+          "through": null,
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "AZIONEILCENTRO",
+      "ILCENTROAZIONE",
+      "ILCENTROCALENDAAZIONE",
+      "ILCENTRODICALENDA"
+    ]
+  },
+  {
+    "id": "casa-riformista",
+    "name": "Casa Riformista–Italia Viva",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Riformista",
+        "sources": ["iv-independent", "iv-party", "iv-senate"],
+        "evidenceTypes": [
+          "independent-report",
+          "party-source",
+          "institutional"
+        ],
+        "validity": {
+          "from": "2026-06-15",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "CASARIFORMISTAITALIAVIVA",
+      "CASARIFORMISTAITALIAVIVAMATTEORENZI",
+      "CASARIFORMISTAITALIAVIVARENZI",
+      "ITALIAVIVACASAR",
+      "ITALIAVIVACASARIFORMISTA",
+      "ITALIAVIVACRIF"
+    ]
+  },
+  {
+    "id": "azione-spazio",
+    "name": "Azione con Spazio Pubblico",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Indeterminata",
+        "sources": ["swg-scenarios", "ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["AZIONECONSPAZIOPUBBLICO"]
+  },
+  {
+    "id": "azione-spazio-politico",
+    "name": "Azione–Spazio Politico",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Indeterminata",
+        "sources": ["ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["AZIONESPAZIOPOLITICO"]
+  },
+  {
+    "id": "sindaci-scn",
+    "name": "Sindaci d’Italia–Sud chiama Nord",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Autonomista civica",
+        "sources": ["scn-pact", "ballots"],
+        "evidenceTypes": ["independent-report", "institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "SDISCNDELUCA",
+      "SINDACIDITALIASCNCATENODELUCA",
+      "SINDACIDITALIASUDCHIAMANORD",
+      "SINDACIDITSCN",
+      "SUDCHIAMANORDSINDACIDITALIA"
+    ]
+  },
+  {
+    "id": "progetto-civico-psi",
+    "name": "Progetto Civico–Controcorrente–PSI",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica riformista",
+        "sources": ["psi-3", "ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["PROGETTOCIVICOCONTROCORRENTEPSI"]
+  },
+  {
+    "id": "progetto-civico",
+    "name": "Progetto Civico Italia",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica riformista",
+        "sources": ["centre-review", "ballots"],
+        "evidenceTypes": ["independent-report", "institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "PROGETTOCIVICO",
+      "PROGETTOCIVICOALESSANDROONORATO",
+      "PROGETTOCIVICOITALIA"
+    ]
+  },
+  {
+    "id": "piu-uno",
+    "name": "Più Uno",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica costituzionale",
+        "sources": ["centre-review", "ballots"],
+        "evidenceTypes": ["independent-report", "institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["PIUUNO", "PIUUNOERNESTOMARIARUFFINIFRANCOGABRIELLI"]
+  },
+  {
+    "id": "primavera",
+    "name": "Primavera",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Civica riformista",
+        "sources": ["centre-review", "ballots"],
+        "evidenceTypes": ["independent-report", "institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["PRIMAVERAVINCENZOSPADAFORA"]
+  },
+  {
+    "id": "italia-domani",
+    "name": "Italia Domani–Rizzo",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Sovranista",
+        "sources": ["ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["ITALIADOMANI", "ITALIADOMANIRIZZO"]
+  },
+  {
+    "id": "ora",
+    "name": "ORA!",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Riformista",
+        "sources": ["ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["ORA", "ORAMICHELEBOLDRIN"]
+  },
+  {
+    "id": "schierarsi",
+    "name": "Schierarsi",
+    "kind": "political-subject",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Associazione civica",
+        "sources": ["ballots"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": ["SCHIERARSI"]
+  },
+  {
+    "id": "potere-al-popolo",
+    "name": "Potere al Popolo",
+    "kind": "party",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Sinistra anticapitalista",
+        "sources": ["up-independent", "up-programme"],
+        "evidenceTypes": ["independent-report", "party-source"],
+        "validity": {
+          "from": "2025-12-01",
+          "through": null,
+          "basis": "reconstruction",
+          "scope": "national"
+        },
+        "status": "supported",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": [
+      "POTEREALPOPOLO",
+      "POTEREALPOPOLOMARTACOLLOTEGIULIANOGRANATO"
+    ]
+  },
+  {
+    "id": "centrosinistra",
+    "name": "Centrosinistra",
+    "kind": "coalition",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Coalizione programmatica",
+        "sources": ["program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "il-centro",
+    "name": "Il Centro (coalizione nell’archivio programmi)",
+    "kind": "coalition",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Coalizione programmatica",
+        "sources": ["program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "centrodestra",
+    "name": "Centrodestra",
+    "kind": "coalition",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "right",
+        "family": "Coalizione programmatica",
+        "sources": ["program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": null,
+          "through": null,
+          "basis": "undated",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-75",
+    "name": "PD–Italia Democratica e Progressista",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022", "ideology-2022"],
+        "evidenceTypes": ["institutional", "independent-study"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-7",
+    "name": "Azione–Italia Viva (Terzo Polo)",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022", "ideology-2022"],
+        "evidenceTypes": ["institutional", "independent-study"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-83",
+    "name": "Unione Popolare",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "left",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022", "up-independent"],
+        "evidenceTypes": ["institutional", "independent-report"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-86",
+    "name": "Italia Sovrana e Popolare",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-48",
+    "name": "Noi Moderati • cartello 2022",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "centre",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022", "nm-study"],
+        "evidenceTypes": ["institutional", "independent-study"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "qualified",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-54",
+    "name": "Impegno Civico–Centro Democratico",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-22",
+    "name": "SVP–PATT",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-8",
+    "name": "Mastella Noi di Centro–Europeisti",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-90",
+    "name": "Partito Animalista–UCDL–10 Volte Meglio",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-53",
+    "name": "Forza Nuova–APF",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  },
+  {
+    "id": "it-2022-list-12",
+    "name": "Gilet Arancioni–Unione Cattolica Italiana",
+    "kind": "joint-list",
+    "oldSheet": null,
+    "oldGraph": [],
+    "candidate": [
+      {
+        "macroarea": "unclassified",
+        "family": "Cartello elettorale del 2022",
+        "sources": ["italy-2022", "program-2022"],
+        "evidenceTypes": ["institutional"],
+        "validity": {
+          "from": "2022-09-25",
+          "through": "2022-09-25",
+          "basis": "documented-event",
+          "scope": "national"
+        },
+        "status": "indeterminate",
+        "methodVersion": "orientation-v2"
+      }
+    ],
+    "candidateAliases": []
+  }
+]

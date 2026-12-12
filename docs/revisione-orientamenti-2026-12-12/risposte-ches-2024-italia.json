@@ -1,0 +1,316 @@
+{
+  "observationWave": 2024,
+  "validUnitCount": 10,
+  "units": [
+    {
+      "unit": 811,
+      "responseLabel": "1",
+      "meansLabel": "Lega",
+      "familyCode": 1,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 8.666666666666666,
+        "publishedMean": 8.666667,
+        "n": 15,
+        "median": 9.0,
+        "min": 6.0,
+        "max": 10.0
+      },
+      "lrecon": {
+        "mean": 6.8,
+        "publishedMean": 6.8000002,
+        "n": 15,
+        "median": 7.0,
+        "min": 2.0,
+        "max": 10.0
+      },
+      "galtan": {
+        "mean": 8.866666666666667,
+        "publishedMean": 8.8666668,
+        "n": 15,
+        "median": 9.0,
+        "min": 4.0,
+        "max": 10.0
+      }
+    },
+    {
+      "unit": 815,
+      "responseLabel": "2",
+      "meansLabel": "FI",
+      "familyCode": 2,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 6.733333333333333,
+        "publishedMean": 6.7333331,
+        "n": 15,
+        "median": 7.0,
+        "min": 6.0,
+        "max": 8.0
+      },
+      "lrecon": {
+        "mean": 7.4,
+        "publishedMean": 7.4000001,
+        "n": 15,
+        "median": 7.0,
+        "min": 6.0,
+        "max": 9.0
+      },
+      "galtan": {
+        "mean": 6.071428571428571,
+        "publishedMean": 6.0714288,
+        "n": 14,
+        "median": 6.0,
+        "min": 3.0,
+        "max": 9.0
+      }
+    },
+    {
+      "unit": 827,
+      "responseLabel": "3",
+      "meansLabel": "SVP",
+      "familyCode": 8,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 4.916666666666667,
+        "publishedMean": 4.9166665,
+        "n": 12,
+        "median": 5.0,
+        "min": 4.0,
+        "max": 6.0
+      },
+      "lrecon": {
+        "mean": 5.0,
+        "publishedMean": 5.0,
+        "n": 11,
+        "median": 5.0,
+        "min": 4.0,
+        "max": 6.0
+      },
+      "galtan": {
+        "mean": 5.083333333333333,
+        "publishedMean": 5.0833335,
+        "n": 12,
+        "median": 5.0,
+        "min": 2.0,
+        "max": 7.0
+      }
+    },
+    {
+      "unit": 832,
+      "responseLabel": "6",
+      "meansLabel": "+E",
+      "familyCode": 3,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 4.333333333333333,
+        "publishedMean": 4.3333335,
+        "n": 15,
+        "median": 4.0,
+        "min": 3.0,
+        "max": 7.0
+      },
+      "lrecon": {
+        "mean": 5.266666666666667,
+        "publishedMean": 5.2666669,
+        "n": 15,
+        "median": 5.0,
+        "min": 2.0,
+        "max": 8.0
+      },
+      "galtan": {
+        "mean": 1.3333333333333333,
+        "publishedMean": 1.3333334,
+        "n": 15,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 9.0
+      }
+    },
+    {
+      "unit": 837,
+      "responseLabel": "7",
+      "meansLabel": "PD",
+      "familyCode": 5,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 2.933333333333333,
+        "publishedMean": 2.9333334,
+        "n": 15,
+        "median": 3.0,
+        "min": 2.0,
+        "max": 5.0
+      },
+      "lrecon": {
+        "mean": 2.933333333333333,
+        "publishedMean": 2.9333334,
+        "n": 15,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 6.0
+      },
+      "galtan": {
+        "mean": 2.3333333333333335,
+        "publishedMean": 2.3333333,
+        "n": 15,
+        "median": 2.0,
+        "min": 1.0,
+        "max": 8.0
+      }
+    },
+    {
+      "unit": 838,
+      "responseLabel": "8",
+      "meansLabel": "SI",
+      "familyCode": 5,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 1.2307692307692308,
+        "publishedMean": 1.2307693,
+        "n": 13,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "lrecon": {
+        "mean": 1.3846153846153846,
+        "publishedMean": 1.3846154,
+        "n": 13,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 4.0
+      },
+      "galtan": {
+        "mean": 1.6923076923076923,
+        "publishedMean": 1.6923077,
+        "n": 13,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    {
+      "unit": 844,
+      "responseLabel": "9",
+      "meansLabel": "FDI",
+      "familyCode": 1,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 8.466666666666667,
+        "publishedMean": 8.4666662,
+        "n": 15,
+        "median": 9.0,
+        "min": 6.0,
+        "max": 10.0
+      },
+      "lrecon": {
+        "mean": 6.4,
+        "publishedMean": 6.4000001,
+        "n": 15,
+        "median": 7.0,
+        "min": 2.0,
+        "max": 9.0
+      },
+      "galtan": {
+        "mean": 9.133333333333333,
+        "publishedMean": 9.1333332,
+        "n": 15,
+        "median": 9.0,
+        "min": 7.0,
+        "max": 10.0
+      }
+    },
+    {
+      "unit": 845,
+      "responseLabel": "10",
+      "meansLabel": "MS5",
+      "familyCode": 9,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 3.3333333333333335,
+        "publishedMean": 3.3333333,
+        "n": 15,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 6.0
+      },
+      "lrecon": {
+        "mean": 2.8666666666666667,
+        "publishedMean": 2.8666666,
+        "n": 15,
+        "median": 3.0,
+        "min": 0.0,
+        "max": 7.0
+      },
+      "galtan": {
+        "mean": 3.2666666666666666,
+        "publishedMean": 3.2666667,
+        "n": 15,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 6.0
+      }
+    },
+    {
+      "unit": 849,
+      "responseLabel": "4",
+      "meansLabel": "A",
+      "familyCode": 3,
+      "identification": "ambiguous (A in CSV files, A–IV in both codebooks)",
+      "lrgen": {
+        "mean": 4.428571428571429,
+        "publishedMean": 4.4285712,
+        "n": 14,
+        "median": 4.0,
+        "min": 3.0,
+        "max": 7.0
+      },
+      "lrecon": {
+        "mean": 5.214285714285714,
+        "publishedMean": 5.2142859,
+        "n": 14,
+        "median": 5.0,
+        "min": 3.0,
+        "max": 7.0
+      },
+      "galtan": {
+        "mean": 3.4615384615384617,
+        "publishedMean": 3.4615386,
+        "n": 13,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0
+      }
+    },
+    {
+      "unit": 850,
+      "responseLabel": "5",
+      "meansLabel": "EV",
+      "familyCode": 7,
+      "identification": "matched",
+      "lrgen": {
+        "mean": 2.142857142857143,
+        "publishedMean": 2.1428571,
+        "n": 14,
+        "median": 2.0,
+        "min": 1.0,
+        "max": 5.0
+      },
+      "lrecon": {
+        "mean": 2.2142857142857144,
+        "publishedMean": 2.2142856,
+        "n": 14,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 6.0
+      },
+      "galtan": {
+        "mean": 1.7142857142857142,
+        "publishedMean": 1.7142857,
+        "n": 14,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 6.0
+      }
+    }
+  ]
+}

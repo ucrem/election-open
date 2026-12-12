@@ -93,7 +93,9 @@ const en = {
     right: "Right",
     "cross-spectrum": "Cross-spectrum",
   },
-  partyAlignmentUnknown: "Alignment unassigned",
+  partyAlignmentUnknown: "Classification unassigned",
+  partyPoliticalDeclaration: "Party’s self-description",
+  partyDeclarationItalian: "Read the self-description (Italian)",
   partyRelationshipUnknown: "Unverified",
   partyRelationships: {
     coalition: "Electoral coalition or political cooperation",
@@ -225,10 +227,11 @@ const en = {
   },
   politicalOrientation: {
     title: "Voting intention by political orientation",
-    description: "Party-list votes grouped by political orientation.",
+    description:
+      "Party-list voting intentions grouped by ElectionOpen’s documented editorial classifications of parties and lists. The poll question records voting choices.",
     coverage: "Latest poll from each of {count} pollsters",
     unclassifiedNote:
-      "Unclassified includes residual categories and parties or lists without an assigned orientation.",
+      "The denominator includes every expressed voting choice. Unclassified includes residual categories and parties or lists without an assigned orientation.",
     insufficient:
       "At least two comparable pollsters are needed for this breakdown.",
     left: "Left and centre-left",
@@ -434,6 +437,8 @@ const it: typeof en = {
     "cross-spectrum": "Trasversale",
   },
   partyAlignmentUnknown: "Collocazione non assegnata",
+  partyPoliticalDeclaration: "Autodefinizione del partito",
+  partyDeclarationItalian: "Leggi l’autodefinizione",
   partyRelationshipUnknown: "Da verificare",
   partyRelationships: {
     coalition: "Coalizione elettorale o collaborazione politica",
@@ -565,10 +570,11 @@ const it: typeof en = {
   },
   politicalOrientation: {
     title: "Intenzioni di voto per orientamento politico",
-    description: "Voti di lista raggruppati per orientamento politico.",
+    description:
+      "Intenzioni di voto per lista aggregate secondo le classificazioni ideologiche editoriali documentate da ElectionOpen. Il quesito rileva la scelta di voto.",
     coverage: "Ultima rilevazione di ciascuno dei {count} istituti",
     unclassifiedNote:
-      "Non attribuito comprende le voci residuali e i partiti o le liste senza orientamento assegnato.",
+      "Il denominatore comprende tutte le scelte di voto espresse. Il residuo include le voci aggregate e i partiti o le liste senza orientamento assegnato.",
     insufficient:
       "Per questo indicatore servono almeno due istituti confrontabili.",
     left: "Sinistra e centrosinistra",
