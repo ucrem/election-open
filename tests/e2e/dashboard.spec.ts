@@ -51,6 +51,9 @@ test("the polling average includes SWG and the archive preserves its wording", a
   page,
 }) => {
   await page.goto("/it/polls/");
+  await expect(
+    page.getByRole("region", { name: messages.it.politicalOrientation.title }),
+  ).toHaveCount(0);
   const average = page.getByRole("region", {
     name: "Senza una scelta di voto",
   });
@@ -464,21 +467,9 @@ test("the exported pages support localization, map layers, chart ranges and JSON
   await expect(
     page.getByRole("heading", { name: "National polls" }),
   ).toBeVisible();
-  const orientation = page.getByRole("region", {
-    name: messages.en.politicalOrientation.title,
-  });
   await expect(
-    orientation.getByText(messages.en.politicalOrientation.unclassified, {
-      exact: true,
-    }),
-  ).toBeVisible();
-  const orientationShares = (
-    await orientation.locator("dd strong").allTextContents()
-  ).map(Number.parseFloat);
-  expect(orientationShares).toHaveLength(4);
-  expect(orientationShares).toEqual(
-    orientationShares.toSorted((a, b) => b - a),
-  );
+    page.getByRole("region", { name: messages.en.politicalOrientation.title }),
+  ).toHaveCount(0);
   const comparison = page.getByRole("region", {
     name: messages.en.pollComparisonTitle,
   });
