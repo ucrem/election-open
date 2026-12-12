@@ -4,6 +4,10 @@ import { AlertCircle, RefreshCw, X } from "lucide-react";
 import { useActionState, useRef, useState } from "react";
 import { OutboundLink } from "@/components/outbound-link";
 import type { PollSourcesWorkspace } from "@/lib/admin-poll-sources";
+import type {
+  PollAcquisitionReport,
+  PollDiscoveryOutcome,
+} from "@/lib/poll-acquisition-status";
 import catalog from "../../../../data/it/poll-source-catalog.json";
 import {
   pollDepositHref,
@@ -101,25 +105,91 @@ function missingData(wave: SurveyWave) {
     : "Le quote o le date della fonte richiedono un controllo.";
 }
 
-function checkNotice(data: PollSourcesWorkspace) {
-  return data.archive.complete === false ||
-    data.checks.some(({ error }) => error)
-    ? "Ricerca completata con alcuni esiti parziali. Controlla lo stato delle fonti."
-    : "Ricerca completata.";
+function checkNotice(outcome: PollDiscoveryOutcome, failed = false) {
+  const { direct, deposits } = outcome;
+  if (
+    failed ||
+    direct?.acquisition === "partial" ||
+    deposits?.acquisition === "partial"
+  )
+    return "Scansione parziale. Consulta gli esiti e le fonti da ricontrollare.";
+  if (!direct || !deposits)
+    return "Esito della scansione non disponibile per tutte le fonti.";
+  if (direct.newWaves === null || deposits.newWaves === null)
+    return "Scansione completata. Conteggio delle nuove rilevazioni non disponibile.";
+  return direct.newWaves || deposits.newWaves
+    ? "Scansione completata. Nuove rilevazioni o depositi in revisione."
+    : "Scansione completata senza nuove rilevazioni.";
 }
 
-async function waitForCheck(response: Response) {
+async function waitForCheck(response: Response, withOutcome = false) {
   const { runId } = await response.json();
-  for (const delay of [8, 12, 20, 30, 45, 60]) {
+  for (const delay of [4, 8, 12, 20, 30, 45, 45, 60, 60, 60]) {
     await new Promise((resolve) => setTimeout(resolve, delay * 1000));
-    const status = await fetch(`${endpoint}?run=${runId}`, {
-      cache: "no-store",
-    });
+    const status = await fetch(
+      `${endpoint}?run=${runId}${withOutcome ? "&outcome=1" : ""}`,
+      {
+        cache: "no-store",
+      },
+    );
     if (!status.ok) continue;
-    const { state } = await status.json();
-    if (state === "success" || state === "failed") return state;
+    const result = await status.json();
+    if (result.state === "success" || result.state === "failed")
+      return result as {
+        state: "success" | "failed";
+        outcome?: PollDiscoveryOutcome;
+      };
   }
-  return "pending";
+  return { state: "pending" as const, outcome: undefined };
+}
+
+const issueLabels = {
+  unreachable: "Fonte non raggiungibile",
+  acquisition: "Errore di acquisizione",
+  parsing: "Errore di parsing o estrazione",
+  saving: "Errore di salvataggio",
+  coverage: "Copertura limitata",
+};
+
+function AcquisitionReport({
+  label,
+  report,
+}: {
+  label: string;
+  report?: PollAcquisitionReport;
+}) {
+  if (!report)
+    return <p className={styles.notice}>{label} · Esito non disponibile</p>;
+  const counters = [
+    report.newWaves === null
+      ? "nuovi non determinabili"
+      : `${report.newWaves} nuovi`,
+    report.alreadyPresent === undefined
+      ? null
+      : `${report.alreadyPresent} già presenti`,
+    report.discarded === undefined ? null : `${report.discarded} scartati`,
+    report.updated ? `${report.updated} aggiornati` : null,
+  ].filter(Boolean);
+  return (
+    <div className={styles.notice}>
+      <p>
+        {label} · {counters.join(" · ")}
+      </p>
+      {!!report.issues?.length && (
+        <details>
+          <summary>{report.issues.length} problemi rilevati</summary>
+          <ul>
+            {report.issues.map(({ source, stage, detail }, index) => (
+              <li key={`${source}-${stage}-${index}`}>
+                {channels.get(source)?.name ?? label} · {issueLabels[stage]} ·{" "}
+                {detail}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
 }
 
 function DateValue({
@@ -149,6 +219,7 @@ export function PollSources({
   initialSelection?: string;
 }) {
   const [data, setData] = useState(initial);
+  const [outcome, setOutcome] = useState<PollDiscoveryOutcome>();
   const [institute, setInstitute] = useState("");
   const [selectedKey, setSelectedKey] = useState<string | null>(
     initialSelection ?? null,
@@ -163,6 +234,7 @@ export function PollSources({
       !data.waves.some((wave) => wave.series === item.id),
   );
   const [notice, check, pending] = useActionState(async () => {
+    setOutcome(undefined);
     try {
       const response = await fetch(endpoint, {
         method: "POST",
@@ -170,26 +242,25 @@ export function PollSources({
       });
       if (!response.ok) return "Il controllo delle fonti non è stato avviato.";
       if (response.status !== 202) {
-        const next: PollSourcesWorkspace = await response.json();
+        const next: PollSourcesWorkspace & { outcome?: PollDiscoveryOutcome } =
+          await response.json();
         setData(next);
-        return checkNotice(next);
+        setOutcome(next.outcome ?? {});
+        return checkNotice(next.outcome ?? {});
       }
-      const state = await waitForCheck(response);
+      const { state, outcome } = await waitForCheck(response, true);
       if (state === "pending")
         return "Ricerca ancora in corso. Aggiorna la pagina tra poco.";
+      setOutcome(outcome ?? {});
       const refreshed = await fetch(endpoint, { cache: "no-store" });
       if (refreshed.ok) {
         const next: PollSourcesWorkspace = await refreshed.json();
         setData(next);
-        if (
-          state === "success" &&
-          next.archive.checkedAt !== data.archive.checkedAt
-        )
-          return checkNotice(next);
       }
-      return state === "failed"
-        ? "La ricerca è terminata con un errore. Verifica gli esiti disponibili e riprova."
-        : "La ricerca è terminata. Aggiorna la pagina per vedere l’esito.";
+      const message = checkNotice(outcome ?? {}, state === "failed");
+      return refreshed.ok
+        ? message
+        : `${message} Impossibile aggiornare la lista dal database.`;
     } catch {
       return "Il controllo si è interrotto. Riprova.";
     }
@@ -212,6 +283,15 @@ export function PollSources({
             ? "Ricerca di nuove pubblicazioni sulle fonti monitorate e di nuovi depositi ufficiali."
             : notice}
         </p>
+        {outcome && !pending && (
+          <>
+            <AcquisitionReport
+              label="Pubblicazioni delle fonti"
+              report={outcome.direct}
+            />
+            <AcquisitionReport label="Depositi PCM" report={outcome.deposits} />
+          </>
+        )}
         {!!data.archive.newDepositIds?.length && (
           <p className={styles.notice}>
             Depositi trovati nell’ultimo controllo{" "}
@@ -622,7 +702,7 @@ function SurveyBallot({
         return "";
       }
 
-      const state = await waitForCheck(response);
+      const { state } = await waitForCheck(response);
       if (state === "pending")
         return "Ricerca ancora in corso. Aggiorna la pagina tra poco.";
       if (state === "failed")

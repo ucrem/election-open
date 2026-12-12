@@ -17,6 +17,7 @@ from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 from bs4 import BeautifulSoup
 
+from pipeline.acquisition_status import acquisition_issue, write_acquisition_status
 from pipeline.build_camera_2022 import DATA, ROOT, normalize
 from pipeline.poll_identity import new_editions
 from pipeline.poll_source_catalog import SERIES, archive_key, archive_series, monitored_author
@@ -142,6 +143,12 @@ class PollReview:
         self.warnings = []
         self.complete = True
         self.latest_deposit_on = None
+        self.already = set()
+        self.discarded = []
+        self.issues = []
+        self.prior_deposits = {}
+        self.refresh_pdf = None
+        self.updated = set()
 
     def open(self, session, request):
         remaining = self.deadline - monotonic()
@@ -156,6 +163,11 @@ class PollReview:
 
         digest = sha256(pdf).hexdigest()
         kind, extracted = inspect_pdf(pdf) if self.capture_data else (classify_pdf(pdf), None)
+        if self.capture_data and (extracted is None or extracted["status"] != "ready"):
+            note = (extracted or {}).get("note") or "Quesito nazionale non classificato nel PDF."
+            self.issues.append(acquisition_issue(
+                "pcm", ValueError(f"Deposito {deposit['documentId']}: {note}"), stage="parsing",
+            ))
         self.pdfs[digest] = pdf
         self.deposits[deposit["documentId"]] = {
             **deposit, "pdfSha256": digest, "pollKind": kind,
@@ -169,6 +181,32 @@ class PollReview:
                     "questionType": "party-vote",
                     "transcription": {"page": extracted["sourcePage"], "question": extracted["question"]},
                 })
+
+    def revisit(self, document_id, series_id, fieldwork_end):
+        previous = self.prior_deposits.get(document_id)
+        if previous is None:
+            return
+        try:
+            pdf = self.refresh_pdf(previous["pdfSha256"])
+        except (OSError, RuntimeError) as error:
+            self.issues.append(acquisition_issue("pcm", error, stage="saving"))
+            return
+        if not pdf:
+            self.issues.append(acquisition_issue(
+                "pcm", ValueError(f"Deposito {document_id}: PDF in archivio non disponibile."), stage="saving",
+            ))
+            return
+        record = {key: value for key, value in previous.items() if key != "pdfSha256"}
+        if not record.get("sourceSeries") and series_id and fieldwork_end:
+            record.update(sourceSeries=series_id, fieldworkEnd=fieldwork_end.isoformat())
+        self.add(pdf, **record)
+        candidate = self.deposits[document_id]
+        if (candidate.get("sourceSeries") != previous.get("sourceSeries")
+                or candidate.get("pollKind") != previous.get("pollKind")
+                or any(draft["documentId"] == document_id for draft in self.drafts)):
+            self.updated.add(document_id)
+        else:
+            del self.deposits[document_id]
 
     def fail(self, message):
         self.complete = False
@@ -417,6 +455,8 @@ def report(opener, url, detail, source, known_ids, today, review=None):
             "INTEROTERRITORIONAZIONALE", "RAPPRESENTARELAPOPOLAZIONEITALIANAMAGGIORENNE",
         })
     if normalize(field("Estensione_Territoriale")) not in national_areas:
+        if review is not None:
+            review.discarded.append((author, commissioner, "Ambito non nazionale"))
         return None
     population = normalize(field("Popolazione_Riferimento"))
     adult_sample = any(marker in population for marker in (
@@ -461,11 +501,13 @@ def report(opener, url, detail, source, known_ids, today, review=None):
             "QUALELISTAPARTITODAREBBEILSUOVOTO", "QUALETRAQUESTELISTEOPARTITIVOT",
             "AQUALEDEISEGUENTIPARTITIDAREBBEILSUOVOTO",
             "COSAVOTEREBBEALLEPROSSIMEELEZIONIPOLITICHE", "CHIVOTEREBBESE",
-            "SESIVOTASSEOGGIPERLEPOLITICHE",
+            "SESIVOTASSEOGGIPERLEPOLITICHE", "COMEVOTEREBBE", "COMEINTENDEVOTARE",
         ))
         for item in all_questions
     )
     if not eligible and not possible_vote_question:
+        if review is not None:
+            review.discarded.append((author, commissioner, "Nessun quesito sul voto nazionale di lista riconosciuto"))
         return None
     if review is None and len(eligible) != 1:
         raise UnsupportedReport("Multiple potentially eligible ballot questions")
@@ -473,9 +515,12 @@ def report(opener, url, detail, source, known_ids, today, review=None):
     _, headers, pdf = request(opener, "StampaSondaggio.aspx")
     identifier = re.search(r"\bSondaggio(\d+)\.pdf\b", headers.get("Content-Disposition", ""), re.I)
     if not identifier or not pdf.startswith(b"%PDF-"):
-        raise UnsupportedReport("Missing official PDF or deposit identifier")
+        raise UnsupportedReport("PDF ufficiale vuoto, illeggibile o senza identificativo")
     document_id = int(identifier.group(1))
     if document_id in known_ids:
+        if review is not None:
+            review.already.add(document_id)
+            review.revisit(document_id, series_id, fieldwork_end)
         return None
 
     if review is not None:
@@ -627,13 +672,14 @@ def scan(known_ids, today, since, pages, review=None, archive_author=None):
                     print(f"{submitted} {author} / {commissioner}: needs review ({error})")
                 else:
                     review.warnings.append(f"{submitted} · {author} / {commissioner}: {error}.")
-                    if source_query:
-                        review.fail("Alcune schede corrispondenti richiedono una verifica manuale.")
+                    review.issues.append(acquisition_issue("pcm", error, stage="parsing"))
+                    review.fail("Alcune schede corrispondenti richiedono una verifica manuale.")
                 continue
             except (TimeoutError, URLError) as error:
                 if review is None:
                     raise
                 review.fail("L’archivio ufficiale non ha risposto per tutti i depositi.")
+                review.issues.append(acquisition_issue("pcm", error))
                 review.unavailable.append({
                     "submittedAt": submitted.isoformat(), "pollster": author,
                     "commissioner": commissioner,
@@ -650,13 +696,14 @@ def scan(known_ids, today, since, pages, review=None, archive_author=None):
             if review is None:
                 print(f"Reached the {pages}-page scan limit, use --pages to scan further back")
             else:
-                review.fail(f"Controllo limitato alle prime {pages} pagine dell’archivio.")
+                error = ValueError(f"Controllo limitato alle prime {pages} pagine dell’archivio.")
+                review.issues.append(acquisition_issue("pcm", error, stage="coverage"))
+                review.fail(str(error))
             return
         url, listing = submit(opener, url, advance)
 
 
 def main():
-    from pipeline.acquisition_status import write_acquisition_status
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=int, default=5)
     parser.add_argument("--since", type=date.fromisoformat)
@@ -684,7 +731,12 @@ def main():
     if args.review_db:
         from pipeline.poll_database import load_pdf, rpc, save_review
 
-        database = rpc("admin_poll_datasets")
+        try:
+            database = rpc("admin_poll_datasets")
+        except (OSError, RuntimeError) as error:
+            write_acquisition_status(args.status_report, complete=False, errors=1, new=None,
+                                     issues=[acquisition_issue("pcm", error, stage="saving")])
+            raise
         snapshot, history = database["current"], database["history"]
     else:
         snapshot = json.loads(SNAPSHOT.read_bytes())
@@ -692,8 +744,8 @@ def main():
     scoped = args.swg_only or args.sources_only
     if args.discover:
         through = (database.get("review") or {}).get("discoveryThrough")
-        # Include the last day to catch deposits added later on that same date.
-        since = args.since or (date.fromisoformat(through) if through else today - timedelta(days=7))
+        # Revisit the preceding day for late entries and transient portal failures.
+        since = args.since or (date.fromisoformat(through) - timedelta(days=1) if through else today - timedelta(days=7))
     elif scoped:
         since = args.since or today - timedelta(days=14)
     else:
@@ -708,28 +760,48 @@ def main():
         polls = []
         previous = database.get("review") if args.review_db else None
         existing_ids = known_ids | {deposit["documentId"] for deposit in (previous or {}).get("deposits", [])}
+        if args.discover and previous:
+            prepared = {poll["documentId"] for poll in previous.get("polls", [])}
+            review.prior_deposits = {
+                item["documentId"]: item for item in previous["deposits"]
+                if item["documentId"] not in known_ids | prepared
+            }
+            review.refresh_pdf = load_pdf
         try:
             scan_options = {"archive_author": "SWG"} if args.swg_only else {}
             scan_ids = existing_ids if args.discover else known_ids
             polls.extend(scan(scan_ids.copy(), today, since, args.pages, review, **scan_options))
-        except (URLError, TimeoutError, RuntimeError) as error:
+        except (URLError, TimeoutError, RuntimeError, ValueError, KeyError) as error:
+            review.issues.append(acquisition_issue("pcm", error))
             review.fail(f"Controllo interrotto dall’archivio ufficiale ({error}).")
         polls.extend(review.drafts)
         if args.review_db:
-            review.reuse_equivalent_pdfs(previous, polls, load_pdf)
-            save_review(review.result(since, polls, known_ids, previous, archive_only=scoped, discovery=args.discover),
-                        review.pdfs, previous)
+            try:
+                review.reuse_equivalent_pdfs(previous, polls, load_pdf)
+                save_review(review.result(since, polls, known_ids, previous, archive_only=scoped, discovery=args.discover),
+                            review.pdfs, previous)
+            except (OSError, RuntimeError) as error:
+                review.issues.append(acquisition_issue("pcm", error, stage="saving"))
+                write_acquisition_status(args.status_report, complete=False, errors=len(review.issues), new=None,
+                                         issues=review.issues, already=len(review.already), discarded=len(review.discarded))
+                raise
         else:
             review.save(since, polls, known_ids)
         if review.latest_deposit_on:
             print(f"Latest deposit visible in the official archive: {review.latest_deposit_on}")
         if not review.complete:
             print(f"The official archive check was partial ({len(review.unavailable)} unavailable deposits).")
-        print(f"{len(review.deposits)} official reports downloaded for local review")
+        print(f"{len(review.deposits.keys() - existing_ids)} new official reports; {len(review.updated)} existing drafts updated")
         write_acquisition_status(
-            args.status_report, complete=review.complete, errors=len(review.unavailable),
-            new=len(review.deposits.keys() - existing_ids),
-            review=len(review.deposits),
+            args.status_report, complete=review.complete and not review.issues, errors=len(review.issues),
+            new=len(review.deposits.keys() - existing_ids), review=len(review.deposits),
+            already=len(review.already), discarded=len(review.discarded), recovered=len(review.updated), issues=review.issues,
+            sources={"pcm": {
+                "alreadyPresent": len(review.already), "discarded": len(review.discarded),
+                "reasons": sorted({row[2] for row in review.discarded}),
+                "latestObserved": review.latest_deposit_on.isoformat() if review.latest_deposit_on else None,
+                "deposits": list(review.deposits.values()),
+            }},
         )
         return
     try:

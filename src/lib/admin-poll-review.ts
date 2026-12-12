@@ -1,5 +1,16 @@
 import "server-only";
 
+import {
+  mkdtemp,
+  readFile as readAcquisitionReport,
+  rm,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
+import {
+  pollAcquisitionReportSchema,
+  type PollDiscoveryOutcome,
+} from "./poll-acquisition-status";
+
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -549,17 +560,39 @@ function localPython() {
 
 export async function fetchPollSources() {
   if (!pollReviewEnabled()) throw new Error("Source checking is unavailable");
-  const options = { cwd: process.cwd(), timeout: 150_000, windowsHide: true };
-  await execute(
-    localPython(),
-    ["-m", "pipeline.poll_sources", "--record"],
-    options,
-  );
-  await execute(
-    localPython(),
-    ["-m", "pipeline.fetch_polls", "--review-db", "--discover"],
-    options,
-  );
+  const options = { cwd: process.cwd(), timeout: 240_000, windowsHide: true };
+  const directory = await mkdtemp(join(tmpdir(), "electionopen-polls-"));
+  const outcome: PollDiscoveryOutcome = {};
+  try {
+    for (const [file, args] of [
+      ["deposits", ["-m", "pipeline.fetch_polls", "--review-db", "--discover"]],
+      ["direct", ["-m", "pipeline.poll_sources", "--record"]],
+    ] as const) {
+      const report = join(directory, `${file}.json`);
+      try {
+        await execute(
+          localPython(),
+          [...args, "--status-report", report],
+          options,
+        );
+      } catch (error) {
+        console.error(`Poll acquisition failed (${file})`, error);
+      }
+      try {
+        outcome[file] = pollAcquisitionReportSchema.parse(
+          JSON.parse(await readAcquisitionReport(report, "utf8")),
+        );
+      } catch (error) {
+        console.error(
+          `Could not read local poll acquisition report (${file})`,
+          error,
+        );
+      }
+    }
+    return outcome;
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 }
 
 export async function searchOfficialSourceDeposit(

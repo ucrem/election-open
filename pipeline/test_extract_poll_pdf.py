@@ -226,3 +226,22 @@ def test_official_note_with_swapped_sample_and_representativeness():
     header = HEADER.replace("1.000 interviste valide", "Campione rappresentativo; margine ±3%")
     header += "\nRappresentatività del campione:\nConsistenza numerica campione intervistati: 1200 intervistati, 4308 non rispondenti"
     assert report_metadata(header)["sampleSize"] == 1200
+
+def test_qualified_regional_and_demographic_results_are_not_an_inherited_national_ballot():
+    national = "Se domani si votasse per le elezioni politiche, lei per quale partito voterebbe?"
+    body = f"{HEADER}\nDomanda:\n{national}\nRisposta:\n{RESULTS}"
+    subgroup = " (risultati tra gli intervistati in possesso di laurea)"
+    region = " (risultati aggregati per coalizione, regione per regione)"
+    pages = [body, f"Domanda:\n{national}{subgroup}\nRisposta:\n{RESULTS}",
+             f"Domanda:\n{national}{region}\nRisposta:\n{RESULTS}"]
+    assert classify_pages(pages) == "standard"
+    assert extract_pages(pages)["status"] == "ready"
+
+
+def test_repeated_sample_label_and_presentation_separators_allow_draft_extraction():
+    header = HEADER.replace("1.000 interviste valide", "Consistenza numerica campione intervistati: (1.000 interviste)")
+    ballot = "\n".join(f"- {row}" for row in RESULTS.splitlines())
+    result = extract_pages([f"{header}\n{QUESTION}\nRisposta:\n-----------\n{ballot}\n-----------"])
+    assert result["status"] == "ready"
+    assert result["poll"]["sampleSize"] == 1000
+    assert [row["label"] for row in result["poll"]["results"]] == [row.rsplit(" ", 1)[0] for row in RESULTS.splitlines()]

@@ -15,6 +15,7 @@ import {
 } from "@/lib/admin-poll-sources";
 import {
   dispatchProductionPollJob,
+  productionPollDiscoveryOutcome,
   productionPollJobStatus,
   usesProductionPollJobs,
 } from "@/lib/production-poll-jobs";
@@ -26,7 +27,11 @@ const sourceReviewSchema = z.union([
   sourceRevocationSchema,
 ]);
 
-async function respond(check: boolean, run?: string | null) {
+async function respond(
+  check: boolean,
+  run?: string | null,
+  withOutcome = false,
+) {
   const client = await adminClient(true);
   if (!client || (await adminAccess(client)) !== "allowed")
     return new Response(null, { status: 403, headers });
@@ -37,16 +42,30 @@ async function respond(check: boolean, run?: string | null) {
       if (!/^[1-9]\d{0,15}$/.test(run) || !usesProductionPollJobs())
         return new Response(null, { status: 400, headers });
       const state = await productionPollJobStatus(run);
-      return state
-        ? Response.json({ state }, { headers })
-        : new Response(null, { status: 404, headers });
+      if (!state) return new Response(null, { status: 404, headers });
+      const outcome =
+        withOutcome && state !== "running"
+          ? await productionPollDiscoveryOutcome(run).catch(
+              (error: unknown) => {
+                console.error(
+                  "Could not read the poll acquisition report",
+                  error,
+                );
+                return {};
+              },
+            )
+          : undefined;
+      return Response.json({ state, outcome }, { headers });
     }
     if (check && usesProductionPollJobs()) {
       const runId = await dispatchProductionPollJob("sources");
       return Response.json({ runId }, { status: 202, headers });
     }
-    if (check) await fetchPollSources();
-    return Response.json(await adminPollSources(), { headers });
+    const outcome = check ? await fetchPollSources() : undefined;
+    return Response.json(
+      { ...(await adminPollSources()), outcome },
+      { headers },
+    );
   } catch (error) {
     console.error("Poll source check failed", error);
     return new Response(null, { status: 503, headers });
@@ -54,7 +73,8 @@ async function respond(check: boolean, run?: string | null) {
 }
 
 export function GET(request: Request) {
-  return respond(false, new URL(request.url).searchParams.get("run"));
+  const params = new URL(request.url).searchParams;
+  return respond(false, params.get("run"), params.get("outcome") === "1");
 }
 
 export function POST(request: Request) {

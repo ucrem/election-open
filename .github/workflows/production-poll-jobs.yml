@@ -48,12 +48,12 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y tesseract-ocr
           fi
-      - if: github.event_name == 'schedule' || inputs.operation == 'sources'
-        name: Import publications from polling sources
-        run: python -m pipeline.poll_sources --record --status-report "$RUNNER_TEMP/poll-status/direct.json"
       - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'sources' || inputs.operation == 'import') }}
         name: Find recent official deposits
         run: python -m pipeline.fetch_polls --review-db --discover --status-report "$RUNNER_TEMP/poll-status/deposits.json"
+      - if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.operation == 'sources') }}
+        name: Import publications from polling sources
+        run: python -m pipeline.poll_sources --record --status-report "$RUNNER_TEMP/poll-status/direct.json"
       - if: inputs.operation == 'source-history'
         name: Search the official archive for one source poll
         env:

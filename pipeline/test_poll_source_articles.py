@@ -140,3 +140,70 @@ def test_archive_matching_distinguishes_commissioners_and_programmes():
     assert archive_series("Only Numbers", "RAI · Porta a Porta", "") == "only-numbers-rai"
     assert archive_series("Only Numbers", "RTI-Reti Televisive Italiane S.p.A.", "Rete 4 - Realpolitik") == "only-numbers-rti"
     assert archive_series("Only Numbers", "RTI-Reti Televisive Italiane S.p.A.", "Rete 4 - Cartabianca") is None
+
+def test_discovery_ignores_navigation_and_checks_the_next_listing_page():
+    root = "https://example.com/sondaggi"
+    next_page = root + "/page/2"
+    newest = "https://example.com/123_sondaggio-11-12-2026.html"
+    second = "https://example.com/124_sondaggio-10-12-2026.html"
+    nav = "".join(f'<a href="/sondaggi/{i}">Sondaggi</a>' for i in range(15))
+    fetch = Mock(side_effect={
+        root: f'<nav>{nav}</nav><main><a href="{newest}">Sondaggio</a></main>'
+              f'<a rel="next" href="{next_page}">Successivo</a>',
+        next_page: f'<main><a href="{second}">Sondaggio</a></main>',
+        newest: f'<main><h1>Intenzioni di voto</h1>{BALLOT}</main>',
+        second: f'<main><h1>Intenzioni di voto</h1>{BALLOT}</main>',
+    }.__getitem__)
+    channel = {
+        "url": root, "candidate": "sondaggio", "listingPages": 2, "datedLinks": True,
+        "links": r"^/[0-9]+_.+\.html$",
+    }
+    observed = list(article_reports(channel, date(2026, 12, 12), fetch, Mock()))
+    assert [poll["surveyDate"] for poll in observed] == ["2026-12-11", "2026-12-10"]
+    assert [call.args[0] for call in fetch.call_args_list] == [root, next_page, newest, second]
+
+
+def test_two_part_poll_discovery_keeps_only_the_national_ballot_and_chart():
+    page = """
+    <meta property="article:published_time" content="2026-12-11T09:00:00+01:00">
+    <article><h1>Sondaggio dell'istituto / 1</h1>
+    <p>Le intenzioni di voto dei partiti.</p>
+    <h2>Le intenzioni di voto</h2><h2><img src="/chart-2.png"></h2>
+    <h2>Le coalizioni</h2><img src="/chart-3.png">
+    <p>Interviste tra il 7 e il 9 dicembre 2026 effettuate con metodo CAWI.</p>
+    <p>Consistenza numerica del campione: 1000 intervistati su 1643 contatti.</p></article>
+    """
+    channel = {"ballotImages": True, "excludeTitle": r"/ 2$"}
+    url = "https://example.com/2026/12/11/sondaggio"
+    poll = parse_article(url, page, channel, date(2026, 12, 12))
+    assert poll["evidence"] == ["https://example.com/chart-2.png"]
+    assert poll["surveyDate"] == "2026-12-09"
+    assert poll["sampleSize"] == 1000
+    assert parse_article(url, page.replace("/ 1", "/ 2"), channel, date(2026, 12, 12)) is None
+
+
+def test_human_index_matches_its_own_commissioner():
+    assert archive_series("Emg", "Adnkronos", "Giornali on line") == "emg-adnkronos"
+
+def test_discovery_uses_the_publishers_news_sitemap_when_a_story_leaves_the_listing():
+    root = "https://example.com/politica/"
+    sitemap = "https://example.com/sitemap-news.xml"
+    article = "https://example.com/politica/sondaggio-human-index_article"
+    external = "https://another.example/politica/sondaggio-human-index_article"
+    old = "https://example.com/politica/sondaggio-human-index_old"
+    urls = ((article, "2026-12-11"), (external, "2026-12-11"), (old, "2026-10-10"))
+    entries = "".join(
+        f'<url><loc>{url}</loc><news:news><news:title>Intenzioni di voto Human Index</news:title>'
+        f'<news:publication_date>{day}</news:publication_date></news:news></url>'
+        for url, day in urls
+    )
+    fetch = Mock(side_effect={
+        root: "<main>Ultime notizie</main>",
+        sitemap: '<urlset xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">' + entries + '</urlset>',
+        article: '<meta property="article:published_time" content="2026-12-11">'
+                 f'<main><h1>Intenzioni di voto Human Index</h1>{BALLOT}</main>',
+    }.__getitem__)
+    channel = {"url": root, "newsSitemap": sitemap, "links": "^/politica/[^/]+_", "candidate": "human.index"}
+    observed = list(article_reports(channel, date(2026, 12, 12), fetch, Mock()))
+    assert [poll["url"] for poll in observed] == [article]
+    assert [call.args[0] for call in fetch.call_args_list] == [root, sitemap, article]

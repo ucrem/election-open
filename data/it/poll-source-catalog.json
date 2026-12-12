@@ -52,6 +52,13 @@
       "media": "TG3|LASTAMPA"
     },
     {
+      "id": "emg-adnkronos",
+      "institute": "EMG",
+      "edition": "Human Index · Adnkronos",
+      "author": "EMG(?:ACQUA|DIFFERENT)?(?:SRL|SPA)?",
+      "commissioner": "ADNKRONOS(?:SPA)?"
+    },
+    {
       "id": "ipsos-corriere",
       "institute": "Ipsos Doxa",
       "edition": "Corriere della Sera",
@@ -172,7 +179,9 @@
       "name": "Il Riformista",
       "role": "Testata",
       "url": "https://www.ilriformista.it/?s=politicometro",
-      "candidate": "sondagg|politicometro",
+      "listingUrls": ["https://www.ilriformista.it/?s=efficacia+comunicativa"],
+      "links": "-[0-9]+/?$",
+      "candidate": "sondagg|politicometro|efficacia.comunicativa",
       "require": "politicometro",
       "examples": [
         "https://www.ilriformista.it/sondaggi-il-pd-di-schlein-scende-sotto-il-20-terzo-calo-consecutivo-al-nazareno-cresce-la-sfiducia-verso-la-segretaria-540825/"
@@ -184,7 +193,8 @@
       "name": "Affaritaliani",
       "role": "Committente",
       "url": "https://www.affaritaliani.it/politica/",
-      "links": "/politica/",
+      "links": "^/politica/[^/]+_.+",
+      "newsSitemap": "https://www.adnkronos.com/sitemap-news.xml",
       "candidate": "sondagg|intenzioni di voto",
       "require": "lab *21|baldassari",
       "examples": [
@@ -197,11 +207,13 @@
       "name": "Adnkronos",
       "role": "Testata",
       "url": "https://www.adnkronos.com/politica/",
-      "links": "/politica/",
+      "links": "^/politica/[^/]+_.+",
+      "newsSitemap": "https://www.adnkronos.com/sitemap-news.xml",
       "candidate": "sondagg|intenzioni di voto",
       "require": "only numbers",
       "alsoRequire": "porta a porta",
-      "ballotStop": "in generale, il campo largo|nell['’]ipotesi in cui",
+      "ballotStart": "Fratelli d['’]Italia\\s+si conferma il primo partito",
+      "ballotStop": "la sfida tra le coalizioni|in generale, il campo largo|nell['’]ipotesi in cui",
       "examples": [
         "https://www.adnkronos.com/politica/sondaggio-politico-porta-a-porta-1-dicembre-2026_3hoW5QjjwREIsSJwLW9G9L"
       ]
@@ -212,6 +224,7 @@
       "name": "RaiPlay · Porta a Porta",
       "role": "Committente",
       "url": "https://www.raiplay.it/programmi/portaaporta",
+      "videoListing": true,
       "links": "/(?:video|dirette)/",
       "candidate": "sondagg|ghisleri|only.numbers",
       "require": "only numbers|ghisleri"
@@ -222,6 +235,7 @@
       "name": "Mediaset · Realpolitik",
       "role": "Committente",
       "url": "https://mediasetinfinity.mediaset.it/programmi-tv/realpolitik_SE000000002501",
+      "videoListing": true,
       "links": "/video/realpolitik/",
       "candidate": "sondagg|ghisleri",
       "require": "only numbers|ghisleri"
@@ -260,6 +274,7 @@
       "name": "RaiNews · TG3",
       "role": "Committente",
       "url": "https://www.rainews.it/notiziari/tg3",
+      "videoListing": true,
       "candidate": "sondagg|emg|masia",
       "require": "\\bemg\\b|fabrizio masia"
     },
@@ -292,6 +307,20 @@
       ]
     },
     {
+      "id": "adnkronos-emg",
+      "series": "emg-adnkronos",
+      "name": "Adnkronos · Human Index",
+      "role": "Committente",
+      "url": "https://www.adnkronos.com/politica/",
+      "links": "^/politica/[^/]+_.+",
+      "newsSitemap": "https://www.adnkronos.com/sitemap-news.xml",
+      "listingPages": 2,
+      "candidate": "human.index|intenzioni di voto",
+      "require": "human index",
+      "alsoRequire": "EMG",
+      "evidencePattern": "sondaggio.human.index.*pdf"
+    },
+    {
       "id": "ipsos",
       "series": "ipsos-corriere",
       "name": "Ipsos Doxa",
@@ -316,6 +345,7 @@
       "name": "La7 · Piazzapulita",
       "role": "Programma",
       "url": "https://www.la7.it/piazzapulita",
+      "videoListing": true,
       "links": "/piazzapulita/(?:video|articolo)/",
       "candidate": "sondagg|eumetra|mannheimer",
       "require": "eumetra|mannheimer",
@@ -332,6 +362,9 @@
       "name": "Termometro Politico",
       "role": "Istituto",
       "url": "https://www.termometropolitico.it/sondaggi1/i-nostri-sondaggi",
+      "links": "^/[0-9]+_sondaggi-politici-tp(?:-|\\.html$)",
+      "listingPages": 2,
+      "datedLinks": true,
       "candidate": "sondagg|intenzioni di voto",
       "examples": [
         "https://www.termometropolitico.it/1635458_sondaggi-politici-tp-04-12-2026.html"
@@ -343,6 +376,7 @@
       "name": "RaiPlay · Porta a Porta",
       "role": "Committente",
       "url": "https://www.raiplay.it/programmi/portaaporta",
+      "videoListing": true,
       "links": "/(?:video|dirette)/",
       "candidate": "sondagg|antonio.noto",
       "require": "noto sondaggi|antonio noto",
@@ -368,8 +402,10 @@
       "name": "BiDiMedia",
       "role": "Istituto",
       "url": "https://sondaggibidimedia.it/",
-      "candidate": "sondaggio.bidimedia",
-      "excludeTitle": "le coalizioni|sicilia|giovani e politica",
+      "candidate": "sondaggio.bidimedia|media.bidimedia",
+      "links": "^/[0-9]{4}/[0-9]{2}/[0-9]{2}/[^/]+/?$",
+      "excludeTitle": "le coalizioni|sicilia|giovani e politica|/ 2$",
+      "ballotImages": true,
       "examples": [
         "https://sondaggibidimedia.it/2026/11/12/sondaggio-bidimedia-11-novembre-2026/"
       ],
